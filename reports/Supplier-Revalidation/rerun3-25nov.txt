@@ -1,0 +1,449 @@
+
+Running 152 tests using 2 workers
+
+[1/152] [setup] › tests\auth.setup.ts:12:1 › log in as sahil and save session
+[2/152] [supplier] › tests\supplier\contract-actions.spec.ts:64:3 › Supplier contract: actions › TC-CACT-01: Create "QA Auto Contract KRKSRS actions" with code QA-KRKSRS-ACT -> Draft
+[3/152] [supplier] › tests\supplier\contract-crud.spec.ts:80:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract KRKSRS" (BB, AED, 1 season, 4 prices) -> saved as Draft
+[4/152] [supplier] › tests\supplier\contract-actions.spec.ts:70:3 › Supplier contract: actions › TC-CACT-02: "Submit for approval" -> the contract waits for approval
+[supplier] › tests\supplier\contract-actions.spec.ts:70:3 › Supplier contract: actions › TC-CACT-02: "Submit for approval" -> the contract waits for approval
+submit -> 204 https://pilottest.runasp.net/suppliers/services/contracts/108/status
+
+status after submit: Pending approval
+
+[5/152] [supplier] › tests\supplier\contract-actions.spec.ts:86:3 › Supplier contract: actions › TC-CACT-03: Approve on an On hold supplier is refused with a message and the contract stays Draft
+[supplier] › tests\supplier\contract-crud.spec.ts:80:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract KRKSRS" (BB, AED, 1 season, 4 prices) -> saved as Draft
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+  1) [supplier] › tests\supplier\contract-crud.spec.ts:80:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract KRKSRS" (BB, AED, 1 season, 4 prices) -> saved as Draft 
+
+    TimeoutError: page.waitForResponse: Timeout 60000ms exceeded while waiting for event "response"
+
+      53 |   /** Wait for a save to reach the server and the editor to close (the app goes back to the list) */
+      54 |   const saved = async (what: RegExp) => {
+    > 55 |     const res = page.waitForResponse(r => ['POST', 'PUT', 'PATCH'].includes(r.request().method()) && what.test(r.url()), { timeout: 60_000 });
+         |                      ^
+      56 |     await c.saveButton.click();
+      57 |     const draft = page.getByRole('dialog').filter({ hasText: /return to Draft/ });
+      58 |     if (await draft.isVisible({ timeout: 2500 }).catch(() => false)) await draft.getByRole('button', { name: 'Save' }).click();
+        at saved (C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-crud.spec.ts:55:22)
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-crud.spec.ts:90:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-0b582-n-4-prices---saved-as-Draft-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-crud-Supplier-con-0b582-n-4-prices---saved-as-Draft-supplier\error-context.md
+
+    Error Context: test-results\contract-crud-Supplier-con-0b582-n-4-prices---saved-as-Draft-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-0b582-n-4-prices---saved-as-Draft-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-crud-Supplier-con-0b582-n-4-prices---saved-as-Draft-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[6/152] [supplier] › tests\supplier\contract-crud.spec.ts:94:3 › Supplier contract: end-to-end data flow › TC-CONC-02: The contract is in the product's contract list: code, 4 rates, Draft, Active
+[7/152] [supplier] › tests\supplier\contract-crud.spec.ts:104:3 › Supplier contract: end-to-end data flow › TC-CONC-03: The contract is in the global Contracts list under "Testing season 3"
+[8/152] [supplier] › tests\supplier\contract-crud.spec.ts:115:3 › Supplier contract: end-to-end data flow › TC-CONC-04: Re-opened, the contract shows every saved value
+[9/152] [supplier] › tests\supplier\contract-crud.spec.ts:124:3 › Supplier contract: end-to-end data flow › TC-CONC-05: Rename + change a price -> saved; the list shows the new name
+[10/152] [supplier] › tests\supplier\contract-crud.spec.ts:136:3 › Supplier contract: end-to-end data flow › TC-CONC-06: A cancellation band is saved
+[11/152] [supplier] › tests\supplier\contract-crud.spec.ts:147:3 › Supplier contract: end-to-end data flow › TC-CONC-07: Approve the contract -> status Approved
+[12/152] [supplier] › tests\supplier\contract-crud.spec.ts:157:3 › Supplier contract: end-to-end data flow › TC-CONC-08: Rate check prices a Club stay from this contract
+[13/152] [supplier] › tests\supplier\contract-crud.spec.ts:168:3 › Supplier contract: end-to-end data flow › TC-CONC-10: Create allotment "QA Auto Allotment KRKSRS" (Guaranteed, Club, 5 rooms a day)
+[14/152] [supplier] › tests\supplier\contract-crud.spec.ts:197:3 › Supplier contract: end-to-end data flow › TC-CONC-11: Create promotion "QA Auto Promotion KRKSRS" (10% discount, AED)
+[15/152] [supplier] › tests\supplier\contract-crud.spec.ts:212:3 › Supplier contract: end-to-end data flow › TC-CONC-20: Cleanup - every record of this run is switched to Active = No
+[16/152] [supplier] › tests\supplier\product-crud.spec.ts:39:3 › Supplier products: end-to-end › TC-PRDC-01: Create room "QA Auto Room KRKSRS" (Sea View, charged per Room, 2 occupancies) -> it appears in the room list
+[supplier] › tests\supplier\product-crud.spec.ts:39:3 › Supplier products: end-to-end › TC-PRDC-01: Create room "QA Auto Room KRKSRS" (Sea View, charged per Room, 2 occupancies) -> it appears in the room list
+SAVE POST https://pilottest.runasp.net/suppliers/18/products -> 201
+
+[17/152] [supplier] › tests\supplier\product-crud.spec.ts:52:3 › Supplier products: end-to-end › TC-PRDC-02: Re-opened, the room shows its saved values (name, view, Room, Double + Single)
+[18/152] [supplier] › tests\supplier\product-crud.spec.ts:62:3 › Supplier products: end-to-end › TC-PRDC-03: Edit - rename the room and set Infant to 5 -> saved and shown
+[supplier] › tests\supplier\product-crud.spec.ts:62:3 › Supplier products: end-to-end › TC-PRDC-03: Edit - rename the room and set Infant to 5 -> saved and shown
+SAVE PUT https://pilottest.runasp.net/suppliers/products/62 -> 204
+
+[19/152] [supplier] › tests\supplier\product-crud.spec.ts:77:3 › Supplier products: end-to-end › TC-PRDC-04: History of the room lists the change
+[20/152] [supplier] › tests\supplier\product-crud.spec.ts:85:3 › Supplier products: end-to-end › TC-PRDC-05: A second room with the SAME name is refused
+  2) [supplier] › tests\supplier\contract-actions.spec.ts:86:3 › Supplier contract: actions › TC-CACT-03: Approve on an On hold supplier is refused with a message and the contract stays Draft 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Draft"
+    Received: "Pending approval"
+
+    Call Log:
+    - Timeout 60000ms exceeded while waiting on the predicate
+
+      91 |     await confirm();
+      92 |     await expect(page.getByText('This supplier is On hold. Approve the supplier before approving its contracts or promotions.')).toBeVisible({ timeout: 30_000 });
+    > 93 |     await expect.poll(() => status(), { timeout: 60_000 }).toBe('Draft');
+         |                                                            ^
+      94 |   });
+      95 |
+      96 |   test('TC-CACT-04: "Back to draft" on the approved contract -> Draft again (no new bookings)', async () => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-actions.spec.ts:93:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-actions-Supplier--1375f-nd-the-contract-stays-Draft-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-actions-Supplier--1375f-nd-the-contract-stays-Draft-supplier\error-context.md
+
+    Error Context: test-results\contract-actions-Supplier--1375f-nd-the-contract-stays-Draft-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-actions-Supplier--1375f-nd-the-contract-stays-Draft-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-actions-Supplier--1375f-nd-the-contract-stays-Draft-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[21/152] [supplier] › tests\supplier\contract-actions.spec.ts:96:3 › Supplier contract: actions › TC-CACT-04: "Back to draft" on the approved contract -> Draft again (no new bookings)
+[22/152] [supplier] › tests\supplier\contract-actions.spec.ts:107:3 › Supplier contract: actions › TC-CACT-05: "Copy or roll over" creates a NEW Draft contract that needs its own name
+[23/152] [supplier] › tests\supplier\contract-actions.spec.ts:135:3 › Supplier contract: actions › TC-CACT-06: A second contract with the SAME code is refused (code unique when filled)
+[24/152] [supplier] › tests\supplier\product-ui.spec.ts:15:3 › Hotel rooms › TC-PRD-01: Hotel lists its rooms (Club, Family) with All / Active / Inactive counts and Cards / Table view @smoke
+[25/152] [supplier] › tests\supplier\product-ui.spec.ts:25:3 › Hotel rooms › TC-PRD-02: An existing room opens read-only with Duplicate, History and Edit
+[26/152] [supplier] › tests\supplier\product-crud.spec.ts:97:3 › Supplier products: end-to-end › TC-PRDC-10: Create excursion "QA Auto Excursion KRKSRS" (capacity 20, pax band 1-20) -> it appears in the list
+[27/152] [supplier] › tests\supplier\product-ui.spec.ts:33:3 › Hotel rooms › TC-PRD-03: Edit makes the room editable; "Save changes" stays disabled until something changes
+[supplier] › tests\supplier\product-crud.spec.ts:97:3 › Supplier products: end-to-end › TC-PRDC-10: Create excursion "QA Auto Excursion KRKSRS" (capacity 20, pax band 1-20) -> it appears in the list
+SAVE POST https://pilottest.runasp.net/suppliers/18/products -> 201
+
+[28/152] [supplier] › tests\supplier\product-crud.spec.ts:110:3 › Supplier products: end-to-end › TC-PRDC-11: Re-opened, the excursion shows capacity 20 and the pax band 1-20
+[29/152] [supplier] › tests\supplier\product-ui.spec.ts:43:3 › Hotel rooms › TC-PRD-04: Editing a room - an empty room name is refused ("Room name is required") and nothing is sent
+[30/152] [supplier] › tests\supplier\product-crud.spec.ts:119:3 › Supplier products: end-to-end › TC-PRDC-12: Duplicate the excursion -> the copy opens as a new product that needs a new name
+[31/152] [supplier] › tests\supplier\product-ui.spec.ts:53:3 › Hotel rooms › TC-PRD-05: Add room - empty Create lists "Room name is required" and "View is required" and sends nothing
+[supplier] › tests\supplier\product-crud.spec.ts:119:3 › Supplier products: end-to-end › TC-PRDC-12: Duplicate the excursion -> the copy opens as a new product that needs a new name
+duplicate starts with name: QA Auto Excursion KRKSRS (copy)
+
+[32/152] [supplier] › tests\supplier\product-crud.spec.ts:132:3 › Supplier products: end-to-end › TC-PRDC-20: Create private transfer "QA Auto Transfer KRKSRS" (capacity 4) -> the "No private transfer yet" message is gone
+[supplier] › tests\supplier\product-crud.spec.ts:132:3 › Supplier products: end-to-end › TC-PRDC-20: Create private transfer "QA Auto Transfer KRKSRS" (capacity 4) -> the "No private transfer yet" message is gone
+SAVE POST https://pilottest.runasp.net/suppliers/18/products -> 201
+
+[33/152] [supplier] › tests\supplier\supplier-crud.spec.ts:65:3 › Supplier: end-to-end data flow › TC-SUPC-01: Create "QA Auto Supplier KRKSRS" (Dubai, AED, Approved, Hotel) -> success and a code is assigned
+[34/152] [supplier] › tests\supplier\supplier-crud.spec.ts:78:3 › Supplier: end-to-end data flow › TC-SUPC-02: The new supplier is in the list with its code and status "Approved"
+[35/152] [supplier] › tests\supplier\supplier-crud.spec.ts:87:3 › Supplier: end-to-end data flow › TC-SUPC-03: The saved values are shown on Overview and Financials
+  3) [supplier] › tests\supplier\product-ui.spec.ts:53:3 › Hotel rooms › TC-PRD-05: Add room - empty Create lists "Room name is required" and "View is required" and sends nothing 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Enter a room name\./).first()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Enter a room name\./).first() with timeout 20000ms
+      - waiting for getByText(/Enter a room name\./).first()
+
+
+      55 |     await p.addButton('Add room').click();
+      56 |     await p.create.click();
+    > 57 |     await expect(page.getByText(/Enter a room name\./).first()).toBeVisible();
+         |                                                                 ^
+      58 |     await expect(page.getByText(/Select a view\./).first()).toBeVisible();
+      59 |     expect(blocked).toEqual([]);
+      60 |   });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:57:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--f48a0--required-and-sends-nothing-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--f48a0--required-and-sends-nothing-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\product-ui-Hotel-rooms-TC--f48a0--required-and-sends-nothing-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--f48a0--required-and-sends-nothing-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Hotel-rooms-TC--f48a0--required-and-sends-nothing-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[36/152] [supplier] › tests\supplier\product-ui.spec.ts:62:3 › Hotel rooms › TC-PRD-06: Add room - lists: View (Park Facing / Sea View), Charged per (Room / Pax / Unit), Sell as (3 choices)
+[37/152] [supplier] › tests\supplier\supplier-crud.spec.ts:95:3 › Supplier: end-to-end data flow › TC-SUPC-05: Rename -> saved; the list shows the new name
+[38/152] [supplier] › tests\supplier\product-ui.spec.ts:75:3 › Hotel rooms › TC-PRD-07: Add room - defaults: B2B and B2C on, Ad-hoc off, Charged per Room, Core-default occupancies Double 2+2+2 and Single
+[39/152] [supplier] › tests\supplier\supplier-crud.spec.ts:110:3 › Supplier: end-to-end data flow › TC-SUPC-06: Add the first contact -> it becomes the primary contact
+[40/152] [supplier] › tests\supplier\product-ui.spec.ts:87:3 › Hotel rooms › TC-PRD-08: Add room - bed types Bunk / Double / King / Single / Twin
+[41/152] [supplier] › tests\supplier\supplier-crud.spec.ts:127:3 › Supplier: end-to-end data flow › TC-SUPC-07: Add a second contact -> both are listed, only ONE is primary
+[42/152] [supplier] › tests\supplier\product-ui.spec.ts:94:3 › Hotel rooms › TC-PRD-09: Add room - "Add room" adds an occupancy row and "Remove room" removes it
+[43/152] [supplier] › tests\supplier\product-ui.spec.ts:105:3 › Hotel rooms › TC-PRD-10: Age policy - default Infant 0-2, Child 3-12, Adult 13-99; the next band starts after the previous one
+[44/152] [supplier] › tests\supplier\supplier-crud.spec.ts:142:3 › Supplier: end-to-end data flow › TC-SUPC-08: Add currency USD with payment due 15 days -> new row "15 days after invoice"
+[45/152] [supplier] › tests\supplier\product-ui.spec.ts:117:3 › Hotel rooms › TC-PRD-11: Age policy - a Child "to" below Child "from" is corrected (no gap or overlap)
+[46/152] [supplier] › tests\supplier\supplier-crud.spec.ts:155:3 › Supplier: end-to-end data flow › TC-SUPC-09: Add a bank account (IBAN + 8-character SWIFT) to AED -> shown on the currency row
+[47/152] [supplier] › tests\supplier\product-ui.spec.ts:127:3 › Hotel rooms › TC-PRD-12: Cancel with unsaved changes asks "Discard unsaved changes?"
+[48/152] [supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it
+[49/152] [supplier] › tests\supplier\product-ui.spec.ts:138:3 › Excursion and private transfer › TC-PRD-20: Excursion lists "Jungle Safari" (Abu Dhabi); it opens read-only with Duplicate / History / Edit
+[50/152] [supplier] › tests\supplier\product-ui.spec.ts:146:3 › Excursion and private transfer › TC-PRD-21: Excursion "Jungle Safari" has 2 pax bands (1-10, 11-12)
+[51/152] [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Excursion - empty Create says "Product name is required" and sends nothing
+[52/152] [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Excursion - Service on (Service / Pax) and Service by (Pax / Service / Day)
+[53/152] [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Excursion - Max capacity 0 is refused ("Max capacity must be at least 1.")
+[54/152] [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Excursion - Height max below min is refused ("Max can't be lower than min.")
+[55/152] [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Private transfer - empty Create says "Product name is required" and sends nothing
+[56/152] [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Private transfer - Service on (Service / Pax) and Service by (Pax / Service / Day)
+[57/152] [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Private transfer - Max capacity 0 is refused ("Max capacity must be at least 1.")
+[58/152] [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Private transfer - Height max below min is refused ("Max can't be lower than min.")
+[59/152] [supplier] › tests\supplier\product-ui.spec.ts:196:3 › Excursion and private transfer › TC-PRD-26: Private transfer - a supplier without transfers shows "No private transfer yet"
+[60/152] [supplier] › tests\supplier\product-ui.spec.ts:204:3 › Excursion and private transfer › TC-PRD-27: Excursion - pax bands run on from each other (Band 2 starts after Band 1, its "From" is locked)
+[61/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:21:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-01: Excursion contract - Rate basis, pax-band rates, cancellation; no base plan or seasons
+[62/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:30:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-02: Excursion contract - empty Save shows "2 problems to fix" (name, currency) and sends nothing
+[63/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:38:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-03: Excursion contract - "Add rate" adds a rate row (From, To, days, Product, Option, Pax, Adult, Child, Infant)
+[64/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:47:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-04: Excursion allotment form - same form as hotel (name, type, unit, dates, blocks, release)
+[65/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:21:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-01: Private transfer contract - Rate basis, pax-band rates, cancellation; no base plan or seasons
+[66/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:30:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-02: Private transfer contract - empty Save shows "2 problems to fix" (name, currency) and sends nothing
+[67/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:38:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-03: Private transfer contract - "Add rate" adds a rate row (From, To, days, Product, Option, Pax, Adult, Child, Infant)
+[68/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:47:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-04: Private transfer allotment form - same form as hotel (name, type, unit, dates, blocks, release)
+[69/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:61:3 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-10: Promotion - all 5 benefits can be switched on (Discount, Stay / pay, Meal upgrade, Room upgrade, FOC)
+[supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it
+cleanup: "DXB-029" set to Blocked
+
+  4) [supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'On Hold', exact: true })
+        - waiting for "https://erp.nexgenpilot.com/suppliers" navigation to finish...
+        - navigated to "https://erp.nexgenpilot.com/suppliers"
+
+
+      170 |     await openMine();
+      171 |     await edit();
+    > 172 |     await s.statusButton('On Hold').click();
+          |                                     ^
+      173 |     await save().click();
+      174 |     await page.waitForTimeout(3000);
+      175 |     await s.open();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-crud.spec.ts:172:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\error-context.md
+
+    Error Context: test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[70/152] [supplier] › tests\supplier\supplier-crud.spec.ts:181:3 › Supplier: end-to-end data flow › TC-SUPC-11: Audit history of the list mentions this supplier
+[71/152] [supplier] › tests\supplier\supplier-crud.spec.ts:190:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the SAME name again is rejected
+[72/152] [supplier] › tests\supplier\supplier-crud.spec.ts:190:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the same name in CAPITALS again is rejected
+[73/152] [supplier] › tests\supplier\supplier-crud.spec.ts:190:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the same name with spaces around it again is rejected
+[74/152] [supplier] › tests\supplier\supplier-crud.spec.ts:208:3 › Supplier: end-to-end data flow › TC-SUPC-13: Cleanup - set the supplier to "Blocked"; the Blocked filter finds it
+[75/152] [supplier] › tests\supplier\supplier-rest.spec.ts:25:3 › Documents › TC-REST-01: Four document slots (Fire safety, Health and safety, Factsheet, Other compliance), PDF or image, one file each
+[76/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:71:3 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-11: Promotion - Combinable switch and blackout rows (From, To, Rooms, Reason)
+[77/152] [supplier] › tests\supplier\supplier-rest.spec.ts:34:3 › Documents › TC-REST-02: A document above 5 MB is refused with a message (product owner: max 5 MB + prompt)
+[78/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:83:3 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-12: Promotion - early bird and last-minute fields are both offered in "Booking window & stay rules"
+[79/152] [supplier] › tests\supplier\supplier-rest.spec.ts:43:3 › Documents › TC-REST-03: A small PDF is accepted for upload
+[80/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:125:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-01: Create "QA Auto Contract KRKSRS excursion" (AED, 1 pax-band rate: Jungle Safari, adult 100)
+[supplier] › tests\supplier\supplier-rest.spec.ts:43:3 › Documents › TC-REST-03: A small PDF is accepted for upload
+small pdf: shown 1, requests 
+
+[81/152] [supplier] › tests\supplier\supplier-rest.spec.ts:52:3 › Documents › TC-REST-04: A text file (.txt) is refused
+[supplier] › tests\supplier\supplier-excursion.spec.ts:125:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-01: Create "QA Auto Contract KRKSRS excursion" (AED, 1 pax-band rate: Jungle Safari, adult 100)
+SAVE POST https://pilottest.runasp.net/suppliers/18/service-types/2/contracts -> 201 
+
+[82/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:145:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-02: Approve the excursion contract of an On hold supplier is refused (stays Draft)
+[83/152] [supplier] › tests\supplier\supplier-excursion.spec.ts:154:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-03: With an approved contract, an excursion allotment (5 a day) is saved
+[84/152] [supplier] › tests\supplier\supplier-rest.spec.ts:63:3 › Audit history (every change with old and new value) › TC-REST-10: Supplier list "Audit history" - filters All / Created / Updated / Inactive and a change count
+[85/152] [supplier] › tests\supplier\supplier-rest.spec.ts:71:3 › Audit history (every change with old and new value) › TC-REST-11: An "updated" entry shows the changed field with its old AND new value
+[86/152] [supplier] › tests\supplier\supplier-rest.spec.ts:82:3 › Audit history (every change with old and new value) › TC-REST-12: The supplier's own History shows who created it and the first values (City, Code, Country)
+[87/152] [supplier] › tests\supplier\supplier-rest.spec.ts:92:3 › Contact roles come from Core › TC-REST-20: The roles offered on a supplier contact are the Contact Types set up in Core
+[supplier] › tests\supplier\supplier-rest.spec.ts:92:3 › Contact roles come from Core › TC-REST-20: The roles offered on a supplier contact are the Contact Types set up in Core
+Core contact types: 
+
+[88/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:35:3 › Part A - supplier screens (nothing is saved) › TC-R2-01: A Blocked supplier cannot be moved back to "On hold" (only to Approved)
+[89/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:43:3 › Part A - supplier screens (nothing is saved) › TC-R2-02: The city of a supplier cannot be changed after it is created
+[90/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:52:3 › Part A - supplier screens (nothing is saved) › TC-R2-03: Payment due above 365 days is not accepted
+[91/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:65:3 › Part A - supplier screens (nothing is saved) › TC-R2-04: An invalid IBAN ("123") is not accepted
+[92/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:79:3 › Part A - supplier screens (nothing is saved) › TC-R2-05: A contact without an email is not accepted (email is mandatory)
+[93/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:93:3 › Part A - supplier screens (nothing is saved) › TC-R2-06: The supplier list can be searched by city
+[94/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:99:3 › Part A - supplier screens (nothing is saved) › TC-R2-07: The default currency cannot be removed
+[95/152] [supplier] › tests\supplier\supplier-ui.spec.ts:16:3 › Supplier list › TC-SUP-01: Opens from the menu "Supplier" at /suppliers @smoke
+[96/152] [supplier] › tests\supplier\supplier-ui.spec.ts:23:3 › Supplier list › TC-SUP-02: Toolbar has "Add supplier", "Audit history" and "Columns"
+[97/152] [supplier] › tests\supplier\supplier-ui.spec.ts:28:3 › Supplier list › TC-SUP-03: Table has Name and Code search and a Status filter
+[98/152] [supplier] › tests\supplier\supplier-ui.spec.ts:36:3 › Supplier list › TC-SUP-04: Status filter offers All / Approved / On hold / Blocked
+[99/152] [supplier] › tests\supplier\supplier-ui.spec.ts:44:5 › Supplier list › TC-SUP-05: Filter "Approved" shows only Approved suppliers
+[100/152] [supplier] › tests\supplier\supplier-ui.spec.ts:44:5 › Supplier list › TC-SUP-05: Filter "On hold" shows only On hold suppliers
+[101/152] [supplier] › tests\supplier\supplier-ui.spec.ts:52:3 › Supplier list › TC-SUP-06: Search by name finds "Marina Bay Hotel" (case-insensitive, part of the name)
+[102/152] [supplier] › tests\supplier\supplier-ui.spec.ts:59:3 › Supplier list › TC-SUP-07: Search by code "SUP-002" finds Marina Bay Hotel
+[103/152] [supplier] › tests\supplier\supplier-ui.spec.ts:66:3 › Supplier list › TC-SUP-08: Search with no match shows "There are no records in Supplier"
+[104/152] [supplier] › tests\supplier\supplier-ui.spec.ts:72:3 › Supplier list › TC-SUP-09: Search ignores spaces before/after the text
+[105/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:119:3 › Part A - contract screens (nothing is saved) › TC-R2-10: "Sell to" after "Valid to" is not accepted
+[106/152] [supplier] › tests\supplier\supplier-ui.spec.ts:79:3 › Supplier list › TC-SUP-10: Paging - 10 rows per page, the range text matches, Next shows the rest
+  5) [supplier] › tests\supplier\supplier-ui.spec.ts:79:3 › Supplier list › TC-SUP-10: Paging - 10 rows per page, the range text matches, Next shows the rest 
+
+    Error: page 2 repeats page 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+       95 |     await page.getByRole('button', { name: /next page/i }).click();
+       96 |     await expect(s.rangeText).toHaveText(`11–${Math.min(20, total)} of ${total}`);
+    >  97 |     expect((await codes()).some(cd => firstCodes.includes(cd)), 'page 2 repeats page 1').toBe(false);
+          |                                                                                          ^
+       98 |   });
+       99 |
+      100 |   test('TC-SUP-11: Every supplier code is unique', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:97:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[107/152] [supplier] › tests\supplier\supplier-ui.spec.ts:100:3 › Supplier list › TC-SUP-11: Every supplier code is unique
+[108/152] [supplier] › tests\supplier\supplier-ui.spec.ts:117:3 › Supplier list › TC-SUP-12: Clicking "Name" sorts A->Z, again Z->A
+[109/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:129:3 › Part A - contract screens (nothing is saved) › TC-R2-11: No "add an allotment first / on request" warning on a new contract (contract comes first)
+[110/152] [supplier] › tests\supplier\supplier-ui.spec.ts:138:3 › Supplier list › TC-SUP-14: Supplier names are saved without spaces before / after the name
+  6) [supplier] › tests\supplier\supplier-ui.spec.ts:138:3 › Supplier list › TC-SUP-14: Supplier names are saved without spaces before / after the name 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[111/152] [supplier] › tests\supplier\supplier-ui.spec.ts:145:3 › Supplier list › TC-SUP-13: Opening /suppliers while logged out goes to the login page
+[112/152] [supplier] › tests\supplier\supplier-ui.spec.ts:155:3 › Add supplier form › TC-SUP-20: Form has Basic details, Financial and Services offered sections
+[113/152] [supplier] › tests\supplier\supplier-ui.spec.ts:162:3 › Add supplier form › TC-SUP-21: Defaults: Payment due "Days after invoice", Days 30, Advance type "Percentage", Advance 0
+[114/152] [supplier] › tests\supplier\supplier-ui.spec.ts:170:3 › Add supplier form › TC-SUP-22: Status buttons Approved / On hold / Blocked - a new supplier starts "On hold"
+[115/152] [supplier] › tests\supplier\supplier-ui.spec.ts:179:3 › Add supplier form › TC-SUP-23: Empty "Create supplier" shows the required messages and sends nothing
+[116/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:137:3 › Part A - contract screens (nothing is saved) › TC-R2-12: Season minimum stay of 0 or below is not accepted
+[117/152] [supplier] › tests\supplier\supplier-ui.spec.ts:188:3 › Add supplier form › TC-SUP-24: Empty City message follows the standard "City is required"
+[118/152] [supplier] › tests\supplier\supplier-ui.spec.ts:195:3 › Add supplier form › TC-SUP-25: Name with only spaces is rejected
+[119/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:148:3 › Part A - contract screens (nothing is saved) › TC-R2-13: Meal supplements cannot be for a board lower than the base plan (BB contract offers no "Room only")
+[120/152] [supplier] › tests\supplier\supplier-ui.spec.ts:203:3 › Add supplier form › TC-SUP-26: Name keeps digits and special characters (e.g. "Hotel 7 & Spa (DXB)")
+[121/152] [supplier] › tests\supplier\supplier-ui.spec.ts:209:3 › Add supplier form › TC-SUP-27: Advance above 100% is not accepted
+[122/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:155:3 › Part A - contract screens (nothing is saved) › TC-R2-14: A cancellation charge above 100% is not accepted
+[123/152] [supplier] › tests\supplier\supplier-ui.spec.ts:218:3 › Add supplier form › TC-SUP-28: Negative Days for payment due is not accepted
+[supplier] › tests\supplier\supplier-ui.spec.ts:218:3 › Add supplier form › TC-SUP-28: Negative Days for payment due is not accepted
+Days -5 -> value kept: -5 | messages: ["​","Enter a whole number of 0 or more"]
+
+[124/152] [supplier] › tests\supplier\supplier-ui.spec.ts:228:3 › Add supplier form › TC-SUP-29: Services offered shows all 8 service chips (the Find a service box was removed on the 25 Nov build)
+[125/152] [supplier] › tests\supplier\supplier-ui.spec.ts:234:3 › Add supplier form › TC-SUP-30: City list offers cities to pick (typed "Dub" -> Dubai)
+[126/152] [supplier] › tests\supplier\supplier-ui.spec.ts:240:3 › Add supplier form › TC-SUP-31: Default currency list offers active currencies (AED, USD)
+[supplier] › tests\supplier\supplier-rules2.spec.ts:155:3 › Part A - contract screens (nothing is saved) › TC-R2-14: A cancellation charge above 100% is not accepted
+cancellation sent: []
+
+[127/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:224:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-20: A contract with a room price missing is NOT saved (every selected room needs a price)
+[128/152] [supplier] › tests\supplier\supplier-ui.spec.ts:247:3 › Add supplier form › TC-SUP-32: Cancel leaves the form without sending anything
+[129/152] [supplier] › tests\supplier\supplier-ui.spec.ts:259:3 › Existing supplier › TC-SUP-40: Opening a supplier shows 5 tabs and a header with code, services and city
+[130/152] [supplier] › tests\supplier\supplier-ui.spec.ts:267:3 › Existing supplier › TC-SUP-41: Overview is read-only until Edit; Code stays locked even in edit mode
+[131/152] [supplier] › tests\supplier\supplier-ui.spec.ts:279:3 › Existing supplier › TC-SUP-42: In edit mode "Save" stays disabled until something changes; Cancel restores
+[132/152] [supplier] › tests\supplier\supplier-ui.spec.ts:293:3 › Existing supplier › TC-SUP-43: Edit mode of an On hold supplier offers Approved / On hold / Blocked status
+[133/152] [supplier] › tests\supplier\supplier-ui.spec.ts:301:3 › Existing supplier › TC-SUP-44: Status is spelled the same in the list and on the supplier ("On hold")
+[134/152] [supplier] › tests\supplier\supplier-ui.spec.ts:309:3 › Existing supplier › TC-SUP-45: Header services match the Products tab
+[135/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:229:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-21: A price of 0 is NOT accepted
+[136/152] [supplier] › tests\supplier\supplier-ui.spec.ts:318:3 › Existing supplier › TC-SUP-46: Every supplier has a primary contact ("Testing season 3" has none)
+[137/152] [supplier] › tests\supplier\supplier-ui.spec.ts:325:3 › Existing supplier › TC-SUP-47: Add contact - Name and Role are required; first contact is Primary (locked)
+[138/152] [supplier] › tests\supplier\supplier-ui.spec.ts:339:3 › Existing supplier › TC-SUP-48: Add contact - invalid email "abc" is rejected
+[139/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:234:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-22: Two seasons can never overlap (adding a season over the same dates splits them)
+[140/152] [supplier] › tests\supplier\supplier-ui.spec.ts:355:3 › Existing supplier › TC-SUP-49: Financials - currency table shows currency, payment due, advance, branch, bank accounts
+[141/152] [supplier] › tests\supplier\supplier-ui.spec.ts:364:3 › Existing supplier › TC-SUP-50: Financials - Add currency: Currency is required
+[142/152] [supplier] › tests\supplier\supplier-ui.spec.ts:375:3 › Existing supplier › TC-SUP-51: Financials - Add currency does not offer a currency the supplier already has (AED)
+[supplier] › tests\supplier\supplier-rules2.spec.ts:234:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-22: Two seasons can never overlap (adding a season over the same dates splits them)
+seasons after adding 2 over the same dates: [["26 Nov 2026","02 Dec 2026"],["03 Dec 2026","25 Nov 2027"]]
+
+[143/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:243:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-23: A second contract with the SAME NAME is NOT accepted
+[144/152] [supplier] › tests\supplier\supplier-ui.spec.ts:386:3 › Existing supplier › TC-SUP-52: Bank account - Account holder and Bank required, and an account number or IBAN
+[145/152] [supplier] › tests\supplier\supplier-ui.spec.ts:397:3 › Existing supplier › TC-SUP-53: Bank account - field limits (holder/bank 200, account/IBAN 50, SWIFT 11)
+[146/152] [supplier] › tests\supplier\supplier-ui.spec.ts:409:3 › Existing supplier › TC-SUP-54: Bank account - SWIFT code must be 8 or 11 characters ("ABC" rejected)
+[147/152] [supplier] › tests\supplier\supplier-ui.spec.ts:426:3 › Existing supplier › TC-SUP-55: Tax fields limits: PAN 20, TAN 20, VAT 30
+[148/152] [supplier] › tests\supplier\supplier-ui.spec.ts:435:3 › Existing supplier › TC-SUP-56: Content tab - sections and "All changes saved" with Discard / Save changes
+[149/152] [supplier] › tests\supplier\supplier-ui.spec.ts:445:3 › Existing supplier › TC-SUP-57: Audit history opens from the list
+[150/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:253:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-30: An allotment is NOT accepted for a product without a contract (Excursion has none)
+[151/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:272:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-31: A promotion discount above 99% is NOT accepted
+[supplier] › tests\supplier\supplier-rules2.spec.ts:272:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-31: A promotion discount above 99% is NOT accepted
+promotion problems: Fix this to save 1 Discount row 1: a percentage discount can't exceed 99%.
+
+[152/152] [supplier] › tests\supplier\supplier-rules2.spec.ts:295:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list)
+[supplier] › tests\supplier\supplier-rules2.spec.ts:295:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list)
+promotion can apply to: QA Auto Contract SNSRRL | QA Auto Contract SNSRRL prio A | QA Auto Contract SNSRRL USD | QA Auto Contract VQTLKQ USD | QA Auto Contract VQTLKQ same name | QA Auto Contract KRKSRS same name | QA Auto Contract SNSRRL same name | QA Auto Contract KRKSRS actions | QA Auto Contract TNSRMN same name | QA Auto Contract SNSRRL actions
+
+  7) [supplier] › tests\supplier\supplier-rules2.spec.ts:295:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list) 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  Slow test file: [supplier] › tests\supplier\supplier-rules2.spec.ts (7.4m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  7 failed
+    [supplier] › tests\supplier\contract-actions.spec.ts:86:3 › Supplier contract: actions › TC-CACT-03: Approve on an On hold supplier is refused with a message and the contract stays Draft 
+    [supplier] › tests\supplier\contract-crud.spec.ts:80:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract KRKSRS" (BB, AED, 1 season, 4 prices) -> saved as Draft 
+    [supplier] › tests\supplier\product-ui.spec.ts:53:3 › Hotel rooms › TC-PRD-05: Add room - empty Create lists "Room name is required" and "View is required" and sends nothing 
+    [supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it 
+    [supplier] › tests\supplier\supplier-rules2.spec.ts:295:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list) 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:79:3 › Supplier list › TC-SUP-10: Paging - 10 rows per page, the range text matches, Next shows the rest 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:138:3 › Supplier list › TC-SUP-14: Supplier names are saved without spaces before / after the name 
+  6 skipped
+  18 did not run
+  121 passed (20.0m)

@@ -1,0 +1,23 @@
+// Helper (WRITES - QA record only): creates draft "QA Auto Offer <stamp>", shows how its Publish / Delete controls are built, publishes it, shows the controls again, then deletes it.
+import { open } from '../lib/probe-lib.mjs';
+const log = []; const { browser, page } = await open({ allowWrites: true, log });
+const name = `QA Auto Offer ${Date.now().toString(36).toUpperCase()}`;
+const d = () => page.locator('.MuiDialog-paper:visible, .MuiDrawer-paper:visible').last();
+await page.goto('/portal-cms/offers');
+await page.getByRole('button', { name: 'Add Sponsored Offer' }).first().click({ timeout: 90000 });
+await d().locator('input[aria-label="Heading"]').fill(name);
+await d().locator('input[type=file]').setInputFiles('tests/portal-cms/fixtures/qa-photo.png');
+await page.waitForTimeout(4000);
+await d().getByRole('button', { name: 'Save Draft' }).click(); await page.waitForTimeout(4000);
+const show = async (label) => { const b = page.locator(`button[aria-label="Open ${name}"]`); console.log(label, JSON.stringify(await b.evaluate(e => [...e.parentElement.children].slice(1).map(c => c.outerHTML.replace(/<svg.*?<\/svg>/g, '').replace(/class="[^"]*"/g, '').slice(0, 500))))); };
+await show('DRAFT CONTROLS');
+const P=()=>page.locator(`button[aria-label="Open ${name}"]`).locator("xpath=.."); await P().hover(); console.log("PUBLISH visible?", await P().locator("button[aria-label=Publish]").isVisible()); await P().locator("button[aria-label=Publish]").click({ force: true }); await page.waitForTimeout(5000);
+console.log('TABS', JSON.stringify((await page.getByRole('tab').allInnerTexts()).map(t => t.replace(/\s+/g, ' '))));
+await show('LIVE CONTROLS');
+await page.locator(`button[aria-label="Open ${name}"]`).evaluate(e => e.parentElement.scrollIntoView());
+const paper = page.locator(`button[aria-label="Open ${name}"]`).locator('xpath=..');
+console.log('LIVE ROW TEXT', (await paper.innerText()).replace(/\s+/g, ' '));
+await paper.hover(); console.log('LIVE aria:', JSON.stringify(await paper.locator('button').evaluateAll(b => b.map(x => x.getAttribute('aria-label'))))); await paper.locator('button[aria-label=Delete]').click({ force: true }).catch(e => console.log('no Delete on live row')); await page.waitForTimeout(2500);
+console.log('AFTER DELETE CLICK dialog:', (await page.locator('.MuiDialog-paper:visible').last().innerText().catch(() => 'none')).replace(/\s+/g, ' '));
+console.log(log.filter(l => /SENT|->/.test(l)).map(l => l.slice(0, 260)).join('\n'));
+await browser.close();

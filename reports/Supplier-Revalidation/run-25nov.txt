@@ -1,0 +1,2221 @@
+
+Running 251 tests using 2 workers
+
+[1/251] [setup] › tests\auth.setup.ts:12:1 › log in as sahil and save session
+[2/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:19:3 › Contract bug evidence › BUG-48 Contract: saved without the required Currency
+[3/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:31:3 › Contract bug evidence › BUG-49 Contract: a negative Priority (-5) is accepted
+[4/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:58:3 › Contract bug evidence › BUG-51 Supplier: a Blocked supplier can still be edited and saved
+[5/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:68:3 › Contract bug evidence › BUG-52 Supplier: a contact was added to a Blocked supplier
+[6/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:76:3 › Contract bug evidence › BUG-53 Supplier: a currency can be added to a Blocked supplier
+[7/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:86:3 › Contract bug evidence › BUG-54 Contract: two contracts with the same priority are both saved
+[8/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:97:3 › Contract bug evidence › BUG-55 Contract: contract keeps "Approved" after its currency was removed from the supplier
+[9/251] [supplier] › tests\supplier\contract-bug-evidence.spec.ts:106:3 › Contract bug evidence › BUG-50 Contracts list: "Valid" has no year, so a 1-year contract looks like it ends before it starts
+[10/251] [supplier] › tests\supplier\contract-actions.spec.ts:64:3 › Supplier contract: actions › TC-CACT-01: Create "QA Auto Contract SNSRRL actions" with code QA-SNSRRL-ACT -> Draft
+[11/251] [supplier] › tests\supplier\contract-crud.spec.ts:80:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract SNSRRL" (BB, AED, 1 season, 4 prices) -> saved as Draft
+[supplier] › tests\supplier\contract-crud.spec.ts:80:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract SNSRRL" (BB, AED, 1 season, 4 prices) -> saved as Draft
+SAVE POST https://pilottest.runasp.net/suppliers/18/service-types/1/contracts
+{"supplierId":18,"serviceTypeId":1,"contractName":"QA Auto Contract SNSRRL","rateBasis":0,"priority":1,"groupFrom":0,"validFrom":"2026-11-25","validTo":"2027-11-24","sellFrom":"2026-11-25","sellTo":"2027-11-24","stayDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"checkInDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"bookBefore":0,"bookBeforeUnit":0,"isMealExcluded":false,"hasCommission":false,"commissionType":0,"commissionValue":0,"commissionDue":2,"commissionOnExtraBed":false,"ratesIncludeTax":false,"taxScheme":0,"rateFor":2,"singleMultiplier":1,"isSpecialRate":false,"isTimeBased":false,"isDatedOnly":false,"isNoDates":false,"isEventOnly":false,"hasHeightPolicy":false,"status":0,"isActive":true,"marketIds":[],"rates":[{"fromDate":"2026-11-25","toDate":"2027-11-24","supplierProductId":31,"roomTypeId":7,"mealPlanCode":null,"costPrice":400,"markupType":0,"markupValue":0,"minPax":0,"maxPax":0,"minNights":0,"maxNights":0,"validDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"sortOrder":0,"seasonName":"QA Season","occupancyName":"Single"},{"fromDate":"2026-11-25","toDate":"2027-11-24","supplierProductId":31,"roomTypeId":8,"mealPlanCode":null,"costPrice":500,"markupType":0,"markupValue":0,"minPax":0,"maxPax":0,"minNights":0,"maxNights":0,"validDays":{"monday":true,"tuesday":true,"wedne
+
+[12/251] [supplier] › tests\supplier\contract-crud.spec.ts:94:3 › Supplier contract: end-to-end data flow › TC-CONC-02: The contract is in the product's contract list: code, 4 rates, Draft, Active
+[13/251] [supplier] › tests\supplier\contract-actions.spec.ts:70:3 › Supplier contract: actions › TC-CACT-02: "Submit for approval" -> the contract waits for approval
+[14/251] [supplier] › tests\supplier\contract-crud.spec.ts:104:3 › Supplier contract: end-to-end data flow › TC-CONC-03: The contract is in the global Contracts list under "Testing season 3"
+[supplier] › tests\supplier\contract-actions.spec.ts:70:3 › Supplier contract: actions › TC-CACT-02: "Submit for approval" -> the contract waits for approval
+submit -> 204 https://pilottest.runasp.net/suppliers/services/contracts/99/status
+
+status after submit: Pending approval
+
+[15/251] [supplier] › tests\supplier\contract-actions.spec.ts:85:3 › Supplier contract: actions › TC-CACT-03: Approve -> Approved
+[supplier] › tests\supplier\contract-crud.spec.ts:104:3 › Supplier contract: end-to-end data flow › TC-CONC-03: The contract is in the global Contracts list under "Testing season 3"
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+  1) [supplier] › tests\supplier\contract-actions.spec.ts:85:3 › Supplier contract: actions › TC-CACT-03: Approve -> Approved 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Approved"
+    Received: "Pending approval"
+
+    Call Log:
+    - Timeout 60000ms exceeded while waiting on the predicate
+
+      89 |     else { await openMine(); await c.button('Approve').click(); }
+      90 |     await confirm();
+    > 91 |     await expect.poll(() => status(), { timeout: 60_000 }).toBe('Approved');
+         |                                                            ^
+      92 |   });
+      93 |
+      94 |   test('TC-CACT-04: "Back to draft" on the approved contract -> Draft again (no new bookings)', async () => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-actions.spec.ts:91:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-actions-Supplier--63d70--CACT-03-Approve---Approved-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-actions-Supplier--63d70--CACT-03-Approve---Approved-supplier\error-context.md
+
+    Error Context: test-results\contract-actions-Supplier--63d70--CACT-03-Approve---Approved-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-actions-Supplier--63d70--CACT-03-Approve---Approved-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-actions-Supplier--63d70--CACT-03-Approve---Approved-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[16/251] [supplier] › tests\supplier\contract-actions.spec.ts:94:3 › Supplier contract: actions › TC-CACT-04: "Back to draft" on the approved contract -> Draft again (no new bookings)
+[17/251] [supplier] › tests\supplier\contract-actions.spec.ts:104:3 › Supplier contract: actions › TC-CACT-05: "Copy or roll over" creates a NEW Draft contract that needs its own name
+[18/251] [supplier] › tests\supplier\contract-actions.spec.ts:132:3 › Supplier contract: actions › TC-CACT-06: A second contract with the SAME code is refused (code unique when filled)
+[19/251] [supplier] › tests\supplier\contract-ui.spec.ts:26:3 › Supplier product: Contract list › TC-CON-01: A product has the sub-tabs Products / Contract / Allotment / Promotions / Rate check @smoke
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+  2) [supplier] › tests\supplier\contract-ui.spec.ts:26:3 › Supplier product: Contract list › TC-CON-01: A product has the sub-tabs Products / Contract / Allotment / Promotions / Rate check @smoke 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: 'Rate check', exact: true }).last()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('tab', { name: 'Rate check', exact: true }).last() with timeout 20000ms
+      - waiting for getByRole('tab', { name: 'Rate check', exact: true }).last()
+
+
+      26 |   test('TC-CON-01: A product has the sub-tabs Products / Contract / Allotment / Promotions / Rate check @smoke', async () => {
+      27 |     await c.openProduct(EMPTY, 'Hotel');
+    > 28 |     for (const t of ['Products', 'Contract', 'Allotment', 'Promotions', 'Rate check'] as const) await expect(c.subTab(t)).toBeVisible();
+         |                                                                                                                           ^
+      29 |   });
+      30 |
+      31 |   test('TC-CON-02: Contract list shows Contract, Validity, Rooms and rates, Priority, Status, Active', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-ui.spec.ts:28:123
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-19275-Promotions-Rate-check-smoke-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-19275-Promotions-Rate-check-smoke-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-ui-Supplier-produ-19275-Promotions-Rate-check-smoke-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-19275-Promotions-Rate-check-smoke-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-ui-Supplier-produ-19275-Promotions-Rate-check-smoke-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/251] [supplier] › tests\supplier\contract-ui.spec.ts:31:3 › Supplier product: Contract list › TC-CON-02: Contract list shows Contract, Validity, Rooms and rates, Priority, Status, Active
+[21/251] [supplier] › tests\supplier\contract-ui.spec.ts:43:3 › Supplier product: Contract list › TC-CON-03: Contract search - a match keeps the row, no match shows "No records match these filters."
+  3) [supplier] › tests\supplier\contract-crud.spec.ts:104:3 › Supplier contract: end-to-end data flow › TC-CONC-03: The contract is in the global Contracts list under "Testing season 3" 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.fill: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByPlaceholder('Contract, code or supplier')
+        2 × waiting for "https://erp.nexgenpilot.com/suppliers/18/products" navigation to finish...
+          - navigated to "https://erp.nexgenpilot.com/suppliers/18/products"
+
+
+      105 |     const l = new ContractsListPage(page);
+      106 |     await l.open();
+    > 107 |     await l.search.fill(CODE);
+          |                    ^
+      108 |     // the code search also matches other contracts of this run (e.g. QA-<STAMP>-ACT): keep the row with exactly this name
+      109 |     const row = l.rows.filter({ has: page.getByText(NAME, { exact: true }) });
+      110 |     await expect(row).toHaveCount(1, { timeout: 30_000 });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-crud.spec.ts:107:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-7bdc6-ist-under-Testing-season-3--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-crud-Supplier-con-7bdc6-ist-under-Testing-season-3--supplier\error-context.md
+
+    Error Context: test-results\contract-crud-Supplier-con-7bdc6-ist-under-Testing-season-3--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-7bdc6-ist-under-Testing-season-3--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-crud-Supplier-con-7bdc6-ist-under-Testing-season-3--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[22/251] [supplier] › tests\supplier\contract-crud.spec.ts:115:3 › Supplier contract: end-to-end data flow › TC-CONC-04: Re-opened, the contract shows every saved value
+[23/251] [supplier] › tests\supplier\contract-crud.spec.ts:124:3 › Supplier contract: end-to-end data flow › TC-CONC-05: Rename + change a price -> saved; the list shows the new name
+[24/251] [supplier] › tests\supplier\contract-crud.spec.ts:136:3 › Supplier contract: end-to-end data flow › TC-CONC-06: A cancellation band is saved
+[25/251] [supplier] › tests\supplier\contract-crud.spec.ts:147:3 › Supplier contract: end-to-end data flow › TC-CONC-07: Approve the contract -> status Approved
+[26/251] [supplier] › tests\supplier\contract-crud.spec.ts:157:3 › Supplier contract: end-to-end data flow › TC-CONC-08: Rate check prices a Club stay from this contract
+[27/251] [supplier] › tests\supplier\contract-crud.spec.ts:168:3 › Supplier contract: end-to-end data flow › TC-CONC-10: Create allotment "QA Auto Allotment SNSRRL" (Guaranteed, Club, 5 rooms a day)
+[28/251] [supplier] › tests\supplier\contract-crud.spec.ts:197:3 › Supplier contract: end-to-end data flow › TC-CONC-11: Create promotion "QA Auto Promotion SNSRRL" (10% discount, AED)
+[29/251] [supplier] › tests\supplier\contract-crud.spec.ts:212:3 › Supplier contract: end-to-end data flow › TC-CONC-20: Cleanup - every record of this run is switched to Active = No
+[30/251] [supplier] › tests\supplier\product-crud.spec.ts:39:3 › Supplier products: end-to-end › TC-PRDC-01: Create room "QA Auto Room SNSRRL" (Sea View, charged per Room, 2 occupancies) -> it appears in the room list
+[31/251] [supplier] › tests\supplier\contract-ui.spec.ts:52:3 › Supplier product: Contract list › TC-CON-04: A product without contracts shows "There are no records in Contract"
+[32/251] [supplier] › tests\supplier\contract-ui.spec.ts:59:3 › Supplier product: Contract list › TC-CON-05: Import from Excel - template for this supplier, .xlsx up to 5 MB, saved as a Draft
+  4) [supplier] › tests\supplier\contract-ui.spec.ts:59:3 › Supplier product: Contract list › TC-CON-05: Import from Excel - template for this supplier, .xlsx up to 5 MB, saved as a Draft 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog').last()
+    Expected substring: "Upload contract from Excel"
+    Received string:    "Upload Contract from ExcelChecked before anything is created · saved as a Draft1Download the templateDownloadMade forTesting season 32Upload the filled-in workbookDrop the .xlsx here, or browseExcel workbook, up to 5 MBCancelCreate Contract"
+    Timeout: 20000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog').last() with timeout 20000ms
+      - waiting for getByRole('dialog').last()
+        42 × locator resolved to <div role="dialog" tabindex="-1" aria-modal="true" data-mui-focusable="" aria-labelledby="_r_am_" class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation24 MuiDialog-paper MuiDialog-paperWidthSm MuiDialog-paperFullWidth css-frtepq">…</div>
+           - unexpected value "Upload Contract from ExcelChecked before anything is created · saved as a Draft1Download the templateDownloadMade forTesting season 32Upload the filled-in workbookDrop the .xlsx here, or browseExcel workbook, up to 5 MBCancelCreate Contract"
+
+
+      61 |     await page.getByText('Import from Excel').last().click();
+      62 |     const d = page.getByRole('dialog').last();
+    > 63 |     await expect(d).toContainText('Upload contract from Excel');
+         |                     ^
+      64 |     await expect(d).toContainText('saved as a Draft');
+      65 |     await expect(d).toContainText(/Made for\s*Testing season 3/);
+      66 |     await expect(d).toContainText('up to 5 MB');
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-ui.spec.ts:63:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-da904-up-to-5-MB-saved-as-a-Draft-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-da904-up-to-5-MB-saved-as-a-Draft-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-ui-Supplier-produ-da904-up-to-5-MB-saved-as-a-Draft-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-da904-up-to-5-MB-saved-as-a-Draft-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-ui-Supplier-produ-da904-up-to-5-MB-saved-as-a-Draft-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[33/251] [supplier] › tests\supplier\contract-ui.spec.ts:76:3 › Supplier product: Add contract (nothing is saved) › TC-CON-10: Defaults - Active Yes, Rate for Both, valid & sell dates = today .. one year less a day
+[34/251] [supplier] › tests\supplier\contract-ui.spec.ts:93:3 › Supplier product: Add contract (nothing is saved) › TC-CON-11: Empty Save shows "3 problems to fix" (Contract name, Currency, Base plan) and sends nothing
+[35/251] [supplier] › tests\supplier\contract-ui.spec.ts:101:3 › Supplier product: Add contract (nothing is saved) › TC-CON-12: Base plan offers Room only / Bed and breakfast / Half board / Full board / All inclusive
+[36/251] [supplier] › tests\supplier\contract-ui.spec.ts:107:3 › Supplier product: Add contract (nothing is saved) › TC-CON-13: Currency offers only the supplier's currencies (AED, the default)
+  5) [supplier] › tests\supplier\product-crud.spec.ts:39:3 › Supplier products: end-to-end › TC-PRDC-01: Create room "QA Auto Room SNSRRL" (Sea View, charged per Room, 2 occupancies) -> it appears in the room list 
+
+    TimeoutError: page.waitForResponse: Timeout 60000ms exceeded while waiting for event "response"
+
+      30 |   /** click `button`, wait for the save request and return the reply */
+      31 |   const saved = async (button: import('@playwright/test').Locator): Promise<Response> => {
+    > 32 |     const res = page.waitForResponse(r => ['POST', 'PUT', 'PATCH'].includes(r.request().method()) && /product|room|service/i.test(r.url()) && !/rate-quote/.test(r.url()), { timeout: 60_000 });
+         |                      ^
+      33 |     await button.click();
+      34 |     const r = await res;
+      35 |     console.log(`SAVE ${r.request().method()} ${r.url()} -> ${r.status()}`);
+        at saved (C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-crud.spec.ts:32:22)
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-crud.spec.ts:45:21
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      31 |   const saved = async (button: import('@playwright/test').Locator): Promise<Response> => {
+      32 |     const res = page.waitForResponse(r => ['POST', 'PUT', 'PATCH'].includes(r.request().method()) && /product|room|service/i.test(r.url()) && !/rate-quote/.test(r.url()), { timeout: 60_000 });
+    > 33 |     await button.click();
+         |                  ^
+      34 |     const r = await res;
+      35 |     console.log(`SAVE ${r.request().method()} ${r.url()} -> ${r.status()}`);
+      36 |     return r;
+        at saved (C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-crud.spec.ts:33:18)
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-crud.spec.ts:45:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-crud-Supplier-prod-16f5b-it-appears-in-the-room-list-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\product-crud-Supplier-prod-16f5b-it-appears-in-the-room-list-supplier\error-context.md
+
+    Error Context: test-results\product-crud-Supplier-prod-16f5b-it-appears-in-the-room-list-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-crud-Supplier-prod-16f5b-it-appears-in-the-room-list-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-crud-Supplier-prod-16f5b-it-appears-in-the-room-list-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[37/251] [supplier] › tests\supplier\product-crud.spec.ts:52:3 › Supplier products: end-to-end › TC-PRDC-02: Re-opened, the room shows its saved values (name, view, Room, Double + Single)
+[38/251] [supplier] › tests\supplier\product-crud.spec.ts:62:3 › Supplier products: end-to-end › TC-PRDC-03: Edit - rename the room and set Infant to 5 -> saved and shown
+[39/251] [supplier] › tests\supplier\product-crud.spec.ts:77:3 › Supplier products: end-to-end › TC-PRDC-04: History of the room lists the change
+[40/251] [supplier] › tests\supplier\product-crud.spec.ts:85:3 › Supplier products: end-to-end › TC-PRDC-05: A second room with the SAME name is refused
+[41/251] [supplier] › tests\supplier\product-crud.spec.ts:97:3 › Supplier products: end-to-end › TC-PRDC-10: Create excursion "QA Auto Excursion SNSRRL" (capacity 20, pax band 1-20) -> it appears in the list
+[42/251] [supplier] › tests\supplier\product-crud.spec.ts:110:3 › Supplier products: end-to-end › TC-PRDC-11: Re-opened, the excursion shows capacity 20 and the pax band 1-20
+[43/251] [supplier] › tests\supplier\product-crud.spec.ts:119:3 › Supplier products: end-to-end › TC-PRDC-12: Duplicate the excursion -> the copy opens as a new product that needs a new name
+[44/251] [supplier] › tests\supplier\product-crud.spec.ts:132:3 › Supplier products: end-to-end › TC-PRDC-20: Create private transfer "QA Auto Transfer SNSRRL" (capacity 4) -> the "No private transfer yet" message is gone
+[45/251] [supplier] › tests\supplier\product-ui.spec.ts:15:3 › Hotel rooms › TC-PRD-01: Hotel lists its rooms (Club, Family) with All / Active / Inactive counts and Cards / Table view @smoke
+[46/251] [supplier] › tests\supplier\product-ui.spec.ts:25:3 › Hotel rooms › TC-PRD-02: An existing room opens read-only with Duplicate, History and Edit
+[47/251] [supplier] › tests\supplier\product-ui.spec.ts:33:3 › Hotel rooms › TC-PRD-03: Edit makes the room editable; "Save changes" stays disabled until something changes
+  6) [supplier] › tests\supplier\contract-ui.spec.ts:107:3 › Supplier product: Add contract (nothing is saved) › TC-CON-13: Currency offers only the supplier's currencies (AED, the default) 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('option')
+    Timeout: 20000ms
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        "UAE Dirham (AED) · default",
+    +   "US Dollar (USD)",
+      ]
+
+    Call log:
+      - Expect "toHaveText" getByRole('option') with timeout 20000ms
+      - waiting for getByRole('option')
+        42 × locator resolved to 2 elements
+
+
+      108 |     await c.openAddContract(EMPTY, 'Hotel');
+      109 |     await c.currency.click();
+    > 110 |     await expect(page.getByRole('option')).toHaveText([/UAE Dirham \(AED\).*default/]);
+          |                                            ^
+      111 |   });
+      112 |
+      113 |   test('TC-CON-14: Markets offers the company markets', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-ui.spec.ts:110:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-b5f5d-currencies-AED-the-default--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-b5f5d-currencies-AED-the-default--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-ui-Supplier-produ-b5f5d-currencies-AED-the-default--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-b5f5d-currencies-AED-the-default--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-ui-Supplier-produ-b5f5d-currencies-AED-the-default--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[48/251] [supplier] › tests\supplier\contract-ui.spec.ts:113:3 › Supplier product: Add contract (nothing is saved) › TC-CON-14: Markets offers the company markets
+[49/251] [supplier] › tests\supplier\contract-ui.spec.ts:121:3 › Supplier product: Add contract (nothing is saved) › TC-CON-15: Choosing a base plan opens Rates, Rules, Supplements, Child policy, Cancellation policy, Notes, Contract file
+[50/251] [supplier] › tests\supplier\contract-ui.spec.ts:130:3 › Supplier product: Add contract (nothing is saved) › TC-CON-16: Currency is required - a contract without a currency is NOT sent
+  7) [supplier] › tests\supplier\product-ui.spec.ts:33:3 › Hotel rooms › TC-PRD-03: Edit makes the room editable; "Save changes" stays disabled until something changes 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator: locator('main button:visible').filter({ hasText: /^Save changes$/ })
+    Expected: disabled
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeDisabled" locator('main button:visible').filter({ hasText: /^Save changes$/ }) with timeout 20000ms
+      - waiting for locator('main button:visible').filter({ hasText: /^Save changes$/ })
+
+
+      36 |     await p.edit.click();
+      37 |     await expect(p.roomName).toBeEnabled();
+    > 38 |     await expect(p.saveChanges).toBeDisabled();
+         |                                 ^
+      39 |     await p.roomName.fill('Club x');
+      40 |     await expect(p.saveChanges).toBeEnabled();
+      41 |   });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:38:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--46b9c-led-until-something-changes-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--46b9c-led-until-something-changes-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\product-ui-Hotel-rooms-TC--46b9c-led-until-something-changes-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--46b9c-led-until-something-changes-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Hotel-rooms-TC--46b9c-led-until-something-changes-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[51/251] [supplier] › tests\supplier\product-ui.spec.ts:43:3 › Hotel rooms › TC-PRD-04: Editing a room - an empty room name is refused ("Enter a room name.") and nothing is sent
+[52/251] [supplier] › tests\supplier\contract-ui.spec.ts:140:3 › Supplier product: Add contract (nothing is saved) › TC-CON-17: "Valid to" earlier than "Valid from" is refused by the field
+[53/251] [supplier] › tests\supplier\contract-ui.spec.ts:147:3 › Supplier product: Add contract (nothing is saved) › TC-CON-18: Changing "Valid to" also moves "Sell to"
+[54/251] [supplier] › tests\supplier\contract-ui.spec.ts:156:3 › Supplier product: Add contract (nothing is saved) › TC-CON-19: "Sell from" after "Sell to" is a problem to fix and nothing is sent
+[55/251] [supplier] › tests\supplier\contract-ui.spec.ts:170:3 › Supplier product: Add contract (nothing is saved) › TC-CON-20: Priority below 0 is not accepted
+[56/251] [supplier] › tests\supplier\contract-ui.spec.ts:183:3 › Supplier product: Add contract (nothing is saved) › TC-CON-21: Add season builds the price sheet; missing prices and missing allotment are warned about
+  8) [supplier] › tests\supplier\contract-ui.spec.ts:183:3 › Supplier product: Add contract (nothing is saved) › TC-CON-21: Add season builds the price sheet; missing prices and missing allotment are warned about 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/No allotment holds Club/)
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/No allotment holds Club/) with timeout 20000ms
+      - waiting for getByText(/No allotment holds Club/)
+
+
+      195 |     await expect(c.price('Club Single', 'QA Season')).toHaveValue(/450/);
+      196 |     await expect(page.getByText(/3 prices are missing/)).toBeVisible();
+    > 197 |     await expect(page.getByText(/No allotment holds Club/)).toBeVisible();
+          |                                                             ^
+      198 |     expect(blocked).toEqual([]);
+      199 |   });
+      200 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-ui.spec.ts:197:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-97d59--allotment-are-warned-about-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-97d59--allotment-are-warned-about-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-ui-Supplier-produ-97d59--allotment-are-warned-about-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-ui-Supplier-produ-97d59--allotment-are-warned-about-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-ui-Supplier-produ-97d59--allotment-are-warned-about-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[57/251] [supplier] › tests\supplier\contract-ui.spec.ts:201:3 › Supplier product: Add contract (nothing is saved) › TC-CON-22: Cancel with unsaved changes asks "Discard unsaved changes?"
+[58/251] [supplier] › tests\supplier\contract-ui.spec.ts:220:3 › Supplier product: an approved contract (nothing is saved) › TC-CON-30: The contract opens with its saved details
+[59/251] [supplier] › tests\supplier\contract-ui.spec.ts:229:3 › Supplier product: an approved contract (nothing is saved) › TC-CON-31: Rates can be shown as a Sheet or as Rows (10 rows)
+  9) [supplier] › tests\supplier\product-ui.spec.ts:43:3 › Hotel rooms › TC-PRD-04: Editing a room - an empty room name is refused ("Enter a room name.") and nothing is sent 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByText('Enter a room name.').first()
+    Expected: visible
+    Received: undefined
+
+
+      47 |     await p.roomName.fill('');
+      48 |     await p.saveChanges.click().catch(() => {});
+    > 49 |     await expect(page.getByText('Enter a room name.').first()).toBeVisible();
+         |                                                                ^
+      50 |     expect(blocked).toEqual([]);
+      51 |   });
+      52 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:49:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--9312a-om-name-and-nothing-is-sent-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--9312a-om-name-and-nothing-is-sent-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\product-ui-Hotel-rooms-TC--9312a-om-name-and-nothing-is-sent-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--9312a-om-name-and-nothing-is-sent-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Hotel-rooms-TC--9312a-om-name-and-nothing-is-sent-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[60/251] [supplier] › tests\supplier\product-ui.spec.ts:53:3 › Hotel rooms › TC-PRD-05: Add room - empty Create lists "Enter a room name." and "Select a view." and sends nothing
+[61/251] [supplier] › tests\supplier\contract-ui.spec.ts:236:3 › Supplier product: an approved contract (nothing is saved) › TC-CON-32: Saving an approved contract warns it goes back to Draft; Cancel keeps it
+[62/251] [supplier] › tests\supplier\contract-ui.spec.ts:246:3 › Supplier product: an approved contract (nothing is saved) › TC-CON-33: Emptying the name of an approved contract is stopped before the Draft question
+[63/251] [supplier] › tests\supplier\contract-ui.spec.ts:257:3 › Supplier product: Allotment, Promotions, Rate check › TC-CON-40: Allotment list shows Marina Bay's 2 guaranteed allotments with release days and sold count
+[64/251] [supplier] › tests\supplier\contract-ui.spec.ts:265:3 › Supplier product: Allotment, Promotions, Rate check › TC-CON-41: Add allotment form - details, inventory blocks, release; empty Save sends nothing
+[65/251] [supplier] › tests\supplier\contract-ui.spec.ts:283:3 › Supplier product: Allotment, Promotions, Rate check › TC-CON-45: Promotions list shows Marina Bay's "Early bird 15%" promotion
+[66/251] [supplier] › tests\supplier\contract-ui.spec.ts:291:3 › Supplier product: Allotment, Promotions, Rate check › TC-CON-46: Add promotion form - 5 benefit types; empty Save sends nothing
+[67/251] [supplier] › tests\supplier\contract-ui.spec.ts:303:3 › Supplier product: Allotment, Promotions, Rate check › TC-CON-50: Rate check prices a stay at Marina Bay and shows the breakdown
+[68/251] [supplier] › tests\supplier\contract-ui.spec.ts:320:3 › Contracts list (menu "Contracts") › TC-CON-60: Lists every supplier's contracts with Contract, Supplier, Service, Valid, Status, Rates
+[69/251] [supplier] › tests\supplier\contract-ui.spec.ts:326:3 › Contracts list (menu "Contracts") › TC-CON-61: Search by code "MBH-2627" finds the Marina Bay contract only
+  10) [supplier] › tests\supplier\product-ui.spec.ts:53:3 › Hotel rooms › TC-PRD-05: Add room - empty Create lists "Enter a room name." and "Select a view." and sends nothing 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-11\traces\c295c17906c5cd1c4856-38f621f025f3febcbd61-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-11\traces\c295c17906c5cd1c4856-38f621f025f3febcbd61-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-11\traces\c295c17906c5cd1c4856-38f621f025f3febcbd61.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      54 |     await p.open(SUP, 'Hotel');
+      55 |     await p.addButton('Add room').click();
+    > 56 |     await p.create.click();
+         |                    ^
+      57 |     await expect(page.getByText(/Enter a room name\./).first()).toBeVisible();
+      58 |     await expect(page.getByText(/Select a view\./).first()).toBeVisible();
+      59 |     expect(blocked).toEqual([]);
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:56:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--85787-ct-a-view-and-sends-nothing-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--85787-ct-a-view-and-sends-nothing-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Hotel-rooms-TC--85787-ct-a-view-and-sends-nothing-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[70/251] [supplier] › tests\supplier\product-ui.spec.ts:62:3 › Hotel rooms › TC-PRD-06: Add room - lists: View (Park Facing / Sea View), Charged per (Room / Pax / Unit), Sell as (3 choices)
+[71/251] [supplier] › tests\supplier\product-ui.spec.ts:75:3 › Hotel rooms › TC-PRD-07: Add room - defaults: B2B and B2C on, Ad-hoc off, Charged per Room, Core-default occupancies Double 2+2+2 and Single
+[72/251] [supplier] › tests\supplier\product-ui.spec.ts:87:3 › Hotel rooms › TC-PRD-08: Add room - bed types Bunk / Double / King / Single / Twin
+[73/251] [supplier] › tests\supplier\product-ui.spec.ts:94:3 › Hotel rooms › TC-PRD-09: Add room - "Add room" adds an occupancy row and "Remove room" removes it
+  11) [supplier] › tests\supplier\contract-ui.spec.ts:326:3 › Contracts list (menu "Contracts") › TC-CON-61: Search by code "MBH-2627" finds the Marina Bay contract only 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-10\traces\6325c6927406e3fd0ae1-0c7f9a4f901786e12c35-recording23.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-10\traces\6325c6927406e3fd0ae1-0c7f9a4f901786e12c35-recording23-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-10\traces\6325c6927406e3fd0ae1-0c7f9a4f901786e12c35-recording22.trace'
+
+    Error: locator.fill: Test ended.
+    Call log:
+      - waiting for getByPlaceholder('Contract, code or supplier')
+
+
+      325 |
+      326 |   test('TC-CON-61: Search by code "MBH-2627" finds the Marina Bay contract only', async () => {
+    > 327 |     await l.search.fill('MBH-2627');
+          |                    ^
+      328 |     await expect(l.rows).toHaveCount(1, { timeout: 30_000 });
+      329 |     await expect(l.rows.first()).toContainText(MBH);
+      330 |   });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-ui.spec.ts:327:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-ui-Contracts-list-4e23b-he-Marina-Bay-contract-only-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-ui-Contracts-list-4e23b-he-Marina-Bay-contract-only-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-ui-Contracts-list-4e23b-he-Marina-Bay-contract-only-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[74/251] [supplier] › tests\supplier\contract-ui.spec.ts:332:3 › Contracts list (menu "Contracts") › TC-CON-62: Status filter "Draft" shows only Draft contracts
+  12) [supplier] › tests\supplier\product-ui.spec.ts:94:3 › Hotel rooms › TC-PRD-09: Add room - "Add room" adds an occupancy row and "Remove room" removes it 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-12\traces\c295c17906c5cd1c4856-f5813bcbd2044a362bc1-recording7.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-12\traces\c295c17906c5cd1c4856-f5813bcbd2044a362bc1-recording7-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-12\traces\c295c17906c5cd1c4856-f5813bcbd2044a362bc1-recording6.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: 'Add room', exact: true }).nth(1)
+
+
+       97 |     await expect(p.occupancyRows().first()).toBeVisible();
+       98 |     const before = await p.occupancyRows().count();
+    >  99 |     await p.addOccupancy().click();
+          |                            ^
+      100 |     await expect(p.occupancyRows()).toHaveCount(before + 1);
+      101 |     await p.page.getByRole('button', { name: 'Remove room' }).last().click();
+      102 |     await expect(p.occupancyRows()).toHaveCount(before);
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:99:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--83ba4--and-Remove-room-removes-it-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Hotel-rooms-TC--83ba4--and-Remove-room-removes-it-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Hotel-rooms-TC--83ba4--and-Remove-room-removes-it-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[75/251] [supplier] › tests\supplier\product-ui.spec.ts:105:3 › Hotel rooms › TC-PRD-10: Age policy - default Infant 0-2, Child 3-12, Adult 13-99; the next band starts after the previous one
+[76/251] [supplier] › tests\supplier\product-ui.spec.ts:117:3 › Hotel rooms › TC-PRD-11: Age policy - a Child "to" below Child "from" is corrected (no gap or overlap)
+[77/251] [supplier] › tests\supplier\product-ui.spec.ts:127:3 › Hotel rooms › TC-PRD-12: Cancel with unsaved changes asks "Discard unsaved changes?"
+[78/251] [supplier] › tests\supplier\product-ui.spec.ts:138:3 › Excursion and private transfer › TC-PRD-20: Excursion lists "Jungle Safari" (Abu Dhabi); it opens read-only with Duplicate / History / Edit
+[79/251] [supplier] › tests\supplier\product-ui.spec.ts:146:3 › Excursion and private transfer › TC-PRD-21: Excursion "Jungle Safari" has 2 pax bands (1-10, 11-12)
+[80/251] [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Excursion - empty Create says "Enter a product name." and sends nothing
+  13) [supplier] › tests\supplier\contract-ui.spec.ts:332:3 › Contracts list (menu "Contracts") › TC-CON-62: Status filter "Draft" shows only Draft contracts 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-13\traces\6325c6927406e3fd0ae1-2394bfaed5bf4fb21a29-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-13\traces\6325c6927406e3fd0ae1-2394bfaed5bf4fb21a29-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-13\traces\6325c6927406e3fd0ae1-2394bfaed5bf4fb21a29.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main [role=combobox]:visible').nth(1)
+
+
+      331 |
+      332 |   test('TC-CON-62: Status filter "Draft" shows only Draft contracts', async ({ page }) => {
+    > 333 |     await l.filter(1).click();
+          |                       ^
+      334 |     await page.getByRole('option', { name: 'Draft', exact: true }).click();
+      335 |     await expect(async () => {
+      336 |       const st = await l.column(6);
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-ui.spec.ts:333:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-ui-Contracts-list-1f285--shows-only-Draft-contracts-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-ui-Contracts-list-1f285--shows-only-Draft-contracts-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-ui-Contracts-list-1f285--shows-only-Draft-contracts-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[81/251] [supplier] › tests\supplier\contract-ui.spec.ts:342:3 › Contracts list (menu "Contracts") › TC-CON-63: Ticking a contract shows Roll over / Extend / Change prices / Activate / Deactivate; Clear hides them
+[82/251] [supplier] › tests\supplier\contract-ui.spec.ts:351:3 › Contracts list (menu "Contracts") › TC-CON-64: Clicking a contract opens it under the supplier's product
+[83/251] [supplier] › tests\supplier\contract-ui.spec.ts:357:3 › Contracts list (menu "Contracts") › TC-CON-65: "Valid" shows the year, so a one-year contract does not look like it ends before it starts
+[84/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:23:3 › Rules round 2 - bug evidence › BUG-56 Blocked supplier still offers "On Hold"
+[85/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:33:3 › Rules round 2 - bug evidence › BUG-57 Supplier city can be changed in Edit
+[86/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:45:3 › Rules round 2 - bug evidence › BUG-58 Payment due of 366 days is accepted
+[87/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:57:3 › Rules round 2 - bug evidence › BUG-59 IBAN "123" is accepted
+[88/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:70:3 › Rules round 2 - bug evidence › BUG-60 Contact without email is accepted
+[89/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:82:3 › Rules round 2 - bug evidence › BUG-61 Supplier list has no city search
+[90/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:88:3 › Rules round 2 - bug evidence › BUG-62 Sell to after Valid to is accepted
+[91/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:101:3 › Rules round 2 - bug evidence › BUG-63 Contract warns "No allotment holds ... on request"
+[92/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:113:3 › Rules round 2 - bug evidence › BUG-64 Cancellation charge of 150% is accepted
+[93/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:128:3 › Rules round 2 - bug evidence › BUG-65 Two contracts with the same name were saved
+[94/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:136:3 › Rules round 2 - bug evidence › BUG-66 Allotment saved for a product without a contract
+[95/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:144:3 › Rules round 2 - bug evidence › BUG-67 Promotion with 100% discount was saved
+[96/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:152:3 › Rules round 2 - bug evidence › BUG-68 Two rooms with the same name were saved
+[97/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:167:3 › Rules round 2 - bug evidence › BUG-78 Supplier document above 5 MB gets no message
+[98/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:175:3 › Rules round 2 - bug evidence › BUG-79 Supplier document slot takes a .txt file
+[99/251] [supplier] › tests\supplier\rules-bug-evidence.spec.ts:183:3 › Rules round 2 - bug evidence › BUG-80 Supplier names are saved with spaces around them
+[100/251] [supplier] › tests\supplier\supplier-bug-evidence.spec.ts:19:3 › Supplier bug evidence › BUG-43 Supplier: a second supplier with the same name is saved
+[101/251] [supplier] › tests\supplier\supplier-bug-evidence.spec.ts:55:3 › Supplier bug evidence › BUG-44 Supplier: empty City says "Choose a city." instead of "City is required"
+[102/251] [supplier] › tests\supplier\supplier-bug-evidence.spec.ts:64:3 › Supplier bug evidence › BUG-45 Supplier: status is "On hold" in the list but "On Hold" on the supplier
+[103/251] [supplier] › tests\supplier\supplier-bug-evidence.spec.ts:74:3 › Supplier bug evidence › BUG-46 Supplier: a 3-character SWIFT code is sent to the server
+[104/251] [supplier] › tests\supplier\supplier-bug-evidence.spec.ts:92:3 › Supplier bug evidence › BUG-47 Supplier: search with spaces around the name finds nothing
+[105/251] [supplier] › tests\supplier\supplier-cleanup.spec.ts:11:1 › cleanup: block every "QA Auto Supplier" that is still open
+[106/251] [supplier] › tests\supplier\supplier-crud.spec.ts:65:3 › Supplier: end-to-end data flow › TC-SUPC-01: Create "QA Auto Supplier SNSRRL" (Dubai, AED, Approved, Hotel) -> success and a code is assigned
+[107/251] [supplier] › tests\supplier\supplier-crud.spec.ts:78:3 › Supplier: end-to-end data flow › TC-SUPC-02: The new supplier is in the list with its code and status "Approved"
+[108/251] [supplier] › tests\supplier\supplier-crud.spec.ts:87:3 › Supplier: end-to-end data flow › TC-SUPC-03: The saved values are shown on Overview and Financials
+[109/251] [supplier] › tests\supplier\supplier-crud.spec.ts:95:3 › Supplier: end-to-end data flow › TC-SUPC-05: Rename -> saved; the list shows the new name
+[110/251] [supplier] › tests\supplier\supplier-crud.spec.ts:110:3 › Supplier: end-to-end data flow › TC-SUPC-06: Add the first contact -> it becomes the primary contact
+  14) [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Excursion - empty Create says "Enter a product name." and sends nothing 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-14\traces\c295c17906c5cd1c4856-f8fe3ed7c7267480d66d-recording11.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-14\traces\c295c17906c5cd1c4856-f8fe3ed7c7267480d66d-recording11-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-14\traces\c295c17906c5cd1c4856-f8fe3ed7c7267480d66d-recording10.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      157 |       await p.open(SUP, product);
+      158 |       await p.addButton(add).click();
+    > 159 |       await p.create.click();
+          |                      ^
+      160 |       await expect(page.getByText('Enter a product name.').first()).toBeVisible();
+      161 |       expect(blocked).toEqual([]);
+      162 |     });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:159:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-b0999-duct-name-and-sends-nothing-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-b0999-duct-name-and-sends-nothing-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Excursion-and-p-b0999-duct-name-and-sends-nothing-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[111/251] [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Excursion - Service on (Service / Pax) and Service by (Pax / Service / Day)
+  15) [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Excursion - Service on (Service / Pax) and Service by (Pax / Service / Day) 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-16\traces\c295c17906c5cd1c4856-b420cc27aa0de8dd530c.trace'
+
+    Error: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-16\f42fc4293c3a5088ada5a68afc393993.zip'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-bfd3b-Service-by-Pax-Service-Day--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\product-ui-Excursion-and-p-bfd3b-Service-by-Pax-Service-Day--supplier\error-context.md
+
+
+[112/251] [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Excursion - Max capacity 0 is refused ("Max capacity must be at least 1.")
+[supplier] › tests\supplier\supplier-crud.spec.ts:110:3 › Supplier: end-to-end data flow › TC-SUPC-06: Add the first contact -> it becomes the primary contact
+cleanup: "DXB-028" set to Blocked
+
+  16) [supplier] › tests\supplier\supplier-crud.spec.ts:110:3 › Supplier: end-to-end data flow › TC-SUPC-06: Add the first contact -> it becomes the primary contact 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-15\traces\8866c0e56a1a21ffddc4-ade80aa1ef3cea6a34af-recording19.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-15\traces\8866c0e56a1a21ffddc4-ade80aa1ef3cea6a34af-recording19-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-15\traces\8866c0e56a1a21ffddc4-ade80aa1ef3cea6a34af-recording18.trace'
+
+      51 |         await s.search(NAME);
+      52 |       }
+    > 53 |     } finally { await page.close(); }
+         |                 ^
+      54 |   });
+      55 |
+      56 |   const openMine = async () => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-crud.spec.ts:53:17
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: /Add contact$/ }).last()
+
+
+      111 |     await openMine();
+      112 |     await s.tab('Contacts').click();
+    > 113 |     await page.getByRole('button', { name: /Add contact$/ }).last().click();
+          |                                                                     ^
+      114 |     const d = s.dialog('Add contact');
+      115 |     await d.getByPlaceholder('Full name').fill('QA Auto Contact One');
+      116 |     await d.getByPlaceholder('Reservations, Sales, Accounts…').click();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-crud.spec.ts:113:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-crud-Supplier-end-bb3f3-becomes-the-primary-contact-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-crud-Supplier-end-bb3f3-becomes-the-primary-contact-supplier\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-crud-Supplier-end-bb3f3-becomes-the-primary-contact-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-crud-Supplier-end-bb3f3-becomes-the-primary-contact-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[113/251] [supplier] › tests\supplier\supplier-crud.spec.ts:127:3 › Supplier: end-to-end data flow › TC-SUPC-07: Add a second contact -> both are listed, only ONE is primary
+[114/251] [supplier] › tests\supplier\supplier-crud.spec.ts:142:3 › Supplier: end-to-end data flow › TC-SUPC-08: Add currency USD with payment due 15 days -> new row "15 days after invoice"
+[115/251] [supplier] › tests\supplier\supplier-crud.spec.ts:155:3 › Supplier: end-to-end data flow › TC-SUPC-09: Add a bank account (IBAN + 8-character SWIFT) to AED -> shown on the currency row
+[116/251] [supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it
+[117/251] [supplier] › tests\supplier\supplier-crud.spec.ts:181:3 › Supplier: end-to-end data flow › TC-SUPC-11: Audit history of the list mentions this supplier
+[118/251] [supplier] › tests\supplier\supplier-crud.spec.ts:190:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the SAME name again is rejected
+[119/251] [supplier] › tests\supplier\supplier-crud.spec.ts:190:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the same name in CAPITALS again is rejected
+[120/251] [supplier] › tests\supplier\supplier-crud.spec.ts:190:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the same name with spaces around it again is rejected
+[121/251] [supplier] › tests\supplier\supplier-crud.spec.ts:208:3 › Supplier: end-to-end data flow › TC-SUPC-13: Cleanup - set the supplier to "Blocked"; the Blocked filter finds it
+[122/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:21:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-01: Excursion contract - Rate basis, pax-band rates, cancellation; no base plan or seasons
+[123/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:30:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-02: Excursion contract - empty Save shows "2 problems to fix" (name, currency) and sends nothing
+[124/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:38:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-03: Excursion contract - "Add rate" adds a rate row (From, To, days, Product, Option, Pax, Adult, Child, Infant)
+[125/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:47:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-04: Excursion allotment form - same form as hotel (name, type, unit, dates, blocks, release)
+[126/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:21:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-01: Private transfer contract - Rate basis, pax-band rates, cancellation; no base plan or seasons
+[127/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:30:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-02: Private transfer contract - empty Save shows "2 problems to fix" (name, currency) and sends nothing
+[128/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:38:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-03: Private transfer contract - "Add rate" adds a rate row (From, To, days, Product, Option, Pax, Adult, Child, Infant)
+[129/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:47:5 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-04: Private transfer allotment form - same form as hotel (name, type, unit, dates, blocks, release)
+[130/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:61:3 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-10: Promotion - all 5 benefits can be switched on (Discount, Stay / pay, Meal upgrade, Room upgrade, FOC)
+[131/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:71:3 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-11: Promotion - Combinable switch and blackout rows (From, To, Rooms, Reason)
+  17) [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Excursion - Max capacity 0 is refused ("Max capacity must be at least 1.") 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      177 |       await p.productName.fill(`QA Auto ${product} capacity`);
+      178 |       await p.typeNumber(page.locator('main input[type=number][placeholder="1"]').first(), '0');
+    > 179 |       await p.create.click();
+          |                      ^
+      180 |       await expect(page.getByText('Max capacity must be at least 1.').first()).toBeVisible();
+      181 |       expect(blocked).toEqual([]);
+      182 |     });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:179:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-56350-apacity-must-be-at-least-1--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-56350-apacity-must-be-at-least-1--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\product-ui-Excursion-and-p-56350-apacity-must-be-at-least-1--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-56350-apacity-must-be-at-least-1--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Excursion-and-p-56350-apacity-must-be-at-least-1--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[132/251] [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Excursion - Height max below min is refused ("Max can't be lower than min.")
+[133/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:83:3 › Part A - excursion / transfer contract screens and promotion details (nothing is saved) › TC-EXC-12: Promotion - early bird and last-minute fields are both offered in "Booking window & stay rules"
+[134/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:125:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-01: Create "QA Auto Contract SNSRRL excursion" (AED, 1 pax-band rate: Jungle Safari, adult 100)
+[supplier] › tests\supplier\supplier-excursion.spec.ts:125:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-01: Create "QA Auto Contract SNSRRL excursion" (AED, 1 pax-band rate: Jungle Safari, adult 100)
+SAVE POST https://pilottest.runasp.net/suppliers/18/service-types/2/contracts -> 201 
+
+[135/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:145:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-02: Approve the excursion contract -> Approved
+  18) [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Excursion - Height max below min is refused ("Max can't be lower than min.") 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-19\traces\c295c17906c5cd1c4856-060df12bee6160e5d260-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-19\traces\c295c17906c5cd1c4856-060df12bee6160e5d260-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-19\traces\c295c17906c5cd1c4856-060df12bee6160e5d260.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      188 |       await page.getByPlaceholder('Min').fill('200');
+      189 |       await page.getByPlaceholder('Max').fill('100');
+    > 190 |       await p.create.click();
+          |                      ^
+      191 |       await expect(page.getByText("Max can't be lower than min.").first()).toBeVisible();
+      192 |       expect(blocked).toEqual([]);
+      193 |     });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:190:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-1d056-ax-can-t-be-lower-than-min--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-1d056-ax-can-t-be-lower-than-min--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Excursion-and-p-1d056-ax-can-t-be-lower-than-min--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[136/251] [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Private transfer - empty Create says "Enter a product name." and sends nothing
+  19) [supplier] › tests\supplier\supplier-excursion.spec.ts:145:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-02: Approve the excursion contract -> Approved 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract SNSRRL excursion' })
+    Expected substring: "Approved"
+    Received string:    "QA Auto Contract SNSRRL excursionAED · All markets25 Nov 2026 – 24 Nov 2027Current1 rate419Draft"
+    Timeout: 60000ms
+
+    Call log:
+      - Expect "toContainText" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract SNSRRL excursion' }) with timeout 60000ms
+      - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract SNSRRL excursion' })
+        120 × locator resolved to <tr class="MuiTableRow-root MuiTableRow-hover css-1o7cluh">…</tr>
+            - unexpected value "QA Auto Contract SNSRRL excursionAED · All markets25 Nov 2026 – 24 Nov 2027Current1 rate419Draft"
+
+
+      148 |     const d = page.getByRole('dialog').last();
+      149 |     if (await d.isVisible({ timeout: 3000 }).catch(() => false)) await d.getByRole('button', { name: /Approve|Yes|Confirm/ }).last().click();
+    > 150 |     await expect(c.rows.filter({ hasText: NAME })).toContainText('Approved', { timeout: 60_000 });
+          |                                                    ^
+      151 |   });
+      152 |
+      153 |   test('TC-EXCC-03: With an approved contract, an excursion allotment (5 a day) is saved', async () => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-excursion.spec.ts:150:52
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-18\traces\d9b417fb17fe7139c7a9-f9ca95ce943b2cece067-recording27.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-18\traces\d9b417fb17fe7139c7a9-f9ca95ce943b2cece067-recording27-pwnetcopy-1.network'
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-18\traces\d9b417fb17fe7139c7a9-f9ca95ce943b2cece067-recording29.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-18\traces\d9b417fb17fe7139c7a9-f9ca95ce943b2cece067-recording29-pwnetcopy-1.network'
+
+      118 |         }
+      119 |       }
+    > 120 |     } catch (e) { console.log('cleanup failed: ' + e); } finally { await page.close(); }
+          |                                                                               ^
+      121 |   });
+      122 |
+      123 |   const saved = (click: () => Promise<unknown>, what: RegExp) => waitForSave(page, click, what, { methods: ['POST', 'PUT'] });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-excursion.spec.ts:120:79
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-18\traces\d9b417fb17fe7139c7a9-f9ca95ce943b2cece067-recording26.trace'
+
+    Error: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-18\9c3d41271803007b7aa0c243757e5349.zip'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-excursion-Part-B--d51e0-cursion-contract---Approved-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[137/251] [supplier] › tests\supplier\supplier-excursion.spec.ts:153:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-03: With an approved contract, an excursion allotment (5 a day) is saved
+[138/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:19:3 › List: Columns button › TC-SUP-60: Columns menu offers Name / Code / Status, all ticked, and "Show all"
+  20) [supplier] › tests\supplier\supplier-gaps.spec.ts:19:3 › List: Columns button › TC-SUP-60: Columns menu offers Name / Code / Status, all ticked, and "Show all" 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-21\traces\fcc626a4ef36946e49f2-9500fb146e37cb209cd6.network'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-gaps-List-Columns-8d4a4-us-all-ticked-and-Show-all--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-gaps-List-Columns-8d4a4-us-all-ticked-and-Show-all--supplier\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-gaps-List-Columns-8d4a4-us-all-ticked-and-Show-all--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-gaps-List-Columns-8d4a4-us-all-ticked-and-Show-all--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[139/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:30:3 › List: Columns button › TC-SUP-61: Un-ticking "Status" hides the Status column; "Show all" brings it back
+[140/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:47:3 › Existing supplier: Products, addresses, documents, content › TC-SUP-62: Products tab lists every offered service and has "Edit products offered"
+[141/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:53:3 › Existing supplier: Products, addresses, documents, content › TC-SUP-63: Edit mode - a service that already has products cannot be removed (hint explains why)
+[142/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:62:3 › Existing supplier: Products, addresses, documents, content › TC-SUP-64: Overview - Services offered shows the service chips with product counts
+[143/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:67:3 › Existing supplier: Products, addresses, documents, content › TC-SUP-65: Contacts tab - Primary and Correspondence address sections, read-only until Edit
+[144/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:77:3 › Existing supplier: Products, addresses, documents, content › TC-SUP-66: Overview shows Documents "x of y uploaded" and the Supplier portal login state
+[145/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:83:3 › Existing supplier: Products, addresses, documents, content › TC-SUP-67: Content tab - editor toolbar (Bold, Italic, Underline, lists, alignment)
+[146/251] [supplier] › tests\supplier\supplier-gaps.spec.ts:90:3 › Existing supplier: Products, addresses, documents, content › TC-SUP-68: Content tab - all 8 content sections are listed
+[147/251] [supplier] › tests\supplier\supplier-rest.spec.ts:25:3 › Documents › TC-REST-01: Four document slots (Fire safety, Health and safety, Factsheet, Other compliance), PDF or image, one file each
+[148/251] [supplier] › tests\supplier\supplier-rest.spec.ts:34:3 › Documents › TC-REST-02: A document above 5 MB is refused with a message (product owner: max 5 MB + prompt)
+  21) [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Private transfer - empty Create says "Enter a product name." and sends nothing 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-20\traces\c295c17906c5cd1c4856-945cf1fcb3884bd007c5-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-20\traces\c295c17906c5cd1c4856-945cf1fcb3884bd007c5-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-20\traces\c295c17906c5cd1c4856-945cf1fcb3884bd007c5.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      157 |       await p.open(SUP, product);
+      158 |       await p.addButton(add).click();
+    > 159 |       await p.create.click();
+          |                      ^
+      160 |       await expect(page.getByText('Enter a product name.').first()).toBeVisible();
+      161 |       expect(blocked).toEqual([]);
+      162 |     });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:159:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-2d635-duct-name-and-sends-nothing-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-2d635-duct-name-and-sends-nothing-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Excursion-and-p-2d635-duct-name-and-sends-nothing-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[149/251] [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Private transfer - Service on (Service / Pax) and Service by (Pax / Service / Day)
+  22) [supplier] › tests\supplier\supplier-rest.spec.ts:34:3 › Documents › TC-REST-02: A document above 5 MB is refused with a message (product owner: max 5 MB + prompt) 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-22\traces\0afaafef4edb8232b267-37900fc9b486d7abb675-recording18.trace'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rest-Documents-TC-dedc4-duct-owner-max-5-MB-prompt--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rest-Documents-TC-dedc4-duct-owner-max-5-MB-prompt--supplier\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rest-Documents-TC-dedc4-duct-owner-max-5-MB-prompt--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rest-Documents-TC-dedc4-duct-owner-max-5-MB-prompt--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[150/251] [supplier] › tests\supplier\supplier-rest.spec.ts:43:3 › Documents › TC-REST-03: A small PDF is accepted for upload
+  23) [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Private transfer - Service on (Service / Pax) and Service by (Pax / Service / Day) 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-23\traces\c295c17906c5cd1c4856-0359fda79e998db9604f.network'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-bebcf-Service-by-Pax-Service-Day--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\product-ui-Excursion-and-p-bebcf-Service-by-Pax-Service-Day--supplier\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-bebcf-Service-by-Pax-Service-Day--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Excursion-and-p-bebcf-Service-by-Pax-Service-Day--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[151/251] [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Private transfer - Max capacity 0 is refused ("Max capacity must be at least 1.")
+[supplier] › tests\supplier\supplier-rest.spec.ts:43:3 › Documents › TC-REST-03: A small PDF is accepted for upload
+small pdf: shown 1, requests 
+
+  24) [supplier] › tests\supplier\supplier-rest.spec.ts:43:3 › Documents › TC-REST-03: A small PDF is accepted for upload 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-24\traces\0afaafef4edb8232b267-0a0337115710e11fc9ac.trace'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rest-Documents-TC-fbad1--PDF-is-accepted-for-upload-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rest-Documents-TC-fbad1--PDF-is-accepted-for-upload-supplier\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rest-Documents-TC-fbad1--PDF-is-accepted-for-upload-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rest-Documents-TC-fbad1--PDF-is-accepted-for-upload-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[152/251] [supplier] › tests\supplier\supplier-rest.spec.ts:52:3 › Documents › TC-REST-04: A text file (.txt) is refused
+[153/251] [supplier] › tests\supplier\supplier-rest.spec.ts:63:3 › Audit history (every change with old and new value) › TC-REST-10: Supplier list "Audit history" - filters All / Created / Updated / Deactivated and a change count
+  25) [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Private transfer - Max capacity 0 is refused ("Max capacity must be at least 1.") 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-25\traces\c295c17906c5cd1c4856-1f5403dc2b9ea3d97842-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-25\traces\c295c17906c5cd1c4856-1f5403dc2b9ea3d97842-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-25\traces\c295c17906c5cd1c4856-1f5403dc2b9ea3d97842.network'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      177 |       await p.productName.fill(`QA Auto ${product} capacity`);
+      178 |       await p.typeNumber(page.locator('main input[type=number][placeholder="1"]').first(), '0');
+    > 179 |       await p.create.click();
+          |                      ^
+      180 |       await expect(page.getByText('Max capacity must be at least 1.').first()).toBeVisible();
+      181 |       expect(blocked).toEqual([]);
+      182 |     });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:179:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-d30d2-apacity-must-be-at-least-1--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-d30d2-apacity-must-be-at-least-1--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Excursion-and-p-d30d2-apacity-must-be-at-least-1--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[154/251] [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Private transfer - Height max below min is refused ("Max can't be lower than min.")
+  26) [supplier] › tests\supplier\supplier-rest.spec.ts:63:3 › Audit history (every change with old and new value) › TC-REST-10: Supplier list "Audit history" - filters All / Created / Updated / Deactivated and a change count 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-26\traces\0afaafef4edb8232b267-aaecaf9f385f0901d558-recording3.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-26\traces\0afaafef4edb8232b267-aaecaf9f385f0901d558-recording3-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-26\traces\0afaafef4edb8232b267-aaecaf9f385f0901d558-recording2.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Audit history$/ })
+
+
+      63 |   test('TC-REST-10: Supplier list "Audit history" - filters All / Created / Updated / Deactivated and a change count', async ({ page }) => {
+      64 |     await page.goto('/suppliers');
+    > 65 |     await page.locator('main button:visible', { hasText: /^Audit history$/ }).click();
+         |                                                                               ^
+      66 |     const d = page.getByRole('dialog').last();
+      67 |     for (const f of ['All', 'Created', 'Updated', 'Deactivated']) await expect(d.getByText(f, { exact: true }).first(), f).toBeVisible({ timeout: 30_000 });
+      68 |     await expect(d.getByText(/\d+ changes/).first()).toBeVisible();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rest.spec.ts:65:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rest-Audit-histor-3f49e-ctivated-and-a-change-count-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rest-Audit-histor-3f49e-ctivated-and-a-change-count-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rest-Audit-histor-3f49e-ctivated-and-a-change-count-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[155/251] [supplier] › tests\supplier\supplier-rest.spec.ts:71:3 › Audit history (every change with old and new value) › TC-REST-11: An "updated" entry shows the changed field with its old AND new value
+  27) [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Private transfer - Height max below min is refused ("Max can't be lower than min.") 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-27\traces\c295c17906c5cd1c4856-68bfd1dfecfd867bbedc-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-27\traces\c295c17906c5cd1c4856-68bfd1dfecfd867bbedc-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-27\traces\c295c17906c5cd1c4856-68bfd1dfecfd867bbedc.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Create product$/ })
+
+
+      188 |       await page.getByPlaceholder('Min').fill('200');
+      189 |       await page.getByPlaceholder('Max').fill('100');
+    > 190 |       await p.create.click();
+          |                      ^
+      191 |       await expect(page.getByText("Max can't be lower than min.").first()).toBeVisible();
+      192 |       expect(blocked).toEqual([]);
+      193 |     });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\product-ui.spec.ts:190:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-b11d4-ax-can-t-be-lower-than-min--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\product-ui-Excursion-and-p-b11d4-ax-can-t-be-lower-than-min--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\product-ui-Excursion-and-p-b11d4-ax-can-t-be-lower-than-min--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[156/251] [supplier] › tests\supplier\product-ui.spec.ts:196:3 › Excursion and private transfer › TC-PRD-26: Private transfer - a supplier without transfers shows "No private transfer yet"
+[157/251] [supplier] › tests\supplier\product-ui.spec.ts:204:3 › Excursion and private transfer › TC-PRD-27: Excursion - pax bands run on from each other (Band 2 starts after Band 1, its "From" is locked)
+[158/251] [supplier] › tests\supplier\supplier-rules.spec.ts:73:3 › Supplier business rules › TC-RULE-01: Blocked supplier - its details cannot be edited and saved
+[159/251] [supplier] › tests\supplier\supplier-rules.spec.ts:101:3 › Supplier business rules › TC-RULE-02: Blocked supplier - a new contact cannot be added
+[160/251] [supplier] › tests\supplier\supplier-rules.spec.ts:116:3 › Supplier business rules › TC-RULE-03: Blocked supplier - a new currency cannot be added
+[161/251] [supplier] › tests\supplier\supplier-rules.spec.ts:144:3 › Supplier business rules › TC-RULE-04: On hold supplier - details can be edited (Save becomes available after a change)
+  28) [supplier] › tests\supplier\supplier-rest.spec.ts:71:3 › Audit history (every change with old and new value) › TC-REST-11: An "updated" entry shows the changed field with its old AND new value 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-28\traces\0afaafef4edb8232b267-77e886d3cf36bbecffed-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-28\traces\0afaafef4edb8232b267-77e886d3cf36bbecffed-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-28\traces\0afaafef4edb8232b267-77e886d3cf36bbecffed.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('main button:visible').filter({ hasText: /^Audit history$/ })
+
+
+      71 |   test('TC-REST-11: An "updated" entry shows the changed field with its old AND new value', async ({ page }) => {
+      72 |     await page.goto('/suppliers');
+    > 73 |     await page.locator('main button:visible', { hasText: /^Audit history$/ }).click();
+         |                                                                               ^
+      74 |     const d = page.getByRole('dialog').last();
+      75 |     await d.getByText('Updated', { exact: true }).first().click();
+      76 |     await expect(d.getByText(/ updated /).first()).toBeVisible({ timeout: 30_000 });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rest.spec.ts:73:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rest-Audit-histor-b0fba--with-its-old-AND-new-value-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rest-Audit-histor-b0fba--with-its-old-AND-new-value-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rest-Audit-histor-b0fba--with-its-old-AND-new-value-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[162/251] [supplier] › tests\supplier\supplier-rest.spec.ts:82:3 › Audit history (every change with old and new value) › TC-REST-12: The supplier's own History shows who created it and the first values (City, Code, Country)
+[163/251] [supplier] › tests\supplier\supplier-rules.spec.ts:173:3 › Supplier business rules › TC-RULE-10: A first contract with priority 21 is saved
+  29) [supplier] › tests\supplier\supplier-rest.spec.ts:82:3 › Audit history (every change with old and new value) › TC-REST-12: The supplier's own History shows who created it and the first values (City, Code, Country) 
+
+    Error: browserContext.close: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-30\traces\0afaafef4edb8232b267-a6aadb588d84cce2c357.network'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rest-Audit-histor-b714b-t-values-City-Code-Country--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rest-Audit-histor-b714b-t-values-City-Code-Country--supplier\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rest-Audit-histor-b714b-t-values-City-Code-Country--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rest-Audit-histor-b714b-t-values-City-Code-Country--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[164/251] [supplier] › tests\supplier\supplier-rest.spec.ts:92:3 › Contact roles come from Core › TC-REST-20: The roles offered on a supplier contact are the Contact Types set up in Core
+[supplier] › tests\supplier\supplier-rest.spec.ts:92:3 › Contact roles come from Core › TC-REST-20: The roles offered on a supplier contact are the Contact Types set up in Core
+Core contact types: Admin | QA Auto Role VRRVRR edited | QA Auto Role VRRVRR Twice | QA Auto Role VRRVRR Edge Co Test | QA Auto Role PTKLLV edited | QA Auto Role PTKLLV Twice | QA Auto Role PTKLLV Edge Co Test | QA Auto Role QKVRQT edited | QA Auto Role QKVRQT Twice | QA Auto Role QKVRQT Edge Co Test
+
+[165/251] [supplier] › tests\supplier\supplier-rules.spec.ts:179:3 › Supplier business rules › TC-RULE-11: A second contract for the same dates with the SAME priority 21 is refused
+[166/251] [supplier] › tests\supplier\supplier-rules.spec.ts:189:3 › Supplier business rules › TC-RULE-20: Add USD to "Testing season 3" and create + approve a USD contract
+  30) [supplier] › tests\supplier\supplier-rest.spec.ts:92:3 › Contact roles come from Core › TC-REST-20: The roles offered on a supplier contact are the Contact Types set up in Core 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-31\traces\0afaafef4edb8232b267-1f42dfe1d499abc91b1a-recording1.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-31\traces\0afaafef4edb8232b267-1f42dfe1d499abc91b1a-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-31\traces\0afaafef4edb8232b267-1f42dfe1d499abc91b1a.trace'
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for getByRole('button', { name: /Add contact$/ }).last()
+
+
+       96 |     console.log('Core contact types: ' + types.join(' | '));
+       97 |     await page.goto(`/suppliers/${SUP}/contacts`);
+    >  98 |     await page.getByRole('button', { name: /Add contact$/ }).last().click();
+          |                                                                     ^
+       99 |     await page.getByRole('dialog').last().getByPlaceholder('Reservations, Sales, Accounts…').click();
+      100 |     if (!(await page.getByRole('option').first().waitFor({ timeout: 8_000 }).then(() => true).catch(() => false))) test.skip(true, 'DATA: no active Contact Type (role) in Core - reactivate one (question pending with the product owner)');
+      101 |     await expect(page.getByRole('option').first()).toBeVisible();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rest.spec.ts:98:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rest-Contact-role-5c8c2-ontact-Types-set-up-in-Core-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rest-Contact-role-5c8c2-ontact-Types-set-up-in-Core-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rest-Contact-role-5c8c2-ontact-Types-set-up-in-Core-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[167/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:35:3 › Part A - supplier screens (nothing is saved) › TC-R2-01: A Blocked supplier cannot be moved back to "On hold" (only to Approved)
+[168/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:43:3 › Part A - supplier screens (nothing is saved) › TC-R2-02: The city of a supplier cannot be changed after it is created
+[169/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:52:3 › Part A - supplier screens (nothing is saved) › TC-R2-03: Payment due above 365 days is not accepted
+  31) [supplier] › tests\supplier\supplier-rules2.spec.ts:52:3 › Part A - supplier screens (nothing is saved) › TC-R2-03: Payment due above 365 days is not accepted 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /Add currency$/ }).last()
+
+
+      53 |     // BUG-58 fixed on the stage build of 21 Nov 2026 (was: 'BUG: a payment due of 366 days is sent (allowed range is 0-365)')
+      54 |     await page.goto(`/suppliers/${SUP}/financials`);
+    > 55 |     await page.getByRole('button', { name: /Add currency$/ }).last().click();
+         |                                                                      ^
+      56 |     const d = page.getByRole('dialog').last();
+      57 |     await d.getByPlaceholder('Select a currency').fill('USD');
+      58 |     await page.getByRole('option', { name: /USD/ }).first().click();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules2.spec.ts:55:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-A---s-bde25-ve-365-days-is-not-accepted-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-A---s-bde25-ve-365-days-is-not-accepted-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rules2-Part-A---s-bde25-ve-365-days-is-not-accepted-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-A---s-bde25-ve-365-days-is-not-accepted-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rules2-Part-A---s-bde25-ve-365-days-is-not-accepted-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  32) [supplier] › tests\supplier\supplier-rules.spec.ts:189:3 › Supplier business rules › TC-RULE-20: Add USD to "Testing season 3" and create + approve a USD contract 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract SNSRRL USD' })
+    Expected substring: "Approved"
+    Received string:    "QA Auto Contract SNSRRL USDUSD · All markets25 Nov 2026 – 24 Nov 2027Current4 rates2 room categories22Draft"
+    Timeout: 60000ms
+
+    Call log:
+      - Expect "toContainText" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract SNSRRL USD' }) with timeout 60000ms
+      - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract SNSRRL USD' })
+        118 × locator resolved to <tr class="MuiTableRow-root MuiTableRow-hover css-1o7cluh">…</tr>
+            - unexpected value "QA Auto Contract SNSRRL USDUSD · All markets25 Nov 2026 – 24 Nov 2027Current4 rates2 room categories22Draft"
+
+
+      207 |     const cd = page.getByRole('dialog').last();
+      208 |     if (await cd.isVisible({ timeout: 3000 }).catch(() => false)) await cd.getByRole('button', { name: /Approve|Yes|Confirm/ }).last().click();
+    > 209 |     await expect(c.rows.filter({ hasText: NAME_USD })).toContainText('Approved', { timeout: 60_000 });
+          |                                                        ^
+      210 |   });
+      211 |
+      212 |   test('TC-RULE-21: Removing USD shows a popup that a contract uses it', async () => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules.spec.ts:209:56
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-29\traces\b1d19fcd2019f5eaefcc-72f78658715943728493-recording10.trace'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-29\traces\b1d19fcd2019f5eaefcc-a9632b28fad24ea6cfb9-recording18.network' -> 'C:\Users\Test Account\Documents\erp-automation\test-results\.playwright-artifacts-29\traces\b1d19fcd2019f5eaefcc-a9632b28fad24ea6cfb9-recording20.network'
+
+      48 |         await c.openProduct(SUP, 'Hotel', 'Contract');
+      49 |       }
+    > 50 |     } catch (e) { console.log('cleanup failed: ' + e); } finally { await page.close(); }
+         |                                                                    ^
+      51 |   });
+      52 |
+      53 |   /** wait for the next write request to the server and return it (or null when the screen sent nothing) */
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules.spec.ts:50:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rules-Supplier-bu-77725-eate-approve-a-USD-contract-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rules-Supplier-bu-77725-eate-approve-a-USD-contract-supplier\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rules-Supplier-bu-77725-eate-approve-a-USD-contract-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rules-Supplier-bu-77725-eate-approve-a-USD-contract-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[170/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:65:3 › Part A - supplier screens (nothing is saved) › TC-R2-04: An invalid IBAN ("123") is not accepted
+[171/251] [supplier] › tests\supplier\supplier-rules.spec.ts:212:3 › Supplier business rules › TC-RULE-21: Removing USD shows a popup that a contract uses it
+[supplier] › tests\supplier\supplier-rules.spec.ts:212:3 › Supplier business rules › TC-RULE-21: Removing USD shows a popup that a contract uses it
+POPUP: ! USD is used by contracts 1 active contract is priced in USD. It goes back to Draft and must be approved again, and no new contract can use USD until it's added back. US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all. Remove anyway Cancel
+
+[172/251] [supplier] › tests\supplier\supplier-rules.spec.ts:227:3 › Supplier business rules › TC-RULE-22: After removing USD, the USD contract is Provisional (no bookings possible)
+[173/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:79:3 › Part A - supplier screens (nothing is saved) › TC-R2-05: A contact without an email is not accepted (email is mandatory)
+[174/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:93:3 › Part A - supplier screens (nothing is saved) › TC-R2-06: The supplier list can be searched by city
+[175/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:99:3 › Part A - supplier screens (nothing is saved) › TC-R2-07: The default currency cannot be removed
+[176/251] [supplier] › tests\supplier\supplier-rules3.spec.ts:26:3 › Supplier rules - round 3 › TC-R3-01 (S-09): A contract with a season but no prices can be saved as Draft
+  33) [supplier] › tests\supplier\supplier-rules2.spec.ts:99:3 › Part A - supplier screens (nothing is saved) › TC-R2-07: The default currency cannot be removed 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Remove AED' })
+    Expected: disabled
+    Received: enabled
+    Timeout:  60000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Remove AED' }) with timeout 60000ms
+      - waiting for getByRole('button', { name: 'Remove AED' })
+        112 × locator resolved to <button tabindex="0" type="button" aria-label="Remove AED" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorError MuiIconButton-sizeSmall remove-row css-12qefs5">…</button>
+            - unexpected value "enabled"
+
+
+       99 |   test('TC-R2-07: The default currency cannot be removed', async ({ page }) => {
+      100 |     await page.goto(`/suppliers/${SUP}/financials`);
+    > 101 |     await expect(page.getByRole('button', { name: 'Remove AED' })).toBeDisabled({ timeout: 60_000 });
+          |                                                                    ^
+      102 |   });
+      103 | });
+      104 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules2.spec.ts:101:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-A---s-3fb3a--currency-cannot-be-removed-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-A---s-3fb3a--currency-cannot-be-removed-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rules2-Part-A---s-3fb3a--currency-cannot-be-removed-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-A---s-3fb3a--currency-cannot-be-removed-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rules2-Part-A---s-3fb3a--currency-cannot-be-removed-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[177/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:118:3 › Part A - contract screens (nothing is saved) › TC-R2-10: "Sell to" after "Valid to" is not accepted
+[supplier] › tests\supplier\supplier-rules3.spec.ts:26:3 › Supplier rules - round 3 › TC-R3-01 (S-09): A contract with a season but no prices can be saved as Draft
+problems: Fix this to save 1 Price every room in every season — 4 prices missing: Club · Single in QA Season; Club · Double in QA Season; Family · Single in QA Season and 1 more. | sent: 0
+
+[178/251] [supplier] › tests\supplier\supplier-rules3.spec.ts:43:3 › Supplier rules - round 3 › TC-R3-02 (S-10): A room can be deactivated - "Active" field on the room, Active / Inactive counts on the list
+[179/251] [supplier] › tests\supplier\supplier-rules3.spec.ts:54:3 › Supplier rules - round 3 › TC-R3-03 (S3-01): An On hold supplier has no Approved contracts
+[supplier] › tests\supplier\supplier-rules3.spec.ts:54:3 › Supplier rules - round 3 › TC-R3-03 (S3-01): An On hold supplier has no Approved contracts
+approved contracts on an On hold supplier: 13
+
+[180/251] [supplier] › tests\supplier\supplier-rules3.spec.ts:66:3 › Supplier rules - round 3 › TC-R3-04 (S3-05): A promotion lets you choose which promotions it combines with, cumulative or not
+[181/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:128:3 › Part A - contract screens (nothing is saved) › TC-R2-11: No "add an allotment first / on request" warning on a new contract (contract comes first)
+[182/251] [supplier] › tests\supplier\supplier-rules3.spec.ts:77:3 › Supplier rules - round 3 › TC-R3-05 (S3-10): A contract has tax fields (VAT / tourism fee, rates include tax)
+[183/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:136:3 › Part A - contract screens (nothing is saved) › TC-R2-12: Season minimum stay of 0 or below is not accepted
+[184/251] [supplier] › tests\supplier\supplier-sales.spec.ts:123:3 › Supplier contract -> Product Search › TC-SS-01: Peak season (19-22 Jan 2027) - Twin sells at the contract rate 720 x 3 nights x markup; early bird 15% is taken off; margin = price - cost
+[185/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:147:3 › Part A - contract screens (nothing is saved) › TC-R2-13: Meal supplements cannot be for a board lower than the base plan (BB contract offers no "Room only")
+[supplier] › tests\supplier\supplier-sales.spec.ts:123:3 › Supplier contract -> Product Search › TC-SS-01: Peak season (19-22 Jan 2027) - Twin sells at the contract rate 720 x 3 nights x markup; early bird 15% is taken off; margin = price - cost
+Dubai Tue Jan 19 2027 -> Fri Jan 22 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Twin Breakfast | was 2592 save 388.8 price 2203.2 cost 1927.8
+   Deluxe Room Marina View – Twin Half Board | was 3600 save 388.8 price 3211.2 cost 2809.8
+   Deluxe Room Marina View – Twin Full Board | was 4464 save 388.8 price 4075.2 cost 3565.8
+   Executive Suite – King Breakfast | was 5040 save 756 price 4284 cost 3748.5
+
+measured markup: x1.2
+
+[186/251] [supplier] › tests\supplier\supplier-sales.spec.ts:136:3 › Supplier contract -> Product Search › TC-SS-02: Summer season (10-13 May 2027) - Twin uses the Summer rate 580
+[187/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:154:3 › Part A - contract screens (nothing is saved) › TC-R2-14: A cancellation charge above 100% is not accepted
+[supplier] › tests\supplier\supplier-sales.spec.ts:136:3 › Supplier contract -> Product Search › TC-SS-02: Summer season (10-13 May 2027) - Twin uses the Summer rate 580
+Dubai Mon May 10 2027 -> Thu May 13 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Twin Breakfast | was 2088 save 313.2 price 1774.8 cost 1552.95
+   Deluxe Room Marina View – Twin Half Board | was 3096 save 313.2 price 2782.8 cost 2434.95
+   Executive Suite – King Breakfast | was 3960 save 594 price 3366 cost 2945.25
+   Deluxe Room Marina View – Twin Full Board | was 3960 save 313.2 price 3646.8 cost 3190.95
+
+[188/251] [supplier] › tests\supplier\supplier-sales.spec.ts:142:3 › Supplier contract -> Product Search › TC-SS-03: A stay across the season change (14-17 Apr 2027) is priced night by night: 720 + 720 + 580
+[supplier] › tests\supplier\supplier-rules2.spec.ts:154:3 › Part A - contract screens (nothing is saved) › TC-R2-14: A cancellation charge above 100% is not accepted
+cancellation sent: []
+
+[supplier] › tests\supplier\supplier-sales.spec.ts:142:3 › Supplier contract -> Product Search › TC-SS-03: A stay across the season change (14-17 Apr 2027) is priced night by night: 720 + 720 + 580
+Dubai Wed Apr 14 2027 -> Sat Apr 17 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Twin Breakfast | was 2424 save 363.6 price 2060.4 cost 1802.85
+   Deluxe Room Marina View – Twin Half Board | was 3432 save 363.6 price 3068.4 cost 2684.85
+   Deluxe Room Marina View – Twin Full Board | was 4296 save 363.6 price 3932.4 cost 3440.85
+   Executive Suite – King Breakfast | was 4680 save 702 price 3978 cost 3480.75
+
+[189/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:223:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-20: A contract with a room price missing is NOT saved (every selected room needs a price)
+[190/251] [supplier] › tests\supplier\supplier-sales.spec.ts:148:3 › Supplier contract -> Product Search › TC-SS-04: Early bird needs 21 days - a stay starting in 10 days gets NO discount
+[supplier] › tests\supplier\supplier-sales.spec.ts:148:3 › Supplier contract -> Product Search › TC-SS-04: Early bird needs 21 days - a stay starting in 10 days gets NO discount
+Dubai Sat Dec 05 2026 -> Tue Dec 08 2026 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Twin Breakfast | was 2592 save 0 price 2592 cost 2268
+   Deluxe Room Marina View – Twin Half Board | was 3600 save 0 price 3600 cost 3150
+   Deluxe Room Marina View – Twin Full Board | was 4464 save 0 price 4464 cost 3906
+   Executive Suite – King Breakfast | was 5040 save 0 price 5040 cost 4410
+
+[191/251] [supplier] › tests\supplier\supplier-sales.spec.ts:158:3 › Supplier contract -> Product Search › TC-SS-05: Early bird needs 3 nights - a 2-night stay (19-21 Jan 2027) gets NO discount
+[supplier] › tests\supplier\supplier-sales.spec.ts:158:3 › Supplier contract -> Product Search › TC-SS-05: Early bird needs 3 nights - a 2-night stay (19-21 Jan 2027) gets NO discount
+Dubai Tue Jan 19 2027 -> Thu Jan 21 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Twin Breakfast | was 1728 save 0 price 1728 cost 1512
+   Deluxe Room Marina View – Twin Half Board | was 2400 save 0 price 2400 cost 2100
+   Deluxe Room Marina View – Twin Full Board | was 2976 save 0 price 2976 cost 2604
+   Executive Suite – King Breakfast | was 3360 save 0 price 3360 cost 2940
+
+[192/251] [supplier] › tests\supplier\supplier-sales.spec.ts:165:3 › Supplier contract -> Product Search › TC-SS-06: Promotion blackout (24 Dec - 2 Jan) - the hotel is still sold but WITHOUT the early bird
+[supplier] › tests\supplier\supplier-sales.spec.ts:165:3 › Supplier contract -> Product Search › TC-SS-06: Promotion blackout (24 Dec - 2 Jan) - the hotel is still sold but WITHOUT the early bird
+Dubai Sat Dec 26 2026 -> Tue Dec 29 2026 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Twin Breakfast | was 2592 save 0 price 2592 cost 2268
+   Deluxe Room Marina View – Twin Half Board | was 3600 save 0 price 3600 cost 3150
+   Deluxe Room Marina View – Twin Full Board | was 4464 save 0 price 4464 cost 3906
+   Executive Suite – King Breakfast | was 5040 save 0 price 5040 cost 4410
+
+[193/251] [supplier] › tests\supplier\supplier-sales.spec.ts:173:3 › Supplier contract -> Product Search › TC-SS-07: Release window (3 days) - a stay starting in 2 days is not offered from the allotment
+[194/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:228:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-21: A price of 0 is NOT accepted
+[supplier] › tests\supplier\supplier-sales.spec.ts:173:3 › Supplier contract -> Product Search › TC-SS-07: Release window (3 days) - a stay starting in 2 days is not offered from the allotment
+Dubai Fri Nov 27 2026 -> Sun Nov 29 2026 | hotels: (none)
+
+
+[195/251] [supplier] › tests\supplier\supplier-sales.spec.ts:180:3 › Supplier contract -> Product Search › TC-SS-08: After the contract ends (5-8 Nov 2027) Marina Bay Hotel is not offered
+[supplier] › tests\supplier\supplier-sales.spec.ts:180:3 › Supplier contract -> Product Search › TC-SS-08: After the contract ends (5-8 Nov 2027) Marina Bay Hotel is not offered
+Dubai Fri Nov 05 2027 -> Mon Nov 08 2027 | hotels: (none)
+
+
+[196/251] [supplier] › tests\supplier\supplier-sales.spec.ts:186:3 › Supplier contract -> Product Search › TC-SS-09: 1 adult - the Single rate is used (Deluxe Single 650 Peak)
+[supplier] › tests\supplier\supplier-sales.spec.ts:186:3 › Supplier contract -> Product Search › TC-SS-09: 1 adult - the Single rate is used (Deluxe Single 650 Peak)
+Dubai Tue Jan 19 2027 -> Fri Jan 22 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Single Breakfast | was 2340 save 350.99 price 1989.01 cost 1740.38
+   Deluxe Room Marina View – Single Half Board | was 2844 save 350.99 price 2493.01 cost 2181.38
+   Deluxe Room Marina View – Single Full Board | was 3276 save 350.99 price 2925.01 cost 2559.38
+   Executive Suite – Single Breakfast | was 4500 save 674.99 price 3825.01 cost 3346.88
+
+[197/251] [supplier] › tests\supplier\supplier-sales.spec.ts:198:3 › Supplier contract -> Product Search › TC-SS-10: Child aged 4 stays free (2 adults + 1 child) - price equals the room for 2 adults
+[198/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:233:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-22: Two seasons can never overlap (adding a season over the same dates splits them)
+[supplier] › tests\supplier\supplier-sales.spec.ts:198:3 › Supplier contract -> Product Search › TC-SS-10: Child aged 4 stays free (2 adults + 1 child) - price equals the room for 2 adults
+Dubai Tue Jan 19 2027 -> Fri Jan 22 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Double Breakfast | was 2592 save 388.8 price 2203.2 cost 1927.8
+   Deluxe Room Marina View – Double Half Board | was 3852 save 388.8 price 3463.2 cost 3030.3
+   Executive Suite – King Breakfast | was 5040 save 756 price 4284 cost 3748.5
+   Deluxe Room Marina View – Double Full Board | was 4932 save 388.8 price 4543.2 cost 3975.3
+
+[199/251] [supplier] › tests\supplier\supplier-sales.spec.ts:205:3 › Supplier contract -> Product Search › TC-SS-11: Child aged 8 pays the child rate 90 per night (2 adults + 1 child)
+[supplier] › tests\supplier\supplier-rules2.spec.ts:233:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-22: Two seasons can never overlap (adding a season over the same dates splits them)
+seasons after adding 2 over the same dates: [["25 Nov 2026","01 Dec 2026"],["02 Dec 2026","24 Nov 2027"]]
+
+[200/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:242:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-23: A second contract with the SAME NAME is NOT accepted
+[supplier] › tests\supplier\supplier-sales.spec.ts:205:3 › Supplier contract -> Product Search › TC-SS-11: Child aged 8 pays the child rate 90 per night (2 adults + 1 child)
+Dubai Tue Jan 19 2027 -> Fri Jan 22 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Double Breakfast | was 2916 save 388.8 price 2527.2 cost 2211.3
+   Deluxe Room Marina View – Double Half Board | was 4176 save 388.8 price 3787.2 cost 3313.8
+   Executive Suite – King Breakfast | was 5364 save 756 price 4608 cost 4032
+   Deluxe Room Marina View – Double Full Board | was 5256 save 388.8 price 4867.2 cost 4258.8
+
+[201/251] [supplier] › tests\supplier\supplier-sales.spec.ts:212:3 › Supplier contract -> Product Search › TC-SS-12: Meal supplements - Half board adds 140 and Full board 260 per adult per night
+[supplier] › tests\supplier\supplier-sales.spec.ts:212:3 › Supplier contract -> Product Search › TC-SS-12: Meal supplements - Half board adds 140 and Full board 260 per adult per night
+Dubai Tue Jan 19 2027 -> Fri Jan 22 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View – Twin Breakfast | was 2592 save 388.8 price 2203.2 cost 1927.8
+   Deluxe Room Marina View – Twin Half Board | was 3600 save 388.8 price 3211.2 cost 2809.8
+   Deluxe Room Marina View – Twin Full Board | was 4464 save 388.8 price 4075.2 cost 3565.8
+   Executive Suite – King Breakfast | was 5040 save 756 price 4284 cost 3748.5
+
+[202/251] [supplier] › tests\supplier\supplier-sales.spec.ts:222:3 › Supplier contract -> Product Search › TC-SS-13: An On-hold supplier ("Testing season 3", Abu Dhabi) is not sold, although it has Approved contracts
+[supplier] › tests\supplier\supplier-sales.spec.ts:222:3 › Supplier contract -> Product Search › TC-SS-13: An On-hold supplier ("Testing season 3", Abu Dhabi) is not sold, although it has Approved contracts
+Abu Dhabi Tue Jan 19 2027 -> Fri Jan 22 2027 | hotels: Corniche Grand Hotel, B2b Service testing
+
+
+[203/251] [supplier] › tests\supplier\supplier-ui.spec.ts:16:3 › Supplier list › TC-SUP-01: Opens from the menu "Supplier" at /suppliers @smoke
+[204/251] [supplier] › tests\supplier\supplier-ui.spec.ts:23:3 › Supplier list › TC-SUP-02: Toolbar has "Add supplier", "Audit history" and "Columns"
+[205/251] [supplier] › tests\supplier\supplier-ui.spec.ts:28:3 › Supplier list › TC-SUP-03: Table has Name and Code search and a Status filter
+[206/251] [supplier] › tests\supplier\supplier-ui.spec.ts:36:3 › Supplier list › TC-SUP-04: Status filter offers All / Approved / On hold / Blocked
+[207/251] [supplier] › tests\supplier\supplier-ui.spec.ts:44:5 › Supplier list › TC-SUP-05: Filter "Approved" shows only Approved suppliers
+[208/251] [supplier] › tests\supplier\supplier-ui.spec.ts:44:5 › Supplier list › TC-SUP-05: Filter "On hold" shows only On hold suppliers
+[209/251] [supplier] › tests\supplier\supplier-ui.spec.ts:52:3 › Supplier list › TC-SUP-06: Search by name finds "Marina Bay Hotel" (case-insensitive, part of the name)
+[210/251] [supplier] › tests\supplier\supplier-ui.spec.ts:59:3 › Supplier list › TC-SUP-07: Search by code "SUP-002" finds Marina Bay Hotel
+[211/251] [supplier] › tests\supplier\supplier-ui.spec.ts:66:3 › Supplier list › TC-SUP-08: Search with no match shows "There are no records in Supplier"
+[212/251] [supplier] › tests\supplier\supplier-ui.spec.ts:72:3 › Supplier list › TC-SUP-09: Search ignores spaces before/after the text
+[213/251] [supplier] › tests\supplier\supplier-ui.spec.ts:79:3 › Supplier list › TC-SUP-10: Paging - 10 rows per page, the range text matches, Next shows the rest
+  34) [supplier] › tests\supplier\supplier-ui.spec.ts:79:3 › Supplier list › TC-SUP-10: Paging - 10 rows per page, the range text matches, Next shows the rest 
+
+    Error: page 2 repeats page 1
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      93 |     await page.getByRole('button', { name: /next page/i }).click();
+      94 |     await expect(s.rangeText).toHaveText(`11–${Math.min(20, total)} of ${total}`);
+    > 95 |     expect((await codes()).some(cd => firstCodes.includes(cd)), 'page 2 repeats page 1').toBe(false);
+         |                                                                                          ^
+      96 |   });
+      97 |
+      98 |   test('TC-SUP-11: Every supplier code is unique', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:95:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Supplier-list--f2371-matches-Next-shows-the-rest-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[214/251] [supplier] › tests\supplier\supplier-ui.spec.ts:98:3 › Supplier list › TC-SUP-11: Every supplier code is unique
+[215/251] [supplier] › tests\supplier\supplier-ui.spec.ts:115:3 › Supplier list › TC-SUP-12: Clicking "Name" sorts A->Z, again Z->A
+  35) [supplier] › tests\supplier\supplier-ui.spec.ts:115:3 › Supplier list › TC-SUP-12: Clicking "Name" sorts A->Z, again Z->A 
+
+    Error: Timeout 90000ms exceeded while waiting on the predicate
+
+      131 |       const desc = (await rawNames()).map(n => n.toLowerCase());
+      132 |       expect(desc).toEqual([...desc].sort(cmp).reverse());
+    > 133 |     }).toPass({ timeout: 90_000 });
+          |        ^
+      134 |   });
+      135 |
+      136 |   test('TC-SUP-14: Supplier names are saved without spaces before / after the name', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:133:8
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--c802b--Name-sorts-A--Z-again-Z--A-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--c802b--Name-sorts-A--Z-again-Z--A-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Supplier-list--c802b--Name-sorts-A--Z-again-Z--A-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--c802b--Name-sorts-A--Z-again-Z--A-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Supplier-list--c802b--Name-sorts-A--Z-again-Z--A-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[216/251] [supplier] › tests\supplier\supplier-ui.spec.ts:136:3 › Supplier list › TC-SUP-14: Supplier names are saved without spaces before / after the name
+  36) [supplier] › tests\supplier\supplier-ui.spec.ts:136:3 › Supplier list › TC-SUP-14: Supplier names are saved without spaces before / after the name 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Supplier-list--d036a-paces-before-after-the-name-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[217/251] [supplier] › tests\supplier\supplier-ui.spec.ts:143:3 › Supplier list › TC-SUP-13: Opening /suppliers while logged out goes to the login page
+[218/251] [supplier] › tests\supplier\supplier-ui.spec.ts:153:3 › Add supplier form › TC-SUP-20: Form has Basic details, Financial and Services offered sections
+  37) [supplier] › tests\supplier\supplier-rules2.spec.ts:242:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-23: A second contract with the SAME NAME is NOT accepted 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-46589-e-SAME-NAME-is-NOT-accepted-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-46589-e-SAME-NAME-is-NOT-accepted-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rules2-Part-B---r-46589-e-SAME-NAME-is-NOT-accepted-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[219/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:252:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-30: An allotment is NOT accepted for a product without a contract (Excursion has none)
+  38) [supplier] › tests\supplier\supplier-ui.spec.ts:153:3 › Add supplier form › TC-SUP-20: Form has Basic details, Financial and Services offered sections 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('main input[placeholder="Find a service"]:visible')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('main input[placeholder="Find a service"]:visible') with timeout 20000ms
+      - waiting for locator('main input[placeholder="Find a service"]:visible')
+
+
+      154 |     await s.openAdd();
+      155 |     for (const h of ['Basic details', 'Financial', 'Services offered']) await expect(page.getByRole('button', { name: new RegExp('^' + h) }).first()).toBeVisible();
+    > 156 |     for (const f of [s.name, s.city, s.currency, s.branch, s.department, s.days, s.serviceSearch]) await expect(f).toBeVisible();
+          |                                                                                                                    ^
+      157 |     await expect(s.createButton).toBeVisible();
+      158 |   });
+      159 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:156:116
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-51340-d-Services-offered-sections-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-51340-d-Services-offered-sections-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Add-supplier-f-51340-d-Services-offered-sections-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-51340-d-Services-offered-sections-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Add-supplier-f-51340-d-Services-offered-sections-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[220/251] [supplier] › tests\supplier\supplier-ui.spec.ts:160:3 › Add supplier form › TC-SUP-21: Defaults: Payment due "Days after invoice", Days 30, Advance type "Percentage", Advance 0
+[221/251] [supplier] › tests\supplier\supplier-ui.spec.ts:168:3 › Add supplier form › TC-SUP-22: Status buttons Approved / On hold / Blocked - a new supplier starts "On hold"
+[222/251] [supplier] › tests\supplier\supplier-ui.spec.ts:177:3 › Add supplier form › TC-SUP-23: Empty "Create supplier" shows the required messages and sends nothing
+  39) [supplier] › tests\supplier\supplier-ui.spec.ts:177:3 › Add supplier form › TC-SUP-23: Empty "Create supplier" shows the required messages and sends nothing 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Please fix the highlighted fields.')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Please fix the highlighted fields.') with timeout 20000ms
+      - waiting for getByText('Please fix the highlighted fields.')
+
+
+      178 |     await s.openAdd();
+      179 |     await s.createButton.click();
+    > 180 |     await expect(s.fixFieldsToast).toBeVisible();
+          |                                    ^
+      181 |     await expect(s.text('Name is required')).toBeVisible();
+      182 |     await expect(s.text('Default currency is required')).toBeVisible();
+      183 |     await expect(s.text('City is required')).toBeVisible();   // was "Choose a city." (BUG-44, fixed on the 21 Nov build)
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:180:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-6a6a5--messages-and-sends-nothing-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-6a6a5--messages-and-sends-nothing-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Add-supplier-f-6a6a5--messages-and-sends-nothing-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-6a6a5--messages-and-sends-nothing-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Add-supplier-f-6a6a5--messages-and-sends-nothing-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[223/251] [supplier] › tests\supplier\supplier-ui.spec.ts:187:3 › Add supplier form › TC-SUP-24: Empty City message follows the standard "City is required"
+[224/251] [supplier] › tests\supplier\supplier-ui.spec.ts:194:3 › Add supplier form › TC-SUP-25: Name with only spaces is rejected
+[225/251] [supplier] › tests\supplier\supplier-ui.spec.ts:202:3 › Add supplier form › TC-SUP-26: Name keeps digits and special characters (e.g. "Hotel 7 & Spa (DXB)")
+[226/251] [supplier] › tests\supplier\supplier-ui.spec.ts:208:3 › Add supplier form › TC-SUP-27: Advance above 100% is not accepted
+[227/251] [supplier] › tests\supplier\supplier-ui.spec.ts:217:3 › Add supplier form › TC-SUP-28: Negative Days for payment due is not accepted
+  40) [supplier] › tests\supplier\supplier-ui.spec.ts:217:3 › Add supplier form › TC-SUP-28: Negative Days for payment due is not accepted 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Please fix the highlighted fields.')
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Please fix the highlighted fields.') with timeout 20000ms
+      - waiting for getByText('Please fix the highlighted fields.')
+
+
+      220 |     await s.days.fill('-5');
+      221 |     await s.createButton.click();
+    > 222 |     await expect(s.fixFieldsToast).toBeVisible();
+          |                                    ^
+      223 |     expect(blocked, 'payment due of -5 days was sent to the server').toEqual([]);
+      224 |   });
+      225 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:222:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-bb796-payment-due-is-not-accepted-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-bb796-payment-due-is-not-accepted-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Add-supplier-f-bb796-payment-due-is-not-accepted-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-bb796-payment-due-is-not-accepted-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Add-supplier-f-bb796-payment-due-is-not-accepted-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[228/251] [supplier] › tests\supplier\supplier-ui.spec.ts:226:3 › Add supplier form › TC-SUP-29: "Find a service" filters the service chips
+  41) [supplier] › tests\supplier\supplier-ui.spec.ts:226:3 › Add supplier form › TC-SUP-29: "Find a service" filters the service chips 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.fill: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('main input[placeholder="Find a service"]:visible')
+
+
+      226 |   test('TC-SUP-29: "Find a service" filters the service chips', async () => {
+      227 |     await s.openAdd();
+    > 228 |     await s.serviceSearch.fill('transfer');
+          |                           ^
+      229 |     await expect(s.service('Private transfer')).toBeVisible();
+      230 |     await expect(s.service('Shared transfer')).toBeVisible();
+      231 |     await expect(s.service('Hotel')).toBeHidden();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:228:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-48ddd-e-filters-the-service-chips-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-48ddd-e-filters-the-service-chips-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Add-supplier-f-48ddd-e-filters-the-service-chips-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Add-supplier-f-48ddd-e-filters-the-service-chips-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Add-supplier-f-48ddd-e-filters-the-service-chips-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[229/251] [supplier] › tests\supplier\supplier-ui.spec.ts:234:3 › Add supplier form › TC-SUP-30: City list offers cities to pick (typed "Dub" -> Dubai)
+[230/251] [supplier] › tests\supplier\supplier-ui.spec.ts:240:3 › Add supplier form › TC-SUP-31: Default currency list offers active currencies (AED, USD)
+  42) [supplier] › tests\supplier\supplier-rules2.spec.ts:252:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-30: An allotment is NOT accepted for a product without a contract (Excursion has none) 
+
+    Error: an allotment was saved for a product without any contract
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      266 |     const res = page.waitForResponse(r => r.request().method() === 'POST' && /allotments/.test(r.url()), { timeout: 20_000 }).catch(() => null);
+      267 |     await c.saveButton.click();
+    > 268 |     expect(refused(await res), 'an allotment was saved for a product without any contract').toBe(true);
+          |                                                                                             ^
+      269 |   });
+      270 |
+      271 |   test('TC-R2-31: A promotion discount above 99% is NOT accepted', async () => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules2.spec.ts:268:93
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-10d7e-ontract-Excursion-has-none--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rules2-Part-B---r-10d7e-ontract-Excursion-has-none--supplier\error-context.md
+
+    Error Context: test-results\supplier-rules2-Part-B---r-10d7e-ontract-Excursion-has-none--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-10d7e-ontract-Excursion-has-none--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rules2-Part-B---r-10d7e-ontract-Excursion-has-none--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[231/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:271:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-31: A promotion discount above 99% is NOT accepted
+[232/251] [supplier] › tests\supplier\supplier-ui.spec.ts:247:3 › Add supplier form › TC-SUP-32: Cancel leaves the form without sending anything
+[233/251] [supplier] › tests\supplier\supplier-ui.spec.ts:259:3 › Existing supplier › TC-SUP-40: Opening a supplier shows 5 tabs and a header with code, services and city
+[234/251] [supplier] › tests\supplier\supplier-ui.spec.ts:267:3 › Existing supplier › TC-SUP-41: Overview is read-only until Edit; Code stays locked even in edit mode
+[235/251] [supplier] › tests\supplier\supplier-ui.spec.ts:279:3 › Existing supplier › TC-SUP-42: In edit mode "Save" stays disabled until something changes; Cancel restores
+[236/251] [supplier] › tests\supplier\supplier-ui.spec.ts:293:3 › Existing supplier › TC-SUP-43: Edit mode offers Approved / On Hold / Blocked status
+[supplier] › tests\supplier\supplier-rules2.spec.ts:271:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-31: A promotion discount above 99% is NOT accepted
+promotion problems: Fix this to save 1 Discount row 1: a percentage discount can't exceed 99%.
+
+[237/251] [supplier] › tests\supplier\supplier-rules2.spec.ts:294:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list)
+[supplier] › tests\supplier\supplier-rules2.spec.ts:294:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list)
+promotion can apply to: QA Auto Contract SNSRRL | QA Auto Contract SNSRRL prio A | QA Auto Contract SNSRRL USD | QA Auto Contract SNSRRL same name | QA Auto Contract SNSRRL actions
+
+draft / inactive offered: QA Auto Contract SNSRRL | QA Auto Contract SNSRRL prio A | QA Auto Contract SNSRRL USD | QA Auto Contract SNSRRL same name | QA Auto Contract SNSRRL actions
+
+  43) [supplier] › tests\supplier\supplier-ui.spec.ts:293:3 › Existing supplier › TC-SUP-43: Edit mode offers Approved / On Hold / Blocked status 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'On hold', exact: true })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'On hold', exact: true }) with timeout 20000ms
+      - waiting for getByRole('button', { name: 'On hold', exact: true })
+
+
+      295 |     await s.openSupplier('Marina Bay Hotel');
+      296 |     await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
+    > 297 |     for (const b of ['Approved', 'On hold', 'Blocked'] as const) await expect(s.statusButton(b)).toBeVisible();   // "On Hold" before BUG-45 was fixed
+          |                                                                                                  ^
+      298 |   });
+      299 |
+      300 |   test('TC-SUP-44: Status is spelled the same in the list and on the supplier ("On hold")', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:297:98
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-46bc6-oved-On-Hold-Blocked-status-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-46bc6-oved-On-Hold-Blocked-status-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Existing-suppl-46bc6-oved-On-Hold-Blocked-status-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-46bc6-oved-On-Hold-Blocked-status-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Existing-suppl-46bc6-oved-On-Hold-Blocked-status-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[238/251] [supplier] › tests\supplier\supplier-ui.spec.ts:300:3 › Existing supplier › TC-SUP-44: Status is spelled the same in the list and on the supplier ("On hold")
+[239/251] [supplier] › tests\supplier\supplier-ui.spec.ts:308:3 › Existing supplier › TC-SUP-45: Header services match the Products tab
+[240/251] [supplier] › tests\supplier\supplier-ui.spec.ts:317:3 › Existing supplier › TC-SUP-46: Every supplier has a primary contact ("Testing season 3" has none)
+[241/251] [supplier] › tests\supplier\supplier-ui.spec.ts:324:3 › Existing supplier › TC-SUP-47: Add contact - Name and Role are required; first contact is Primary (locked)
+  44) [supplier] › tests\supplier\supplier-ui.spec.ts:324:3 › Existing supplier › TC-SUP-47: Add contact - Name and Role are required; first contact is Primary (locked) 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /Add contact$/ }).last()
+
+
+      326 |     await s.openSupplier('Testing season 3');
+      327 |     await s.tab('Contacts').click();
+    > 328 |     await page.getByRole('button', { name: /Add contact$/ }).last().click();
+          |                                                                     ^
+      329 |     const d = s.dialog('Add contact');
+      330 |     await expect(d.getByText('A supplier must have a primary contact.', { exact: false })).toBeVisible();
+      331 |     await expect(d.getByRole('switch').or(d.locator('input[type=checkbox]')).first()).toBeDisabled();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:328:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-eba93--contact-is-Primary-locked--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-eba93--contact-is-Primary-locked--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Existing-suppl-eba93--contact-is-Primary-locked--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-eba93--contact-is-Primary-locked--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Existing-suppl-eba93--contact-is-Primary-locked--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[242/251] [supplier] › tests\supplier\supplier-ui.spec.ts:338:3 › Existing supplier › TC-SUP-48: Add contact - invalid email "abc" is rejected
+  45) [supplier] › tests\supplier\supplier-rules2.spec.ts:294:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list) 
+
+    Error: draft / inactive contracts offered for a promotion
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "QA Auto Contract SNSRRL",
+    +   "QA Auto Contract SNSRRL prio A",
+    +   "QA Auto Contract SNSRRL USD",
+    +   "QA Auto Contract SNSRRL same name",
+    +   "QA Auto Contract SNSRRL actions",
+    + ]
+
+      311 |       console.log('draft / inactive offered: ' + wrong.join(' | '));
+      312 |     }
+    > 313 |     expect(wrong, 'draft / inactive contracts offered for a promotion').toEqual([]);
+          |                                                                         ^
+      314 |   });
+      315 | });
+      316 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules2.spec.ts:313:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\error-context.md
+
+    Error Context: test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  46) [supplier] › tests\supplier\supplier-ui.spec.ts:338:3 › Existing supplier › TC-SUP-48: Add contact - invalid email "abc" is rejected 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /Add contact$/ }).last()
+
+
+      340 |     await s.openSupplier('Testing season 3');
+      341 |     await s.tab('Contacts').click();
+    > 342 |     await page.getByRole('button', { name: /Add contact$/ }).last().click();
+          |                                                                     ^
+      343 |     const d = s.dialog('Add contact');
+      344 |     await d.getByPlaceholder('Full name').fill('QA Auto Contact');
+      345 |     await d.getByPlaceholder('Reservations, Sales, Accounts…').click();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:342:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-e5fce-valid-email-abc-is-rejected-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-e5fce-valid-email-abc-is-rejected-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Existing-suppl-e5fce-valid-email-abc-is-rejected-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-e5fce-valid-email-abc-is-rejected-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Existing-suppl-e5fce-valid-email-abc-is-rejected-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[243/251] [supplier] › tests\supplier\supplier-ui.spec.ts:354:3 › Existing supplier › TC-SUP-49: Financials - currency table shows currency, payment due, advance, branch, bank accounts
+[244/251] [supplier] › tests\supplier\supplier-ui.spec.ts:363:3 › Existing supplier › TC-SUP-50: Financials - Add currency: Currency is required
+  47) [supplier] › tests\supplier\supplier-ui.spec.ts:363:3 › Existing supplier › TC-SUP-50: Financials - Add currency: Currency is required 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /Add currency$/ }).last()
+
+
+      365 |     await s.openSupplier('Testing season 3');
+      366 |     await s.tab('Financials').click();
+    > 367 |     await page.getByRole('button', { name: /Add currency$/ }).last().click();
+          |                                                                      ^
+      368 |     const d = s.dialog('Add currency');
+      369 |     await d.getByRole('button', { name: 'Save' }).click();
+      370 |     await expect(d.getByText('Currency is required')).toBeVisible();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:367:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-0dc38-rrency-Currency-is-required-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-0dc38-rrency-Currency-is-required-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Existing-suppl-0dc38-rrency-Currency-is-required-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-0dc38-rrency-Currency-is-required-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Existing-suppl-0dc38-rrency-Currency-is-required-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[245/251] [supplier] › tests\supplier\supplier-ui.spec.ts:374:3 › Existing supplier › TC-SUP-51: Financials - Add currency does not offer a currency the supplier already has (AED)
+  48) [supplier] › tests\supplier\supplier-ui.spec.ts:374:3 › Existing supplier › TC-SUP-51: Financials - Add currency does not offer a currency the supplier already has (AED) 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: /Add currency$/ }).last()
+
+
+      376 |     await s.openSupplier('Testing season 3');
+      377 |     await s.tab('Financials').click();
+    > 378 |     await page.getByRole('button', { name: /Add currency$/ }).last().click();
+          |                                                                      ^
+      379 |     const d = s.dialog('Add currency');
+      380 |     await d.getByPlaceholder('Select a currency').click();
+      381 |     await page.waitForTimeout(2000);
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:378:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-7b274-e-supplier-already-has-AED--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-7b274-e-supplier-already-has-AED--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Existing-suppl-7b274-e-supplier-already-has-AED--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-7b274-e-supplier-already-has-AED--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Existing-suppl-7b274-e-supplier-already-has-AED--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[246/251] [supplier] › tests\supplier\supplier-ui.spec.ts:385:3 › Existing supplier › TC-SUP-52: Bank account - Account holder and Bank required, and an account number or IBAN
+[247/251] [supplier] › tests\supplier\supplier-ui.spec.ts:396:3 › Existing supplier › TC-SUP-53: Bank account - field limits (holder/bank 200, account/IBAN 50, SWIFT/sort code 30)
+  49) [supplier] › tests\supplier\supplier-ui.spec.ts:396:3 › Existing supplier › TC-SUP-53: Bank account - field limits (holder/bank 200, account/IBAN 50, SWIFT/sort code 30) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('dialog').last().getByPlaceholder('8 or 11 characters')
+    Expected: "30"
+    Received: "11"
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('dialog').last().getByPlaceholder('8 or 11 characters') with timeout 20000ms
+      - waiting for getByRole('dialog').last().getByPlaceholder('8 or 11 characters')
+        43 × locator resolved to <input value="" id="_r_bj_" type="text" maxlength="11" aria-invalid="false" placeholder="8 or 11 characters" class="MuiInputBase-input MuiOutlinedInput-input css-v4ovfp"/>
+           - unexpected value "11"
+
+
+      403 |     await expect(d.getByPlaceholder('Bank name')).toHaveAttribute('maxlength', '200');
+      404 |     await expect(d.getByPlaceholder('IBAN, or IFSC for an Indian bank')).toHaveAttribute('maxlength', '50');
+    > 405 |     await expect(d.getByPlaceholder('8 or 11 characters')).toHaveAttribute('maxlength', '30');
+          |                                                            ^
+      406 |   });
+      407 |
+      408 |   test('TC-SUP-54: Bank account - SWIFT code must be 8 or 11 characters ("ABC" rejected)', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-ui.spec.ts:405:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-f713d-IBAN-50-SWIFT-sort-code-30--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-f713d-IBAN-50-SWIFT-sort-code-30--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-ui-Existing-suppl-f713d-IBAN-50-SWIFT-sort-code-30--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-f713d-IBAN-50-SWIFT-sort-code-30--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Existing-suppl-f713d-IBAN-50-SWIFT-sort-code-30--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[248/251] [supplier] › tests\supplier\supplier-ui.spec.ts:408:3 › Existing supplier › TC-SUP-54: Bank account - SWIFT code must be 8 or 11 characters ("ABC" rejected)
+  50) [supplier] › tests\supplier\supplier-ui.spec.ts:408:3 › Existing supplier › TC-SUP-54: Bank account - SWIFT code must be 8 or 11 characters ("ABC" rejected) 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-893fd-11-characters-ABC-rejected--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-893fd-11-characters-ABC-rejected--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-ui-Existing-suppl-893fd-11-characters-ABC-rejected--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-ui-Existing-suppl-893fd-11-characters-ABC-rejected--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[249/251] [supplier] › tests\supplier\supplier-ui.spec.ts:425:3 › Existing supplier › TC-SUP-55: Tax fields limits: PAN 20, TAN 20, VAT 30
+[250/251] [supplier] › tests\supplier\supplier-ui.spec.ts:434:3 › Existing supplier › TC-SUP-56: Content tab - sections and "All changes saved" with Discard / Save changes
+[251/251] [supplier] › tests\supplier\supplier-ui.spec.ts:444:3 › Existing supplier › TC-SUP-57: Audit history opens from the list
+  50 failed
+    [supplier] › tests\supplier\contract-actions.spec.ts:85:3 › Supplier contract: actions › TC-CACT-03: Approve -> Approved 
+    [supplier] › tests\supplier\contract-crud.spec.ts:104:3 › Supplier contract: end-to-end data flow › TC-CONC-03: The contract is in the global Contracts list under "Testing season 3" 
+    [supplier] › tests\supplier\contract-ui.spec.ts:26:3 › Supplier product: Contract list › TC-CON-01: A product has the sub-tabs Products / Contract / Allotment / Promotions / Rate check @smoke 
+    [supplier] › tests\supplier\contract-ui.spec.ts:59:3 › Supplier product: Contract list › TC-CON-05: Import from Excel - template for this supplier, .xlsx up to 5 MB, saved as a Draft 
+    [supplier] › tests\supplier\contract-ui.spec.ts:107:3 › Supplier product: Add contract (nothing is saved) › TC-CON-13: Currency offers only the supplier's currencies (AED, the default) 
+    [supplier] › tests\supplier\contract-ui.spec.ts:183:3 › Supplier product: Add contract (nothing is saved) › TC-CON-21: Add season builds the price sheet; missing prices and missing allotment are warned about 
+    [supplier] › tests\supplier\contract-ui.spec.ts:326:3 › Contracts list (menu "Contracts") › TC-CON-61: Search by code "MBH-2627" finds the Marina Bay contract only 
+    [supplier] › tests\supplier\contract-ui.spec.ts:332:3 › Contracts list (menu "Contracts") › TC-CON-62: Status filter "Draft" shows only Draft contracts 
+    [supplier] › tests\supplier\product-crud.spec.ts:39:3 › Supplier products: end-to-end › TC-PRDC-01: Create room "QA Auto Room SNSRRL" (Sea View, charged per Room, 2 occupancies) -> it appears in the room list 
+    [supplier] › tests\supplier\product-ui.spec.ts:33:3 › Hotel rooms › TC-PRD-03: Edit makes the room editable; "Save changes" stays disabled until something changes 
+    [supplier] › tests\supplier\product-ui.spec.ts:43:3 › Hotel rooms › TC-PRD-04: Editing a room - an empty room name is refused ("Enter a room name.") and nothing is sent 
+    [supplier] › tests\supplier\product-ui.spec.ts:53:3 › Hotel rooms › TC-PRD-05: Add room - empty Create lists "Enter a room name." and "Select a view." and sends nothing 
+    [supplier] › tests\supplier\product-ui.spec.ts:94:3 › Hotel rooms › TC-PRD-09: Add room - "Add room" adds an occupancy row and "Remove room" removes it 
+    [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Excursion - empty Create says "Enter a product name." and sends nothing 
+    [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Excursion - Service on (Service / Pax) and Service by (Pax / Service / Day) 
+    [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Excursion - Max capacity 0 is refused ("Max capacity must be at least 1.") 
+    [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Excursion - Height max below min is refused ("Max can't be lower than min.") 
+    [supplier] › tests\supplier\product-ui.spec.ts:156:5 › Excursion and private transfer › TC-PRD-22: Private transfer - empty Create says "Enter a product name." and sends nothing 
+    [supplier] › tests\supplier\product-ui.spec.ts:164:5 › Excursion and private transfer › TC-PRD-23: Private transfer - Service on (Service / Pax) and Service by (Pax / Service / Day) 
+    [supplier] › tests\supplier\product-ui.spec.ts:174:5 › Excursion and private transfer › TC-PRD-24: Private transfer - Max capacity 0 is refused ("Max capacity must be at least 1.") 
+    [supplier] › tests\supplier\product-ui.spec.ts:184:5 › Excursion and private transfer › TC-PRD-25: Private transfer - Height max below min is refused ("Max can't be lower than min.") 
+    [supplier] › tests\supplier\supplier-crud.spec.ts:110:3 › Supplier: end-to-end data flow › TC-SUPC-06: Add the first contact -> it becomes the primary contact 
+    [supplier] › tests\supplier\supplier-excursion.spec.ts:145:3 › Part B - excursion contract end to end (REAL saves on Testing season 3) › TC-EXCC-02: Approve the excursion contract -> Approved 
+    [supplier] › tests\supplier\supplier-gaps.spec.ts:19:3 › List: Columns button › TC-SUP-60: Columns menu offers Name / Code / Status, all ticked, and "Show all" 
+    [supplier] › tests\supplier\supplier-rest.spec.ts:34:3 › Documents › TC-REST-02: A document above 5 MB is refused with a message (product owner: max 5 MB + prompt) 
+    [supplier] › tests\supplier\supplier-rest.spec.ts:43:3 › Documents › TC-REST-03: A small PDF is accepted for upload 
+    [supplier] › tests\supplier\supplier-rest.spec.ts:63:3 › Audit history (every change with old and new value) › TC-REST-10: Supplier list "Audit history" - filters All / Created / Updated / Deactivated and a change count 
+    [supplier] › tests\supplier\supplier-rest.spec.ts:71:3 › Audit history (every change with old and new value) › TC-REST-11: An "updated" entry shows the changed field with its old AND new value 
+    [supplier] › tests\supplier\supplier-rest.spec.ts:82:3 › Audit history (every change with old and new value) › TC-REST-12: The supplier's own History shows who created it and the first values (City, Code, Country) 
+    [supplier] › tests\supplier\supplier-rest.spec.ts:92:3 › Contact roles come from Core › TC-REST-20: The roles offered on a supplier contact are the Contact Types set up in Core 
+    [supplier] › tests\supplier\supplier-rules.spec.ts:189:3 › Supplier business rules › TC-RULE-20: Add USD to "Testing season 3" and create + approve a USD contract 
+    [supplier] › tests\supplier\supplier-rules2.spec.ts:52:3 › Part A - supplier screens (nothing is saved) › TC-R2-03: Payment due above 365 days is not accepted 
+    [supplier] › tests\supplier\supplier-rules2.spec.ts:99:3 › Part A - supplier screens (nothing is saved) › TC-R2-07: The default currency cannot be removed 
+    [supplier] › tests\supplier\supplier-rules2.spec.ts:242:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-23: A second contract with the SAME NAME is NOT accepted 
+    [supplier] › tests\supplier\supplier-rules2.spec.ts:252:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-30: An allotment is NOT accepted for a product without a contract (Excursion has none) 
+    [supplier] › tests\supplier\supplier-rules2.spec.ts:294:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list) 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:79:3 › Supplier list › TC-SUP-10: Paging - 10 rows per page, the range text matches, Next shows the rest 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:115:3 › Supplier list › TC-SUP-12: Clicking "Name" sorts A->Z, again Z->A 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:136:3 › Supplier list › TC-SUP-14: Supplier names are saved without spaces before / after the name 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:153:3 › Add supplier form › TC-SUP-20: Form has Basic details, Financial and Services offered sections 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:177:3 › Add supplier form › TC-SUP-23: Empty "Create supplier" shows the required messages and sends nothing 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:217:3 › Add supplier form › TC-SUP-28: Negative Days for payment due is not accepted 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:226:3 › Add supplier form › TC-SUP-29: "Find a service" filters the service chips 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:293:3 › Existing supplier › TC-SUP-43: Edit mode offers Approved / On Hold / Blocked status 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:324:3 › Existing supplier › TC-SUP-47: Add contact - Name and Role are required; first contact is Primary (locked) 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:338:3 › Existing supplier › TC-SUP-48: Add contact - invalid email "abc" is rejected 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:363:3 › Existing supplier › TC-SUP-50: Financials - Add currency: Currency is required 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:374:3 › Existing supplier › TC-SUP-51: Financials - Add currency does not offer a currency the supplier already has (AED) 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:396:3 › Existing supplier › TC-SUP-53: Bank account - field limits (holder/bank 200, account/IBAN 50, SWIFT/sort code 30) 
+    [supplier] › tests\supplier\supplier-ui.spec.ts:408:3 › Existing supplier › TC-SUP-54: Bank account - SWIFT code must be 8 or 11 characters ("ABC" rejected) 
+  32 skipped
+  29 did not run
+  140 passed (53.1m)

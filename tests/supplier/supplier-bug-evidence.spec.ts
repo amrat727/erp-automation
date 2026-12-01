@@ -77,7 +77,7 @@ test.describe('Supplier bug evidence', () => {
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: 'Add bank account' }).click();
+    await page.getByRole('button', { name: /^Add bank account$/i }).click();
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Name on the account').fill('QA Auto Holder');
     await d.getByPlaceholder('Bank name').fill('QA Auto Bank');

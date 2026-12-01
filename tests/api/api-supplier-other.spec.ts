@@ -1,0 +1,164 @@
+import { test, expect, rows } from './api-fixtures';
+import { pool, timed, walk } from './api-helpers';
+import { SUP, STAMP, lookups, supplierBody, allSuppliers, retireAll } from './supplier-helpers';
+
+/*
+ * Supplier API - the remaining areas: change requests, invoice submissions (supplier portal), supplier invoices (Accounts), supplier connections, redemptions.
+ * No data exists for this company in any of them, so the checks are: shapes, unknown / bad ids, odd filters and bodies, and "must be refused" bodies
+ * after which NOTHING may have been created. NOT done on purpose: saving connection credentials, creating a valid invoice, resolving real requests.
+ */
+const BAD_IDS = ['abc', '0', '-1', '2147483648', '99999999999999999999', '1.5', '%00'];
+const SID = 52;   // a real, Approved supplier - used for READS only
+
+test.describe('Supplier API: change requests', () => {
+  test('the list answers 200 with an array for every supplier', async ({ api }) => {
+    const bad: string[] = [];
+    await pool((await allSuppliers(api)).slice(0, 60), 6, async (s: any) => { const r = await api.get(`/suppliers/${s.id}/change-requests`); if (r.status() !== 200 || !Array.isArray(await r.json())) bad.push(`${s.id}: ${r.status()}`); });
+    expect(bad).toEqual([]);
+  });
+  test('resolve: an unknown request is 404, a bad status (99, -1, text) is refused, never a server error', async ({ api }) => {
+    for (const body of [{ status: 1, note: 'x' }, { status: 99 }, { status: -1 }, { status: 'approved' }, {}, null]) {
+      const res = await api.send('PUT', `/suppliers/${SID}/change-requests/999999999/resolve`, body as any);
+      expect(res.status(), JSON.stringify(body)).toBeGreaterThanOrEqual(400);
+      expect(res.status(), JSON.stringify(body)).toBeLessThan(500);
+    }
+  });
+  test('bad supplier / request ids never give a server error', async ({ api }) => {
+    for (const id of BAD_IDS) {
+      for (const [m, p, d] of [['GET', `/suppliers/${id}/change-requests`, undefined], ['PUT', `/suppliers/${id}/change-requests/${id}/resolve`, { status: 1 }]] as const) {
+        const res = await api.send(m, p, d);
+        expect(res.status(), `${m} ${p}`).toBeLessThan(500);
+      }
+    }
+  });
+  test('an unknown supplier id gives 404 (BUG family: sub-resources of unknown suppliers answer 200)', async ({ api }) => {
+    expect((await api.get('/suppliers/999999999/change-requests')).status()).toBe(404);
+  });
+});
+
+test.describe('Supplier API: invoice submissions (supplier portal)', () => {
+  test('the list answers 200 with an array for every supplier', async ({ api }) => {
+    const bad: string[] = [];
+    await pool((await allSuppliers(api)).slice(0, 60), 6, async (s: any) => { const r = await api.get(`/suppliers/${s.id}/invoice-submissions`); if (r.status() !== 200 || !Array.isArray(await r.json())) bad.push(`${s.id}: ${r.status()}`); });
+    expect(bad).toEqual([]);
+  });
+  test('file, under-review, reject and book of an unknown submission: 404', async ({ api }) => {
+    for (const [m, p, d] of [['GET', `/suppliers/${SID}/invoice-submissions/999999999/file`, undefined], ['PUT', `/suppliers/${SID}/invoice-submissions/999999999/under-review`, undefined], ['PUT', `/suppliers/${SID}/invoice-submissions/999999999/reject`, { reviewNote: 'x' }], ['PUT', `/suppliers/${SID}/invoice-submissions/999999999/book`, { supplierInvoiceId: 1, reviewNote: 'x' }]] as const) {
+      const res = await api.send(m, p, d);
+      expect(res.status(), `${m} ${p}`).toBe(404);
+    }
+  });
+  test('odd bodies and bad ids never give a server error', async ({ api }) => {
+    for (const body of [{}, null, { reviewNote: 'x'.repeat(100_000) }, { supplierInvoiceId: 'abc' }, { supplierInvoiceId: -1 }, { supplierInvoiceId: 999999999, reviewNote: '' }]) {
+      for (const act of ['reject', 'book']) {
+        const res = await api.send('PUT', `/suppliers/${SID}/invoice-submissions/999999999/${act}`, body as any);
+        expect(res.status(), `${act} ${JSON.stringify(body).slice(0, 40)}`).toBeLessThan(500);
+      }
+    }
+    for (const id of BAD_IDS) for (const p of [`/suppliers/${id}/invoice-submissions`, `/suppliers/${SID}/invoice-submissions/${id}/file`]) expect((await api.get(p)).status(), p).toBeLessThan(500);
+  });
+  test('an unknown supplier id gives 404 (same family as BUG 220)', async ({ api }) => {
+    expect((await api.get('/suppliers/999999999/invoice-submissions')).status()).toBe(404);
+  });
+});
+
+test.describe('Supplier API: supplier invoices (Accounts) - reads', () => {
+  const INV = '/accounts/supplier-invoices';
+  test('the list answers 200 with paging fields', async ({ api }) => {
+    const b = await (await api.get(`${INV}?page=1&pageSize=10`)).json();
+    for (const k of ['items', 'totalCount', 'page', 'pageSize']) expect(b).toHaveProperty(k);
+  });
+  test('every documented filter, also with odd values, gives no server error', async ({ api }) => {
+    const qs = ['page=0&pageSize=5', 'page=-1&pageSize=5', 'page=1&pageSize=-5', 'page=abc', 'pageSize=100000', 'supplierId=abc', 'supplierId=999999999', 'reservationId=-1', 'from=abc', 'to=2026-13-45', 'from=2026-12-31&to=2026-01-01', 'dueFrom=abc', 'dueTo=', 'kind=99', 'kind=abc', 'status=zzz', 'number=%25', 'party=' + 'a'.repeat(3000), 'reference=%27%20OR%201%3D1--', 'search=%00', 'search=' + encodeURIComponent('测试 🏨'), 'reservation=x'];
+    const bad: string[] = [];
+    for (const q of qs) { const r = await api.get(`${INV}?${q}`); if (r.status() >= 500) bad.push(`?${q.slice(0, 40)} -> ${r.status()}`); }
+    expect(bad, 'queries that gave a server error').toEqual([]);
+  });
+  test('a nonsense search finds nothing (the filter is honoured)', async ({ api }) => {
+    expect(rows(await (await api.get(`${INV}?page=1&pageSize=20&search=zzzz-no-such-qq9`)).json())).toHaveLength(0);
+  });
+  test('the biggest page answers quickly', async ({ api }) => {
+    const { value, ms } = await timed(() => api.get(`${INV}?page=1&pageSize=1000`));
+    expect(value.status()).toBeLessThan(500);
+    expect(ms).toBeLessThan(8000);
+  });
+  test('an unknown invoice is 404 (get, cancel, debit note); bad ids never give a server error', async ({ api }) => {
+    expect((await api.get(`${INV}/999999999`)).status()).toBe(404);
+    expect((await api.post(`${INV}/999999999/cancel`, { reason: 'x' })).status()).toBeGreaterThanOrEqual(400);
+    expect((await api.post(`${INV}/999999999/debit-notes`, { debitDate: '2026-12-01', lines: [] })).status()).toBeGreaterThanOrEqual(400);
+    for (const id of BAD_IDS) for (const p of [`${INV}/${id}`]) expect((await api.get(p)).status(), p).toBeLessThan(500);
+  });
+});
+
+test.describe('Supplier API: supplier invoices - bodies that must be refused (nothing may be created)', () => {
+  const INV = '/accounts/supplier-invoices';
+  const count = async (api: any) => (await (await api.get(`${INV}?page=1&pageSize=1`)).json()).totalCount as number;
+  const cases: [string, any][] = [
+    ['no body', undefined], ['an empty object', {}], ['an array', []],
+    ['a supplier that does not exist', { supplierId: 999999999, invoiceDate: '2026-12-01', lines: [] }],
+    [`a real supplier ${SID} but no lines`, { supplierId: SID, invoiceDate: '2026-12-01', lines: [] }],
+    ['an invoice date that is not a date', { supplierId: SID, invoiceDate: 'not-a-date', lines: [] }],
+    ['a due date BEFORE the invoice date', { supplierId: SID, invoiceDate: '2026-12-01', dueDate: '2026-01-01', lines: [] }],
+    ['a reservation that does not exist', { supplierId: SID, reservationId: 999999999, invoiceDate: '2026-12-01', lines: [] }],
+    ['a currency that does not exist', { supplierId: SID, currencyId: 999999999, invoiceDate: '2026-12-01', lines: [] }],
+    ['a note of 100 000 characters', { supplierId: SID, invoiceDate: '2026-12-01', notes: 'n'.repeat(100_000), lines: [] }],
+  ];
+  for (const [label, body] of cases) {
+    test(`${label} is refused (4xx) and no invoice appears`, async ({ api }) => {
+      const before = await count(api);
+      const res = await api.raw('POST', INV, { data: body as any, headers: { 'Content-Type': 'application/json' } });
+      const after = await count(api);
+      expect(res.status(), `HTTP ${res.status()}`).toBeLessThan(500);
+      expect(after - before, `${label}: an invoice was created (HTTP ${res.status()}) - cancel it by hand in Accounts`).toBe(0);
+      expect(res.status(), `${label} was accepted`).toBeGreaterThanOrEqual(400);
+    });
+  }
+});
+
+test.describe('Supplier API: supplier connections and redemptions', () => {
+  let companyId: number;
+  test.beforeAll(async ({ api }) => { companyId = (await (await api.get('/auth/me')).json()).companyId; });
+  test('the connection list of the own company answers 200 with an array', async ({ api }) => {
+    const res = await api.get(`/core/companies/${companyId}/supplier-connections`);
+    expect(res.status()).toBe(200);
+    expect(Array.isArray(await res.json())).toBe(true);
+  });
+  test('another company cannot be read (403/404, no data)', async ({ api }) => {
+    for (const id of [1, 3, 999999999]) {
+      if (id === companyId) continue;
+      const res = await api.get(`/core/companies/${id}/supplier-connections`);
+      expect([403, 404], `company ${id}`).toContain(res.status());
+      expect(await res.text()).not.toMatch(/password|secret|token|apikey/i);
+    }
+  });
+  test('every connector of the catalog can be opened for the own company (200/404, never 5xx) and shows no secret value', async ({ api }) => {
+    const catalog = await (await api.get('/core/supplier-connectors')).json();
+    expect(catalog.length).toBeGreaterThan(0);
+    for (const c of catalog) {
+      const res = await api.get(`/core/companies/${companyId}/supplier-connections/${encodeURIComponent(c.providerCode)}/${c.category}`);
+      expect(res.status(), `${c.providerCode}/${c.category}`).toBeLessThan(500);
+      if (res.status() === 200) {
+        const secrets = (c.fields || []).filter((f: any) => f.isSecret).map((f: any) => f.key);
+        const body = await res.json();
+        const text = JSON.stringify(body);
+        for (const k of secrets) { const hit = (body.values ?? body.fields ?? []).find?.((v: any) => (v.key ?? v.name) === k); if (hit?.value) expect(String(hit.value), `secret "${k}" of ${c.providerCode} must be masked`).toMatch(/^[*•]+$|masked|^$/i); }
+        expect(text).not.toMatch(/"password"\s*:\s*"[^"]{3,}"/i);
+      }
+    }
+  });
+  test('writes to an unknown provider are refused (4xx) - nothing is saved; unknown / bad company ids never give 5xx', async ({ api }) => {
+    for (const [m, p, d] of [['PUT', `/core/companies/${companyId}/supplier-connections/ZZNOPE/1/values`, { values: [] }], ['PUT', `/core/companies/${companyId}/supplier-connections/ZZNOPE/1/settings`, { editMode: 0, lockedKeys: [] }], ['POST', `/core/companies/${companyId}/supplier-connections/ZZNOPE/1/test`, undefined]] as const) {
+      const res = await api.send(m, p, d);
+      expect(res.status(), `${m} ${p}`).toBeGreaterThanOrEqual(400);
+      expect(res.status(), `${m} ${p}`).toBeLessThan(500);
+    }
+    for (const id of BAD_IDS) expect((await api.get(`/core/companies/${id}/supplier-connections`)).status(), `company ${id}`).toBeLessThan(500);
+  });
+  test('redemptions: odd take values never give a server error', async ({ api }) => {
+    for (const take of ['0', '-1', 'abc', '100000', '1.5', '']) expect((await api.get(`/suppliers/${SID}/redemptions?take=${take}`)).status(), `take=${take}`).toBeLessThan(500);
+    const b = await (await api.get(`/suppliers/${SID}/redemptions?take=5`)).json();
+    expect(b).toHaveProperty('totalCount');
+    expect(b.items.length).toBeLessThanOrEqual(5);
+  });
+  void walk; void lookups; void supplierBody; void retireAll; void STAMP; void SUP;
+});

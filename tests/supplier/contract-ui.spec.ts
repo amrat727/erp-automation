@@ -60,7 +60,7 @@ test.describe('Supplier product: Contract list', () => {
     await c.openProduct(EMPTY, 'Hotel', 'Contract');
     await page.getByText('Import from Excel').last().click();
     const d = page.getByRole('dialog').last();
-    await expect(d).toContainText('Upload contract from Excel');
+    await expect(d).toContainText(/Upload contract from Excel/i);
     await expect(d).toContainText('saved as a Draft');
     await expect(d).toContainText(/Made for\s*Testing season 3/);
     await expect(d).toContainText('up to 5 MB');
@@ -107,7 +107,9 @@ test.describe('Supplier product: Add contract (nothing is saved)', () => {
   test('TC-CON-13: Currency offers only the supplier\'s currencies (AED, the default)', async ({ page }) => {
     await c.openAddContract(EMPTY, 'Hotel');
     await c.currency.click();
-    await expect(page.getByRole('option')).toHaveText([/UAE Dirham \(AED\).*default/]);
+    // the supplier's own currencies only: AED (default) first, plus USD once TC-RULE-20 has added it
+    await expect(page.getByRole('option').first()).toHaveText(/UAE Dirham \(AED\).*default/);
+    for (const o of await page.getByRole('option').allInnerTexts()) expect(o).toMatch(/\((AED|USD)\)/);
   });
 
   test('TC-CON-14: Markets offers the company markets', async ({ page }) => {
@@ -194,7 +196,7 @@ test.describe('Supplier product: Add contract (nothing is saved)', () => {
     await c.setPrice('Club Single', 'QA Season', '450');
     await expect(c.price('Club Single', 'QA Season')).toHaveValue(/450/);
     await expect(page.getByText(/3 prices are missing/)).toBeVisible();
-    await expect(page.getByText(/No allotment holds Club/)).toBeVisible();
+    await expect(page.getByText(/No allotment holds/)).toHaveCount(0);   // KAN-81 fixed: the contract comes before the allotment, no warning
     expect(blocked).toEqual([]);
   });
 
@@ -324,13 +326,15 @@ test.describe('Contracts list (menu "Contracts")', () => {
   });
 
   test('TC-CON-61: Search by code "MBH-2627" finds the Marina Bay contract only', async () => {
-    await l.search.fill('MBH-2627');
+    await l.searchFor('MBH-2627');
     await expect(l.rows).toHaveCount(1, { timeout: 30_000 });
     await expect(l.rows.first()).toContainText(MBH);
   });
 
   test('TC-CON-62: Status filter "Draft" shows only Draft contracts', async ({ page }) => {
-    await l.filter(1).click();
+    await l.openFilter('Status');   // 'Any status' list in the Status header (25 Nov build)
+    const st = page.locator('main thead').getByText('Any status').first();
+    if (await st.isVisible().catch(() => false)) await st.click();
     await page.getByRole('option', { name: 'Draft', exact: true }).click();
     await expect(async () => {
       const st = await l.column(6);

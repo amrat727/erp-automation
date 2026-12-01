@@ -1,0 +1,964 @@
+{
+ "POST /pilot/hubs/chat/negotiate": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/hubs/chat/negotiate?negotiateVersion=1",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "negotiateVersion",
+   "connectionId",
+   "connectionToken",
+   "availableTransports"
+  ]
+ },
+ "GET /pilot/system/configurations/values": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/system/configurations/values",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "general.dateFormat"
+  ]
+ },
+ "GET /pilot/auth/me": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/auth/me",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "userId",
+   "companyId",
+   "companyName",
+   "companyCode",
+   "role",
+   "isPlatformAdmin",
+   "timeZoneOffsetMinutes"
+  ]
+ },
+ "GET /pilot/core/application/users/menu/pages": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/application/users/menu/pages",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "name",
+   "url",
+   "icon",
+   "section"
+  ]
+ },
+ "GET /pilot/auth/userdetails": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/auth/userdetails",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "userDetails",
+   "defaultMenu"
+  ]
+ },
+ "GET /pilot/notifications/unread-count": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/notifications/unread-count",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "count"
+  ]
+ },
+ "GET /pilot/core/application/users/menu/icons": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/application/users/menu/icons",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "url",
+   "icon"
+  ]
+ },
+ "GET /pilot/core/application/users/userdetails": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/application/users/userdetails",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "defaultMenu",
+   "pinnedMenu"
+  ]
+ },
+ "GET /pilot/agent/agents": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/agent/agents?page=1&pageSize=1000&isActive=true&status=1",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "agentId",
+   "companyCode",
+   "agentName",
+   "defaultCountryId",
+   "defaultCountryName",
+   "defaultStateId",
+   "defaultStateName",
+   "defaultCityId",
+   "defaultCityName",
+   "nationalityId",
+   "nationalityName",
+   "salesChannelId",
+   "salesChannelName",
+   "salesChannelKind",
+   "defaultCurrencyId",
+   "exchangeTypeId",
+   "exchangeTypeName",
+   "status",
+   "segment",
+   "clientType",
+   "partnerSupplierId",
+   "partnerName",
+   "deskLocationId",
+   "deskLocationName",
+   "isOnline",
+   "apiAccessEnabled",
+   "loginId",
+   "hasPassword",
+   "email",
+   "designation",
+   "profileImageUrl",
+   "accountManagerUserId",
+   "accountManagerName",
+   "portalModules",
+   "marketIds",
+   "marketNames",
+   "allotmentMarketIds",
+   "allotmentMarketNames",
+   "isActive",
+   "createdAt"
+  ]
+ },
+ "GET /pilot/core/companies/mine": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/companies/mine",
+  "status": 200,
+  "screens": [
+   "dashboard"
+  ],
+  "keys": [
+   "id",
+   "code",
+   "name",
+   "address",
+   "description",
+   "email",
+   "restrictionGroupId",
+   "restrictionGroupName",
+   "permissionOverrides",
+   "isActive",
+   "createdAt",
+   "spoc",
+   "parentCompanyId",
+   "parentCompanyName",
+   "timeZoneOffsetMinutes",
+   "streetLocality",
+   "country",
+   "state",
+   "city",
+   "zip",
+   "phone",
+   "fax",
+   "website",
+   "pan",
+   "tan",
+   "reportLogo1Url",
+   "reportLogo2Url",
+   "isPublisher",
+   "isSubscriber",
+   "twoFactorRequired",
+   "noOfLicense",
+   "licenseConsumed",
+   "licenseAvailable"
+  ]
+ },
+ "GET /pilot/core/application/users/me/permissions": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/application/users/me/permissions",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": [
+   "fullAccess",
+   "permissions"
+  ]
+ },
+ "GET /pilot/dashboard/partners": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/dashboard/partners",
+  "status": 200,
+  "screens": [
+   "dashboard"
+  ],
+  "keys": [
+   "agents",
+   "suppliers",
+   "contracts"
+  ]
+ },
+ "GET /pilot/dashboard/insights": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/dashboard/insights",
+  "status": 200,
+  "screens": [
+   "dashboard"
+  ],
+  "keys": [
+   "reservations",
+   "cancelledReservations",
+   "quotes",
+   "conversion",
+   "arrivingReservations",
+   "arrivingPax",
+   "monthly",
+   "arrivalsByWeek",
+   "upcomingByStage",
+   "topAgents",
+   "productMix",
+   "byCountry"
+  ]
+ },
+ "GET /pilot/chat/conversations": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/chat/conversations?includeArchived=false",
+  "status": 200,
+  "screens": [
+   "dashboard",
+   "suppliers",
+   "agents",
+   "contracts",
+   "reservations",
+   "quotes",
+   "packages",
+   "enquiries",
+   "amendment-requests",
+   "feedback",
+   "users",
+   "restriction-groups",
+   "configurations",
+   "countries",
+   "currencies",
+   "airports",
+   "portal-cms",
+   "company"
+  ],
+  "keys": []
+ },
+ "GET /pilot/supplier/suppliers": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/supplier/suppliers?page=1&pageSize=10",
+  "status": 200,
+  "screens": [
+   "suppliers"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "code",
+   "externalCode",
+   "name",
+   "legalName",
+   "cityName",
+   "approvalStatus",
+   "status",
+   "statusName",
+   "products",
+   "serviceTypes",
+   "email",
+   "supplierProducts",
+   "phone",
+   "isActive"
+  ]
+ },
+ "GET /pilot/agent/credit-requests/pending-count": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/agent/credit-requests/pending-count?mine=false",
+  "status": 200,
+  "screens": [
+   "agents"
+  ],
+  "keys": [
+   "count"
+  ]
+ },
+ "GET /pilot/core/lookups/agentstatuses": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/lookups/agentstatuses?take=200",
+  "status": 200,
+  "screens": [
+   "agents"
+  ],
+  "keys": [
+   "id",
+   "name",
+   "code",
+   "parentName",
+   "parentId"
+  ]
+ },
+ "GET /pilot/core/region/countries": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/region/countries?page=1&pageSize=1000",
+  "status": 200,
+  "screens": [
+   "agents",
+   "countries"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "code",
+   "name",
+   "isActive"
+  ]
+ },
+ "GET /pilot/agent/agents/sales-channels": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/agent/agents/sales-channels",
+  "status": 200,
+  "screens": [
+   "agents"
+  ],
+  "keys": [
+   "id",
+   "name",
+   "kind"
+  ]
+ },
+ "GET /pilot/uploads/agents/{id}ae26b5b484d3dad67c4337340ef77.jpg": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/uploads/agents/404ae26b5b484d3dad67c4337340ef77.jpg",
+  "status": 200,
+  "screens": [
+   "agents"
+  ],
+  "keys": []
+ },
+ "GET /pilot/uploads/agents/{id}fba5e7b066348879e4a3b6580ec9782.jpg": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/uploads/agents/7fba5e7b066348879e4a3b6580ec9782.jpg",
+  "status": 200,
+  "screens": [
+   "agents"
+  ],
+  "keys": []
+ },
+ "GET /pilot/core/lookups/suppliers": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/lookups/suppliers?take=500",
+  "status": 200,
+  "screens": [
+   "contracts"
+  ],
+  "keys": [
+   "id",
+   "name",
+   "code",
+   "parentName",
+   "parentId"
+  ]
+ },
+ "GET /pilot/suppliers/services/contracts": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/suppliers/services/contracts?page=1&pageSize=50&active=true",
+  "status": 200,
+  "screens": [
+   "contracts"
+  ],
+  "keys": [
+   "id",
+   "supplierId",
+   "supplierName",
+   "serviceTypeId",
+   "serviceTypeName",
+   "contractName",
+   "contractCode",
+   "currencyCode",
+   "validFrom",
+   "validTo",
+   "status",
+   "effectiveStatus",
+   "isActive",
+   "rateCount",
+   "copiedFromContractId",
+   "modifiedAtUtc"
+  ]
+ },
+ "GET /pilot/core/lookups/currencies": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/lookups/currencies?take=1000",
+  "status": 200,
+  "screens": [
+   "reservations",
+   "quotes"
+  ],
+  "keys": [
+   "id",
+   "name",
+   "code",
+   "parentName",
+   "parentId"
+  ]
+ },
+ "GET /pilot/core/application/statuses/active": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/application/statuses/active?scope=Reservation",
+  "status": 200,
+  "screens": [
+   "reservations",
+   "quotes"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "name",
+   "service",
+   "reservation",
+   "quote",
+   "quoteReserve",
+   "liability",
+   "revenue",
+   "allotment",
+   "autoEmail",
+   "isChangeable",
+   "stage",
+   "statusColour",
+   "isActive"
+  ]
+ },
+ "GET /pilot/reservation-amendments": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/reservation-amendments?status=Accepted",
+  "status": 200,
+  "screens": [
+   "reservations"
+  ],
+  "keys": []
+ },
+ "GET /pilot/reservations": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/reservations?page=1&pageSize=10",
+  "status": 200,
+  "screens": [
+   "reservations"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "ref",
+   "status",
+   "channel",
+   "sourceReference",
+   "onBehalfActorAgentId",
+   "onBehalfActorName",
+   "contactName",
+   "contactEmail",
+   "contactPhone",
+   "storefrontCustomerId",
+   "agentName",
+   "agentCountryName",
+   "currencyName",
+   "currencyCode",
+   "branchName",
+   "departmentName",
+   "exchangeTypeName",
+   "quoteName",
+   "isActive",
+   "services",
+   "arrivalDate",
+   "departureDate",
+   "agentId",
+   "currencyId",
+   "name",
+   "branchId",
+   "departmentId",
+   "exchangeTypeId",
+   "isGroupBooking",
+   "remarks",
+   "reservationFor",
+   "clientReference",
+   "itinerarySource",
+   "quoteId",
+   "paxRange",
+   "configurations",
+   "rowVersion"
+  ]
+ },
+ "GET /pilot/quotes": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/quotes?page=1&pageSize=10",
+  "status": 200,
+  "screens": [
+   "quotes"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "ref",
+   "agentName",
+   "currencyName",
+   "currencyCode",
+   "exchangeTypeName",
+   "status",
+   "canConvert",
+   "reservationId",
+   "reservationRef",
+   "enquiryId",
+   "enquiryRef",
+   "stage",
+   "stageLabel",
+   "sendCount",
+   "publishedAt",
+   "publishBlockedReason",
+   "sendBlockedReason",
+   "isActive",
+   "versionNumber",
+   "nextFollowUpDate",
+   "nextFollowUpUserName",
+   "createdAt",
+   "createdByName",
+   "date",
+   "agentId",
+   "currencyId",
+   "name",
+   "source",
+   "exchangeTypeId",
+   "isSic",
+   "sicName",
+   "contactPersonName",
+   "configurations",
+   "copyFromQuoteId"
+  ]
+ },
+ "GET /pilot/packages": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/packages?page=1&pageSize=10&Filters[kind]=Package",
+  "status": 200,
+  "screens": [
+   "packages"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "name",
+   "fromDate",
+   "toDate",
+   "currencyId",
+   "currencyName",
+   "paxMin",
+   "paxMax",
+   "bookBeforeDays",
+   "description",
+   "pricingType",
+   "pricingTypeName",
+   "basePrice",
+   "packageType",
+   "packageTypeName",
+   "kind",
+   "includeContractedServices",
+   "nights",
+   "priceBasis",
+   "imageUrl",
+   "images",
+   "allowAddServices",
+   "allowRemoveServices",
+   "allowChangeServices",
+   "addableCategories",
+   "showServicePrices",
+   "showExternalSupplierNames",
+   "allowIndividualCancellation",
+   "highlights",
+   "inclusions",
+   "exclusions",
+   "cancellationPolicy",
+   "cancellationRules",
+   "termsAndConditions",
+   "cities",
+   "themes",
+   "themeIds",
+   "services",
+   "isActive"
+  ]
+ },
+ "GET /pilot/crm/enquiries/assignees": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/crm/enquiries/assignees",
+  "status": 200,
+  "screens": [
+   "enquiries"
+  ],
+  "keys": [
+   "id",
+   "name"
+  ]
+ },
+ "GET /pilot/crm/enquiries": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/crm/enquiries",
+  "status": 200,
+  "screens": [
+   "enquiries"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "ref",
+   "source",
+   "sourceLabel",
+   "subject",
+   "agentId",
+   "agentName",
+   "customerName",
+   "customerEmail",
+   "customerPhone",
+   "product",
+   "destination",
+   "travelFrom",
+   "travelTo",
+   "adults",
+   "children",
+   "infants",
+   "budget",
+   "budgetCurrency",
+   "message",
+   "status",
+   "statusLabel",
+   "priority",
+   "assignedUserId",
+   "assignedUserName",
+   "followUpOn",
+   "followUpState",
+   "lostReason",
+   "notes",
+   "quoteId",
+   "reservationId",
+   "createdAt",
+   "updatedAt",
+   "createdByName",
+   "replyCount",
+   "noteCount",
+   "attachmentCount",
+   "replies",
+   "attachments"
+  ]
+ },
+ "GET /pilot/crm/feedback": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/crm/feedback?rating=&search=",
+  "status": 200,
+  "screens": [
+   "feedback"
+  ],
+  "keys": []
+ },
+ "GET /pilot/core/application/restrictions": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/application/restrictions?page=1&pageSize=1000",
+  "status": 200,
+  "screens": [
+   "users"
+  ],
+  "keys": [
+   "id",
+   "name",
+   "isActive",
+   "permissions",
+   "companyId",
+   "companyName",
+   "companyCode"
+  ]
+ },
+ "GET /pilot/core/accounts/departments": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/accounts/departments?page=1&pageSize=1000",
+  "status": 200,
+  "screens": [
+   "users"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "name",
+   "isActive"
+  ]
+ },
+ "GET /pilot/core/region/cities": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/region/cities?page=1&pageSize=1000",
+  "status": 200,
+  "screens": [
+   "users"
+  ],
+  "keys": [
+   "id",
+   "companyCode",
+   "code",
+   "name",
+   "countryId",
+   "countryName",
+   "stateId",
+   "stateName",
+   "isActive",
+   "images"
+  ]
+ },
+ "GET /pilot/core/application/users": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/application/users?page=1&pageSize=1000",
+  "status": 200,
+  "screens": [
+   "users"
+  ],
+  "keys": [
+   "id",
+   "userName",
+   "name",
+   "email",
+   "designation",
+   "phone",
+   "role",
+   "isActive",
+   "twoFactorEnabled",
+   "avatarUrl",
+   "themeColor",
+   "themeBgPatten",
+   "cityId",
+   "cityName",
+   "departmentId",
+   "departmentName",
+   "reportsToId",
+   "reportsToName",
+   "restrictionGroupId",
+   "restrictionGroupName",
+   "permissionOverrides",
+   "companyId",
+   "companyCode"
+  ]
+ },
+ "GET /pilot/core/region/airports/admin": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/region/airports/admin?page=1&pageSize=10",
+  "status": 200,
+  "screens": [
+   "airports"
+  ],
+  "keys": [
+   "id",
+   "code",
+   "name",
+   "city",
+   "country",
+   "isActive"
+  ]
+ },
+ "GET /pilot/core/portal-content": {
+  "host": "apiproxy.sahilprojects6856.workers.dev",
+  "example": "/pilot/core/portal-content?companyId=2&kind=doc-template",
+  "status": 200,
+  "screens": [
+   "portal-cms"
+  ],
+  "keys": [
+   "companyId",
+   "companyName",
+   "kind",
+   "canEdit",
+   "canDelete",
+   "entries"
+  ]
+ }
+}

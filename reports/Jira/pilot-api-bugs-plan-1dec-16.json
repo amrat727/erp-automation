@@ -1,0 +1,147 @@
+{
+ "epics": [
+  "Commercial",
+  "Packages",
+  "Tasks",
+  "Notifications",
+  "Disruptions"
+ ],
+ "bugs": [
+  {
+   "id": "BUG-284",
+   "epic": "Commercial",
+   "labels": [
+    "automation",
+    "api",
+    "loyalty",
+    "validation"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-284: Loyalty settings accept a redeem currency that does not exist (\"ZZZZZZ\"), and it can then never be cleared back to empty",
+   "description": "Module: Commercial > Loyalty settings | Type: Validation | Severity: Medium\nSteps: PUT /commercial/loyalty with the current settings and \"redeemCurrency\": \"ZZZZZZ\". Then try to put it back to \"\" (its original value) or null.\nActual: \"ZZZZZZ\" is saved (HTTP 200). Putting \"\" back -> 400 \"Choose the currency points are earned and redeemed in.\"; null -> 400. The only way out is another valid code. (Negative points / values, redeem % over 100 and negative expiry ARE refused.)\nExpected: 400 for a currency that does not exist.\nNote: the automated test hit this on 1 Dec; the company's redeem currency was \"\" (never set) and is now \"AED\" because \"\" can't be saved any more - the loyalty programme itself stays switched OFF (isEnabled false).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-commercial.spec.ts \"loyalty: invalid values are refused and the settings do not change\""
+  },
+  {
+   "id": "BUG-285",
+   "epic": "Commercial",
+   "labels": [
+    "automation",
+    "api",
+    "coupons",
+    "pricing-rules",
+    "validation"
+   ],
+   "priority": "Low",
+   "summary": "BUG-285: Coupon and pricing rule accept a currency that does not exist; a coupon accepts a per-agent limit above its total usage limit",
+   "description": "Module: Commercial > Coupons / Pricing rules | Type: Validation | Severity: Low\nSteps: POST /commercial/coupons with \"currency\": \"ZZZZZZ\" (and separately \"usageLimit\": 5, \"perAgentLimit\": 50); POST /commercial/pricing-rules with \"currency\": \"ZZZZZZ\".\nActual: HTTP 200 for all three. (All other 30+ invalid inputs ARE refused: empty / long names, value 0 / negative / over 100 %, reversed dates, unknown agent / tier, agent AND tier together.)\nExpected: 400 - real currency code; per-agent limit <= usage limit.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-commercial.spec.ts \"coupon create refused: currency that does not exist / per agent limit above usage limit\", \"pricing rule create refused: currency that does not exist\""
+  },
+  {
+   "id": "BUG-286",
+   "epic": "Packages",
+   "labels": [
+    "automation",
+    "api",
+    "package-create",
+    "business-rule"
+   ],
+   "priority": "High",
+   "summary": "BUG-286: A package created with \"isActive\": false is saved ACTIVE",
+   "description": "Module: Packages > create | Type: Bug | Severity: High\nSteps: POST /packages with a valid body and \"isActive\": false (no services). GET /packages/{id}.\nActual: \"isActive\": true - a half-made package with no services is live straight away (and can show to agents / customers).\nExpected: the package keeps isActive false until it is completed and published.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"a package created with isActive=false stays inactive (stand-alone)\""
+  },
+  {
+   "id": "BUG-287",
+   "epic": "Packages",
+   "labels": [
+    "automation",
+    "api",
+    "package-create",
+    "validation"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-287: Package create accepts an empty name, pax min 0 / -1, pax max 100000, 0 nights, book-before -1, base price 1e15, pricing type 99 and kind 99",
+   "description": "Module: Packages > create | Type: Validation | Severity: Medium\nSteps: POST /packages with a valid body changed one field at a time: \"name\": \"\" ; \"paxMin\": 0 (and -1); \"paxMax\": 100000; \"nights\": 0; \"bookBeforeDays\": -1; \"basePrice\": 1e15; \"pricingType\": 99; \"kind\": 99.\nActual: HTTP 201 for each. (Name of spaces, reversed dates, pax max below min, negative nights, 1000 nights, negative price, package type 99, price basis 99, no city ARE refused.)\nExpected: 400 for each.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"package create refused: ...\""
+  },
+  {
+   "id": "BUG-288",
+   "epic": "Packages",
+   "labels": [
+    "automation",
+    "api",
+    "package-create",
+    "server-error"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-288: Package create answers HTTP 500 for a 300 character name, a currency or city that does not exist, and a 100000 character description",
+   "description": "Module: Packages > create | Type: Server error | Severity: Medium\nSteps: POST /packages with \"name\" of 300 characters; \"currencyId\": 999999999; \"cityIds\": [999999999]; \"description\" of 100000 characters.\nActual: HTTP 500 {\"title\":\"An unexpected error occurred\"} each time.\nExpected: 400 with the field name / maximum length.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"package create refused: name of 300 characters / currency that does not exist / city that does not exist / description of 100000 characters\""
+  },
+  {
+   "id": "BUG-289",
+   "epic": "Packages",
+   "labels": [
+    "automation",
+    "api",
+    "package-list",
+    "notifications",
+    "paging",
+    "server-error"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-289: Package list and notification list answer HTTP 500 for page 0, page -1 and page size -5",
+   "description": "Module: Packages / Notifications > list | Type: Server error | Severity: Medium\nSteps: GET /packages?Page=0&PageSize=5 (also Page=-1, PageSize=-5); GET /notifications?page=0&pageSize=5 (also page=-1, pageSize=-5).\nActual: HTTP 500. Same family as PAPI-27, PAPI-81, PAPI-100, PAPI-105.\nExpected: 400 or the first page.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"page 0\", \"negative page\", \"negative page size\", \"notifications: list paging odd values\""
+  },
+  {
+   "id": "BUG-290",
+   "epic": "Packages",
+   "labels": [
+    "automation",
+    "api",
+    "package-image",
+    "uploads",
+    "security"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-290: Package image upload accepts a program file named .png (content is not checked)",
+   "description": "Module: Packages > image | Type: Security / validation | Severity: Medium\nSteps: POST /packages/image with a file \"d.png\" whose bytes start with \"MZ\" (a Windows program).\nActual: HTTP 200 {\"url\":\"/uploads/packages/<id>.png\"}. .exe and .html ARE refused (\"Use a JPG, PNG or WebP image.\"). Same family as PAPI-69 (supplier) and PAPI-84 (agent).\nExpected: the content is checked, only real images are stored.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"package image upload: a program, an html file and no file are refused\""
+  },
+  {
+   "id": "BUG-291",
+   "epic": "Tasks",
+   "labels": [
+    "automation",
+    "api",
+    "tasks",
+    "validation"
+   ],
+   "priority": "Low",
+   "summary": "BUG-291: Task accepts priority 99 / -1, a due date in 1990 and status -1",
+   "description": "Module: Tasks | Type: Validation | Severity: Low\nSteps: POST /tasks with \"priority\": 99 (and -1); with \"dueDate\": \"1990-01-01\". PUT /tasks/{id}/status {\"status\": -1}.\nActual: HTTP 200 / 204, saved as sent (priority 99 shows in the list). Only priorities 0-2 exist.\nExpected: 400.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"task create refused: priority 99 / priority -1 / due date in 1990\", \"status values that do not exist are refused\""
+  },
+  {
+   "id": "BUG-292",
+   "epic": "Tasks",
+   "labels": [
+    "automation",
+    "api",
+    "tasks",
+    "notifications",
+    "not-found"
+   ],
+   "priority": "Low",
+   "summary": "BUG-292: Unknown task / notification ids: status change and delete of a task that does not exist answer 204, edit answers 400; marking an unknown notification read answers 204",
+   "description": "Module: Tasks / Notifications | Type: Wrong status | Severity: Low\nSteps: PUT /tasks/999999999 (valid body); PUT /tasks/999999999/status {\"status\":1}; DELETE /tasks/999999999; POST /notifications/999999999/read.\nActual: 400 \"Task not found\" (NOT_FOUND) for the edit; 204 (success, nothing happens) for the status change, the delete and the notification.\nExpected: 404 for all four - a silent 204 hides mistakes in the caller.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"unknown task id -> 404 on edit, status, delete\", \"notifications: ... unknown id read -> 404\""
+  },
+  {
+   "id": "BUG-293",
+   "epic": "Disruptions",
+   "labels": [
+    "automation",
+    "api",
+    "disruptions",
+    "not-found",
+    "integration"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-293: Disruption rematch / resolve for an id that does not exist answer 400 with the B2B service's 503 text (and rematch takes 5 seconds)",
+   "description": "Module: Disruptions | Type: Wrong status / error handling | Severity: Medium\nSteps: POST /disruptions/999999999/rematch and POST /disruptions/999999999/resolve. (GET /disruptions/999999999 answers 404 \"Disruption not found\" correctly.)\nActual: 400 \"Pilot.Business answered 503: Pilot.Business isn't answering ...\" - the disruption is not looked up before the upstream call; rematch waits about 5 seconds.\nExpected: 404 before any upstream call; no internal service name in the message. Same family as PAPI-102 (amendments).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-remaining.spec.ts \"disruption list odd filters, unknown ids -> 404, nothing created\""
+  }
+ ]
+}

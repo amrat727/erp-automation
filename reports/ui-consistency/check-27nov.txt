@@ -1,0 +1,180 @@
+screens: 85 | checks: 1854 | OK 1640 | DIFFERENT 131 | n/a 83
+
+S10a Add button says "Add <Screen>" - 1 screen(s):
+  /dashboard [New Reservation]
+
+S10a Add opens "Add <Screen>" - 2 screen(s):
+  /packages [page: Create a Package]
+  /enquiries [dialog: New Enquiry A call, an email]
+
+S10b Add opens a dialog titled "Add ..." - 3 screen(s):
+  /playground [page: (no form title found)]
+  /dashboard [page: Add Reservation]
+  /portal-cms/emails [same page: (no form title found)]
+
+S10b Form buttons "Cancel" + "Save" - 5 screen(s):
+  /contracts [Cancel]
+  /packages [Add Package]
+  /quotes [Add Quote / Cancel / Save Quote]
+  /journals [Add Line / Cancel / Post Journal]
+  /portal-cms/documents [Add Block / Cancel / Save Draft / Save and Publish]
+
+S10c Empty Save: "<Field> is required" under the fields, no banner - 3 screen(s):
+  /playground [(none) | Save disabled]
+  /system/help [Title is required; Write the article before saving]
+  /portal-cms/emails [(none) | banner: Pilot can't be reached right now.]
+
+S10c Required fields marked * - 1 screen(s):
+  /packages [0 field(s) with *]
+
+S10d Empty Save: "<Field> is required" under the fields, no banner - 12 screen(s):
+  /contracts [(none)]
+  /packages [(none)]
+  /enquiries [(none) | banner: Pilot can't be reached right now.]
+  /exchangerates [Rate must be greater than 0]
+  /feedback-questions [(none) | banner: Write the question in English — i]
+  /journals [(none)]
+  /markets [Name is required; Select at least one country]
+  /portal-cms/documents [(none) | banner: Pilot can't be reached right now.]
+  /provinces [Name is required; Country is required; Select at l]
+  /recurringjournals [Name is required; Narration is required | banner: ]
+  /resourcemapping [(none) | banner: Select both a source resource and]
+  /resourcetypes [(none) | banner: Name is required; Name is require]
+
+S10e Every required (*) field gets its message - 24 screen(s):
+  /agents [2 message(s) for 6 required field(s)]
+  /suppliers [1 message(s) for 5 required field(s)]
+  /contracts [0 message(s) for 2 required field(s)]
+  /enquiries [0 message(s) for 1 required field(s)]
+  /quotes [2 message(s) for 5 required field(s)]
+  /reservations [1 message(s) for 4 required field(s)]
+  /desk-locations [1 message(s) for 2 required field(s)]
+  /exchangerates [1 message(s) for 5 required field(s)]
+  /feedback-questions [0 message(s) for 3 required field(s)]
+  /flex/1 [2 message(s) for 3 required field(s)]
+  /flex/10 [2 message(s) for 3 required field(s)]
+  /flex/2 [2 message(s) for 3 required field(s)]
+  /flex/3 [2 message(s) for 3 required field(s)]
+  /flex/4 [2 message(s) for 3 required field(s)]
+  /flex/5 [2 message(s) for 3 required field(s)]
+  /flex/6 [2 message(s) for 3 required field(s)]
+  /flex/7 [2 message(s) for 3 required field(s)]
+  /flex/8 [2 message(s) for 3 required field(s)]
+  /flex/9 [2 message(s) for 3 required field(s)]
+  /journals [0 message(s) for 2 required field(s)]
+  /portal-cms/documents [0 message(s) for 1 required field(s)]
+  /recurringjournals [2 message(s) for 4 required field(s)]
+  /resourcemapping [0 message(s) for 2 required field(s)]
+  /resourcetypes [0 message(s) for 2 required field(s)]
+
+S10f Nothing is sent on an empty Save - 2 screen(s):
+  /enquiries [1 request(s)]
+  /portal-cms/documents [1 request(s)]
+
+S14 Form button heights like Add State - 6 screen(s):
+  /contracts [37 px]
+  /portal-cms/deals [37 / 33 / 31 px]
+  /portal-cms/documents [31 / 37 / 33 px]
+  /portal-cms/offers [37 / 33 / 31 px]
+  /portal-cms/slider [37 / 33 / 31 px]
+  /portal-cms/storefront [37 / 33 / 31 px]
+
+S15 Add dialog width 600 px - 14 screen(s):
+  /enquiries [900 px]
+  /users [900 px]
+  /system/help [900 px]
+  /feedback-questions [900 px]
+  /journals [1200 px]
+  /portal-cms/deals [1200 px]
+  /portal-cms/documents [1490 px]
+  /portal-cms/offers [1200 px]
+  /portal-cms/slider [1200 px]
+  /portal-cms/storefront [900 px]
+  /recurringjournals [1200 px]
+  /resources/assets [900 px]
+  /resources/personnel [900 px]
+  /status [900 px]
+
+S16a List row height 43 px - 2 screen(s):
+  /contracts [51 px]
+  /portal-cms/documents [44 px]
+
+S16b List header height 46 px - 1 screen(s):
+  /portal-cms/documents [44 px]
+
+S2a Toolbar "Add <Screen>" - 6 screen(s):
+  /companies [(no Add button)]
+  /feedback [(no Add button)]
+  /system/data-retention [(no Add button)]
+  /agentinvoices [(no Add button)]
+  /financialperiods [Create 2026]
+  /supplierinvoices [(no Add button)]
+
+S3 Column search ("Search <column>") - 1 screen(s):
+  /taxdetail [opens on click, "All"]
+
+S4a Empty search message - 4 screen(s):
+  /enquiries [No records match these filters.]
+  /feedback [(none)]
+  /system/data-retention [nothing is removed.]
+  /feedback-questions [(none)]
+
+S6 Active filter "All / Active / Inactive" - 8 screen(s):
+  /enquiries [(no Active filter)]
+  /feedback [(no Active filter)]
+  /system/data-retention [(no Active filter)]
+  /agentinvoices [(no Active filter)]
+  /financialperiods [(no Active filter)]
+  /journals [(no Active filter)]
+  /portal-cms/documents [(no Active filter)]
+  /supplierinvoices [(no Active filter)]
+
+S7 Clicking a row opens the record - 1 screen(s):
+  /portal-cms/documents [nothing]
+
+S8a Active switch on each row - 2 screen(s):
+  /contracts [(no switch)]
+  /portal-cms/documents [(no switch)]
+
+S8b Deactivate asks for confirmation - 1 screen(s):
+  /companies [no popup]
+
+S8b Deactivate popup title in Title Case "Deactivate <Item>?" - 30 screen(s):
+  /agents [Deactivate agent?]
+  /suppliers [Deactivate supplier?]
+  /packages [! Unpublish package? Agents won't find D]
+  /quotes [Deactivate quote?]
+  /reservations [Deactivate reservation?]
+  /restrictions [Deactivate restriction group?]
+  /airports [Deactivate airport?]
+  /amenities [Deactivate amenity?]
+  /cities [Deactivate city?]
+  /countries [Deactivate country?]
+  /currency [Deactivate currency?]
+  /exchangerates [Deactivate exchange rate?]
+  /exchangetypes [Deactivate exchange type?]
+  /landmarks [Deactivate landmark?]
+  /languages [Deactivate language?]
+  /markets [Deactivate market?]
+  /organization/branches [Deactivate branch?]
+  /organization/departments [Deactivate department?]
+  /producttype [Deactivate product type?]
+  /resourcemapping [Deactivate mapping?]
+  /resources/assets [Deactivate asset?]
+  /resources/personnel [Deactivate personnel?]
+  /resourcetypes [Deactivate resource type?]
+  /roomcategories [Deactivate room category?]
+  /roomtypes [Deactivate room type?]
+  /states [Deactivate state?]
+  /status [Deactivate status?]
+  /supplements [Deactivate supplement?]
+  /themes [Deactivate theme?]
+  /viewtypes [Deactivate view type?]
+
+S8c Popup text "This will mark the <screen> as inactive." - 1 screen(s):
+  /packages [Agents won't find Dubai Delights 4N/5D in the port]
+
+S8d Popup buttons "Yes, Deactivate" + "Cancel" - 1 screen(s):
+  /packages [Yes, Unpublish / Cancel]
+
+written reports/UI-Consistency/ERP-UI-Consistency.xlsx

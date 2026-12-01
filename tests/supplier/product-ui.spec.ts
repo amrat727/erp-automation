@@ -40,22 +40,22 @@ test.describe('Hotel rooms', () => {
     await expect(p.saveChanges).toBeEnabled();
   });
 
-  test('TC-PRD-04: Editing a room - an empty room name is refused ("Enter a room name.") and nothing is sent', async ({ page }) => {
+  test('TC-PRD-04: Editing a room - an empty room name is refused ("Room name is required") and nothing is sent', async ({ page }) => {
     await p.open(SUP, 'Hotel');
     await p.item('Club').click();
     await p.edit.click();
     await p.roomName.fill('');
     await p.saveChanges.click().catch(() => {});
-    await expect(page.getByText('Enter a room name.').first()).toBeVisible();
+    await expect(page.getByText('Room name is required', { exact: true }).first()).toBeVisible();
     expect(blocked).toEqual([]);
   });
 
-  test('TC-PRD-05: Add room - empty Create lists "Enter a room name." and "Select a view." and sends nothing', async ({ page }) => {
+  test('TC-PRD-05: Add room - empty Create lists "Room name is required" and "View is required" and sends nothing', async ({ page }) => {
     await p.open(SUP, 'Hotel');
     await p.addButton('Add room').click();
     await p.create.click();
-    await expect(page.getByText(/Enter a room name\./).first()).toBeVisible();
-    await expect(page.getByText(/Select a view\./).first()).toBeVisible();
+    await expect(page.getByText('Room name is required', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('View is required', { exact: true }).first()).toBeVisible();
     expect(blocked).toEqual([]);
   });
 
@@ -153,11 +153,11 @@ test.describe('Excursion and private transfer', () => {
   });
 
   for (const [product, add] of [['Excursion', 'Add excursion'], ['Private transfer', 'Add private transfer']] as const) {
-    test(`TC-PRD-22: ${product} - empty Create says "Enter a product name." and sends nothing`, async ({ page }) => {
+    test(`TC-PRD-22: ${product} - empty Create says "Product name is required" and sends nothing`, async ({ page }) => {
       await p.open(SUP, product);
       await p.addButton(add).click();
       await p.create.click();
-      await expect(page.getByText('Enter a product name.').first()).toBeVisible();
+      await expect(page.getByText('Product name is required', { exact: true }).first()).toBeVisible();   // 25 Nov build: standard '<field> is required' wording
       expect(blocked).toEqual([]);
     });
 

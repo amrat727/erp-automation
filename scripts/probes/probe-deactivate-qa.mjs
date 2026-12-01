@@ -1,31 +1,41 @@
-// QA DATA ONLY: deactivate ONE "QA Auto ..." record and print the server answer + any message (why does cleanup fail?)
-//   node scripts/probes/probe-deactivate-qa.mjs /states "QA Auto State QLLSSK Edge Co Test"
+// Helper (not a test): switch OFF the Active switch of ONE QA record on "Testing season 3" > Hotel and record the
+// popup, the server answer and the switch afterwards. Only QA records ("QA Auto ...") that are ON are touched.
+//   node scripts/probes/probe-deactivate-qa.mjs Promotions "QA Auto Promotion QRQLMM"
 import { open } from '../lib/probe-lib.mjs';
-const [path, name] = process.argv.slice(2);
-if (!/^QA Auto /i.test(name)) throw new Error('only QA Auto records');
-const log = [];
-const { browser, page } = await open({ allowWrites: true, log });
-await page.goto('/' + path.replace(/^\/+/, ''));   // pass the path without a leading slash in Git Bash
-await page.locator('tbody tr').first().waitFor({ timeout: 90000 });
-await page.locator('thead th:has(input[placeholder="Search name"])').first().click({ position: { x: 30, y: 15 }, force: true });
-const box = page.locator('main thead input[placeholder="Search name"]').first();
-await box.waitFor({ state: 'visible' }); await box.fill(name); await page.waitForTimeout(3000);
-// only an ACTIVE row (switch ON) - never touch an inactive one (that would REACTIVATE it)
-const row = page.locator('tbody tr').filter({ has: page.getByText(name, { exact: true }) }).filter({ has: page.locator('input[type=checkbox]:checked') }).first();
-if (!(await row.count())) { console.log('no ACTIVE row named', name); await browser.close(); process.exit(0); }
-await row.locator('input[type=checkbox]').click();
-const pop = page.locator('.swal2-popup:visible'); await pop.waitFor();
-console.log('popup:', (await pop.innerText()).replace(/\s+/g, ' '));
-await pop.getByRole('button', { name: /^Yes/ }).click();
-const texts = [];
-for (let i = 0; i < 10; i++) { await page.waitForTimeout(500); for (const t of await page.locator('[role=alert], .MuiAlert-message, .swal2-popup:visible, .Toastify__toast, .notistack-SnackbarContainer').allInnerTexts()) if (t.trim() && !texts.includes(t.trim())) texts.push(t.trim()); }
-console.log('messages:', JSON.stringify(texts));
-console.log('switch now checked:', await row.locator('input[type=checkbox]').isChecked().catch(() => '?'));
-if (process.env.SHOT) {
-  await row.evaluate(e => { e.style.outline = '3px solid #dc2626'; }).catch(() => {});
-  await page.evaluate(t => { const d = document.createElement('div'); d.textContent = t; Object.assign(d.style, { position: 'fixed', top: '12px', right: '12px', zIndex: 2147483647, background: '#dc2626', color: '#fff', font: 'bold 15px sans-serif', padding: '6px 12px', borderRadius: '6px', maxWidth: '760px' }); document.body.appendChild(d); },
-    `"Yes, deactivate" confirmed -> server: ${log.filter(l => l.startsWith('  ->')).pop()?.trim().slice(0, 120)} | no message shown, switch still ON`);
-  await page.screenshot({ path: process.env.SHOT });
-}
-console.log(log.join('\n'));
+import fs from 'fs';
+
+const SUB = process.argv[2] || 'Promotions';
+const NAME = process.argv[3] || 'QA Auto Promotion QRQLMM';
+if (!/^QA Auto /.test(NAME)) throw new Error('only QA records');
+const { browser, page } = await open({ allow: /./ });
+page.setDefaultTimeout(30000);
+const clean = s => (s || '').replace(/[\s​]+/g, ' ').trim();
+const calls = [];
+page.on('response', async r => { if (!['GET', 'OPTIONS'].includes(r.request().method()) && /pilottest/.test(r.url()) && !/hubs/.test(r.url())) calls.push(`${r.request().method()} ${r.url().replace(/^.*?pilottest[^/]*/, '')} ${(r.request().postData() || '').slice(0, 200)} -> ${r.status()} ${(await r.text().catch(() => '')).slice(0, 300)}`); });
+
+await page.goto('/suppliers/18/products');
+await page.getByText('Choose a product type').waitFor({ timeout: 90000 });
+await page.getByRole('button', { name: 'Hotel', exact: true }).last().click();
+await page.getByRole('tab', { name: new RegExp('^' + SUB + '$', 'i') }).last().click();
+await page.waitForTimeout(3000);
+const row = page.locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: NAME }).first();
+const sw = row.getByRole('switch');
+console.log('row:', clean(await row.innerText()), '| switch on:', await sw.isChecked());
+if (!(await sw.isChecked())) { console.log('already off - nothing done'); await browser.close(); process.exit(0); }
+await sw.click(); await page.waitForTimeout(1500);
+const popup = page.getByRole('dialog').last();
+const pText = (await popup.isVisible().catch(() => false)) ? clean(await popup.innerText()) : '';
+console.log('popup:', pText || '(none)');
+console.log('buttons now:', JSON.stringify((await page.getByRole('button').filter({ hasText: /deactivate|yes|confirm|cancel/i }).allInnerTexts()).map(clean)));
+const yes = page.getByRole('button', { name: /^Yes, Deactivate$/i }).or(popup.getByRole('button', { name: /Deactivate|Yes|Confirm/ })).last();
+if (await yes.isVisible().catch(() => false)) { await yes.click(); await page.waitForTimeout(3000); }
+console.log('messages:', JSON.stringify((await page.locator('[role=alert]:visible').allInnerTexts()).map(clean)));
+console.log('calls:', JSON.stringify(calls, null, 1));
+await page.reload(); await page.waitForTimeout(5000);
+await page.getByRole('button', { name: 'Hotel', exact: true }).last().click().catch(() => {});
+await page.getByRole('tab', { name: new RegExp('^' + SUB + '$', 'i') }).last().click().catch(() => {});
+await page.waitForTimeout(3000);
+console.log('after reload switch on:', await row.getByRole('switch').isChecked().catch(e => 'n/a ' + e.message.slice(0, 40)));
+fs.mkdirSync('screenshots/supplier-effects', { recursive: true });
+await page.screenshot({ path: `screenshots/supplier-effects/deactivate-${SUB.toLowerCase()}.png` });
 await browser.close();

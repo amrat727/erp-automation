@@ -1,5 +1,2565 @@
 [
  {
+  "screen": "/companies",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Companies",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "DIFFERENT",
+  "shown": "(no Add button)",
+  "expected": "Add Company",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search name\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Company 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Company",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "Rows per page | 1–1 of 1 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /companies/2",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S8b Deactivate asks for confirmation",
+  "result": "DIFFERENT",
+  "shown": "no popup",
+  "expected": "popup \"Deactivate ...?\"",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/companies",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/product-search",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Product Search",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/product-search",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Agents",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Agent",
+  "expected": "Add Agent",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search code\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Agent 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Agent",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "Rows per page | 1–10 of 43 | Page 1 of 5",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /agents/1/overview",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
+  "result": "DIFFERENT",
+  "shown": "Deactivate agent?",
+  "expected": "Deactivate Agent?",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
+  "result": "OK",
+  "shown": "This will mark the agent as inactive. An approved agent is put On hold. Still in use 29 re",
+  "expected": "This will mark the agent as inactive.",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
+  "result": "OK",
+  "shown": "Yes, Deactivate / Cancel",
+  "expected": "Yes, Deactivate / Cancel",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "page: Add Agent",
+  "expected": "\"Add Agent\"",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "OK",
+  "shown": "Add Agent / Cancel / Save",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "6 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "OK",
+  "shown": "Agent Name is required; Email is required",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "DIFFERENT",
+  "shown": "2 message(s) for 6 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/agents",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Suppliers",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Supplier",
+  "expected": "Add Supplier",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search code\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Supplier 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Supplier",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "Rows per page | 1–10 of 44 | Page 1 of 5",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /suppliers/51/overview",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
+  "result": "DIFFERENT",
+  "shown": "Deactivate supplier?",
+  "expected": "Deactivate Supplier?",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
+  "result": "OK",
+  "shown": "This will mark the supplier as inactive. An approved supplier is put On hold. Still in use",
+  "expected": "This will mark the supplier as inactive.",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
+  "result": "OK",
+  "shown": "Yes, Deactivate / Cancel",
+  "expected": "Yes, Deactivate / Cancel",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "page: Add Supplier",
+  "expected": "\"Add Supplier\"",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "OK",
+  "shown": "Add Supplier / Cancel / Save",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "5 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "OK",
+  "shown": "Name is required",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "DIFFERENT",
+  "shown": "1 message(s) for 5 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/suppliers",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Contracts",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Contract",
+  "expected": "Add Contract",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search contract\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Contract Rows per page: 50 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Contract",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "Rows per page | 1–16 of 16 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /suppliers/8/products",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S8a Active switch on each row",
+  "result": "DIFFERENT",
+  "shown": "(no switch)",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S8b Deactivate popup",
+  "result": "n/a",
+  "shown": "no active switch",
+  "expected": "",
+  "note": "no active record on page 1 to test safely"
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S16a List row height 43 px",
+  "result": "DIFFERENT",
+  "shown": "51 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "dialog: Add Contract Pick the supplier and",
+  "expected": "\"Add Contract\"",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "DIFFERENT",
+  "shown": "Cancel",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "2 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "DIFFERENT",
+  "shown": "(none)",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "DIFFERENT",
+  "shown": "0 message(s) for 2 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S12 Form input / dropdown height 40 px",
+  "result": "OK",
+  "shown": "40 px (2 fields)",
+  "expected": "40 px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S13 Form label size 13 px",
+  "result": "OK",
+  "shown": "13px",
+  "expected": "13px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S14 Form button heights like Add State",
+  "result": "DIFFERENT",
+  "shown": "37 px",
+  "expected": "37 / 31 px",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S15 Add dialog width 600 px",
+  "result": "OK",
+  "shown": "600 px",
+  "expected": "600 px",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Packages",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Package",
+  "expected": "Add Package",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search name\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Package 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Package",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "- | 1–2 of 2 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /packages/1",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
+  "result": "DIFFERENT",
+  "shown": "! Unpublish package? Agents won't find D",
+  "expected": "Deactivate Package?",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
+  "result": "DIFFERENT",
+  "shown": "Agents won't find Dubai Delights 4N/5D in the portal until it's published again. Yes, Unpu",
+  "expected": "This will mark the package as inactive.",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
+  "result": "DIFFERENT",
+  "shown": "Yes, Unpublish / Cancel",
+  "expected": "Yes, Deactivate / Cancel",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "DIFFERENT",
+  "shown": "page: Create a Package",
+  "expected": "\"Add Package\"",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "DIFFERENT",
+  "shown": "Add Package",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S10c Required fields marked *",
+  "result": "DIFFERENT",
+  "shown": "0 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "DIFFERENT",
+  "shown": "(none)",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "OK",
+  "shown": "0 message(s) for 0 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/packages",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Enquiries",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Enquiry",
+  "expected": "Add Enquiry",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search ref\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S4a Empty search message",
+  "result": "DIFFERENT",
+  "shown": "No records match these filters.",
+  "expected": "There are no records in Enquiry",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "DIFFERENT",
+  "shown": "(no Active filter)",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "n/a",
+  "shown": "no rows",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S8a Active switch on each row",
+  "result": "n/a",
+  "shown": "(no switch)",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S8b Deactivate popup",
+  "result": "n/a",
+  "shown": "no active switch",
+  "expected": "",
+  "note": "no active record on page 1 to test safely"
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "DIFFERENT",
+  "shown": "dialog: New Enquiry A call, an email",
+  "expected": "\"Add Enquiry\"",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "OK",
+  "shown": "Cancel / Save",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "1 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "DIFFERENT",
+  "shown": "(none) | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "DIFFERENT",
+  "shown": "0 message(s) for 1 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "DIFFERENT",
+  "shown": "1 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S12 Form input / dropdown height 40 px",
+  "result": "OK",
+  "shown": "40 px (14 fields)",
+  "expected": "40 px",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S13 Form label size 13 px",
+  "result": "OK",
+  "shown": "13px",
+  "expected": "13px",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S14 Form button heights like Add State",
+  "result": "OK",
+  "shown": "37 / 31 px",
+  "expected": "37 / 31 px",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S15 Add dialog width 600 px",
+  "result": "DIFFERENT",
+  "shown": "900 px",
+  "expected": "600 px",
+  "note": "wider - check if the form needs it"
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Quotes",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Quote",
+  "expected": "Add Quote",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search ref\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Quote 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Quote",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "- | 1–1 of 1 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /quotes/1",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
+  "result": "DIFFERENT",
+  "shown": "Deactivate quote?",
+  "expected": "Deactivate Quote?",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
+  "result": "OK",
+  "shown": "This will mark the quote as inactive. Yes, Deactivate Cancel",
+  "expected": "This will mark the quote as inactive.",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
+  "result": "OK",
+  "shown": "Yes, Deactivate / Cancel",
+  "expected": "Yes, Deactivate / Cancel",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "page: Add Quote",
+  "expected": "\"Add Quote\"",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "DIFFERENT",
+  "shown": "Add Quote / Cancel / Save Quote",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "5 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "OK",
+  "shown": "Date is required; Name is required",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "DIFFERENT",
+  "shown": "2 message(s) for 5 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/quotes",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Reservations",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Reservation",
+  "expected": "Add Reservation",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search ref\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Reservation 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Reservation",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "Rows per page | 1–10 of 23 | Page 1 of 3",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /reservations/23",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
+  "result": "DIFFERENT",
+  "shown": "Deactivate reservation?",
+  "expected": "Deactivate Reservation?",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
+  "result": "OK",
+  "shown": "This will mark the reservation as inactive. Yes, Deactivate Cancel",
+  "expected": "This will mark the reservation as inactive.",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
+  "result": "OK",
+  "shown": "Yes, Deactivate / Cancel",
+  "expected": "Yes, Deactivate / Cancel",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "page: Add Reservation",
+  "expected": "\"Add Reservation\"",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "OK",
+  "shown": "Add Reservation / Add Room / Cancel / Save",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "4 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "OK",
+  "shown": "Travel Dates is required",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "DIFFERENT",
+  "shown": "1 message(s) for 4 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/reservations",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/amendments",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Amendment Requests",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/amendments",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Feedback",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "DIFFERENT",
+  "shown": "(no Add button)",
+  "expected": "Add Feedback",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search booking\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S4a Empty search message",
+  "result": "DIFFERENT",
+  "shown": "(none)",
+  "expected": "There are no records in Feedback",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "DIFFERENT",
+  "shown": "(no Active filter)",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "n/a",
+  "shown": "no rows",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S8a Active switch on each row",
+  "result": "n/a",
+  "shown": "(no switch)",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S8b Deactivate popup",
+  "result": "n/a",
+  "shown": "no active switch",
+  "expected": "",
+  "note": "no active record on page 1 to test safely"
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/feedback",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/playground",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Playground",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/playground",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/playground",
+  "rule": "S10a Add button says \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Report",
+  "expected": "Add Playground",
+  "note": ""
+ },
+ {
+  "screen": "/playground",
+  "rule": "S10b Add opens a dialog titled \"Add ...\"",
+  "result": "DIFFERENT",
+  "shown": "page: (no form title found)",
+  "expected": "dialog \"Add Playground\"",
+  "note": ""
+ },
+ {
+  "screen": "/playground",
+  "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "DIFFERENT",
+  "shown": "(none) | Save disabled",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/playground",
+  "rule": "S10d Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Users",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add User",
+  "expected": "Add User",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search username\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in User 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in User",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "- | 1–2 of 2 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /users/2",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S8b Deactivate asks for confirmation",
+  "result": "n/a",
+  "shown": "no popup",
+  "expected": "popup \"Deactivate ...?\"",
+  "note": "the switch tested is your own account - locked on purpose (KAN-140)"
+ },
+ {
+  "screen": "/users",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "dialog: Add User",
+  "expected": "\"Add User\"",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "OK",
+  "shown": "Cancel / Save",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "7 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "OK",
+  "shown": "Username is required; Password is required; Name is required; Email is required; Department is required; Reports To is required; Restriction Group is required",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "OK",
+  "shown": "7 message(s) for 7 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S12 Form input / dropdown height 40 px",
+  "result": "OK",
+  "shown": "40 px (9 fields)",
+  "expected": "40 px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S13 Form label size 13 px",
+  "result": "OK",
+  "shown": "13px",
+  "expected": "13px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S14 Form button heights like Add State",
+  "result": "OK",
+  "shown": "37 / 31 px",
+  "expected": "37 / 31 px",
+  "note": ""
+ },
+ {
+  "screen": "/users",
+  "rule": "S15 Add dialog width 600 px",
+  "result": "DIFFERENT",
+  "shown": "900 px",
+  "expected": "600 px",
+  "note": "wider - check if the form needs it"
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Restriction Groups",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Group",
+  "expected": "Add Restriction Group",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search name\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S4a Empty search message",
+  "result": "OK",
+  "shown": "There are no records in Restriction Group 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "expected": "There are no records in Restriction Group",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "- | 1–1 of 1 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "OK",
+  "shown": "page: /restrictions/2",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S8a Active switch on each row",
+  "result": "OK",
+  "shown": "switch",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
+  "result": "DIFFERENT",
+  "shown": "Deactivate restriction group?",
+  "expected": "Deactivate Restriction Group?",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
+  "result": "OK",
+  "shown": "This will mark the restriction group as inactive. Still in use 1 records User 1 Existing r",
+  "expected": "This will mark the restriction group as inactive.",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
+  "result": "OK",
+  "shown": "Yes, Deactivate / Cancel",
+  "expected": "Yes, Deactivate / Cancel",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S17a Toolbar Add button height 37 px",
+  "result": "OK",
+  "shown": "37 px",
+  "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S10a Add opens \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "dialog: Add Restriction Group",
+  "expected": "\"Add Restriction Group\"",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
+  "result": "OK",
+  "shown": "Cancel / Save",
+  "expected": "Cancel / Save",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S10c Required fields marked *",
+  "result": "OK",
+  "shown": "1 field(s) with *",
+  "expected": "every required field ends with *",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "OK",
+  "shown": "Name is required",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S10e Every required (*) field gets its message",
+  "result": "OK",
+  "shown": "1 message(s) for 1 required field(s)",
+  "expected": "one message per required field",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S10f Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S12 Form input / dropdown height 40 px",
+  "result": "OK",
+  "shown": "40 px (1 fields)",
+  "expected": "40 px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S13 Form label size 13 px",
+  "result": "OK",
+  "shown": "13px",
+  "expected": "13px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S14 Form button heights like Add State",
+  "result": "OK",
+  "shown": "37 / 31 px",
+  "expected": "37 / 31 px",
+  "note": ""
+ },
+ {
+  "screen": "/restrictions",
+  "rule": "S15 Add dialog width 600 px",
+  "result": "OK",
+  "shown": "600 px",
+  "expected": "600 px",
+  "note": ""
+ },
+ {
+  "screen": "/system/configurations",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Configurations",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/system/configurations",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Help Center",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S10a Add button says \"Add <Screen>\"",
+  "result": "OK",
+  "shown": "Add Article",
+  "expected": "Add Help Center",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S10b Add opens a dialog titled \"Add ...\"",
+  "result": "OK",
+  "shown": "dialog: Add Article",
+  "expected": "dialog \"Add Help Center\"",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
+  "result": "DIFFERENT",
+  "shown": "Title is required; Write the article before saving",
+  "expected": "\"<Field> is required\" under every required field",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S10d Nothing is sent on an empty Save",
+  "result": "OK",
+  "shown": "0 request(s)",
+  "expected": "0",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S12 Form input / dropdown height 40 px",
+  "result": "OK",
+  "shown": "40 px (7 fields)",
+  "expected": "40 px",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S13 Form label size 13 px",
+  "result": "OK",
+  "shown": "13px",
+  "expected": "13px",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S14 Form button heights like Add State",
+  "result": "OK",
+  "shown": "37 / 31 px",
+  "expected": "37 / 31 px",
+  "note": ""
+ },
+ {
+  "screen": "/system/help",
+  "rule": "S15 Add dialog width 600 px",
+  "result": "DIFFERENT",
+  "shown": "900 px",
+  "expected": "600 px",
+  "note": "wider - check if the form needs it"
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S1 Title in Title Case",
+  "result": "OK",
+  "shown": "Data Retention",
+  "expected": "Title Case",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S11 Buttons in Title Case",
+  "result": "OK",
+  "shown": "all Title Case",
+  "expected": "Title Case (\"Add State\", \"Audit History\")",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "result": "DIFFERENT",
+  "shown": "(no Add button)",
+  "expected": "Add Data Retention",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S2b Toolbar \"Audit History\"",
+  "result": "OK",
+  "shown": "Audit History",
+  "expected": "Audit History",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S2c Toolbar \"Columns\"",
+  "result": "OK",
+  "shown": "Columns",
+  "expected": "Columns",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S3 Column search (\"Search <column>\")",
+  "result": "OK",
+  "shown": "opens on click, \"Search record\"",
+  "expected": "opens on click, \"Search <column>\"",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S4a Empty search message",
+  "result": "DIFFERENT",
+  "shown": "nothing is removed.",
+  "expected": "There are no records in Data Retention",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S4b Empty search shows \"0–0 of 0\"",
+  "result": "OK",
+  "shown": "0–0 of 0",
+  "expected": "0–0 of 0",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
+  "result": "OK",
+  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "expected": "Rows per page | 1–N of N | Page X of Y",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "result": "DIFFERENT",
+  "shown": "(no Active filter)",
+  "expected": "All / Active / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S7 Clicking a row opens the record",
+  "result": "n/a",
+  "shown": "no rows",
+  "expected": "opens Edit dialog / record page",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S8a Active switch on each row",
+  "result": "n/a",
+  "shown": "(no switch)",
+  "expected": "Active switch",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S8b Deactivate popup",
+  "result": "n/a",
+  "shown": "no active switch",
+  "expected": "",
+  "note": "no active record on page 1 to test safely"
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
+  "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/system/data-retention",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
   "screen": "/accountgroup",
   "rule": "S1 Title in Title Case",
   "result": "OK",
@@ -490,8 +3050,8 @@
  {
   "screen": "/agentinvoices",
   "rule": "S11 Buttons in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Raise invoice",
+  "result": "OK",
+  "shown": "all Title Case",
   "expected": "Title Case (\"Add State\", \"Audit History\")",
   "note": ""
  },
@@ -506,8 +3066,8 @@
  {
   "screen": "/agentinvoices",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -530,8 +3090,8 @@
  {
   "screen": "/agentinvoices",
   "rule": "S4a Empty search message",
-  "result": "DIFFERENT",
-  "shown": "No invoices match these filters.",
+  "result": "OK",
+  "shown": "There are no records in Agent Invoices 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Agent Invoice",
   "note": ""
  },
@@ -586,209 +3146,17 @@
  {
   "screen": "/agentinvoices",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Agents",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add Agent",
-  "expected": "Add Agent",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search code\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Agent 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Agent",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "Rows per page | 1–10 of 41 | Page 1 of 5",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "(no Active filter)",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /agents/1/overview",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S8a Active switch on each row",
-  "result": "DIFFERENT",
-  "shown": "(no switch)",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
- },
- {
-  "screen": "/agents",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
-  "screen": "/agents",
-  "rule": "S16a List row height 43 px",
-  "result": "OK",
-  "shown": "43 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/agents",
+  "screen": "/agentinvoices",
   "rule": "S17b Audit History button height 31 px",
   "result": "OK",
   "shown": "31 px",
   "expected": "31 px",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "page: Add Agent",
-  "expected": "\"Add Agent\"",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "DIFFERENT",
-  "shown": "Add Agent / Cancel / Create Agent",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S10c Required fields marked *",
-  "result": "OK",
-  "shown": "7 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "OK",
-  "shown": "Agent Name is required; Email is required",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 7 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/agents",
-  "rule": "S10f Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
   "note": ""
  },
  {
@@ -842,8 +3210,8 @@
  {
   "screen": "/airports",
   "rule": "S4a Empty search message",
-  "result": "DIFFERENT",
-  "shown": "No records match these filters.",
+  "result": "OK",
+  "shown": "There are no records in Airport 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Airport",
   "note": ""
  },
@@ -1184,22 +3552,6 @@
   "note": ""
  },
  {
-  "screen": "/amendments",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Amendment Requests",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/amendments",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
   "screen": "/amenities",
   "rule": "S1 Title in Title Case",
   "result": "OK",
@@ -1267,7 +3619,7 @@
   "screen": "/amenities",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 45 | Page 1 of 5",
+  "shown": "Rows per page | 1–10 of 46 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -1666,10 +4018,10 @@
  {
   "screen": "/chartofaccounts",
   "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
+  "result": "OK",
+  "shown": "600 px",
   "expected": "600 px",
-  "note": "wider - check if the form needs it"
+  "note": ""
  },
  {
   "screen": "/cities",
@@ -1779,7 +4131,7 @@
   "screen": "/cities",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the city as inactive. This city is still in use by: 31 Suppliers 13 Supplie",
+  "shown": "This will mark the city as inactive. Still in use 55 records Suppliers 35 Supplier Product",
   "expected": "This will mark the city as inactive.",
   "note": ""
  },
@@ -1917,150 +4269,6 @@
   "result": "OK",
   "shown": "600 px",
   "expected": "600 px",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Companies",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "(no Add button)",
-  "expected": "Add Company",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search name\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Company 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Company",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "Rows per page | 1–1 of 1 | Page 1 of 1",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "(no Active filter)",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /companies/2",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S8a Active switch on each row",
-  "result": "DIFFERENT",
-  "shown": "(no switch)",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
- },
- {
-  "screen": "/companies",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "OK",
-  "shown": "All / Created / Updated / Inactive",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S16a List row height 43 px",
-  "result": "OK",
-  "shown": "43 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/companies",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
   "note": ""
  },
  {
@@ -2296,158 +4504,6 @@
   "note": ""
  },
  {
-  "screen": "/contracts",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Contracts",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add Contract",
-  "expected": "Add Contract",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search contract\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S4a Empty search message",
-  "result": "DIFFERENT",
-  "shown": "No contracts match these filters.",
-  "expected": "There are no records in Contract",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "Rows per page | 1–15 of 15 | Page 1 of 1",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "Active / Inactive / All",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "[object Object]",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S8a Active switch on each row",
-  "result": "DIFFERENT",
-  "shown": "(no switch)",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
- },
- {
-  "screen": "/contracts",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S16a List row height 43 px",
-  "result": "DIFFERENT",
-  "shown": "55 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S16b List header height 46 px",
-  "result": "DIFFERENT",
-  "shown": "44 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/contracts",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
   "screen": "/countries",
   "rule": "S1 Title in Title Case",
   "result": "OK",
@@ -2555,7 +4611,7 @@
   "screen": "/countries",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the country as inactive. This country is still in use by: 27 Market Countri",
+  "shown": "This will mark the country as inactive. Still in use 42 records Market Countries 27 Cities",
   "expected": "This will mark the country as inactive.",
   "note": ""
  },
@@ -2803,7 +4859,7 @@
   "screen": "/currency",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the currency as inactive. This currency is still in use by: 5 Exchange Rate",
+  "shown": "This will mark the currency as inactive. Still in use 10 records Exchange Rates 5 Agent Cu",
   "expected": "This will mark the currency as inactive.",
   "note": ""
  },
@@ -2971,7 +5027,7 @@
   "screen": "/dashboard",
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
   "result": "DIFFERENT",
-  "shown": "page: (no form title found)",
+  "shown": "page: Add Reservation",
   "expected": "dialog \"Add Good evening, Sahil\"",
   "note": ""
  },
@@ -3200,214 +5256,6 @@
   "note": ""
  },
  {
-  "screen": "/enquiries",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Enquiries",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New Enquiry",
-  "expected": "Add Enquiry",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "DIFFERENT",
-  "shown": "(no column search)",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S4a Empty search message",
-  "result": "n/a",
-  "shown": "(none)",
-  "expected": "There are no records in Enquiry",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "n/a",
-  "shown": "(none)",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "DIFFERENT",
-  "shown": "- | - | -",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "(no Active filter)",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S8a Active switch on each row",
-  "result": "n/a",
-  "shown": "(no switch)",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
- },
- {
-  "screen": "/enquiries",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "OK",
-  "shown": "All / Created / Updated / Inactive",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: New Enquiry A call, an email",
-  "expected": "\"Add Enquiry\"",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "DIFFERENT",
-  "shown": "Cancel / Create Enquiry",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S10c Required fields marked *",
-  "result": "OK",
-  "shown": "1 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "0 message(s) for 1 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S10f Nothing is sent on an empty Save",
-  "result": "DIFFERENT",
-  "shown": "1 request(s)",
-  "expected": "0",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S12 Form input / dropdown height 40 px",
-  "result": "OK",
-  "shown": "40 px (14 fields)",
-  "expected": "40 px",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S13 Form label size 13 px",
-  "result": "OK",
-  "shown": "13px",
-  "expected": "13px",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S14 Form button heights like Add State",
-  "result": "OK",
-  "shown": "37 / 31 px",
-  "expected": "37 / 31 px",
-  "note": ""
- },
- {
-  "screen": "/enquiries",
-  "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
-  "expected": "600 px",
-  "note": "wider - check if the form needs it"
- },
- {
   "screen": "/exchangerates",
   "rule": "S1 Title in Title Case",
   "result": "OK",
@@ -3514,8 +5362,8 @@
  {
   "screen": "/exchangerates",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "DIFFERENT",
-  "shown": "Quotes will stop converting with this rate. Yes, Deactivate Cancel",
+  "result": "OK",
+  "shown": "This will mark the exchange rate as inactive. Yes, Deactivate Cancel",
   "expected": "This will mark the exchange rate as inactive.",
   "note": ""
  },
@@ -3538,16 +5386,16 @@
  {
   "screen": "/exchangerates",
   "rule": "S16a List row height 43 px",
-  "result": "DIFFERENT",
-  "shown": "37 px",
+  "result": "OK",
+  "shown": "43 px",
   "expected": "43 px",
   "note": ""
  },
  {
   "screen": "/exchangerates",
   "rule": "S16b List header height 46 px",
-  "result": "DIFFERENT",
-  "shown": "44 px",
+  "result": "OK",
+  "shown": "46 px",
   "expected": "46 px",
   "note": ""
  },
@@ -3763,7 +5611,7 @@
   "screen": "/exchangetypes",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the exchange type as inactive. This exchange type is still in use by: 41 Ag",
+  "shown": "This will mark the exchange type as inactive. Still in use 79 records Agents 43 Reservatio",
   "expected": "This will mark the exchange type as inactive.",
   "note": ""
  },
@@ -3920,118 +5768,6 @@
   "note": ""
  },
  {
-  "screen": "/feedback",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Feedback",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "(no Add button)",
-  "expected": "Add Feedback",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "DIFFERENT",
-  "shown": "(no column search)",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S4a Empty search message",
-  "result": "n/a",
-  "shown": "(none)",
-  "expected": "There are no records in Feedback",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "n/a",
-  "shown": "(none)",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "DIFFERENT",
-  "shown": "- | - | -",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "(no Active filter)",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S8a Active switch on each row",
-  "result": "n/a",
-  "shown": "(no switch)",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/feedback",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
- },
- {
-  "screen": "/feedback",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
   "screen": "/feedback-questions",
   "rule": "S1 Title in Title Case",
   "result": "OK",
@@ -4074,8 +5810,8 @@
  {
   "screen": "/feedback-questions",
   "rule": "S3 Column search (\"Search <column>\")",
-  "result": "DIFFERENT",
-  "shown": "opens on click, \"Search\"",
+  "result": "OK",
+  "shown": "opens on click, \"Search group\"",
   "expected": "opens on click, \"Search <column>\"",
   "note": ""
  },
@@ -4266,8 +6002,8 @@
  {
   "screen": "/financialperiods",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -4282,32 +6018,32 @@
  {
   "screen": "/financialperiods",
   "rule": "S3 Column search (\"Search <column>\")",
-  "result": "DIFFERENT",
-  "shown": "(no column search)",
+  "result": "OK",
+  "shown": "opens on click, \"Search period\"",
   "expected": "opens on click, \"Search <column>\"",
   "note": ""
  },
  {
   "screen": "/financialperiods",
   "rule": "S4a Empty search message",
-  "result": "n/a",
-  "shown": "(none)",
+  "result": "OK",
+  "shown": "There are no records in Financial Periods 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Financial Period",
   "note": ""
  },
  {
   "screen": "/financialperiods",
   "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "n/a",
-  "shown": "(none)",
+  "result": "OK",
+  "shown": "0–0 of 0",
   "expected": "0–0 of 0",
   "note": ""
  },
  {
   "screen": "/financialperiods",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "DIFFERENT",
-  "shown": "- | - | -",
+  "result": "OK",
+  "shown": "- | 0–0 of 0 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -4346,8 +6082,8 @@
  {
   "screen": "/financialperiods",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
@@ -4357,6 +6093,14 @@
   "result": "OK",
   "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/financialperiods",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -4394,8 +6138,8 @@
  {
   "screen": "/flex/1",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -4474,17 +6218,25 @@
  {
   "screen": "/flex/1",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/1",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/1",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -4594,8 +6346,8 @@
  {
   "screen": "/flex/10",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -4674,17 +6426,25 @@
  {
   "screen": "/flex/10",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/10",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/10",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -4794,8 +6554,8 @@
  {
   "screen": "/flex/2",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -4874,17 +6634,25 @@
  {
   "screen": "/flex/2",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/2",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/2",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -4994,8 +6762,8 @@
  {
   "screen": "/flex/3",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -5074,17 +6842,25 @@
  {
   "screen": "/flex/3",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/3",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/3",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -5194,8 +6970,8 @@
  {
   "screen": "/flex/4",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -5274,17 +7050,25 @@
  {
   "screen": "/flex/4",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/4",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/4",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -5394,8 +7178,8 @@
  {
   "screen": "/flex/5",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -5474,17 +7258,25 @@
  {
   "screen": "/flex/5",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/5",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/5",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -5594,8 +7386,8 @@
  {
   "screen": "/flex/6",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -5674,17 +7466,25 @@
  {
   "screen": "/flex/6",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/6",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/6",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -5794,8 +7594,8 @@
  {
   "screen": "/flex/7",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -5874,17 +7674,25 @@
  {
   "screen": "/flex/7",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/7",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/7",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -5994,8 +7802,8 @@
  {
   "screen": "/flex/8",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -6074,17 +7882,25 @@
  {
   "screen": "/flex/8",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/8",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/8",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -6194,8 +8010,8 @@
  {
   "screen": "/flex/9",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -6274,17 +8090,25 @@
  {
   "screen": "/flex/9",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
   "screen": "/flex/9",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "39 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/9",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
   "note": ""
  },
  {
@@ -6386,16 +8210,16 @@
  {
   "screen": "/journals",
   "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New Journal Voucher",
+  "result": "OK",
+  "shown": "Add Journal Voucher",
   "expected": "Add Journal",
   "note": ""
  },
  {
   "screen": "/journals",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -6418,8 +8242,8 @@
  {
   "screen": "/journals",
   "rule": "S4a Empty search message",
-  "result": "DIFFERENT",
-  "shown": "No journals match these filters.",
+  "result": "OK",
+  "shown": "There are no records in Journals 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Journal",
   "note": ""
  },
@@ -6474,8 +8298,8 @@
  {
   "screen": "/journals",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
@@ -6489,9 +8313,17 @@
  },
  {
   "screen": "/journals",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/journals",
   "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: New Journal Voucher",
+  "result": "OK",
+  "shown": "dialog: Add Journal Voucher",
   "expected": "\"Add Journal\"",
   "note": ""
  },
@@ -6810,10 +8642,10 @@
  {
   "screen": "/landmarks",
   "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
+  "result": "OK",
+  "shown": "600 px",
   "expected": "600 px",
-  "note": "wider - check if the form needs it"
+  "note": ""
  },
  {
   "screen": "/languages",
@@ -6923,7 +8755,7 @@
   "screen": "/languages",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the language as inactive. This language is still in use by: 1 Supplier Cont",
+  "shown": "This will mark the language as inactive. Still in use 2 records Supplier Content Descripti",
   "expected": "This will mark the language as inactive.",
   "note": ""
  },
@@ -7171,7 +9003,7 @@
   "screen": "/markets",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the market as inactive. This market is still in use by: 3 Agent Allotments ",
+  "shown": "This will mark the market as inactive. Still in use 8 records Agent Allotments 3 Agent Mar",
   "expected": "This will mark the market as inactive.",
   "note": ""
  },
@@ -7419,7 +9251,7 @@
   "screen": "/organization/branches",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the branch as inactive. This branch is still in use by: 1 Supplier Currency",
+  "shown": "This will mark the branch as inactive. Still in use 1 records Supplier Currency 1 Existing",
   "expected": "This will mark the branch as inactive.",
   "note": ""
  },
@@ -7667,7 +9499,7 @@
   "screen": "/organization/departments",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the department as inactive. This department is still in use by: 1 Reservati",
+  "shown": "This will mark the department as inactive. Still in use 2 records Reservation 1 User 1 Exi",
   "expected": "This will mark the department as inactive.",
   "note": ""
  },
@@ -7802,280 +9634,16 @@
  {
   "screen": "/organization/departments",
   "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "444 px",
+  "result": "OK",
+  "shown": "600 px",
   "expected": "600 px",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Packages",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add New",
-  "expected": "Add Package",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search name\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Package 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Package",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "- | 1–2 of 2 | Page 1 of 1",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "OK",
-  "shown": "All / Active / Inactive",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /packages/1",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S8a Active switch on each row",
-  "result": "OK",
-  "shown": "switch",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "! Unpublish package? Agents won't find D",
-  "expected": "Deactivate Package?",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "DIFFERENT",
-  "shown": "Agents won't find Dubai Delights 4N/5D in the portal until it's published again. Yes, Unpu",
-  "expected": "This will mark the package as inactive.",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "DIFFERENT",
-  "shown": "Yes, Unpublish / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "OK",
-  "shown": "All / Created / Updated / Inactive",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S16a List row height 43 px",
-  "result": "DIFFERENT",
-  "shown": "81 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "page: Create a Package",
-  "expected": "\"Add Package\"",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "DIFFERENT",
-  "shown": "Add New",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S10c Required fields marked *",
-  "result": "DIFFERENT",
-  "shown": "0 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none)",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "OK",
-  "shown": "0 message(s) for 0 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/packages",
-  "rule": "S10f Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
-  "note": ""
- },
- {
-  "screen": "/playground",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Playground",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/playground",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/playground",
-  "rule": "S10a Add button says \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New Report",
-  "expected": "Add Playground",
-  "note": ""
- },
- {
-  "screen": "/playground",
-  "rule": "S10b Add opens a dialog titled \"Add ...\"",
-  "result": "DIFFERENT",
-  "shown": "page: (no form title found)",
-  "expected": "dialog \"Add Playground\"",
-  "note": ""
- },
- {
-  "screen": "/playground",
-  "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | Save disabled",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/playground",
-  "rule": "S10d Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
   "note": ""
  },
  {
   "screen": "/portal-cms/checkout",
   "rule": "S1 Title in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Checkout fields",
+  "result": "OK",
+  "shown": "Checkout Fields",
   "expected": "Title Case",
   "note": ""
  },
@@ -8092,15 +9660,15 @@
   "rule": "S10a Add button says \"Add <Screen>\"",
   "result": "OK",
   "shown": "Add Field",
-  "expected": "Add Checkout field",
+  "expected": "Add Checkout Field",
   "note": ""
  },
  {
   "screen": "/portal-cms/checkout",
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
   "result": "OK",
-  "shown": "dialog: Add a Checkout Field Flight checkout",
-  "expected": "dialog \"Add Checkout field\"",
+  "shown": "dialog: Add Checkout Field Flight checkout",
+  "expected": "dialog \"Add Checkout Field\"",
   "note": ""
  },
  {
@@ -8138,8 +9706,8 @@
  {
   "screen": "/portal-cms/checkout",
   "rule": "S14 Form button heights like Add State",
-  "result": "DIFFERENT",
-  "shown": "37 px",
+  "result": "OK",
+  "shown": "37 / 31 px",
   "expected": "37 / 31 px",
   "note": ""
  },
@@ -8154,40 +9722,40 @@
  {
   "screen": "/portal-cms/deals",
   "rule": "S1 Title in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Deal cards",
+  "result": "OK",
+  "shown": "Deal Cards",
   "expected": "Title Case",
   "note": ""
  },
  {
   "screen": "/portal-cms/deals",
   "rule": "S11 Buttons in Title Case",
-  "result": "DIFFERENT",
-  "shown": "New deal card",
+  "result": "OK",
+  "shown": "all Title Case",
   "expected": "Title Case (\"Add State\", \"Audit History\")",
   "note": ""
  },
  {
   "screen": "/portal-cms/deals",
   "rule": "S10a Add button says \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New Deal Card",
-  "expected": "Add Deal card",
+  "result": "OK",
+  "shown": "Add Deal Card",
+  "expected": "Add Deal Card",
   "note": ""
  },
  {
   "screen": "/portal-cms/deals",
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: New Deal Card New · draft",
-  "expected": "dialog \"Add Deal card\"",
+  "result": "OK",
+  "shown": "dialog: Add Deal Card Draft until published",
+  "expected": "dialog \"Add Deal Card\"",
   "note": ""
  },
  {
   "screen": "/portal-cms/deals",
   "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Give the card a title.; Give the card a title.",
+  "result": "OK",
+  "shown": "Title is required; Image is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -8250,16 +9818,16 @@
  {
   "screen": "/portal-cms/documents",
   "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New Document",
+  "result": "OK",
+  "shown": "Add Document",
   "expected": "Add Document",
   "note": ""
  },
  {
   "screen": "/portal-cms/documents",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -8274,32 +9842,32 @@
  {
   "screen": "/portal-cms/documents",
   "rule": "S3 Column search (\"Search <column>\")",
-  "result": "DIFFERENT",
-  "shown": "(no column search)",
+  "result": "OK",
+  "shown": "opens on click, \"Search document\"",
   "expected": "opens on click, \"Search <column>\"",
   "note": ""
  },
  {
   "screen": "/portal-cms/documents",
   "rule": "S4a Empty search message",
-  "result": "n/a",
-  "shown": "(none)",
+  "result": "OK",
+  "shown": "There are no records in Documents 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Document",
   "note": ""
  },
  {
   "screen": "/portal-cms/documents",
   "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "n/a",
-  "shown": "(none)",
+  "result": "OK",
+  "shown": "0–0 of 0",
   "expected": "0–0 of 0",
   "note": ""
  },
  {
   "screen": "/portal-cms/documents",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "DIFFERENT",
-  "shown": "- | - | -",
+  "result": "OK",
+  "shown": "Rows per page | 1–10 of 10 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -8338,8 +9906,8 @@
  {
   "screen": "/portal-cms/documents",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
@@ -8370,16 +9938,24 @@
  {
   "screen": "/portal-cms/documents",
   "rule": "S17a Toolbar Add button height 37 px",
-  "result": "DIFFERENT",
-  "shown": "31 px",
+  "result": "OK",
+  "shown": "37 px",
   "expected": "37 px",
   "note": ""
  },
  {
   "screen": "/portal-cms/documents",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/portal-cms/documents",
   "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: Itinerary Itinerary",
+  "result": "OK",
+  "shown": "dialog: Add Document Itinerary",
   "expected": "\"Add Document\"",
   "note": ""
  },
@@ -8458,8 +10034,8 @@
  {
   "screen": "/portal-cms/emails",
   "rule": "S1 Title in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Email templates",
+  "result": "OK",
+  "shown": "Email Templates",
   "expected": "Title Case",
   "note": ""
  },
@@ -8474,9 +10050,9 @@
  {
   "screen": "/portal-cms/emails",
   "rule": "S10a Add button says \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New",
-  "expected": "Add Email template",
+  "result": "OK",
+  "shown": "Add Email Template",
+  "expected": "Add Email Template",
   "note": ""
  },
  {
@@ -8484,7 +10060,7 @@
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
   "result": "DIFFERENT",
   "shown": "same page: (no form title found)",
-  "expected": "dialog \"Add Email template\"",
+  "expected": "dialog \"Add Email Template\"",
   "note": ""
  },
  {
@@ -8506,8 +10082,8 @@
  {
   "screen": "/portal-cms/listing",
   "rule": "S1 Title in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Listing layout",
+  "result": "OK",
+  "shown": "Listing Layout",
   "expected": "Title Case",
   "note": ""
  },
@@ -8522,40 +10098,40 @@
  {
   "screen": "/portal-cms/offers",
   "rule": "S1 Title in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Sponsored offers",
+  "result": "OK",
+  "shown": "Sponsored Offers",
   "expected": "Title Case",
   "note": ""
  },
  {
   "screen": "/portal-cms/offers",
   "rule": "S11 Buttons in Title Case",
-  "result": "DIFFERENT",
-  "shown": "New sponsored offer",
+  "result": "OK",
+  "shown": "all Title Case",
   "expected": "Title Case (\"Add State\", \"Audit History\")",
   "note": ""
  },
  {
   "screen": "/portal-cms/offers",
   "rule": "S10a Add button says \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New Offer",
-  "expected": "Add Sponsored offer",
+  "result": "OK",
+  "shown": "Add Sponsored Offer",
+  "expected": "Add Sponsored Offer",
   "note": ""
  },
  {
   "screen": "/portal-cms/offers",
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: New Sponsored Offer New · draft",
-  "expected": "dialog \"Add Sponsored offer\"",
+  "result": "OK",
+  "shown": "dialog: Add Sponsored Offer Draft until published",
+  "expected": "dialog \"Add Sponsored Offer\"",
   "note": ""
  },
  {
   "screen": "/portal-cms/offers",
   "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Give the offer a heading.; Give the offer a heading.",
+  "result": "OK",
+  "shown": "Heading is required; Image is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -8618,8 +10194,8 @@
  {
   "screen": "/portal-cms/packages",
   "rule": "S1 Title in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Package options",
+  "result": "OK",
+  "shown": "Package Options",
   "expected": "Title Case",
   "note": ""
  },
@@ -8650,8 +10226,8 @@
  {
   "screen": "/portal-cms/slider",
   "rule": "S1 Title in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Login slider",
+  "result": "OK",
+  "shown": "Login Slider",
   "expected": "Title Case",
   "note": ""
  },
@@ -8667,23 +10243,23 @@
   "screen": "/portal-cms/slider",
   "rule": "S10a Add button says \"Add <Screen>\"",
   "result": "OK",
-  "shown": "Add a Photo",
-  "expected": "Add Login slider",
+  "shown": "Add Login Photo",
+  "expected": "Add Login Slider",
   "note": ""
  },
  {
   "screen": "/portal-cms/slider",
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: New Login Photo New · draft",
-  "expected": "dialog \"Add Login slider\"",
+  "result": "OK",
+  "shown": "dialog: Add Login Photo Draft until published",
+  "expected": "dialog \"Add Login Slider\"",
   "note": ""
  },
  {
   "screen": "/portal-cms/slider",
   "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Add a photo — upload one or paste a link.; Add a photo — upload one or paste a link.",
+  "result": "OK",
+  "shown": "Image is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -8738,8 +10314,8 @@
  {
   "screen": "/portal-cms/storefront",
   "rule": "S11 Buttons in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Add a slide",
+  "result": "OK",
+  "shown": "all Title Case",
   "expected": "Title Case (\"Add State\", \"Audit History\")",
   "note": ""
  },
@@ -8747,23 +10323,23 @@
   "screen": "/portal-cms/storefront",
   "rule": "S10a Add button says \"Add <Screen>\"",
   "result": "OK",
-  "shown": "Add a slide",
+  "shown": "Add Slide",
   "expected": "Add Storefront",
   "note": ""
  },
  {
   "screen": "/portal-cms/storefront",
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: New slide New · draft until",
+  "result": "OK",
+  "shown": "dialog: Add Slide Draft until published",
   "expected": "dialog \"Add Storefront\"",
   "note": ""
  },
  {
   "screen": "/portal-cms/storefront",
   "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Give the slide a heading.; Give the slide a heading.",
+  "result": "OK",
+  "shown": "Heading is required; Desktop photo is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -8806,22 +10382,6 @@
   "shown": "900 px",
   "expected": "600 px",
   "note": "wider - check if the form needs it"
- },
- {
-  "screen": "/product-search",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Product Search",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/product-search",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
  },
  {
   "screen": "/productclass",
@@ -9163,7 +10723,7 @@
   "screen": "/producttype",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the product type as inactive. This product type is still in use by: 31 Supp",
+  "shown": "This will mark the product type as inactive. Still in use 53 records Supplier Products 34 ",
   "expected": "This will mark the product type as inactive.",
   "note": ""
  },
@@ -9536,174 +11096,6 @@
   "note": ""
  },
  {
-  "screen": "/quotes",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Quotes",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add Quote",
-  "expected": "Add Quote",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search ref\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Quote 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Quote",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "- | 1–1 of 1 | Page 1 of 1",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "OK",
-  "shown": "All / Active / Inactive",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /quotes/1",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S8a Active switch on each row",
-  "result": "OK",
-  "shown": "switch",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate quote?",
-  "expected": "Deactivate Quote?",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "OK",
-  "shown": "This will mark the quote as inactive. Yes, Deactivate Cancel",
-  "expected": "This will mark the quote as inactive.",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "OK",
-  "shown": "Yes, Deactivate / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S16a List row height 43 px",
-  "result": "OK",
-  "shown": "43 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
   "screen": "/recurringjournals",
   "rule": "S1 Title in Title Case",
   "result": "OK",
@@ -9722,16 +11114,16 @@
  {
   "screen": "/recurringjournals",
   "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "New Recurring Journal",
+  "result": "OK",
+  "shown": "Add Recurring Journal",
   "expected": "Add Recurring Journal",
   "note": ""
  },
  {
   "screen": "/recurringjournals",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -9746,40 +11138,40 @@
  {
   "screen": "/recurringjournals",
   "rule": "S3 Column search (\"Search <column>\")",
-  "result": "DIFFERENT",
-  "shown": "(no column search)",
+  "result": "OK",
+  "shown": "opens on click, \"Search name\"",
   "expected": "opens on click, \"Search <column>\"",
   "note": ""
  },
  {
   "screen": "/recurringjournals",
   "rule": "S4a Empty search message",
-  "result": "n/a",
-  "shown": "(none)",
+  "result": "OK",
+  "shown": "There are no records in Recurring Journals 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Recurring Journal",
   "note": ""
  },
  {
   "screen": "/recurringjournals",
   "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "n/a",
-  "shown": "(none)",
+  "result": "OK",
+  "shown": "0–0 of 0",
   "expected": "0–0 of 0",
   "note": ""
  },
  {
   "screen": "/recurringjournals",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "DIFFERENT",
-  "shown": "- | - | -",
+  "result": "OK",
+  "shown": "- | 0–0 of 0 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
  {
   "screen": "/recurringjournals",
   "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "(no Active filter)",
+  "result": "OK",
+  "shown": "All / Active / Inactive",
   "expected": "All / Active / Inactive",
   "note": ""
  },
@@ -9810,8 +11202,8 @@
  {
   "screen": "/recurringjournals",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
+  "result": "OK",
+  "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
@@ -9825,9 +11217,17 @@
  },
  {
   "screen": "/recurringjournals",
+  "rule": "S17b Audit History button height 31 px",
+  "result": "OK",
+  "shown": "31 px",
+  "expected": "31 px",
+  "note": ""
+ },
+ {
+  "screen": "/recurringjournals",
   "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "dialog: New Recurring Journal",
+  "result": "OK",
+  "shown": "dialog: Add Recurring Journal",
   "expected": "\"Add Recurring Journal\"",
   "note": ""
  },
@@ -9851,7 +11251,7 @@
   "screen": "/recurringjournals",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "DIFFERENT",
-  "shown": "(none) | Save disabled",
+  "shown": "Name is required; Narration is required | banner: A journal needs at least two lines.; A journal needs at least two lines.",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -9859,7 +11259,7 @@
   "screen": "/recurringjournals",
   "rule": "S10e Every required (*) field gets its message",
   "result": "DIFFERENT",
-  "shown": "0 message(s) for 4 required field(s)",
+  "shown": "2 message(s) for 4 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -9933,222 +11333,6 @@
   "result": "OK",
   "shown": "all Title Case",
   "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Reservations",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add Reservation",
-  "expected": "Add Reservation",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search ref\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Reservation 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Reservation",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "Rows per page | 1–10 of 21 | Page 1 of 3",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "OK",
-  "shown": "All / Active / Inactive",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /reservations/21",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S8a Active switch on each row",
-  "result": "OK",
-  "shown": "switch",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate reservation?",
-  "expected": "Deactivate Reservation?",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "OK",
-  "shown": "This will mark the reservation as inactive. Yes, Deactivate Cancel",
-  "expected": "This will mark the reservation as inactive.",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "OK",
-  "shown": "Yes, Deactivate / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "OK",
-  "shown": "All / Created / Updated / Inactive",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S16a List row height 43 px",
-  "result": "OK",
-  "shown": "43 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "page: Add Reservation",
-  "expected": "\"Add Reservation\"",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "DIFFERENT",
-  "shown": "Add Reservation / Add Room / Cancel / Save Reservation",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S10c Required fields marked *",
-  "result": "OK",
-  "shown": "4 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "OK",
-  "shown": "Travel Dates is required",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "1 message(s) for 4 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/reservations",
-  "rule": "S10f Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
   "note": ""
  },
  {
@@ -10282,8 +11466,8 @@
  {
   "screen": "/resourcemapping",
   "rule": "S16a List row height 43 px",
-  "result": "DIFFERENT",
-  "shown": "55 px",
+  "result": "OK",
+  "shown": "43 px",
   "expected": "43 px",
   "note": ""
  },
@@ -10507,7 +11691,7 @@
   "screen": "/resources/assets",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the asset as inactive. This asset is still in use by: 1 Resource Mapping Th",
+  "shown": "This will mark the asset as inactive. Still in use 1 records Resource Mapping 1 Existing r",
   "expected": "This will mark the asset as inactive.",
   "note": ""
  },
@@ -10755,7 +11939,7 @@
   "screen": "/resources/personnel",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the personnel as inactive. This personnel is still in use by: 1 Resource Ma",
+  "shown": "This will mark the personnel as inactive. Still in use 1 records Resource Mapping 1 Existi",
   "expected": "This will mark the personnel as inactive.",
   "note": ""
  },
@@ -11003,7 +12187,7 @@
   "screen": "/resourcetypes",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the resource type as inactive. This resource type is still in use by: 1 Res",
+  "shown": "This will mark the resource type as inactive. Still in use 1 records Resource 1 Existing r",
   "expected": "This will mark the resource type as inactive.",
   "note": ""
  },
@@ -11026,8 +12210,8 @@
  {
   "screen": "/resourcetypes",
   "rule": "S16a List row height 43 px",
-  "result": "DIFFERENT",
-  "shown": "53 px",
+  "result": "OK",
+  "shown": "43 px",
   "expected": "43 px",
   "note": ""
  },
@@ -11138,256 +12322,8 @@
  {
   "screen": "/resourcetypes",
   "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
-  "expected": "600 px",
-  "note": "wider - check if the form needs it"
- },
- {
-  "screen": "/restrictions",
-  "rule": "S1 Title in Title Case",
   "result": "OK",
-  "shown": "Restriction Groups",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add Group",
-  "expected": "Add Restriction Group",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search name\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Restriction Group 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Restriction Group",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "- | 1–1 of 1 | Page 1 of 1",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "OK",
-  "shown": "All / Active / Inactive",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /restrictions/2",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S8a Active switch on each row",
-  "result": "OK",
-  "shown": "switch",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate restriction group?",
-  "expected": "Deactivate Restriction Group?",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "OK",
-  "shown": "This will mark the restriction group as inactive. This restriction group is still in use b",
-  "expected": "This will mark the restriction group as inactive.",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "OK",
-  "shown": "Yes, Deactivate / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "OK",
-  "shown": "All / Created / Updated / Inactive",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S16a List row height 43 px",
-  "result": "OK",
-  "shown": "43 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "dialog: Add Restriction Group",
-  "expected": "\"Add Restriction Group\"",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "DIFFERENT",
-  "shown": "Cancel / Create & Continue",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S10c Required fields marked *",
-  "result": "OK",
-  "shown": "1 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "OK",
-  "shown": "Name is required",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "OK",
-  "shown": "1 message(s) for 1 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S10f Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S12 Form input / dropdown height 40 px",
-  "result": "OK",
-  "shown": "40 px (1 fields)",
-  "expected": "40 px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S13 Form label size 13 px",
-  "result": "OK",
-  "shown": "13px",
-  "expected": "13px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S14 Form button heights like Add State",
-  "result": "OK",
-  "shown": "37 / 31 px",
-  "expected": "37 / 31 px",
-  "note": ""
- },
- {
-  "screen": "/restrictions",
-  "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "444 px",
+  "shown": "600 px",
   "expected": "600 px",
   "note": ""
  },
@@ -12227,7 +13163,7 @@
   "screen": "/states",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the state as inactive. This state is still in use by: 2 Agents 1 City Those",
+  "shown": "This will mark the state as inactive. Still in use 3 records Agents 2 City 1 Existing reco",
   "expected": "This will mark the state as inactive.",
   "note": ""
  },
@@ -12475,7 +13411,7 @@
   "screen": "/status",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the status as inactive. This status is still in use by: 9 Reservation Itine",
+  "shown": "This will mark the status as inactive. Still in use 14 records Reservation Itinerary Items",
   "expected": "This will mark the statuse as inactive.",
   "note": ""
  },
@@ -12874,8 +13810,8 @@
  {
   "screen": "/supplierinvoices",
   "rule": "S11 Buttons in Title Case",
-  "result": "DIFFERENT",
-  "shown": "Enter supplier invoice",
+  "result": "OK",
+  "shown": "all Title Case",
   "expected": "Title Case (\"Add State\", \"Audit History\")",
   "note": ""
  },
@@ -12890,8 +13826,8 @@
  {
   "screen": "/supplierinvoices",
   "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
+  "result": "OK",
+  "shown": "Audit History",
   "expected": "Audit History",
   "note": ""
  },
@@ -12914,8 +13850,8 @@
  {
   "screen": "/supplierinvoices",
   "rule": "S4a Empty search message",
-  "result": "DIFFERENT",
-  "shown": "No invoices match these filters.",
+  "result": "OK",
+  "shown": "There are no records in Supplier Invoices 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Supplier Invoice",
   "note": ""
  },
@@ -12970,434 +13906,18 @@
  {
   "screen": "/supplierinvoices",
   "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Suppliers",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add Supplier",
-  "expected": "Add Supplier",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search code\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Supplier 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Supplier",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "Rows per page | 1–10 of 39 | Page 1 of 4",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "OK",
-  "shown": "All / Active / Inactive",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /suppliers/46/overview",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S8a Active switch on each row",
-  "result": "OK",
-  "shown": "switch",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate supplier?",
-  "expected": "Deactivate Supplier?",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "OK",
-  "shown": "This will mark the supplier as inactive. An approved supplier is put On hold. Yes, Deactiv",
-  "expected": "This will mark the supplier as inactive.",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "OK",
-  "shown": "Yes, Deactivate / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
   "note": ""
  },
  {
-  "screen": "/suppliers",
-  "rule": "S16a List row height 43 px",
-  "result": "OK",
-  "shown": "43 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
+  "screen": "/supplierinvoices",
   "rule": "S17b Audit History button height 31 px",
   "result": "OK",
   "shown": "31 px",
   "expected": "31 px",
   "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "page: Add Supplier",
-  "expected": "\"Add Supplier\"",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "DIFFERENT",
-  "shown": "Add Supplier / Cancel / Create Supplier",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S10c Required fields marked *",
-  "result": "OK",
-  "shown": "5 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "OK",
-  "shown": "Name is required",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "1 message(s) for 5 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S10f Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
-  "note": ""
- },
- {
-  "screen": "/system/configurations",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Configurations",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/system/configurations",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Data Retention",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "DIFFERENT",
-  "shown": "(no Add button)",
-  "expected": "Add Data Retention",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "DIFFERENT",
-  "shown": "(missing)",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "DIFFERENT",
-  "shown": "(no column search)",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S4a Empty search message",
-  "result": "n/a",
-  "shown": "(none)",
-  "expected": "There are no records in Data Retention",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "n/a",
-  "shown": "(none)",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "DIFFERENT",
-  "shown": "- | - | -",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "(no Active filter)",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S8a Active switch on each row",
-  "result": "n/a",
-  "shown": "(no switch)",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
- },
- {
-  "screen": "/system/data-retention",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "n/a",
-  "shown": "(no button)",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Help Center",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S10a Add button says \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add Article",
-  "expected": "Add Help Center",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S10b Add opens a dialog titled \"Add ...\"",
-  "result": "OK",
-  "shown": "dialog: Add Article",
-  "expected": "dialog \"Add Help Center\"",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "Title is required; Write the article before saving",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S10d Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S12 Form input / dropdown height 40 px",
-  "result": "OK",
-  "shown": "40 px (7 fields)",
-  "expected": "40 px",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S13 Form label size 13 px",
-  "result": "OK",
-  "shown": "13px",
-  "expected": "13px",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S14 Form button heights like Add State",
-  "result": "OK",
-  "shown": "37 / 31 px",
-  "expected": "37 / 31 px",
-  "note": ""
- },
- {
-  "screen": "/system/help",
-  "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
-  "expected": "600 px",
-  "note": "wider - check if the form needs it"
  },
  {
   "screen": "/tax",
@@ -13602,10 +14122,10 @@
  {
   "screen": "/tax",
   "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
+  "result": "OK",
+  "shown": "600 px",
   "expected": "600 px",
-  "note": "wider - check if the form needs it"
+  "note": ""
  },
  {
   "screen": "/taxdetail",
@@ -13810,10 +14330,10 @@
  {
   "screen": "/taxdetail",
   "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
+  "result": "OK",
+  "shown": "600 px",
   "expected": "600 px",
-  "note": "wider - check if the form needs it"
+  "note": ""
  },
  {
   "screen": "/themes",
@@ -13923,7 +14443,7 @@
   "screen": "/themes",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the theme as inactive. Yes, Deactivate Cancel",
+  "shown": "This will mark the theme as inactive. Still in use 1 records Supplier Theme 1 Existing rec",
   "expected": "This will mark the theme as inactive.",
   "note": ""
  },
@@ -14064,238 +14584,6 @@
   "note": ""
  },
  {
-  "screen": "/users",
-  "rule": "S1 Title in Title Case",
-  "result": "OK",
-  "shown": "Users",
-  "expected": "Title Case",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S11 Buttons in Title Case",
-  "result": "OK",
-  "shown": "all Title Case",
-  "expected": "Title Case (\"Add State\", \"Audit History\")",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "Add User",
-  "expected": "Add User",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search username\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in User 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in User",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "- | 1–2 of 2 | Page 1 of 1",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
-  "result": "DIFFERENT",
-  "shown": "(no Active filter)",
-  "expected": "All / Active / Inactive",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "page: /users/2",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S8a Active switch on each row",
-  "result": "OK",
-  "shown": "switch",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S8b Deactivate asks for confirmation",
-  "result": "n/a",
-  "shown": "no popup",
-  "expected": "popup \"Deactivate ...?\"",
-  "note": "the switch tested is your own account - locked on purpose (KAN-140)"
- },
- {
-  "screen": "/users",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "OK",
-  "shown": "All / Created / Updated / Inactive",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S16a List row height 43 px",
-  "result": "OK",
-  "shown": "43 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S16b List header height 46 px",
-  "result": "OK",
-  "shown": "46 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "dialog: Add User",
-  "expected": "\"Add User\"",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "OK",
-  "shown": "Cancel / Save",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S10c Required fields marked *",
-  "result": "OK",
-  "shown": "7 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "OK",
-  "shown": "Username is required; Password is required; Name is required; Email is required; Department is required; Reports To is required; Restriction Group is required",
-  "expected": "\"<Field> is required\" under every required field",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "OK",
-  "shown": "7 message(s) for 7 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S10f Nothing is sent on an empty Save",
-  "result": "OK",
-  "shown": "0 request(s)",
-  "expected": "0",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S12 Form input / dropdown height 40 px",
-  "result": "OK",
-  "shown": "40 px (9 fields)",
-  "expected": "40 px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S13 Form label size 13 px",
-  "result": "OK",
-  "shown": "13px",
-  "expected": "13px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S14 Form button heights like Add State",
-  "result": "OK",
-  "shown": "37 / 31 px",
-  "expected": "37 / 31 px",
-  "note": ""
- },
- {
-  "screen": "/users",
-  "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "900 px",
-  "expected": "600 px",
-  "note": "wider - check if the form needs it"
- },
- {
   "screen": "/viewtypes",
   "rule": "S1 Title in Title Case",
   "result": "OK",
@@ -14403,7 +14691,7 @@
   "screen": "/viewtypes",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the view type as inactive. This view type is still in use by: 11 Supplier P",
+  "shown": "This will mark the view type as inactive. Still in use 13 records Supplier Products 13 Exi",
   "expected": "This will mark the view type as inactive.",
   "note": ""
  },

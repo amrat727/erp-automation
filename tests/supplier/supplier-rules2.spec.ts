@@ -52,10 +52,10 @@ test.describe('Part A - supplier screens (nothing is saved)', () => {
   test('TC-R2-03: Payment due above 365 days is not accepted', async ({ page }) => {
     // BUG-58 fixed on the stage build of 21 Nov 2026 (was: 'BUG: a payment due of 366 days is sent (allowed range is 0-365)')
     await page.goto(`/suppliers/${SUP}/financials`);
-    await page.getByRole('button', { name: /Add currency$/ }).last().click();
+    await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = page.getByRole('dialog').last();
-    await d.getByPlaceholder('Select a currency').fill('USD');
-    await page.getByRole('option', { name: /USD/ }).first().click();
+    await d.getByPlaceholder('Select a currency').fill('EUR');   // USD is already on the supplier (TC-RULE-20) so it is no longer offered
+    await page.getByRole('option', { name: /EUR/ }).first().click();
     await d.getByPlaceholder('Number of days').fill('366');
     const w = nextWrite(page, /currencies/);
     await d.getByRole('button', { name: 'Save' }).click();
@@ -65,7 +65,7 @@ test.describe('Part A - supplier screens (nothing is saved)', () => {
   test('TC-R2-04: An invalid IBAN ("123") is not accepted', async ({ page }) => {
     // BUG-59 fixed on the stage build of 21 Nov 2026 (was: 'BUG: an IBAN of "123" is sent - IBAN is not validated')
     await page.goto(`/suppliers/${SUP}/financials`);
-    await page.getByRole('button', { name: 'Add bank account' }).first().click();
+    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Name on the account').fill('QA Auto Holder');
     await d.getByPlaceholder('Bank name').fill('QA Auto Bank');
@@ -97,6 +97,7 @@ test.describe('Part A - supplier screens (nothing is saved)', () => {
   });
 
   test('TC-R2-07: The default currency cannot be removed', async ({ page }) => {
+    test.fail(true, 'KAN-197 (BUG-179): Remove AED (default) is enabled; its popup makes USD the default - agreed rule: default can be changed, never removed');
     await page.goto(`/suppliers/${SUP}/financials`);
     await expect(page.getByRole('button', { name: 'Remove AED' })).toBeDisabled({ timeout: 60_000 });
   });
@@ -190,9 +191,12 @@ test.describe('Part B - rules the server decides (REAL saves on QA data)', () =>
             const on = c.rows.filter({ hasText: /^QA Auto (Contract|Allotment|Promotion)/ }).getByRole('switch', { checked: true });
             if (await on.count() === 0) break;
             await on.first().click();
-            const d = page.getByRole('dialog').last();
-            if (await d.isVisible({ timeout: 2500 }).catch(() => false)) await d.getByRole('button', { name: /Deactivate|Turn off|Yes|Confirm|Save/ }).last().click();
-            await page.waitForTimeout(2500);
+            // the "Yes, Deactivate" popup can take a few seconds to appear
+            const yes = page.getByRole('button', { name: /^Yes, Deactivate$/i }).last();
+            await yes.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
+            if (await yes.isVisible().catch(() => false)) await yes.click();
+            await page.getByText(/ deactivated.$/).first().waitFor({ timeout: 15_000 }).catch(() => {});
+            await page.waitForTimeout(1500);
             await c.openProduct(SUP, product, sub);
           }
         }
@@ -240,7 +244,7 @@ test.describe('Part B - rules the server decides (REAL saves on QA data)', () =>
   });
 
   test('TC-R2-23: A second contract with the SAME NAME is NOT accepted', async () => {
-    test.fail(true, 'BUG: a second contract with the same name is saved');
+    // fixed on the 25 Nov build (a second contract with the same name used to be saved)
     const name = `QA Auto Contract ${STAMP} same name`;
     await newContract(name);
     const first = await save();
@@ -292,6 +296,7 @@ test.describe('Part B - rules the server decides (REAL saves on QA data)', () =>
   });
 
   test('TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list)', async () => {
+    test.fail(true, 'KAN-196 (BUG-178): Draft / inactive contracts are offered for a promotion (agreed rule: never on draft or inactive contracts)');
     await c.openProduct(SUP, 'Hotel', 'Promotions');
     await c.button('Add promotion').click();
     await page.getByPlaceholder('All active contracts').click();
@@ -300,14 +305,31 @@ test.describe('Part B - rules the server decides (REAL saves on QA data)', () =>
     console.log('promotion can apply to: ' + offered.join(' | '));
     const shot = await page.screenshot();                        // evidence of the open list (kept only if it is wrong)
     await page.keyboard.press('Escape');
+    // the real status of every contract of this supplier (status 2 = Approved), straight from the API
+    const all = await page.evaluate(async () => {
+      // API base: apiproxy.<...>.workers.dev/pilot (28 Nov build) or pilottest.runasp.net (older builds)
+      const urls = [...performance.getEntriesByType('resource')].map(e => e.name);
+      const proxy = urls.find(u => /apiproxy\./.test(u));
+      const host = urls.find(u => /pilottest/.test(u)) || '';
+      const base = proxy ? new URL(proxy).origin + '/pilot' : host.slice(0, host.indexOf('/', host.indexOf('pilottest')));
+      const tok = (sessionStorage.getItem('token') || '').replace(/^"|"$/g, '');
+      const j = await (await fetch(base + '/suppliers/services/contracts?page=1&pageSize=500', { headers: { Authorization: 'Bearer ' + tok } })).json();
+      return (j.items || []) as { supplierId: number; contractName: string; status: number; isActive: boolean }[];
+    });
+    const mine = all.filter(k => k.supplierId === SUP);
+    // offered option = the contract name (sometimes followed by extra text): wrong when NO contract of that name is approved + active
+    const wrong = offered.filter(o => {
+      const same = mine.filter(k => o === k.contractName || o.startsWith(k.contractName + ' '));
+      const longest = Math.max(0, ...same.map(k => k.contractName.length));
+      const exact = same.filter(k => k.contractName.length === longest);
+      return exact.length > 0 && !exact.some(k => k.status === 2 && k.isActive);
+    });
     await c.openProduct(SUP, 'Hotel', 'Contract');
-    const notApprovedOrInactive = await c.rows.filter({ hasNot: page.getByRole('switch', { checked: true }) }).or(c.rows.filter({ hasText: 'Draft' })).locator('td:first-child p').allInnerTexts();
-    const wrong = offered.filter(o => notApprovedOrInactive.some(n => o.includes(n.trim())));
     if (wrong.length) {
       const fs = await import('fs');
       fs.mkdirSync('screenshots/bugs', { recursive: true });
-      fs.writeFileSync('screenshots/bugs/BUG-133-1-promotion-offers-draft-contracts.png', shot);
-      await page.screenshot({ path: 'screenshots/bugs/BUG-133-2-those-contracts-are-draft.png' });
+      fs.writeFileSync('screenshots/bugs/BUG-178-1-promotion-offers-draft-contracts.png', shot);
+      await page.screenshot({ path: 'screenshots/bugs/BUG-178-2-those-contracts-are-draft.png' });
       console.log('draft / inactive offered: ' + wrong.join(' | '));
     }
     expect(wrong, 'draft / inactive contracts offered for a promotion').toEqual([]);

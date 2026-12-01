@@ -110,7 +110,7 @@ test.describe('Supplier: end-to-end data flow', () => {
   test('TC-SUPC-06: Add the first contact -> it becomes the primary contact', async () => {
     await openMine();
     await s.tab('Contacts').click();
-    await page.getByRole('button', { name: /Add contact$/ }).last().click();
+    await page.getByRole('button', { name: /Add contact$/i }).last().click();
     const d = s.dialog('Add contact');
     await d.getByPlaceholder('Full name').fill('QA Auto Contact One');
     await d.getByPlaceholder('Reservations, Sales, Accounts…').click();
@@ -127,7 +127,7 @@ test.describe('Supplier: end-to-end data flow', () => {
   test('TC-SUPC-07: Add a second contact -> both are listed, only ONE is primary', async () => {
     await openMine();
     await s.tab('Contacts').click();
-    await page.getByRole('button', { name: /Add contact$/ }).last().click();
+    await page.getByRole('button', { name: /Add contact$/i }).last().click();
     const d = s.dialog('Add contact');
     await d.getByPlaceholder('Full name').fill('QA Auto Contact Two');
     await d.getByPlaceholder('Reservations, Sales, Accounts…').click();
@@ -142,7 +142,7 @@ test.describe('Supplier: end-to-end data flow', () => {
   test('TC-SUPC-08: Add currency USD with payment due 15 days -> new row "15 days after invoice"', async () => {
     await openMine();
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: /Add currency$/ }).last().click();
+    await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = s.dialog('Add currency');
     await d.getByPlaceholder('Select a currency').fill('USD');
     await page.getByRole('option', { name: /USD/ }).first().click();
@@ -155,7 +155,7 @@ test.describe('Supplier: end-to-end data flow', () => {
   test('TC-SUPC-09: Add a bank account (IBAN + 8-character SWIFT) to AED -> shown on the currency row', async () => {
     await openMine();
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: 'Add bank account' }).first().click();
+    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Name on the account').fill('QA Auto Holder');
     await d.getByPlaceholder('Bank name').fill('QA Auto Bank');
@@ -166,16 +166,14 @@ test.describe('Supplier: end-to-end data flow', () => {
     await expect(page.locator('main tbody tr:visible').filter({ hasText: 'AED' })).toContainText('QA Auto Bank');   // ("—" is the empty Branch/department cell)
   });
 
-  test('TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it', async () => {
+  test('TC-SUPC-10: An Approved supplier cannot go back to On hold (edit offers Approved / Blocked only)', async () => {
+    // user 26 Nov 2026: an Approved supplier can NOT go back to On hold -> edit mode offers only Approved / Blocked
     await openMine();
     await edit();
-    await s.statusButton('On Hold').click();
-    await save().click();
-    await page.waitForTimeout(3000);
-    await s.open();
-    await s.filterStatus('On hold');
-    await s.search(current);
-    await expect(s.rows.filter({ hasText: current })).toHaveCount(1);
+    await expect(s.statusButton('Approved')).toBeVisible();
+    await expect(s.statusButton('Blocked')).toBeVisible();
+    await expect(s.statusButton('On hold')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();
   });
 
   test('TC-SUPC-11: Audit history of the list mentions this supplier', async () => {

@@ -1,0 +1,6 @@
+[
+ {"result": "new", "epic": "KAN-16", "labels": ["automation", "insights-dashboard", "data"], "priority": "Low",
+  "summary": "BUG-181: Dashboard Look-to-book shows \"38 : 1\" - the ratio is 37.5 (75 searches / 2 bookings), rounded on screen",
+  "description": "Module: Insights > Dashboard | Tab: Look-to-book | Type: Wrong data (rounding) | Severity: Low\nSteps to reproduce:\n1. Dashboard > Look-to-book (period 29 Oct 2026 - 27 Nov 2026).\n2. Read the Look-to-book tile.\nActual result: \"38 : 1\". The server answer (/dashboard/ops/look-to-book) says lookToBook 37.5 - 75 searches, 2 bookings.\nExpected result: \"37.5 : 1\" - Dashboard figures are shown exactly, without rounding (product owner rule; same as KAN-168, fixed for money on this build).\nEnvironment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 27 Nov 2026 | Bug report ID: BUG-181 (raise confirmed by the user 27 Nov 2026)",
+  "shots": ["screenshots/bugs/BUG-181-look-to-book-ratio-rounded.png"]}
+]

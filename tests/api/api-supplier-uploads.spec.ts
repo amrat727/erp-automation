@@ -1,0 +1,172 @@
+import { request } from '@playwright/test';
+import { test, expect } from './api-fixtures';
+import { API_BASE } from '../../env';
+import { SUP, STAMP, lookups, supplierBody, retireAll, BLOCKED } from './supplier-helpers';
+
+/*
+ * Supplier API - FILE UPLOADS: POST /supplier/suppliers/{id}/documents/upload and /images/upload (multipart, field "file").
+ * Rule (16 Nov): common file types, max 5 MB, with a message above it. Uploaded files cannot be deleted through the API, so this spec uploads
+ * only a SMALL number of tiny files (plus three large ones for the size limit) to ONE QA supplier per section; the suppliers are retired afterwards.
+ */
+const MARK = `QA Auto API Supplier ${STAMP} Upl`;
+const MB = 1024 * 1024;
+const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+const JPG = Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=', 'base64');
+const GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
+const WEBP = Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA', 'base64');
+const TEXT = Buffer.from('QA Auto API upload test\n');
+const EXE = Buffer.from('MZ\u0090\u0000\u0003\u0000\u0000\u0000QA test, not a program');
+const HTML = Buffer.from('<html><script>alert(1)</script></html>');
+const SVG = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
+const big = (bytes: number) => Buffer.concat([PDF, Buffer.alloc(Math.max(0, bytes - PDF.length), 0x20)]);
+
+const up = (api: any, kind: 'documents' | 'images', id: number, file: { name: string; mimeType: string; buffer: Buffer } | null, field = 'file') =>
+  api.raw('POST', `${SUP}/${id}/${kind}/upload`, { multipart: file ? { [field]: file } : { note: 'no file' }, timeout: 120_000 });
+
+for (const kind of ['documents', 'images'] as const) {
+  test.describe(`Supplier API uploads: ${kind}`, () => {
+    test.setTimeout(300_000);
+    let l: any, id: number;
+    const url = (u: string) => `${API_BASE}${u}`;
+    /** GET the uploaded file, waiting up to 6 s while it answers 404 (a fresh upload is not readable at once) */
+    const readUrl = async (ctx: any, u: string) => { let r = await ctx.get(url(u)); for (let i = 0; i < 6 && r.status() === 404; i++) { await new Promise(res => setTimeout(res, 1000)); r = await ctx.get(url(u)); } return r; };
+    test.beforeAll(async ({ api }) => { l = await lookups(api); id = (await (await api.post(SUP, supplierBody(l, `${MARK} ${kind}`))).json()).id; });
+    test.afterAll(async ({ api }) => { await retireAll(api, l, MARK); });
+
+    const OK_DOC: [string, string, Buffer][] = [['a.pdf', 'application/pdf', PDF], ['a.png', 'image/png', PNG], ['a.jpg', 'image/jpeg', JPG], ['a.gif', 'image/gif', GIF]];
+    const OK_IMG: [string, string, Buffer][] = [['a.png', 'image/png', PNG], ['a.jpg', 'image/jpeg', JPG], ['a.jpeg', 'image/jpeg', JPG], ['a.gif', 'image/gif', GIF], ['a.webp', 'image/webp', WEBP]];
+    for (const [name, mime, buf] of kind === 'documents' ? OK_DOC : OK_IMG) {
+      test(`${name} is accepted and answered with a url`, async ({ api }) => {
+        const res = await up(api, kind, id, { name: `qa-${STAMP}-${name}`, mimeType: mime, buffer: buf });
+        expect(res.status(), await res.text()).toBe(200);
+        const body = await res.json();
+        expect(body.url, 'url').toMatch(/^\/uploads\/[\w-]+\/[0-9a-f]{32}\.\w+$/);
+        expect(body.url, 'the stored name is NOT the name that was sent').not.toContain(`qa-${STAMP}`);
+        expect(JSON.stringify(body)).not.toMatch(/[A-Za-z]:\\|\/home\/|\/var\/|wwwroot/);
+      });
+    }
+
+    test('the uploaded file can be read back with the login and is byte for byte the same', async ({ api }) => {
+      const res = await up(api, kind, id, { name: 'roundtrip.png', mimeType: 'image/png', buffer: PNG });
+      const u = (await res.json()).url;
+      const ctx = await request.newContext({ extraHTTPHeaders: { Authorization: `Bearer ${api.token}` } });
+      const got = await readUrl(ctx, u);
+      expect(got.status()).toBe(200);
+      expect((await got.body()).equals(PNG), 'the file that comes back is the file that was sent').toBe(true);
+      await ctx.dispose();
+    });
+
+    // FINDING candidate: supplier documents (PAN / TAN / VAT scans) must not be readable without a login
+    test(`an uploaded ${kind === 'documents' ? 'document' : 'image'} is NOT readable without a login (BUG if it is)`, async ({ api }) => {
+      const res = await up(api, kind, id, kind === 'documents' ? { name: 'private.pdf', mimeType: 'application/pdf', buffer: PDF } : { name: 'private.png', mimeType: 'image/png', buffer: PNG });
+      const u = (await res.json()).url;
+      // first wait until the file is readable WITH the login, then try the same address WITHOUT it
+      const authed = await request.newContext({ extraHTTPHeaders: { Authorization: `Bearer ${api.token}` } });
+      await readUrl(authed, u);
+      await authed.dispose();
+      const anon = await request.newContext();
+      const got = await anon.get(url(u));
+      await anon.dispose();
+      test.info().annotations.push({ type: 'anonymous read', description: `GET ${u} without a token -> HTTP ${got.status()}` });
+      if (kind === 'images') test.skip(true, 'product images are shown on public pages on purpose - recorded only');
+      expect([401, 403, 404], `anonymous GET of an uploaded supplier document gave HTTP ${got.status()}`).toContain(got.status());
+    });
+
+    const BAD: [string, string, Buffer][] = [
+      ['.exe', 'application/x-msdownload', EXE], ['.bat', 'application/octet-stream', Buffer.from('@echo off\r\n')], ['.js', 'application/javascript', Buffer.from('alert(1)')],
+      ['.html', 'text/html', HTML], ['.php', 'application/x-php', Buffer.from('<?php echo 1; ?>')], ['.sh', 'application/x-sh', Buffer.from('#!/bin/sh\n')],
+      ['.dll', 'application/octet-stream', EXE], ['.jsp', 'text/plain', Buffer.from('<% %>')], ['.svg', 'image/svg+xml', SVG], ['.pdf.exe', 'application/pdf', EXE],
+    ];
+    for (const [ext, mime, buf] of BAD) {
+      test(`${ext} is refused (4xx), not stored and never a server error`, async ({ api }) => {
+        const res = await up(api, kind, id, { name: `qa-bad${ext}`, mimeType: mime, buffer: buf });
+        expect(res.status(), `HTTP ${res.status()}`).toBeLessThan(500);
+        expect(res.status(), `${ext} was ACCEPTED: ${(await res.text()).slice(0, 100)}`).toBeGreaterThanOrEqual(400);
+      });
+    }
+    test('a program disguised with a harmless name (exe bytes called .pdf / .png) is refused', async ({ api }) => {
+      const disguised: string[] = [];
+      for (const [name, mime] of [['disguised.pdf', 'application/pdf'], ['disguised.png', 'image/png']] as const) {
+        const res = await up(api, kind, id, { name, mimeType: mime, buffer: EXE });
+        if (res.status() < 300) disguised.push(name);
+      }
+      expect(disguised, 'files with executable content that were accepted').toEqual([]);
+    });
+    test('text bytes called .png are refused (content does not match the type)', async ({ api }) => {
+      const res = await up(api, kind, id, { name: 'text-as-image.png', mimeType: 'image/png', buffer: TEXT });
+      expect(res.status(), `HTTP ${res.status()}`).toBeGreaterThanOrEqual(400);
+    });
+    test('an HTML / script file with an accepted extension is refused (.pdf and .png with HTML inside)', async ({ api }) => {
+      const kept: string[] = [];
+      for (const [name, mime] of [['x.pdf', 'application/pdf'], ['x.png', 'image/png']] as const) if ((await up(api, kind, id, { name, mimeType: mime, buffer: HTML })).status() < 300) kept.push(name);
+      expect(kept, 'files with HTML content that were accepted').toEqual([]);
+    });
+
+    test('an empty file (0 bytes) is refused', async ({ api }) => {
+      const res = await up(api, kind, id, { name: 'empty.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(0) });
+      expect(res.status(), `HTTP ${res.status()}`).toBeGreaterThanOrEqual(400);
+      expect(res.status()).toBeLessThan(500);
+    });
+    test('no file at all, and a wrong field name, are refused with 400', async ({ api }) => {
+      for (const r of [await up(api, kind, id, null), await up(api, kind, id, { name: 'a.pdf', mimeType: 'application/pdf', buffer: PDF }, 'document')]) {
+        expect(r.status()).toBeGreaterThanOrEqual(400);
+        expect(r.status()).toBeLessThan(500);
+      }
+    });
+
+    // ---- size rule: max 5 MB, with a message
+    test('a file of exactly 5 MB is accepted (documents) / handled (images)', async ({ api }) => {
+      const res = await up(api, kind, id, { name: 'five.pdf', mimeType: kind === 'documents' ? 'application/pdf' : 'image/png', buffer: kind === 'documents' ? big(5 * MB) : Buffer.concat([PNG, Buffer.alloc(5 * MB - PNG.length)]) });
+      test.info().annotations.push({ type: '5 MB', description: `HTTP ${res.status()} ${(await res.text()).slice(0, 100)}` });
+      expect(res.status()).toBeLessThan(500);
+    });
+    test('a file of 5 MB + 1 byte is refused with a message that names the size', async ({ api }) => {
+      const res = await up(api, kind, id, { name: 'over.pdf', mimeType: 'application/pdf', buffer: big(5 * MB + 1) });
+      const text = await res.text();
+      expect(res.status(), `HTTP ${res.status()}`).toBeGreaterThanOrEqual(400);
+      expect(res.status()).toBeLessThan(500);
+      expect(text, 'the refusal says why').toMatch(/5\s*MB|size|large|too big|limit/i);
+    });
+    test('a file of 12 MB is refused cleanly (never a server error, never stored)', async ({ api }) => {
+      const res = await up(api, kind, id, { name: 'twelve.pdf', mimeType: 'application/pdf', buffer: big(12 * MB) });
+      expect(res.status(), `HTTP ${res.status()}`).toBeGreaterThanOrEqual(400);
+      expect(res.status()).toBeLessThan(500);
+    });
+
+    // ---- odd file names
+    const NAMES: [string, string][] = [['path traversal ../', '../../../../etc/passwd.pdf'], ['path traversal ..\\', '..\\..\\windows\\x.pdf'], ['absolute path', 'C:\\inetpub\\x.pdf'], ['very long name (300 characters)', 'n'.repeat(296) + '.pdf'], ['unicode name', 'تقرير 测试 🏨.pdf'], ['spaces and symbols', 'a b&c;d%20e#f.pdf'], ['only an extension', '.pdf'], ['no extension', 'noextension'], ['name with a quote', 'a"b.pdf']];
+    for (const [label, name] of NAMES) {
+      test(`file name: ${label} - never a server error, and the stored name is a generated one`, async ({ api }) => {
+        const res = await up(api, kind, id, { name, mimeType: 'application/pdf', buffer: kind === 'documents' ? PDF : PNG });
+        expect(res.status(), `HTTP ${res.status()}: ${(await res.text()).slice(0, 100)}`).toBeLessThan(500);
+        if (res.status() === 200) { const u = (await res.json()).url; expect(u).toMatch(/^\/uploads\/[\w-]+\/[0-9a-f]{32}\.\w+$/); expect(u).not.toMatch(/\.\.|\\|passwd|windows/); }
+      });
+    }
+
+    test('two files in one request: handled cleanly (one stored, or refused)', async ({ api }) => {
+      const res = await api.raw('POST', `${SUP}/${id}/${kind}/upload`, { multipart: { file: { name: 'a.pdf', mimeType: 'application/pdf', buffer: PDF }, file2: { name: 'b.pdf', mimeType: 'application/pdf', buffer: PDF } } });
+      expect(res.status()).toBeLessThan(500);
+    });
+    test('an unknown supplier id gives 404, bad ids 4xx - never 5xx', async ({ api }) => {
+      for (const sid of ['999999999', 'abc', '0', '-1', '2147483648']) {
+        const res = await api.raw('POST', `${SUP}/${sid}/${kind}/upload`, { multipart: { file: { name: 'a.pdf', mimeType: 'application/pdf', buffer: PDF } } });
+        expect(res.status(), `supplier ${sid}`).toBeGreaterThanOrEqual(400);
+        expect(res.status(), `supplier ${sid}`).toBeLessThan(500);
+      }
+    });
+  });
+}
+
+// ---- a Blocked supplier takes no new files (rule: Blocked = nothing can be saved)
+test.describe('Supplier API uploads: Blocked supplier', () => {
+  let l: any, id: number;
+  test.beforeAll(async ({ api }) => { l = await lookups(api); id = (await (await api.post(SUP, supplierBody(l, `${MARK} blocked`))).json()).id; await api.send('PUT', `${SUP}/${id}`, supplierBody(l, `${MARK} blocked`, { status: BLOCKED })); });
+  test.afterAll(async ({ api }) => { await retireAll(api, l, MARK); });
+  for (const kind of ['documents', 'images'] as const) {
+    test(`a ${kind} upload to a Blocked supplier is refused (BUG if it is stored)`, async ({ api }) => {
+      const res = await up(api, kind, id, { name: 'blocked.pdf', mimeType: 'application/pdf', buffer: kind === 'documents' ? PDF : PNG });
+      expect(res.status(), `upload to a Blocked supplier gave HTTP ${res.status()}`).toBeGreaterThanOrEqual(400);
+    });
+  }
+});

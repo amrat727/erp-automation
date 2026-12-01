@@ -13,6 +13,7 @@ const SUP = 18;
 const NAME = `QA Auto Contract ${STAMP}`;
 const RENAMED = `${NAME} edited`;
 const CODE = `QA-${STAMP}`;
+let prio = 100 + (Number(STAMP.split('').map(ch => 'KLMNPQRSTV'.indexOf(ch)).join('')) % 800);   // own priority; moved up if taken
 const ALLOT = `QA Auto Allotment ${STAMP}`;
 const PROMO = `QA Auto Promotion ${STAMP}`;
 const PRICES: [string, string][] = [['Club Single', '400'], ['Club Double', '500'], ['Family Single', '450'], ['Family Double', '550']];
@@ -39,12 +40,12 @@ test.describe('Supplier contract: end-to-end data flow', () => {
       if (await on.count() === 0) return;
       const label = (await on.first().locator('xpath=ancestor::tr[1]').locator('td').first().innerText()).split('\n')[0];
       await on.first().click();
-      const d = page.getByRole('dialog').last();
-      if (await d.isVisible({ timeout: 3000 }).catch(() => false)) await d.getByRole('button', { name: /Deactivate|Turn off|Yes|Confirm|Save/ }).last().click();
-      // stage 24 Nov 2026: the confirmation is a popup that is not a dialog - "Deactivate contract? ... Yes, Deactivate"
-      const yes = page.getByRole('button', { name: /^Yes, Deactivate$/i });
-      if (await yes.isVisible({ timeout: 3000 }).catch(() => false)) await yes.click();
-      await page.waitForTimeout(2500);
+      // the "Deactivate contract / allotment / promotion? ... Yes, Deactivate" popup can take a few seconds to appear
+      const yes = page.getByRole('button', { name: /^Yes, Deactivate$/i }).last();
+      await yes.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
+      if (await yes.isVisible().catch(() => false)) await yes.click();
+      await page.getByText(/^(Contract|Allotment|Promotion) deactivated\.$/).first().waitFor({ timeout: 15_000 }).catch(() => console.log(`cleanup: no "deactivated." message for ${label}`));
+      await page.waitForTimeout(1500);
       console.log(`cleanup: ${sub} "${label}" -> Active = No`);
       await c.openProduct(SUP, 'Hotel', sub);
     }
@@ -83,11 +84,23 @@ test.describe('Supplier contract: end-to-end data flow', () => {
     await c.code.fill(CODE);
     await c.pick(c.basePlan, 'Bed and breakfast');
     await c.pick(c.currency, /AED/);
-    await c.priority.fill('1');
+    // a priority of its own: the same priority on overlapping rooms is refused (agreed rule), and other files create contracts at the same time
+    await c.priority.fill(String(prio));
     await c.addSeason('QA Season');
     for (const [room, p] of PRICES) await c.setPrice(room, 'QA Season', p);
     await expect(page.getByText(/prices? (is|are) missing/)).toBeHidden();
-    await saved(/\/contracts/);
+    // older QA contracts keep their priorities: when the app says the priority is taken (agreed rule), move to the next one
+    const taken = page.getByText(/already has priority \d+ for overlapping dates and markets/).first();
+    for (let i = 0; i < 10; i++) {
+      const res = page.waitForResponse(r => ['POST', 'PUT'].includes(r.request().method()) && /\/contracts/.test(r.url()), { timeout: 60_000 }).then(() => 'sent' as const);
+      await c.saveButton.click();
+      const what = await Promise.race([res, taken.waitFor({ timeout: 60_000 }).then(() => 'taken' as const)]);
+      if (what === 'sent') break;
+      console.log('priority taken: ' + await taken.innerText());
+      prio++;
+      await c.priority.fill(String(prio));
+    }
+    await expect(c.saveButton).toBeHidden({ timeout: 60_000 });
     await expect(exact(NAME)).toContainText('Draft');
   });
 
@@ -104,7 +117,7 @@ test.describe('Supplier contract: end-to-end data flow', () => {
   test('TC-CONC-03: The contract is in the global Contracts list under "Testing season 3"', async () => {
     const l = new ContractsListPage(page);
     await l.open();
-    await l.search.fill(CODE);
+    await l.searchFor(CODE);
     // the code search also matches other contracts of this run (e.g. QA-<STAMP>-ACT): keep the row with exactly this name
     const row = l.rows.filter({ has: page.getByText(NAME, { exact: true }) });
     await expect(row).toHaveCount(1, { timeout: 30_000 });
@@ -117,7 +130,7 @@ test.describe('Supplier contract: end-to-end data flow', () => {
     await expect(c.code).toHaveValue(CODE);
     await expect(c.basePlan).toHaveValue('Bed and breakfast');
     await expect(c.currency).toHaveValue(/AED/);
-    await expect(c.priority).toHaveValue('1');
+    await expect(c.priority).toHaveValue(String(prio));
     for (const [room, p] of PRICES) await expect(c.price(room, 'QA Season'), room).toHaveValue(new RegExp(`^${p}(\\.00)?$`));
   });
 
@@ -144,14 +157,15 @@ test.describe('Supplier contract: end-to-end data flow', () => {
     await expect(page.getByText(/1 band/).first()).toBeVisible();
   });
 
-  test('TC-CONC-07: Approve the contract -> status Approved', async () => {
+  // 25 Nov build: KAN-115 fixed - Testing season 3 is On hold, so Approve is refused (agreed rule S3-01)
+  test('TC-CONC-07: Approve on the On hold supplier is refused with a message; the contract is not Approved', async () => {
     await c.openProduct(SUP, 'Hotel', 'Contract');
     await c.rows.filter({ hasText: RENAMED }).getByRole('button', { name: `Approve ${RENAMED}` }).click();
     const confirm = page.getByRole('dialog').last();
     if (await confirm.isVisible({ timeout: 3000 }).catch(() => false)) await confirm.getByRole('button', { name: /Approve|Yes|Confirm/ }).last().click();
-    await expect(c.rows.filter({ hasText: RENAMED })).toContainText('Approved', { timeout: 60_000 });
+    await expect(page.getByText('This supplier is On hold. Approve the supplier before approving its contracts or promotions.')).toBeVisible({ timeout: 30_000 });
     await c.openProduct(SUP, 'Hotel', 'Contract');
-    await expect(c.rows.filter({ hasText: RENAMED })).toContainText('Approved');
+    await expect(c.rows.filter({ hasText: RENAMED })).not.toContainText('Approved');
   });
 
   test('TC-CONC-08: Rate check prices a Club stay from this contract', async () => {

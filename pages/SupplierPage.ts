@@ -59,7 +59,7 @@ export class SupplierPage {
     this.page = page;
     this.heading = page.getByRole('heading', { name: /^Suppliers/ });
     this.addButton = page.getByRole('button', { name: /^Add supplier$/i });   // Title Case since 24 Nov 2026
-    this.auditButton = page.getByRole('button', { name: 'Audit history' });
+    this.auditButton = page.getByRole('button', { name: /^Audit history$/i });
     this.columnsButton = page.getByRole('button', { name: 'Columns' });
     this.nameSearch = page.getByRole('columnheader', { name: /^Name/ }).getByRole('textbox');
     this.codeSearch = page.getByRole('columnheader', { name: /^Code/ }).getByRole('textbox');
@@ -134,7 +134,7 @@ export class SupplierPage {
   }
 
   async names(): Promise<string[]> {
-    return (await this.rows.locator('td:nth-child(1)').allInnerTexts()).map(s => s.trim());
+    return (await this.rows.locator('td:nth-child(2)').allInnerTexts())   // 25 Nov build: Code is column 1, Name column 2.map(s => s.trim());
   }
 
   /** Type in a searchable dropdown and pick the first option that matches */

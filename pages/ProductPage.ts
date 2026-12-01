@@ -1,4 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
+import { pickProductType } from './productType';
 
 /**
  * Page Object for a supplier's products: Supplier -> Products tab -> Hotel / Excursion / Private transfer -> "Products" sub-tab.
@@ -19,8 +20,8 @@ export class ProductPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.create = page.locator('main button:visible', { hasText: /^Create product$/ });
-    this.saveChanges = page.locator('main button:visible', { hasText: /^Save changes$/ });
+    this.create = page.locator('main button:visible', { hasText: /^Create product$/i });
+    this.saveChanges = page.locator('main button:visible', { hasText: /^Save changes$/i });
     this.cancel = page.locator('main button:visible', { hasText: /^Cancel$/ }).last();
     this.edit = page.locator('main button:visible').filter({ hasText: /^Edit$/ }).or(page.locator('main button[aria-label="Edit"]:visible, main button[title="Edit"]:visible')).last();
     this.duplicate = page.locator('main button:visible').filter({ hasText: /^Duplicate$/ }).or(page.locator('main button[aria-label="Duplicate"]:visible, main button[title="Duplicate"]:visible')).last();
@@ -32,8 +33,7 @@ export class ProductPage {
   /** Supplier `id` -> Products -> `product` (stays on the "Products" sub-tab) */
   async open(id: number, product: string) {
     for (let i = 0; i < 3; i++) { try { await this.page.goto(`/suppliers/${id}/products`); break; } catch { await this.page.waitForTimeout(1500); } }
-    await expect(this.page.getByText('Choose a product type')).toBeVisible({ timeout: 90_000 });
-    await this.page.getByRole('button', { name: product, exact: true }).last().click();
+    await pickProductType(this.page, product);
     await expect(this.page.getByRole('tab', { name: 'Contract', exact: true }).last()).toBeVisible({ timeout: 60_000 });
     await this.page.waitForTimeout(1500);
   }
@@ -52,7 +52,7 @@ export class ProductPage {
   byValue(v: string): Locator { return this.page.locator(`main input[value="${v}"]`).first(); }
   occupancyRows(): Locator { return this.page.locator('main input[aria-label="adults"]:visible'); }
   /** "Add room" under the occupancy table (the first "Add room" on the page starts a new room) */
-  addOccupancy(): Locator { return this.page.getByRole('button', { name: 'Add room', exact: true }).nth(1); }
+  addOccupancy(): Locator { return this.page.getByRole('button', { name: /^Add room$/i }).nth(1); }   // 'Add Room' under the occupancy table (25 Nov build)
   /** the "some fields need attention" summary and field errors */
   errors(): Locator { return this.page.locator('main [role=alert]:visible, main .Mui-error:visible').filter({ hasText: /\w/ }); }
 

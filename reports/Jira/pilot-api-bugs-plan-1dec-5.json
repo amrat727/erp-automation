@@ -1,0 +1,45 @@
+{
+ "epics": [
+  "Core"
+ ],
+ "bugs": [
+  {
+   "id": "BUG-211",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "core-all-lists",
+    "validation"
+   ],
+   "priority": "Low",
+   "summary": "BUG-211: Master lists accept the same name twice when it differs only by a double space inside (\"Edge  Twin\" next to \"Edge Twin\")",
+   "description": "Module: Core > master lists (seen on Amenity, Department, Language) | Type: Validation | Severity: Low\nSteps: POST {\"name\":\"QA Edge Twin\"}, then POST {\"name\":\"QA Edge  Twin\"} (two spaces between the words).\nActual: both records are saved. Spaces at the start / end and capital letters ARE treated as the same name (refused), but spaces inside the name are not.\nExpected: the second name is refused as a duplicate (or inner spaces are reduced to one before saving).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-core-edge-writes.spec.ts \"names that differ only by spaces are one name\""
+  },
+  {
+   "id": "BUG-212",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "core-all-lists",
+    "validation"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-212: Editing a master record accepts a name of 151 characters (a create refuses it)",
+   "description": "Module: Core > master lists (seen on Amenity, Department, Language) | Type: Validation | Severity: Medium\nSteps: create a record with a normal name, then PUT /core/.../{id} with {\"name\":\"<151 characters>\",\"isActive\":true}.\nActual: the edit is saved; the name is now 151 characters. (A create with 151 characters is refused on these lists.)\nExpected: the same 150 character limit on edit as on create. Edits to an empty name, spaces only, null and a number ARE refused.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-core-edge-writes.spec.ts \"an edit to a 151 chars name is refused and the old name stays\""
+  },
+  {
+   "id": "BUG-213",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "core-all-lists"
+   ],
+   "priority": "Low",
+   "summary": "BUG-213: A create with \"isActive\": false is saved ACTIVE - the flag in the create body is ignored",
+   "description": "Module: Core > master lists (seen on Amenity, Department, Language) | Type: Bug | Severity: Low\nSteps: POST /core/application/amenities {\"name\":\"QA Inactive on create\",\"isActive\":false}.\nActual: HTTP 201 and the record is ACTIVE.\nExpected: the record is saved inactive as asked (the DTO has the field), or the field is not offered on create.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-core-edge-writes.spec.ts \"a create with isActive=false is saved inactive\""
+  }
+ ]
+}
