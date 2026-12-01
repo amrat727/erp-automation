@@ -1,0 +1,136 @@
+
+Running 26 tests using 1 worker
+
+[1/26] [setup] › tests\auth.setup.ts:12:1 › log in as sahil and save session
+[2/26] [supplier] › tests\supplier\contract-crud.spec.ts:81:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract MLRQMR" (BB, AED, 1 season, 4 prices) -> saved as Draft
+[3/26] [supplier] › tests\supplier\contract-crud.spec.ts:107:3 › Supplier contract: end-to-end data flow › TC-CONC-02: The contract is in the product's contract list: code, 4 rates, Draft, Active
+[4/26] [supplier] › tests\supplier\contract-crud.spec.ts:117:3 › Supplier contract: end-to-end data flow › TC-CONC-03: The contract is in the global Contracts list under "Testing season 3"
+[5/26] [supplier] › tests\supplier\contract-crud.spec.ts:128:3 › Supplier contract: end-to-end data flow › TC-CONC-04: Re-opened, the contract shows every saved value
+[6/26] [supplier] › tests\supplier\contract-crud.spec.ts:137:3 › Supplier contract: end-to-end data flow › TC-CONC-05: Rename + change a price -> saved; the list shows the new name
+[supplier] › tests\supplier\contract-crud.spec.ts:137:3 › Supplier contract: end-to-end data flow › TC-CONC-05: Rename + change a price -> saved; the list shows the new name
+SAVE PUT https://pilottest.runasp.net/suppliers/services/contracts/114
+{"id":114,"rowVersion":"AAAAAAAAiVI=","supplierId":18,"serviceTypeId":1,"contractName":"QA Auto Contract MLRQMR edited","contractCode":"QA-MLRQMR","externalReference":null,"currencyId":161,"currencyCode":"AED","rateBasis":0,"priority":626,"groupFrom":0,"validFrom":"2026-11-26","validTo":"2027-11-25","stayDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"checkInDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"sellFrom":"2026-11-26","sellTo":"2027-11-25","bookBefore":0,"bookBeforeUnit":0,"checkInTime":"14:00:00","checkOutTime":"12:00:00","mealPlanCode":"BB","mealPlanName":"Bed and breakfast","isMealExcluded":false,"mealPrice":null,"hasCommission":false,"commissionType":0,"commissionValue":0,"commissionDue":2,"commissionOnExtraBed":false,"ratesIncludeTax":false,"taxPercentage":null,"taxScheme":0,"rateFor":2,"singleMultiplier":1,"isSpecialRate":false,"isTimeBased":false,"timeStart":null,"timeEnd":null,"isDatedOnly":false,"isNoDates":false,"isEventOnly":false,"hasHeightPolicy":false,"status":0,"isActive":true,"approvedBy":null,"approvedAtUtc":null,"inclusion":null,"termsAndConditions":null,"remarks":null,"contractDocumentUrl":null,"contractDocumentFileName":null,"copiedFromContractId":null,"marketIds":[],"rates":[{"id":416,"seasonName":"QA Season","fromDate":"2026-11-26","toDate":"2027-11-25","supplierProductId":31,"productSubServiceId":null,"roomTypeI
+
+[7/26] [supplier] › tests\supplier\contract-crud.spec.ts:149:3 › Supplier contract: end-to-end data flow › TC-CONC-06: A cancellation band is saved
+[supplier] › tests\supplier\contract-crud.spec.ts:149:3 › Supplier contract: end-to-end data flow › TC-CONC-06: A cancellation band is saved
+SAVE PUT https://pilottest.runasp.net/suppliers/services/contracts/114
+{"id":114,"rowVersion":"AAAAAAAAiVM=","supplierId":18,"serviceTypeId":1,"contractName":"QA Auto Contract MLRQMR edited","contractCode":"QA-MLRQMR","externalReference":null,"currencyId":161,"currencyCode":"AED","rateBasis":0,"priority":626,"groupFrom":0,"validFrom":"2026-11-26","validTo":"2027-11-25","stayDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"checkInDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"sellFrom":"2026-11-26","sellTo":"2027-11-25","bookBefore":0,"bookBeforeUnit":0,"checkInTime":"14:00:00","checkOutTime":"12:00:00","mealPlanCode":"BB","mealPlanName":"Bed and breakfast","isMealExcluded":false,"mealPrice":null,"hasCommission":false,"commissionType":0,"commissionValue":0,"commissionDue":2,"commissionOnExtraBed":false,"ratesIncludeTax":false,"taxPercentage":null,"taxScheme":0,"rateFor":2,"singleMultiplier":1,"isSpecialRate":false,"isTimeBased":false,"timeStart":null,"timeEnd":null,"isDatedOnly":false,"isNoDates":false,"isEventOnly":false,"hasHeightPolicy":false,"status":0,"isActive":true,"approvedBy":null,"approvedAtUtc":null,"inclusion":null,"termsAndConditions":null,"remarks":null,"contractDocumentUrl":null,"contractDocumentFileName":null,"copiedFromContractId":null,"marketIds":[],"rates":[{"id":416,"seasonName":"QA Season","fromDate":"2026-11-26","toDate":"2027-11-25","supplierProductId":31,"productSubServiceId":null,"roomTypeI
+
+[8/26] [supplier] › tests\supplier\contract-crud.spec.ts:160:3 › Supplier contract: end-to-end data flow › TC-CONC-07: Approve the contract -> status Approved
+[supplier] › tests\supplier\contract-crud.spec.ts:160:3 › Supplier contract: end-to-end data flow › TC-CONC-07: Approve the contract -> status Approved
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+  1) [supplier] › tests\supplier\contract-crud.spec.ts:160:3 › Supplier contract: end-to-end data flow › TC-CONC-07: Approve the contract -> status Approved 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })
+    Expected substring: "Approved"
+    Received string:    "QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft"
+    Timeout: 60000ms
+
+    Call log:
+      - Expect "toContainText" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' }) with timeout 60000ms
+      - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })
+        119 × locator resolved to <tr class="MuiTableRow-root MuiTableRow-hover css-1o7cluh">…</tr>
+            - unexpected value "QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft"
+
+
+      163 |     const confirm = page.getByRole('dialog').last();
+      164 |     if (await confirm.isVisible({ timeout: 3000 }).catch(() => false)) await confirm.getByRole('button', { name: /Approve|Yes|Confirm/ }).last().click();
+    > 165 |     await expect(c.rows.filter({ hasText: RENAMED })).toContainText('Approved', { timeout: 60_000 });
+          |                                                       ^
+      166 |     await c.openProduct(SUP, 'Hotel', 'Contract');
+      167 |     await expect(c.rows.filter({ hasText: RENAMED })).toContainText('Approved');
+      168 |   });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-crud.spec.ts:165:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\error-context.md
+
+    Error Context: test-results\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[9/26] [supplier] › tests\supplier\contract-crud.spec.ts:170:3 › Supplier contract: end-to-end data flow › TC-CONC-08: Rate check prices a Club stay from this contract
+[10/26] [supplier] › tests\supplier\contract-crud.spec.ts:181:3 › Supplier contract: end-to-end data flow › TC-CONC-10: Create allotment "QA Auto Allotment MLRQMR" (Guaranteed, Club, 5 rooms a day)
+[11/26] [supplier] › tests\supplier\contract-crud.spec.ts:210:3 › Supplier contract: end-to-end data flow › TC-CONC-11: Create promotion "QA Auto Promotion MLRQMR" (10% discount, AED)
+[12/26] [supplier] › tests\supplier\contract-crud.spec.ts:225:3 › Supplier contract: end-to-end data flow › TC-CONC-20: Cleanup - every record of this run is switched to Active = No
+[13/26] [supplier] › tests\supplier\supplier-crud.spec.ts:65:3 › Supplier: end-to-end data flow › TC-SUPC-01: Create "QA Auto Supplier MLRQMR" (Dubai, AED, Approved, Hotel) -> success and a code is assigned
+[14/26] [supplier] › tests\supplier\supplier-crud.spec.ts:78:3 › Supplier: end-to-end data flow › TC-SUPC-02: The new supplier is in the list with its code and status "Approved"
+[15/26] [supplier] › tests\supplier\supplier-crud.spec.ts:87:3 › Supplier: end-to-end data flow › TC-SUPC-03: The saved values are shown on Overview and Financials
+[16/26] [supplier] › tests\supplier\supplier-crud.spec.ts:95:3 › Supplier: end-to-end data flow › TC-SUPC-05: Rename -> saved; the list shows the new name
+[17/26] [supplier] › tests\supplier\supplier-crud.spec.ts:110:3 › Supplier: end-to-end data flow › TC-SUPC-06: Add the first contact -> it becomes the primary contact
+[18/26] [supplier] › tests\supplier\supplier-crud.spec.ts:127:3 › Supplier: end-to-end data flow › TC-SUPC-07: Add a second contact -> both are listed, only ONE is primary
+[19/26] [supplier] › tests\supplier\supplier-crud.spec.ts:142:3 › Supplier: end-to-end data flow › TC-SUPC-08: Add currency USD with payment due 15 days -> new row "15 days after invoice"
+[20/26] [supplier] › tests\supplier\supplier-crud.spec.ts:155:3 › Supplier: end-to-end data flow › TC-SUPC-09: Add a bank account (IBAN + 8-character SWIFT) to AED -> shown on the currency row
+[21/26] [supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it
+[supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it
+cleanup: "DXB-031" set to Blocked
+
+  2) [supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'On hold', exact: true })
+
+
+      172 |     await openMine();
+      173 |     await edit();
+    > 174 |     await s.statusButton('On hold').click();
+          |                                     ^
+      175 |     await save().click();
+      176 |     await page.waitForTimeout(3000);
+      177 |     await s.open();
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-crud.spec.ts:174:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\error-context.md
+
+    Error Context: test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[22/26] [supplier] › tests\supplier\supplier-crud.spec.ts:183:3 › Supplier: end-to-end data flow › TC-SUPC-11: Audit history of the list mentions this supplier
+[23/26] [supplier] › tests\supplier\supplier-crud.spec.ts:192:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the SAME name again is rejected
+[24/26] [supplier] › tests\supplier\supplier-crud.spec.ts:192:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the same name in CAPITALS again is rejected
+[25/26] [supplier] › tests\supplier\supplier-crud.spec.ts:192:5 › Supplier: end-to-end data flow › TC-SUPC-12: Creating the same name with spaces around it again is rejected
+[26/26] [supplier] › tests\supplier\supplier-crud.spec.ts:210:3 › Supplier: end-to-end data flow › TC-SUPC-13: Cleanup - set the supplier to "Blocked"; the Blocked filter finds it
+  2 failed
+    [supplier] › tests\supplier\contract-crud.spec.ts:160:3 › Supplier contract: end-to-end data flow › TC-CONC-07: Approve the contract -> status Approved 
+    [supplier] › tests\supplier\supplier-crud.spec.ts:169:3 › Supplier: end-to-end data flow › TC-SUPC-10: Status "On Hold" -> list shows "On hold" and the On hold filter finds it 
+  2 skipped
+  9 did not run
+  13 passed (5.3m)

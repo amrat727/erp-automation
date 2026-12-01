@@ -44,7 +44,7 @@ test.describe('Rules round 2 - bug evidence', () => {
 
   test('BUG-58 Payment due of 366 days is accepted', async ({ page }) => {
     await page.goto(`/suppliers/${SUP}/financials`);
-    await page.getByRole('button', { name: /Add currency$/ }).last().click();
+    await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Select a currency').fill('USD');
     await page.getByRole('option', { name: /USD/ }).first().click();
@@ -56,7 +56,7 @@ test.describe('Rules round 2 - bug evidence', () => {
 
   test('BUG-59 IBAN "123" is accepted', async ({ page }) => {
     await page.goto(`/suppliers/${SUP}/financials`);
-    await page.getByRole('button', { name: 'Add bank account' }).first().click();
+    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Name on the account').fill('QA Auto Holder');
     await d.getByPlaceholder('Bank name').fill('QA Auto Bank');
@@ -69,7 +69,7 @@ test.describe('Rules round 2 - bug evidence', () => {
 
   test('BUG-60 Contact without email is accepted', async ({ page }) => {
     await page.goto(`/suppliers/${SUP}/contacts`);
-    await page.getByRole('button', { name: /Add contact$/ }).last().click();
+    await page.getByRole('button', { name: /Add contact$/i }).last().click();
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Full name').fill('QA Auto Contact no email');
     await d.getByPlaceholder('Reservations, Sales, Accounts…').click();

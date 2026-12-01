@@ -76,7 +76,7 @@ test.describe('Contract bug evidence', () => {
   test('BUG-53 Supplier: a currency can be added to a Blocked supplier', async ({ page }) => {
     await blockWrites(page);
     await openBlockedSupplier(page, 'financials');
-    await page.getByRole('button', { name: /Add currency$/ }).last().click();
+    await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Select a currency').fill('USD');
     await page.getByRole('option', { name: /USD/ }).first().click();

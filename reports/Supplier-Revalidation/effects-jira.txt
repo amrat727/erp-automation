@@ -1,0 +1,217 @@
+
+Running 5 tests using 1 worker
+
+[1/5] [setup] › tests\auth.setup.ts:12:1 › log in as sahil and save session
+[2/5] [supplier] › tests\supplier\supplier-effects.spec.ts:72:3 › Supplier field effects - Product Search (read-only) › TC-EFF-01: Activity search (Dubai, 30 days ahead, 2 adults) shows the contracted excursions - the screen does not crash
+[supplier] › tests\supplier\supplier-effects.spec.ts:72:3 › Supplier field effects - Product Search (read-only) › TC-EFF-01: Activity search (Dubai, 30 days ahead, 2 adults) shows the contracted excursions - the screen does not crash
+activity search returned 4: Desert Safari, Desert Safari with BBQ Dinner, Dubai City Tour, Dhow Cruise Dinner – Marina
+
+  1) [supplier] › tests\supplier\supplier-effects.spec.ts:72:3 › Supplier field effects - Product Search (read-only) › TC-EFF-01: Activity search (Dubai, 30 days ahead, 2 adults) shows the contracted excursions - the screen does not crash 
+
+    Error: screen crashed: 
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByText('This screen hit a problem')
+    Expected: 0
+    Received: 1
+    Timeout:  20000ms
+
+    Call log:
+      - screen crashed:  getByText('This screen hit a problem') with timeout 20000ms
+      - waiting for getByText('This screen hit a problem')
+        43 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      84 |     expect(names.length, 'the server returns contracted excursions').toBeGreaterThan(0);
+      85 |     await page.waitForTimeout(5000);
+    > 86 |     await expect(page.getByText('This screen hit a problem'), `screen crashed: ${errors[0] || ''}`).toHaveCount(0);
+         |                                                                                                     ^
+      87 |     await expect(page.locator('main').getByText(names[0], { exact: true }).first()).toBeVisible();
+      88 |   });
+      89 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-effects.spec.ts:86:101
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--352df---the-screen-does-not-crash-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--352df---the-screen-does-not-crash-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-jira\supplier-effects-Supplier--352df---the-screen-does-not-crash-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--352df---the-screen-does-not-crash-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-jira\supplier-effects-Supplier--352df---the-screen-does-not-crash-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/5] [supplier] › tests\supplier\supplier-effects.spec.ts:130:3 › Supplier field effects - Product Search (read-only) › TC-EFF-05: The contract markup is added to the sell price for Transfer and Activity (as for Hotel) - not sold at cost
+[supplier] › tests\supplier\supplier-effects.spec.ts:130:3 › Supplier field effects - Product Search (read-only) › TC-EFF-05: The contract markup is added to the sell price for Transfer and Activity (as for Hotel) - not sold at cost
+DXB Airport Shared Shuttle: cost 90, contract markup 20% -> expected sell 108, shown 90 (margin 0)
+
+DXB Airport Private Sedan: cost 150, contract markup 20% -> expected sell 180, shown 150 (margin 0)
+
+DXB Airport to Downtown Sedan: cost 160, contract markup 20% -> expected sell 192, shown 160 (margin 0)
+
+Downtown to Marina Van: cost 260, contract markup 15% -> expected sell 299, shown 260 (margin 0)
+
+  2) [supplier] › tests\supplier\supplier-effects.spec.ts:130:3 › Supplier field effects - Product Search (read-only) › TC-EFF-05: The contract markup is added to the sell price for Transfer and Activity (as for Hotel) - not sold at cost 
+
+    Error: transfers sold without the contract markup
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "DXB Airport Shared Shuttle: sold 90, cost 90, markup 20%",
+    +   "DXB Airport Private Sedan: sold 150, cost 150, markup 20%",
+    +   "DXB Airport to Downtown Sedan: sold 160, cost 160, markup 20%",
+    +   "Downtown to Marina Van: sold 260, cost 260, markup 15%",
+    + ]
+
+      146 |       if (Math.abs(o.price - want) > 0.01) wrong.push(`${o.name}: sold ${o.price}, cost ${o.cost}, markup ${rate.markupValue}%`);
+      147 |     }
+    > 148 |     expect(wrong, 'transfers sold without the contract markup').toEqual([]);
+          |                                                                 ^
+      149 |   });
+      150 |
+      151 |   test('TC-EFF-06: Activity (excursion) sell price = contract adult rate x adults + the contract markup', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-effects.spec.ts:148:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--b7705-or-Hotel---not-sold-at-cost-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--b7705-or-Hotel---not-sold-at-cost-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-jira\supplier-effects-Supplier--b7705-or-Hotel---not-sold-at-cost-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--b7705-or-Hotel---not-sold-at-cost-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-jira\supplier-effects-Supplier--b7705-or-Hotel---not-sold-at-cost-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/5] [supplier] › tests\supplier\supplier-effects.spec.ts:151:3 › Supplier field effects - Product Search (read-only) › TC-EFF-06: Activity (excursion) sell price = contract adult rate x adults + the contract markup
+[supplier] › tests\supplier\supplier-effects.spec.ts:151:3 › Supplier field effects - Product Search (read-only) › TC-EFF-06: Activity (excursion) sell price = contract adult rate x adults + the contract markup
+Desert Safari / Desert Safari: no per-person contract row (key PX.2.0.0.20261226.2.-)
+
+Desert Safari with BBQ Dinner / Shared safari · 15:00: contract "Dubai tours 2026-27 (per person)" adult 175 x 2 = 350, markup 20% -> expected 420, sold 350
+
+Desert Safari with BBQ Dinner / Private 4x4 (up to 6) · 15:00: no per-person contract row (key PX.23.14.6.20261226.2.-)
+
+Dubai City Tour / Shared coach tour · 09:00: contract "Dubai tours 2026-27 (per person)" adult 120 x 2 = 240, markup 20% -> expected 288, sold 240
+
+Dubai City Tour / Shared coach tour · 14:00: contract "Dubai tours 2026-27 (per person)" adult 120 x 2 = 240, markup 20% -> expected 288, sold 240
+
+Dubai City Tour / Private car with guide · 09:00: no per-person contract row (key PX.24.16.9.20261226.2.-)
+
+Dhow Cruise Dinner – Marina / Standard deck · 20:00: contract "Dubai tours 2026-27 (per person)" adult 160 x 2 = 320, markup 20% -> expected 384, sold 320
+
+  3) [supplier] › tests\supplier\supplier-effects.spec.ts:151:3 › Supplier field effects - Product Search (read-only) › TC-EFF-06: Activity (excursion) sell price = contract adult rate x adults + the contract markup 
+
+    Error: excursions sold without the contract markup
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "Desert Safari with BBQ Dinner / Shared safari · 15:00: sold 350, expected 420",
+    +   "Dubai City Tour / Shared coach tour · 09:00: sold 240, expected 288",
+    +   "Dubai City Tour / Shared coach tour · 14:00: sold 240, expected 288",
+    +   "Dhow Cruise Dinner – Marina / Standard deck · 20:00: sold 320, expected 384",
+    + ]
+
+      173 |       if (Math.abs(r.totalPrice - want) > 0.01) wrong.push(`${x.name} / ${r.modalityName}: sold ${r.totalPrice}, expected ${want}`);
+      174 |     }
+    > 175 |     expect(wrong, 'excursions sold without the contract markup').toEqual([]);
+          |                                                                  ^
+      176 |   });
+      177 |
+      178 |   test('TC-EFF-04: Online = No - the supplier must NOT be sold online (known: raised with the developers, B2B / B2C toggles to come)', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-effects.spec.ts:175:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--c7f1f--adults-the-contract-markup-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--c7f1f--adults-the-contract-markup-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-jira\supplier-effects-Supplier--c7f1f--adults-the-contract-markup-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--c7f1f--adults-the-contract-markup-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-jira\supplier-effects-Supplier--c7f1f--adults-the-contract-markup-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/5] [supplier] › tests\supplier\supplier-effects.spec.ts:227:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed)
+[supplier] › tests\supplier\supplier-effects.spec.ts:227:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed)
+Legal name kept 300, External code kept 120; messages: []; sent: ["PUT https://pilottest.runasp.net/suppliers/47"]
+
+  4) [supplier] › tests\supplier\supplier-effects.spec.ts:227:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed) 
+
+    Error: Legal name is limited or a message is shown
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      234 |     const msg = (await page.locator('main').innerText()).match(/[^.\n]*(characters|too long|at most|maximum)[^.\n]*/gi) || [];
+      235 |     console.log(`Legal name kept ${legal}, External code kept ${ext}; messages: ${JSON.stringify(msg)}; sent: ${JSON.stringify(blocked)}`);
+    > 236 |     expect(legal < 300 || msg.length > 0, 'Legal name is limited or a message is shown').toBe(true);
+          |                                                                                          ^
+      237 |     expect(ext < 120 || msg.length > 0, 'External code is limited or a message is shown').toBe(true);
+      238 |   });
+      239 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-effects.spec.ts:236:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-jira\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-jira\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-jira\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  4 failed
+    [supplier] › tests\supplier\supplier-effects.spec.ts:72:3 › Supplier field effects - Product Search (read-only) › TC-EFF-01: Activity search (Dubai, 30 days ahead, 2 adults) shows the contracted excursions - the screen does not crash 
+    [supplier] › tests\supplier\supplier-effects.spec.ts:130:3 › Supplier field effects - Product Search (read-only) › TC-EFF-05: The contract markup is added to the sell price for Transfer and Activity (as for Hotel) - not sold at cost 
+    [supplier] › tests\supplier\supplier-effects.spec.ts:151:3 › Supplier field effects - Product Search (read-only) › TC-EFF-06: Activity (excursion) sell price = contract adult rate x adults + the contract markup 
+    [supplier] › tests\supplier\supplier-effects.spec.ts:227:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed) 
+  1 passed (1.9m)

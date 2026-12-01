@@ -1,0 +1,47 @@
+{
+ "epics": [
+  "Agent"
+ ],
+ "bugs": [
+  {
+   "id": "BUG-258",
+   "epic": "Agent",
+   "labels": [
+    "automation",
+    "api",
+    "agent-tiers",
+    "validation"
+   ],
+   "priority": "Low",
+   "summary": "BUG-258: Agent tier can be saved with a negative rank (-1)",
+   "description": "Module: Agent > Tiers | Type: Validation | Severity: Low\nSteps: POST /commercial/agent-tiers with {\"name\":\"QA Tier\",\"rank\":-1,\"isActive\":true}.\nActual: HTTP 200, the tier is saved with rank -1. (Empty name, name of only spaces and a 300 character name ARE refused.)\nExpected: 400 - a rank is a position and cannot be negative.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-agent-other.spec.ts \"refused: empty name, name of 300 characters, negative rank\""
+  },
+  {
+   "id": "BUG-259",
+   "epic": "Agent",
+   "labels": [
+    "automation",
+    "api",
+    "agent-image",
+    "uploads",
+    "security"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-259: Agent profile image upload accepts a program file named .png (content is not checked)",
+   "description": "Module: Agent > profile image | Type: Security / validation | Severity: Medium\nSteps: POST /agent/agents/{id}/image with a file \"disguised.png\" whose bytes start with \"MZ\" (a Windows program).\nActual: HTTP 200, stored under /uploads/agents/. Same family as PAPI-69 (supplier images). Program, html, js, svg, txt, empty files and PDF ARE refused by name/type.\nExpected: only real images - the content is checked, not only the name.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-agent-other.spec.ts \"a program disguised as .png is refused\""
+  },
+  {
+   "id": "BUG-260",
+   "epic": "Agent",
+   "labels": [
+    "automation",
+    "api",
+    "agent-currencies",
+    "not-found"
+   ],
+   "priority": "Low",
+   "summary": "BUG-260: Agent currency line calls (bank-accounts, active, set-default, edit, delete) for a currency the agent does not have answer 400, not 404",
+   "description": "Module: Agent > currencies | Type: Wrong status | Severity: Low\nSteps: PUT /agent/agents/{id}/currencies/999999999/bank-accounts, PUT .../active, PUT .../set-default, PUT .../currencies/999999999, DELETE .../currencies/999999999.\nActual: HTTP 400 (validation error) - same family as PAPI-80 (not-found answered with 400 / 200).\nExpected: 404 for an unknown currency line.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 1 Dec 2026 | Automated test: tests/api/api-agent-other.spec.ts \"a currency the agent does not have -> 404\", \"currency line: active switch, unknown currency, set-default\""
+  }
+ ]
+}

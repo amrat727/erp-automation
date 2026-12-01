@@ -42,9 +42,12 @@ test.describe('Supplier business rules', () => {
         const on = c.rows.filter({ hasText: /^QA Auto Contract/ }).getByRole('switch', { checked: true });
         if (await on.count() === 0) break;
         await on.first().click();
-        const d = page.getByRole('dialog').last();
-        if (await d.isVisible({ timeout: 3000 }).catch(() => false)) await d.getByRole('button', { name: /Deactivate|Turn off|Yes|Confirm|Save/ }).last().click();
-        await page.waitForTimeout(2500);
+        // the "Yes, Deactivate" popup can take a few seconds to appear
+        const yes = page.getByRole('button', { name: /^Yes, Deactivate$/i }).last();
+        await yes.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
+        if (await yes.isVisible().catch(() => false)) await yes.click();
+        await page.getByText(/ deactivated.$/).first().waitFor({ timeout: 15_000 }).catch(() => {});
+        await page.waitForTimeout(1500);
         await c.openProduct(SUP, 'Hotel', 'Contract');
       }
     } catch (e) { console.log('cleanup failed: ' + e); } finally { await page.close(); }
@@ -101,7 +104,7 @@ test.describe('Supplier business rules', () => {
   test('TC-RULE-02: Blocked supplier - a new contact cannot be added', async () => {
     // BUG-52 fixed on the stage build of 21 Nov 2026 (was: 'BUG: a contact can still be added to a Blocked supplier (POST .../contacts -> 201)')
     await openBlocked('contacts');
-    const add = page.getByRole('button', { name: /Add contact$/ }).last();
+    const add = page.getByRole('button', { name: /Add contact$/i }).last();
     if (!(await add.isVisible()) || await add.isDisabled()) return;
     await add.click();
     const d = page.getByRole('dialog').last();
@@ -186,7 +189,7 @@ test.describe('Supplier business rules', () => {
 
   // ---------------- Q-06 ----------------
   const NAME_USD = `QA Auto Contract ${STAMP} USD`;
-  test('TC-RULE-20: Add USD to "Testing season 3" and create + approve a USD contract', async () => {
+  test('TC-RULE-20: Add USD to "Testing season 3", create a USD contract; Approve is refused (supplier On hold)', async () => {
     await page.goto(`/suppliers/${SUP}/financials`);
     await expect(page.getByRole('button', { name: /Add currency$/i }).last()).toBeVisible({ timeout: 90_000 });
     await page.waitForTimeout(2000);
@@ -206,7 +209,8 @@ test.describe('Supplier business rules', () => {
     await c.rows.filter({ hasText: NAME_USD }).getByRole('button', { name: `Approve ${NAME_USD}` }).click();
     const cd = page.getByRole('dialog').last();
     if (await cd.isVisible({ timeout: 3000 }).catch(() => false)) await cd.getByRole('button', { name: /Approve|Yes|Confirm/ }).last().click();
-    await expect(c.rows.filter({ hasText: NAME_USD })).toContainText('Approved', { timeout: 60_000 });
+    await expect(page.getByText('This supplier is On hold. Approve the supplier before approving its contracts or promotions.')).toBeVisible({ timeout: 30_000 });   // KAN-115 fixed on the 25 Nov build
+    await expect(c.rows.filter({ hasText: NAME_USD })).toContainText('Draft', { timeout: 60_000 });
   });
 
   test('TC-RULE-21: Removing USD shows a popup that a contract uses it', async () => {

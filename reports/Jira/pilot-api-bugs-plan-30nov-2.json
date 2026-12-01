@@ -1,0 +1,76 @@
+{
+ "epics": [
+  "Core"
+ ],
+ "bugs": [
+  {
+   "id": "BUG-192",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-system",
+    "users"
+   ],
+   "priority": "High",
+   "summary": "BUG-192: Users API saves a user with an empty user name, an invalid email, an empty name, no restriction group or an invalid role (HTTP 201)",
+   "description": "Module: Core > System > Users | Type: Validation | Severity: High (login accounts)\nSteps: log in via POST /auth/login, then POST /core/application/users with ONE of these wrong values (the rest valid, strong password):\n 1. \"userName\": \"\" 2. \"email\": \"not-an-email\" 3. \"name\": \"\" 4. \"restrictionGroupId\": null 5. \"role\": 99\nActual: every one returns HTTP 201 and creates an account. (A role of 99 is stored and then listed with role 99; the screen only allows 1-3.)\nExpected: 4xx validation error for each, as the Add User screen does (the screen also requires a Restriction Group).\nCorrect already: weak passwords (too short / letters only / digits only / no symbol) and an existing user name are refused.\nNote: after the first run a blank user name gets a duplicate refusal, so repeat on a clean list.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-users.spec.ts \"create input that must be refused\"\nTest data: all accounts made by the test were deactivated."
+  },
+  {
+   "id": "BUG-193",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-system",
+    "users",
+    "server-error"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-193: Users API set-active on an unknown user id returns HTTP 500 instead of 404",
+   "description": "Module: Core > System > Users | Type: Server error | Severity: Medium\nSteps: POST /core/application/users/setactive/999999999?isActive=false (valid token).\nActual: HTTP 500 {\"title\":\"An unexpected error occurred\",\"status\":500}.\nExpected: 404 Not Found like GET / DELETE / reset-2fa on the same id (reset-password answers 400 USER_NOT_FOUND, which is also not a 500).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-users.spec.ts \"set-active gives 404\""
+  },
+  {
+   "id": "BUG-194",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-company",
+    "security"
+   ],
+   "priority": "Highest",
+   "summary": "BUG-194: A company admin can deactivate their OWN company through the API (HTTP 200) - the whole company is locked out and the admin cannot undo it",
+   "description": "Module: Core > Company | Type: Business rule / availability | Severity: Highest\nSteps: as the company admin, PUT /core/Companies/{own id} with the company's normal values and \"isActive\": false.\nActual: HTTP 200. Right after, EVERY call for the company (including login-based calls, users list, GET /core/Companies/mine) returns 403 {\"errorCode\":\"COMPANY_INACTIVE\",\"message\":\"Company account has been deactivated\"}. The company admin cannot reactivate it (PUT is also 403); only a Platform admin can.\nExpected: a company admin cannot deactivate their own company (4xx), or at least must be warned/blocked; deactivation is a Platform-admin action.\nImpact: one wrong request locks a whole tenant out. It happened to the QA Sandbox company on 30 Nov and was repaired by a Platform admin.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: removed after the incident (tests/api/api-core-company.spec.ts, comment at the top)"
+  },
+  {
+   "id": "BUG-195",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-company"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-195: Company API saves an invalid email and an EMPTY company name (HTTP 200)",
+   "description": "Module: Core > Company | Type: Validation | Severity: Medium\nSteps: as the company admin, PUT /core/Companies/{own id} with the normal values but (a) \"email\": \"not-an-email\", then (b) \"name\": \"\".\nActual: both return HTTP 200 and are saved (the company shows an invalid email / no name). Values were restored right after.\nExpected: 4xx validation errors. Correct already: fewer licenses than are in use, a negative license count, and a name over 150 characters are refused.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-company.spec.ts \"values that must be refused\""
+  },
+  {
+   "id": "BUG-196",
+   "epic": "Core",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-resource"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-196: Resource Types API saves an EMPTY name (HTTP 201)",
+   "description": "Module: Core > Resource > Resource Type | Type: Validation | Severity: Medium\nSteps: POST /core/resource/types {\"name\":\"\",\"description\":\"x\",\"resourceClass\":1,\"isActive\":true}.\nActual: HTTP 201, an active resource type with no name is created. A name of only spaces is refused (400).\nExpected: 4xx \"Name is required\" as on the screen. Same family as BUG-183 to BUG-188.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-masters.spec.ts \"a blank name is refused\" (Resource Type)"
+  }
+ ]
+}

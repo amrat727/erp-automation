@@ -87,11 +87,14 @@ test.describe('Supplier list', () => {
     await expect(s.rangeText).toHaveText(`11–${Math.min(20, total)} of ${total}`);
     await expect(s.rows).toHaveCount(Math.min(10, total - 10));
     // several QA suppliers share a name - compare the unique codes
-    const codes = async () => (await s.rows.locator('td:nth-child(2)').allInnerTexts()).map(x => x.trim());
+    const codes = async () => (await s.rows.locator('td:nth-child(1)').allInnerTexts()).map(x => x.trim());
     await page.getByRole('button', { name: /previous page/i }).click();
+    await expect(s.rangeText).toHaveText(/^1–10 of /);
+    await page.waitForTimeout(1500);   // the rows follow the range text
     const firstCodes = await codes();
     await page.getByRole('button', { name: /next page/i }).click();
     await expect(s.rangeText).toHaveText(`11–${Math.min(20, total)} of ${total}`);
+    await page.waitForTimeout(1500);   // the rows follow the range text
     expect((await codes()).some(cd => firstCodes.includes(cd)), 'page 2 repeats page 1').toBe(false);
   });
 
@@ -102,7 +105,7 @@ test.describe('Supplier list', () => {
     if (await perPage.count()) { await perPage.click(); await page.getByRole('option').last().click(); await page.waitForTimeout(2500); }
     const codes: string[] = [];
     for (;;) {
-      codes.push(...(await s.rows.locator('td:nth-child(2)').allInnerTexts()).map(c => c.trim()));
+      codes.push(...(await s.rows.locator('td:nth-child(1)').allInnerTexts()).map(c => c.trim()));
       const next = page.getByRole('button', { name: /next page/i });
       if (!(await next.isEnabled())) break;
       await next.click();
@@ -114,10 +117,10 @@ test.describe('Supplier list', () => {
 
   test('TC-SUP-12: Clicking "Name" sorts A->Z, again Z->A', async ({ page }) => {
     // names saved with spaces around them (BUG-80) sort first: leave them out of the order check
-    const rawNames = async () => (await page.locator('main tbody tr:visible td:first-child').evaluateAll(els => els.map(e => e.textContent ?? ''))).filter(n => n === n.trim());
+    const rawNames = async () => (await page.locator('main tbody tr:visible td:nth-child(2)').evaluateAll(els => els.map(e => e.textContent ?? ''))).filter(n => n === n.trim());
     await s.open();
     // the sort control is its own button ("Sort by Name" on the stage build of 20 Nov 2026)
-    const header = page.locator('main thead th').first().getByRole('button', { name: 'Name', exact: true });
+    const header = page.getByRole('button', { name: 'Sort by Name', exact: true }).first();   // the sort arrow; clicking the 'Name' label opens its filter
     const cmp = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: 'base' });
     // retried: a parallel test may rename a supplier while the list is being sorted
     await expect(async () => {
@@ -134,9 +137,19 @@ test.describe('Supplier list', () => {
   });
 
   test('TC-SUP-14: Supplier names are saved without spaces before / after the name', async ({ page }) => {
-    test.fail(true, 'BUG-80: supplier names are saved untrimmed ("   QA Auto Supplier ... edited   ", "Amrat Testing Partner ") and sort before "A"');
+    test.fail(true, 'BUG-80: old QA suppliers are still listed with spaces around the name (" QA Auto Supplier TKTLSP edited ")');
     await s.open();
-    const names = await page.locator('main tbody tr:visible td:first-child').evaluateAll(els => els.map(e => e.textContent ?? ''));
+    // every page, biggest page size first (the untrimmed names are not always on page 1)
+    const perPage = page.locator('main').getByRole('combobox').filter({ hasText: /^d+$/ }).last();
+    if (await perPage.count()) { await perPage.click(); await page.getByRole('option').last().click(); await page.waitForTimeout(2500); }
+    const names: string[] = [];
+    for (;;) {
+      names.push(...await page.locator('main tbody tr:visible td:nth-child(2)').evaluateAll(els => els.map(e => e.textContent ?? '')));
+      const next = page.getByRole('button', { name: /next page/i });
+      if (!(await next.isEnabled())) break;
+      await next.click(); await page.waitForTimeout(2000);
+    }
+    console.log('untrimmed: ' + JSON.stringify(names.filter(n => n !== n.trim())));
     expect(names.filter(n => n !== n.trim()), 'names with spaces around them').toEqual([]);
   });
 
@@ -153,7 +166,7 @@ test.describe('Add supplier form', () => {
   test('TC-SUP-20: Form has Basic details, Financial and Services offered sections', async ({ page }) => {
     await s.openAdd();
     for (const h of ['Basic details', 'Financial', 'Services offered']) await expect(page.getByRole('button', { name: new RegExp('^' + h) }).first()).toBeVisible();
-    for (const f of [s.name, s.city, s.currency, s.branch, s.department, s.days, s.serviceSearch]) await expect(f).toBeVisible();
+    for (const f of [s.name, s.city, s.currency, s.branch, s.department, s.days]) await expect(f).toBeVisible();   // 'Find a service' box removed on the 25 Nov build (all 8 chips shown)
     await expect(s.createButton).toBeVisible();
   });
 
@@ -176,8 +189,7 @@ test.describe('Add supplier form', () => {
 
   test('TC-SUP-23: Empty "Create supplier" shows the required messages and sends nothing', async () => {
     await s.openAdd();
-    await s.createButton.click();
-    await expect(s.fixFieldsToast).toBeVisible();
+    await s.createButton.click();   // 25 Nov build: no 'Please fix the highlighted fields.' toast any more, only the field messages
     await expect(s.text('Name is required')).toBeVisible();
     await expect(s.text('Default currency is required')).toBeVisible();
     await expect(s.text('City is required')).toBeVisible();   // was "Choose a city." (BUG-44, fixed on the 21 Nov build)
@@ -214,21 +226,20 @@ test.describe('Add supplier form', () => {
     expect(blocked, 'an advance of 150% was sent to the server').toEqual([]);
   });
 
-  test('TC-SUP-28: Negative Days for payment due is not accepted', async () => {
+  test('TC-SUP-28: Negative Days for payment due is not accepted', async ({ page }) => {
     await s.openAdd();
     await s.fillRequired('QA Auto Supplier never saved');
     await s.days.fill('-5');
     await s.createButton.click();
-    await expect(s.fixFieldsToast).toBeVisible();
+    await page.waitForTimeout(1500);
+    console.log('Days -5 -> value kept: ' + await s.days.inputValue() + ' | messages: ' + JSON.stringify(await page.locator('main p.Mui-error:visible, main [class*=error]:visible').allInnerTexts()));
     expect(blocked, 'payment due of -5 days was sent to the server').toEqual([]);
   });
 
-  test('TC-SUP-29: "Find a service" filters the service chips', async () => {
+  test('TC-SUP-29: Services offered shows all 8 service chips (the Find a service box was removed on the 25 Nov build)', async () => {
     await s.openAdd();
-    await s.serviceSearch.fill('transfer');
-    await expect(s.service('Private transfer')).toBeVisible();
-    await expect(s.service('Shared transfer')).toBeVisible();
-    await expect(s.service('Hotel')).toBeHidden();
+    for (const sv of ['Hotel', 'Villa', 'Excursion', 'Flight', 'Packages', 'Private transfer', 'Shared transfer', 'Transfer']) await expect(s.service(sv)).toBeVisible();
+    await expect(s.serviceSearch).toHaveCount(0);
   });
 
   test('TC-SUP-30: City list offers cities to pick (typed "Dub" -> Dubai)', async ({ page }) => {
@@ -290,9 +301,10 @@ test.describe('Existing supplier', () => {
     expect(blocked).toEqual([]);
   });
 
-  test('TC-SUP-43: Edit mode offers Approved / On Hold / Blocked status', async ({ page }) => {
+  test('TC-SUP-43: Edit mode of an On hold supplier offers Approved / On hold / Blocked status', async ({ page }) => {
+    // an APPROVED supplier offers only Approved / Blocked in edit mode - intended (user, 26 Nov 2026)
     await s.open();
-    await s.openSupplier('Marina Bay Hotel');
+    await s.openSupplier('Testing season 3');
     await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
     for (const b of ['Approved', 'On hold', 'Blocked'] as const) await expect(s.statusButton(b)).toBeVisible();   // "On Hold" before BUG-45 was fixed
   });
@@ -325,7 +337,7 @@ test.describe('Existing supplier', () => {
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Contacts').click();
-    await page.getByRole('button', { name: /Add contact$/ }).last().click();
+    await page.getByRole('button', { name: /Add contact$/i }).last().click();
     const d = s.dialog('Add contact');
     await expect(d.getByText('A supplier must have a primary contact.', { exact: false })).toBeVisible();
     await expect(d.getByRole('switch').or(d.locator('input[type=checkbox]')).first()).toBeDisabled();
@@ -339,7 +351,7 @@ test.describe('Existing supplier', () => {
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Contacts').click();
-    await page.getByRole('button', { name: /Add contact$/ }).last().click();
+    await page.getByRole('button', { name: /Add contact$/i }).last().click();
     const d = s.dialog('Add contact');
     await d.getByPlaceholder('Full name').fill('QA Auto Contact');
     await d.getByPlaceholder('Reservations, Sales, Accounts…').click();
@@ -364,7 +376,7 @@ test.describe('Existing supplier', () => {
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: /Add currency$/ }).last().click();
+    await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = s.dialog('Add currency');
     await d.getByRole('button', { name: 'Save' }).click();
     await expect(d.getByText('Currency is required')).toBeVisible();
@@ -375,7 +387,7 @@ test.describe('Existing supplier', () => {
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: /Add currency$/ }).last().click();
+    await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = s.dialog('Add currency');
     await d.getByPlaceholder('Select a currency').click();
     await page.waitForTimeout(2000);
@@ -386,31 +398,31 @@ test.describe('Existing supplier', () => {
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: 'Add bank account' }).first().click();   // header and empty-state button
+    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();   // header and empty-state button
     const d = page.getByRole('dialog').last();
     await d.getByRole('button', { name: 'Save' }).click();
     for (const m of ['Account holder is required', 'Bank is required', 'Enter an account number or IBAN']) await expect(d.getByText(m)).toBeVisible();
     expect(blocked).toEqual([]);
   });
 
-  test('TC-SUP-53: Bank account - field limits (holder/bank 200, account/IBAN 50, SWIFT/sort code 30)', async ({ page }) => {
+  test('TC-SUP-53: Bank account - field limits (holder/bank 200, account/IBAN 50, SWIFT 11)', async ({ page }) => {
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: 'Add bank account' }).first().click();   // header and empty-state button
+    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();   // header and empty-state button
     const d = page.getByRole('dialog').last();
     await expect(d.getByPlaceholder('Name on the account')).toHaveAttribute('maxlength', '200');
     await expect(d.getByPlaceholder('Bank name')).toHaveAttribute('maxlength', '200');
     await expect(d.getByPlaceholder('IBAN, or IFSC for an Indian bank')).toHaveAttribute('maxlength', '50');
-    await expect(d.getByPlaceholder('8 or 11 characters')).toHaveAttribute('maxlength', '30');
+    await expect(d.getByPlaceholder('8 or 11 characters')).toHaveAttribute('maxlength', '11')   // was 30 before the 25 Nov build;
   });
 
   test('TC-SUP-54: Bank account - SWIFT code must be 8 or 11 characters ("ABC" rejected)', async ({ page }) => {
-    test.fail(true, 'BUG: a 3-character SWIFT code is sent to the server, the screen shows no 8-or-11 message');
+    // fixed on the 25 Nov build (a 3-character SWIFT code used to be sent)
     await s.open();
     await s.openSupplier('Testing season 3');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: 'Add bank account' }).first().click();   // header and empty-state button
+    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();   // header and empty-state button
     const d = page.getByRole('dialog').last();
     await d.getByPlaceholder('Name on the account').fill('QA Auto Holder');
     await d.getByPlaceholder('Bank name').fill('QA Auto Bank');

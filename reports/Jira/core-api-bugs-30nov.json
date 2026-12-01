@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "epic": "KAN-6",
+    "labels": ["automation", "core-api", "validation"],
+    "priority": "Medium",
+    "summary": "BUG-182: Core API saves a master record with an EMPTY name (HTTP 201) - the UI blocks it with \"Name is required\"",
+    "description": "Module: Core > API (all master lists) | Type: Validation | Severity: Medium\nSteps to reproduce:\n1. Log in through the API (POST /auth/login) as the company admin and keep the token.\n2. POST an empty name to a master list, for example POST /core/product/types {\"name\":\"\",\"productId\":1,\"isActive\":true}.\n3. Repeat for the other master lists listed below.\nActual result: HTTP 201 - a record with an empty name is created, active, and shows in the list. Seen on 16 lists: Roles (/core/application/contacttypes), Amenities, Themes, Languages, View Types, Room Categories, Departments, Branches, States, Markets, Landmarks, Product Types, Product Classes, Room Types, Supplements, Add-ons. (Cities: not clear, the repeated city code was refused first.)\nA name made only of spaces (\"   \") IS refused with 400, so only the empty string gets through.\nExpected result: an empty name is refused with a 4xx validation error, the same as the screen (\"Name is required\"), and nothing is saved.\nNote: once one empty-named record exists, the next empty name gets a duplicate-name refusal, so repeat the check on a list that has no blank record yet.\nImpact: any API client (B2B portal, integrations) can create nameless masters that then appear in dropdowns on every screen.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-masters.spec.ts \"a blank name is refused\" | Bug report ID: BUG-182\nTest data: all records made by the test were deactivated (DELETE only deactivates, so the empty-named records stay in the lists as inactive).",
+    "shots": []
+  }
+]

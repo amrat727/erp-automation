@@ -1,0 +1,1615 @@
+
+Running 75 tests using 2 workers
+
+[1/75] [package] › tests\package\package-bug-evidence.spec.ts:14:3 › Package module - bug evidence › BUG-104 Add Package: only Name gets a message
+[2/75] [package] › tests\package\package-bug-evidence.spec.ts:24:3 › Package module - bug evidence › BUG-105 Add Bundle saves with "Save Package"
+[3/75] [package] › tests\package\package-bug-evidence.spec.ts:34:3 › Package module - bug evidence › BUG-106 "AI Generated" does nothing
+[4/75] [reservation] › tests\reservation\reservation-bug-evidence.spec.ts:14:3 › Reservation module - bug evidence › BUG-109 Reservation history shows raw JSON
+[5/75] [package] › tests\package\package-ui.spec.ts:38:3 › Package module - list › TC-PKG-01: Opens from the menu "Package"; columns Name, Type, From, To, Currency, Pax Min, Pax Max, Book Before, Published, Active @smoke
+[6/75] [reservation] › tests\reservation\reservation-ui.spec.ts:42:3 › Reservation - list › TC-RES-01: Opens from the menu "Reservation"; toolbar Add Reservation / Audit history / Columns @smoke
+[7/75] [package] › tests\package\package-ui.spec.ts:45:3 › Package module - list › TC-PKG-02: Tabs Packages / Bundles; Bundles has "New bundle" and the empty message
+[8/75] [reservation] › tests\reservation\reservation-ui.spec.ts:49:3 › Reservation - list › TC-RES-02: Columns Ref, Name, Status, Arrival, Departure, Agent, Type, Country, Currency, Branch, Active
+[9/75] [reservation] › tests\reservation\reservation-ui.spec.ts:53:3 › Reservation - list › TC-RES-03: Quick filters - Arriving in 7 days / Travelling now / Arriving today follow the travel dates
+  1) [package] › tests\package\package-ui.spec.ts:45:3 › Package module - list › TC-PKG-02: Tabs Packages / Bundles; Bundles has "New bundle" and the empty message 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'New bundle' }).visible().first()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'New bundle' }).visible().first() with timeout 20000ms
+      - waiting for getByRole('button', { name: 'New bundle' }).visible().first()
+
+
+      45 |   test('TC-PKG-02: Tabs Packages / Bundles; Bundles has "New bundle" and the empty message', async ({ page }) => {
+      46 |     await page.getByRole('tab', { name: 'Bundles' }).click();
+    > 47 |     await expect(visible(page.getByRole('button', { name: 'New bundle' }))).toBeVisible();
+         |                                                                             ^
+      48 |     await expect(page.getByText('There are no records in Bundle').or(page.locator('main tbody tr:visible').first())).toBeVisible();
+      49 |   });
+      50 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\package\package-ui.spec.ts:47:77
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--dec0f-undle-and-the-empty-message-package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--dec0f-undle-and-the-empty-message-package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\package-ui-Package-module--dec0f-undle-and-the-empty-message-package\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--dec0f-undle-and-the-empty-message-package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--dec0f-undle-and-the-empty-message-package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/75] [package] › tests\package\package-ui.spec.ts:51:3 › Package module - list › TC-PKG-03: Active filter offers All / Active / Deactive
+  2) [reservation] › tests\reservation\reservation-ui.spec.ts:53:3 › Reservation - list › TC-RES-03: Quick filters - Arriving in 7 days / Travelling now / Arriving today follow the travel dates 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('main').getByRole('button', { name: 'Arriving today', exact: true }).first()
+
+
+      64 |     ];
+      65 |     for (const [f, keep] of cases) {
+    > 66 |       await r.quick(f).click();
+         |                        ^
+      67 |       await page.waitForTimeout(2500);
+      68 |       const shown = (await r.rows.locator('td:first-child').allInnerTexts()).map(s => s.trim()).filter(s => /^\d{6}$/.test(s)).sort();
+      69 |       console.log(`${f}: shown ${JSON.stringify(shown)} expected ${JSON.stringify(expectRefs(keep))}`);
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:66:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-af974-day-follow-the-travel-dates-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-af974-day-follow-the-travel-dates-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-af974-day-follow-the-travel-dates-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-af974-day-follow-the-travel-dates-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-af974-day-follow-the-travel-dates-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[11/75] [reservation] › tests\reservation\reservation-ui.spec.ts:74:3 › Reservation - list › TC-RES-04: Status filter offers Pending / On Request / Held / Confirmed / Ticketed / Vouchered / Cancelled / Failed; Type offers Group / Private
+  3) [package] › tests\package\package-ui.spec.ts:51:3 › Package module - list › TC-PKG-03: Active filter offers All / Active / Deactive 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('columnheader', { name: /^Active/ }).getByRole('combobox')
+
+
+      50 |
+      51 |   test('TC-PKG-03: Active filter offers All / Active / Deactive', async ({ page }) => {
+    > 52 |     await page.getByRole('columnheader', { name: /^Active/ }).getByRole('combobox').click();
+         |                                                                                     ^
+      53 |     await expect(page.getByRole('option')).toHaveText(['All', 'Active', 'Deactive']);
+      54 |   });
+      55 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\package\package-ui.spec.ts:52:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--d26c1--offers-All-Active-Deactive-package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--d26c1--offers-All-Active-Deactive-package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\package-ui-Package-module--d26c1--offers-All-Active-Deactive-package\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--d26c1--offers-All-Active-Deactive-package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--d26c1--offers-All-Active-Deactive-package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[12/75] [package] › tests\package\package-ui.spec.ts:56:3 › Package module - list › TC-PKG-04: Name search is partial and any case; no match shows the empty message
+  4) [reservation] › tests\reservation\reservation-ui.spec.ts:74:3 › Reservation - list › TC-RES-04: Status filter offers Pending / On Request / Held / Confirmed / Ticketed / Vouchered / Cancelled / Failed; Type offers Group / Private 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('columnheader', { name: /^Status/ }).getByRole('combobox').first()
+
+
+      27 |   }
+      28 |   async options(combo: Locator) {
+    > 29 |     await combo.click();
+         |                 ^
+      30 |     const o = (await this.page.getByRole('option').allInnerTexts()).map(s => s.trim());
+      31 |     await this.page.keyboard.press('Escape');
+      32 |     return o;
+        at ReservationModule.options (C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:29:17)
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:75:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-b54e7-d-Type-offers-Group-Private-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-b54e7-d-Type-offers-Group-Private-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-b54e7-d-Type-offers-Group-Private-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-b54e7-d-Type-offers-Group-Private-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-b54e7-d-Type-offers-Group-Private-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[13/75] [reservation] › tests\reservation\reservation-ui.spec.ts:79:3 › Reservation - list › TC-RES-05: Status "Confirmed" shows only confirmed reservations
+  5) [package] › tests\package\package-ui.spec.ts:56:3 › Package module - list › TC-PKG-04: Name search is partial and any case; no match shows the empty message 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.fill: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('columnheader', { name: /^Name/ }).getByRole('textbox')
+
+
+      55 |
+      56 |   test('TC-PKG-04: Name search is partial and any case; no match shows the empty message', async ({ page }) => {
+    > 57 |     await p.nameSearch.fill('dubai delights');
+         |                        ^
+      58 |     await expect(p.row(SAMPLE)).toBeVisible({ timeout: 20_000 });
+      59 |     await expect(p.rows).toHaveCount(1);
+      60 |     await p.nameSearch.fill('zzzqqq');
+        at C:\Users\Test Account\Documents\erp-automation\tests\package\package-ui.spec.ts:57:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--43d69-tch-shows-the-empty-message-package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--43d69-tch-shows-the-empty-message-package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\package-ui-Package-module--43d69-tch-shows-the-empty-message-package\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--43d69-tch-shows-the-empty-message-package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--43d69-tch-shows-the-empty-message-package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[14/75] [package] › tests\package\package-ui.spec.ts:64:3 › Package module - list › TC-PKG-05: Each package row has a Published switch and an Active switch
+[15/75] [package] › tests\package\package-ui.spec.ts:71:3 › Package module - list › TC-PKG-06: Published switch asks "Unpublish package?" (agents won't find it); Cancel keeps it published
+[16/75] [package] › tests\package\package-ui.spec.ts:81:3 › Package module - list › TC-PKG-07: Active switch asks "Deactivate package?"; Cancel keeps it active
+[17/75] [package] › tests\package\package-ui.spec.ts:91:3 › Package module - list › TC-PKG-08: Opening /packages while logged out goes to the login page
+[18/75] [package] › tests\package\package-ui.spec.ts:104:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-10: "Add New" asks how to create: AI Generated or Manual
+  6) [reservation] › tests\reservation\reservation-ui.spec.ts:79:3 › Reservation - list › TC-RES-05: Status "Confirmed" shows only confirmed reservations 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('columnheader', { name: /^Status/ }).getByRole('combobox').first()
+
+
+      78 |
+      79 |   test('TC-RES-05: Status "Confirmed" shows only confirmed reservations', async () => {
+    > 80 |     await r.header(/^Status/).click();
+         |                               ^
+      81 |     await r.page.getByRole('option', { name: 'Confirmed', exact: true }).click();
+      82 |     await expect(async () => {
+      83 |       const st = (await r.rows.locator('td:nth-child(3)').allInnerTexts()).map(s => s.trim());
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:80:31
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-46511-only-confirmed-reservations-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-46511-only-confirmed-reservations-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-46511-only-confirmed-reservations-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-46511-only-confirmed-reservations-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-46511-only-confirmed-reservations-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[19/75] [reservation] › tests\reservation\reservation-ui.spec.ts:89:3 › Reservation - list › TC-RES-06: Search by Ref and by Name; no match gives 0–0 of 0
+  7) [package] › tests\package\package-ui.spec.ts:104:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-10: "Add New" asks how to create: AI Generated or Manual 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Add New' }).visible().first()
+
+
+      104 |   test('TC-PKG-10: "Add New" asks how to create: AI Generated or Manual', async ({ page }) => {
+      105 |     await p.open();
+    > 106 |     await visible(page.getByRole('button', { name: 'Add New' })).click();
+          |                                                                  ^
+      107 |     await expect(page.getByRole('heading', { name: 'Create a Package' })).toBeVisible();
+      108 |     await expect(page.getByText('Let AI build a package for you')).toBeVisible();
+      109 |     await expect(page.getByText('Build the package step by step')).toBeVisible();
+        at C:\Users\Test Account\Documents\erp-automation\tests\package\package-ui.spec.ts:106:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--6eaf0-eate-AI-Generated-or-Manual-package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--6eaf0-eate-AI-Generated-or-Manual-package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\package-ui-Package-module--6eaf0-eate-AI-Generated-or-Manual-package\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--6eaf0-eate-AI-Generated-or-Manual-package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--6eaf0-eate-AI-Generated-or-Manual-package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/75] [package] › tests\package\package-ui.spec.ts:112:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-11: "AI Generated" opens the AI builder
+[package] › tests\package\package-ui.spec.ts:112:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-11: "AI Generated" opens the AI builder
+after AI Generated: ctive Dubai Delights 4N/5D Dubai · 4N / 5D Static 01 Nov 2026 31 Mar 2027 UAE Dirham 2 8 7 days Published Abu Dhabi & Dubai Explorer 5N/6D Dubai, Abu Dhabi · 5N / 6D Contracted 01 Nov 2026 15 Apr 2027 UAE Dirham 2 6 7 days Published 1–2 of 2 Page 1 of 1 Create a Package AI Generated Let AI build a package for you Manual Build the package step by step Nexgenpilot © 2026. All rights reserved. v1.0.2
+
+[21/75] [package] › tests\package\package-ui.spec.ts:121:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-12: Manual form has every section and field
+  8) [package] › tests\package\package-ui.spec.ts:121:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-12: Manual form has every section and field 
+
+    Error: Upload images
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('main').getByRole('button', { name: 'Upload images', exact: true }).visible().first()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Upload images locator('main').getByRole('button', { name: 'Upload images', exact: true }).visible().first() with timeout 20000ms
+      - waiting for locator('main').getByRole('button', { name: 'Upload images', exact: true }).visible().first()
+
+
+      126 |       await expect(main.getByText(t, { exact: true }).first(), t).toBeVisible();
+      127 |     for (const b of ['Static', 'Contracted', 'Dynamic', 'Upload images', 'Add services', 'Add rule', 'Cancel', 'Save Package'])
+    > 128 |       await expect(visible(main.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+          |                                                                                    ^
+      129 |     await expect(page.locator('main input[aria-label="Price basis"], main input[placeholder="Price basis"]').first()).toHaveValue('Per person');
+      130 |   });
+      131 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\package\package-ui.spec.ts:128:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--3e1bb-has-every-section-and-field-package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--3e1bb-has-every-section-and-field-package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\package-ui-Package-module--3e1bb-has-every-section-and-field-package\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--3e1bb-has-every-section-and-field-package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--3e1bb-has-every-section-and-field-package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[22/75] [package] › tests\package\package-ui.spec.ts:132:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-13: Empty Save - Name, Currency, Cities and Base Price are required; nothing is sent
+[package] › tests\package\package-ui.spec.ts:132:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-13: Empty Save - Name, Currency, Cities and Base Price are required; nothing is sent
+missing messages: []
+
+  9) [package] › tests\package\package-ui.spec.ts:132:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-13: Empty Save - Name, Currency, Cities and Base Price are required; nothing is sent 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--db963-re-required-nothing-is-sent-package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--db963-re-required-nothing-is-sent-package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--db963-re-required-nothing-is-sent-package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--db963-re-required-nothing-is-sent-package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[23/75] [package] › tests\package\package-ui.spec.ts:148:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-16: Cancel leaves the form and saves nothing
+  10) [reservation] › tests\reservation\reservation-ui.spec.ts:89:3 › Reservation - list › TC-RES-06: Search by Ref and by Name; no match gives 0–0 of 0 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.fill: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('columnheader', { name: /^Ref/ }).getByRole('textbox')
+
+
+      88 |
+      89 |   test('TC-RES-06: Search by Ref and by Name; no match gives 0–0 of 0', async ({ page }) => {
+    > 90 |     await page.getByRole('columnheader', { name: /^Ref/ }).getByRole('textbox').fill('000003');
+         |                                                                                 ^
+      91 |     await expect(r.rows.filter({ hasText: '000003' })).toBeVisible({ timeout: 20_000 });
+      92 |     await expect(r.rows).toHaveCount(1);
+      93 |     await page.getByRole('columnheader', { name: /^Ref/ }).getByRole('textbox').fill('');
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:90:81
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-78d1f-ame-no-match-gives-0–0-of-0-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-78d1f-ame-no-match-gives-0–0-of-0-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-78d1f-ame-no-match-gives-0–0-of-0-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-78d1f-ame-no-match-gives-0–0-of-0-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-78d1f-ame-no-match-gives-0–0-of-0-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[24/75] [reservation] › tests\reservation\reservation-ui.spec.ts:100:3 › Reservation - list › TC-RES-07: Active switch asks "Deactivate reservation?"; Cancel keeps it active
+  11) [reservation] › tests\reservation\reservation-ui.spec.ts:100:3 › Reservation - list › TC-RES-07: Active switch asks "Deactivate reservation?"; Cancel keeps it active 
+
+    Error: expect(locator).toBeChecked() failed
+
+    Locator: locator('main tbody tr:visible').filter({ hasText: '000003' }).locator('input[type=checkbox][aria-label=Active]')
+    Expected: checked
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeChecked" locator('main tbody tr:visible').filter({ hasText: '000003' }).locator('input[type=checkbox][aria-label=Active]') with timeout 20000ms
+      - waiting for locator('main tbody tr:visible').filter({ hasText: '000003' }).locator('input[type=checkbox][aria-label=Active]')
+
+
+      100 |   test('TC-RES-07: Active switch asks "Deactivate reservation?"; Cancel keeps it active', async ({ page }) => {
+      101 |     const sw = r.rows.filter({ hasText: R3.ref }).locator('input[type=checkbox][aria-label=Active]');
+    > 102 |     await expect(sw).toBeChecked();
+          |                      ^
+      103 |     await sw.click();
+      104 |     const pop = page.locator('.swal2-popup:visible');
+      105 |     await expect(pop.locator('.swal2-title')).toHaveText('Deactivate reservation?');
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:102:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3a26d-tion-Cancel-keeps-it-active-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3a26d-tion-Cancel-keeps-it-active-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-3a26d-tion-Cancel-keeps-it-active-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3a26d-tion-Cancel-keeps-it-active-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-3a26d-tion-Cancel-keeps-it-active-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[25/75] [reservation] › tests\reservation\reservation-ui.spec.ts:110:3 › Reservation - list › TC-RES-08: "Amendment requests" opens the Amendment Requests page
+  12) [package] › tests\package\package-ui.spec.ts:148:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-16: Cancel leaves the form and saves nothing 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+
+      149 |     await p.manual();
+      150 |     await p.field('Name').fill('QA Auto Package cancelled').catch(() => {});
+    > 151 |     await page.getByRole('button', { name: 'Cancel', exact: true }).last().click();
+          |                                                                            ^
+      152 |     await expect(page).toHaveURL(/\/packages$/, { timeout: 20_000 });
+      153 |     expect(blocked).toEqual([]);
+      154 |   });
+        at C:\Users\Test Account\Documents\erp-automation\tests\package\package-ui.spec.ts:151:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--417f9--the-form-and-saves-nothing-package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--417f9--the-form-and-saves-nothing-package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\package-ui-Package-module--417f9--the-form-and-saves-nothing-package\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--417f9--the-form-and-saves-nothing-package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--417f9--the-form-and-saves-nothing-package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[26/75] [package] › tests\package\package-ui.spec.ts:156:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-17: "New bundle" opens "Add Bundle" whose button says "Save Bundle"
+  13) [reservation] › tests\reservation\reservation-ui.spec.ts:110:3 › Reservation - list › TC-RES-08: "Amendment requests" opens the Amendment Requests page 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('main').getByRole('button', { name: 'Amendment requests', exact: true }).first()
+
+
+      109 |
+      110 |   test('TC-RES-08: "Amendment requests" opens the Amendment Requests page', async ({ page }) => {
+    > 111 |     await r.quick('Amendment requests').click();
+          |                                         ^
+      112 |     await expect(page).toHaveURL(/\/amendments$/, { timeout: 30_000 });
+      113 |     await expect(page.getByRole('heading', { name: 'Amendment Requests' })).toBeVisible();
+      114 |   });
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:111:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-80141-the-Amendment-Requests-page-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-80141-the-Amendment-Requests-page-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-80141-the-Amendment-Requests-page-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-80141-the-Amendment-Requests-page-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-80141-the-Amendment-Requests-page-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[27/75] [reservation] › tests\reservation\reservation-ui.spec.ts:116:3 › Reservation - list › TC-RES-09: Opening /reservations while logged out goes to the login page
+[28/75] [reservation] › tests\reservation\reservation-ui.spec.ts:133:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-10: Form - Travel Dates*, Agent*, Currency*, Name, Booking Type Private / Group, Room wise / Pax wise, itinerary source, Branch, Department, Exchange Type*
+  14) [package] › tests\package\package-ui.spec.ts:156:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-17: "New bundle" opens "Add Bundle" whose button says "Save Bundle" 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'New bundle' }).visible().first()
+
+
+      157 |     await p.open();
+      158 |     await page.getByRole('tab', { name: 'Bundles' }).click();
+    > 159 |     await visible(page.getByRole('button', { name: 'New bundle' })).click();
+          |                                                                     ^
+      160 |     await expect(page.getByText('Add Bundle').first()).toBeVisible({ timeout: 30_000 });
+      161 |     await expect(page.getByText('Add the services this bundle sells together')).toBeVisible();
+      162 |     test.fail(true, 'BUG-105: the "Add Bundle" form saves with a button called "Save Package"');
+        at C:\Users\Test Account\Documents\erp-automation\tests\package\package-ui.spec.ts:159:69
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--15465-se-button-says-Save-Bundle--package\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--15465-se-button-says-Save-Bundle--package\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\package-ui-Package-module--15465-se-button-says-Save-Bundle--package\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\package-ui-Package-module--15465-se-button-says-Save-Bundle--package\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\package-ui-Package-module--15465-se-button-says-Save-Bundle--package\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[29/75] [package] › tests\package\package-ui.spec.ts:176:3 › Package module - a package › TC-PKG-20: Header shows name, type, nights, currency, Published, Active, Valid dates; Unpublish button
+[30/75] [package] › tests\package\package-ui.spec.ts:182:3 › Package module - a package › TC-PKG-21: Tabs Overview / Services (count) / Highlights (count) / Policies
+[31/75] [package] › tests\package\package-ui.spec.ts:186:3 › Package module - a package › TC-PKG-22: Overview - Basic details lists type, nights, base price, valid from / to, currency, book before, pax min / max
+[32/75] [package] › tests\package\package-ui.spec.ts:194:3 › Package module - a package › TC-PKG-23: Services tab lists the 6 services
+  15) [reservation] › tests\reservation\reservation-ui.spec.ts:133:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-10: Form - Travel Dates*, Agent*, Currency*, Name, Booking Type Private / Group, Room wise / Pax wise, itinerary source, Branch, Department, Exchange Type* 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Save Reservation' })
+    Expected: visible
+    Timeout: 90000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Save Reservation' }) with timeout 90000ms
+      - waiting for getByRole('button', { name: 'Save Reservation' })
+
+
+      127 |     blocked = await blockWrites(page);
+      128 |     await page.goto('/reservations/new');
+    > 129 |     await expect(page.getByRole('button', { name: 'Save Reservation' })).toBeVisible({ timeout: 90_000 });
+          |                                                                          ^
+      130 |     await page.waitForTimeout(1500);
+      131 |   });
+      132 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:129:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-f7b37-h-Department-Exchange-Type--reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-f7b37-h-Department-Exchange-Type--reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-f7b37-h-Department-Exchange-Type--reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-f7b37-h-Department-Exchange-Type--reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-f7b37-h-Department-Exchange-Type--reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[33/75] [reservation] › tests\reservation\reservation-ui.spec.ts:142:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-11: Empty Save - every mandatory field gets its message; nothing is sent
+[package] › tests\package\package-ui.spec.ts:194:3 › Package module - a package › TC-PKG-23: Services tab lists the 6 services
+services: ies Edit Day-wise 5 Service-wise 3 Day-wise DAY 1 · ARRIVAL Transfer Arrival transfer – DXB to hotel Desert Line Transfers Airport (DXB) → Hotel (Marina Bay Hotel) Contracted Accommodation Marina Bay Hotel – Deluxe Room Marina View Marina Bay Hotel 4 nights · BB · 5★+ Contracted DAY 2 Excursion Dubai City Tour (half day) Arabian Nights Tours Contracted DAY 3 Excursion Desert Safari with BBQ Dinner Arabian Nights Tours Contracted DAY 4 Excursion Dhow Cruise Dinner – Marina Arabian Nights Tours Optional Contracted DAY 5 · DEPARTURE Transfer Departure transfer – hotel to DXB Desert Line Transfers Hotel (Marina Bay Hotel) → Airport (DXB) Contracted Nexgenpilot © 2026. All rights reserved. v1.0.2
+
+[34/75] [package] › tests\package\package-ui.spec.ts:201:3 › Package module - a package › TC-PKG-24: Policies - Edit opens the editor (Add line / Add rule / Save Policies); Cancel returns without saving
+[35/75] [crm] › tests\crm\crm-bug-evidence.spec.ts:13:3 › CRM - bug evidence › BUG-110 Enquiry accepts the e-mail "abc"
+[36/75] [crm] › tests\crm\crm-bug-evidence.spec.ts:26:3 › CRM - bug evidence › BUG-111 Dashboard counts Blocked agents as active
+[37/75] [crm] › tests\crm\crm-ui.spec.ts:22:3 › Enquiries › TC-ENQ-01: Opens from the menu "Enquiries"; New enquiry, search, Source / Assigned to / Follow-up filters, Audit history, Columns @smoke
+  16) [crm] › tests\crm\crm-ui.spec.ts:22:3 › Enquiries › TC-ENQ-01: Opens from the menu "Enquiries"; New enquiry, search, Source / Assigned to / Follow-up filters, Audit history, Columns @smoke 
+
+    Error: New enquiry
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'New enquiry', exact: true }).visible().first()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - New enquiry getByRole('button', { name: 'New enquiry', exact: true }).visible().first() with timeout 20000ms
+      - waiting for getByRole('button', { name: 'New enquiry', exact: true }).visible().first()
+
+
+      24 |     await page.locator('nav, aside').first().getByRole('button', { name: 'Enquiries', exact: true }).click({ timeout: 90_000 });
+      25 |     await expect(page).toHaveURL(/\/enquiries$/);
+    > 26 |     for (const b of ['New enquiry', 'Source', 'Assigned to', 'Follow-up', 'Audit history', 'Columns']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+         |                                                                                                                                                                                     ^
+      27 |     await expect(page.getByPlaceholder('Search name, email, phone, ref, subject')).toBeVisible();
+      28 |   });
+      29 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:26:181
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-01-be995-Audit-history-Columns-smoke-crm\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-01-be995-Audit-history-Columns-smoke-crm\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-01-be995-Audit-history-Columns-smoke-crm\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-01-be995-Audit-history-Columns-smoke-crm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-01-be995-Audit-history-Columns-smoke-crm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[38/75] [crm] › tests\crm\crm-ui.spec.ts:30:3 › Enquiries › TC-ENQ-02: Status tabs Open / New / In progress / Quoted / Won / Lost / Closed / All with counts; columns
+  17) [crm] › tests\crm\crm-ui.spec.ts:30:3 › Enquiries › TC-ENQ-02: Status tabs Open / New / In progress / Quoted / Won / Lost / Closed / All with counts; columns 
+
+    Error: Open
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('tab', { name: /^Open \d+$/ })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Open getByRole('tab', { name: /^Open \d+$/ }) with timeout 20000ms
+      - waiting for getByRole('tab', { name: /^Open \d+$/ })
+
+
+      29 |
+      30 |   test('TC-ENQ-02: Status tabs Open / New / In progress / Quoted / Won / Lost / Closed / All with counts; columns', async ({ page }) => {
+    > 31 |     for (const t of ['Open', 'New', 'In progress', 'Quoted', 'Won', 'Lost', 'Closed', 'All']) await expect(page.getByRole('tab', { name: new RegExp(`^${t} \\d+$`) }), t).toBeVisible();
+         |                                                                                                                                                                           ^
+      32 |     await expect(page.locator('main thead th:visible')).toContainText(['Ref', 'Received', 'Customer', 'Source', 'About', 'Travellers', 'Priority', 'Assigned to', 'Follow-up', 'Status', 'Actions']);
+      33 |   });
+      34 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:31:171
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-02-d2211-sed-All-with-counts-columns-crm\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-02-d2211-sed-All-with-counts-columns-crm\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-02-d2211-sed-All-with-counts-columns-crm\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-02-d2211-sed-All-with-counts-columns-crm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-02-d2211-sed-All-with-counts-columns-crm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[39/75] [crm] › tests\crm\crm-ui.spec.ts:35:3 › Enquiries › TC-ENQ-03: Filter menus - Source (Phone, Email, Walk-in, Agent portal, Storefront, Public form), Assigned to (Anyone, Me, Nobody), Follow-up (Due or overdue)
+  18) [reservation] › tests\reservation\reservation-ui.spec.ts:142:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-11: Empty Save - every mandatory field gets its message; nothing is sent 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Save Reservation' })
+    Expected: visible
+    Timeout: 90000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Save Reservation' }) with timeout 90000ms
+      - waiting for getByRole('button', { name: 'Save Reservation' })
+
+
+      127 |     blocked = await blockWrites(page);
+      128 |     await page.goto('/reservations/new');
+    > 129 |     await expect(page.getByRole('button', { name: 'Save Reservation' })).toBeVisible({ timeout: 90_000 });
+          |                                                                          ^
+      130 |     await page.waitForTimeout(1500);
+      131 |   });
+      132 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:129:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3e2b9-its-message-nothing-is-sent-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3e2b9-its-message-nothing-is-sent-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-3e2b9-its-message-nothing-is-sent-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3e2b9-its-message-nothing-is-sent-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-3e2b9-its-message-nothing-is-sent-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[40/75] [reservation] › tests\reservation\reservation-ui.spec.ts:149:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-12: Branch offers Abu Dhabi branch / Delhi Branch; Department offers Reservations; Exchange Type offers Default Exchange
+  19) [crm] › tests\crm\crm-ui.spec.ts:35:3 › Enquiries › TC-ENQ-03: Filter menus - Source (Phone, Email, Walk-in, Agent portal, Storefront, Public form), Assigned to (Anyone, Me, Nobody), Follow-up (Due or overdue) 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Source', exact: true }).visible().first()
+
+
+      35 |   test('TC-ENQ-03: Filter menus - Source (Phone, Email, Walk-in, Agent portal, Storefront, Public form), Assigned to (Anyone, Me, Nobody), Follow-up (Due or overdue)', async ({ page }) => {
+      36 |     const check = async (b: string, items: string[]) => {
+    > 37 |       await visible(page.getByRole('button', { name: b, exact: true })).click();
+         |                                                                         ^
+      38 |       for (const i of items) await expect(menu(page).getByText(i, { exact: true }).first(), `${b}: ${i}`).toBeVisible();
+      39 |       await page.keyboard.press('Escape');
+      40 |     };
+        at check (C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:37:73)
+        at C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:41:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-03-057b6-y-Follow-up-Due-or-overdue--crm\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-03-057b6-y-Follow-up-Due-or-overdue--crm\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-03-057b6-y-Follow-up-Due-or-overdue--crm\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-03-057b6-y-Follow-up-Due-or-overdue--crm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-03-057b6-y-Follow-up-Due-or-overdue--crm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[41/75] [crm] › tests\crm\crm-ui.spec.ts:46:3 › Enquiries › TC-ENQ-04: No enquiries -> "No open enquiries." and every tab count is 0
+  20) [reservation] › tests\reservation\reservation-ui.spec.ts:149:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-12: Branch offers Abu Dhabi branch / Delhi Branch; Department offers Reservations; Exchange Type offers Default Exchange 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Save Reservation' })
+    Expected: visible
+    Timeout: 90000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Save Reservation' }) with timeout 90000ms
+      - waiting for getByRole('button', { name: 'Save Reservation' })
+
+
+      127 |     blocked = await blockWrites(page);
+      128 |     await page.goto('/reservations/new');
+    > 129 |     await expect(page.getByRole('button', { name: 'Save Reservation' })).toBeVisible({ timeout: 90_000 });
+          |                                                                          ^
+      130 |     await page.waitForTimeout(1500);
+      131 |   });
+      132 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:129:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3a835-ype-offers-Default-Exchange-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3a835-ype-offers-Default-Exchange-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-3a835-ype-offers-Default-Exchange-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-3a835-ype-offers-Default-Exchange-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-3a835-ype-offers-Default-Exchange-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[42/75] [reservation] › tests\reservation\reservation-ui.spec.ts:164:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-13: Agent list offers only agents that may do business (no Blocked agents)
+  21) [reservation] › tests\reservation\reservation-ui.spec.ts:164:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-13: Agent list offers only agents that may do business (no Blocked agents) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Save Reservation' })
+    Expected: visible
+    Timeout: 90000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Save Reservation' }) with timeout 90000ms
+      - waiting for getByRole('button', { name: 'Save Reservation' })
+
+
+      127 |     blocked = await blockWrites(page);
+      128 |     await page.goto('/reservations/new');
+    > 129 |     await expect(page.getByRole('button', { name: 'Save Reservation' })).toBeVisible({ timeout: 90_000 });
+          |                                                                          ^
+      130 |     await page.waitForTimeout(1500);
+      131 |   });
+      132 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:129:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-7daf9-business-no-Blocked-agents--reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-7daf9-business-no-Blocked-agents--reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-7daf9-business-no-Blocked-agents--reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-7daf9-business-no-Blocked-agents--reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-7daf9-business-no-Blocked-agents--reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[43/75] [reservation] › tests\reservation\reservation-ui.spec.ts:174:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-14: Cancel goes back to the list and saves nothing
+  22) [crm] › tests\crm\crm-ui.spec.ts:46:3 › Enquiries › TC-ENQ-04: No enquiries -> "No open enquiries." and every tab count is 0 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.innerText: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('tab', { name: /^All \d+$/ })
+
+
+      46 |   test('TC-ENQ-04: No enquiries -> "No open enquiries." and every tab count is 0', async ({ page }) => {
+      47 |     const all = page.getByRole('tab', { name: /^All \d+$/ });
+    > 48 |     test.skip(!(await all.innerText()).trim().endsWith(' 0'), 'enquiries exist now');
+         |                           ^
+      49 |     await expect(page.getByText('No open enquiries.')).toBeVisible();
+      50 |   });
+      51 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:48:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-04-0a481-es-and-every-tab-count-is-0-crm\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-04-0a481-es-and-every-tab-count-is-0-crm\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-04-0a481-es-and-every-tab-count-is-0-crm\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-04-0a481-es-and-every-tab-count-is-0-crm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-04-0a481-es-and-every-tab-count-is-0-crm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[44/75] [crm] › tests\crm\crm-ui.spec.ts:52:3 › Enquiries › TC-ENQ-05: New enquiry form - Source* (Phone / Email / Walk-in), Priority Low / Normal / High / Urgent, who is asking, the trip, follow-up
+  23) [reservation] › tests\reservation\reservation-ui.spec.ts:174:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-14: Cancel goes back to the list and saves nothing 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Save Reservation' })
+    Expected: visible
+    Timeout: 90000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Save Reservation' }) with timeout 90000ms
+      - waiting for getByRole('button', { name: 'Save Reservation' })
+
+
+      127 |     blocked = await blockWrites(page);
+      128 |     await page.goto('/reservations/new');
+    > 129 |     await expect(page.getByRole('button', { name: 'Save Reservation' })).toBeVisible({ timeout: 90_000 });
+          |                                                                          ^
+      130 |     await page.waitForTimeout(1500);
+      131 |   });
+      132 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:129:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-186c0--the-list-and-saves-nothing-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-186c0--the-list-and-saves-nothing-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-186c0--the-list-and-saves-nothing-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-186c0--the-list-and-saves-nothing-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-186c0--the-list-and-saves-nothing-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[45/75] [reservation] › tests\reservation\reservation-ui.spec.ts:191:3 › Reservation - 000003 › TC-RES-20: Header - Confirmed, "Booked in Agent portal", Active; Documents / Data retention / Edit
+  24) [reservation] › tests\reservation\reservation-ui.spec.ts:191:3 › Reservation - 000003 › TC-RES-20: Header - Confirmed, "Booked in Agent portal", Active; Documents / Data retention / Edit 
+
+    Error: Data retention
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Data retention', exact: true }).visible().first()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Data retention getByRole('button', { name: 'Data retention', exact: true }).visible().first() with timeout 20000ms
+      - waiting for getByRole('button', { name: 'Data retention', exact: true }).visible().first()
+
+
+      192 |     const main = page.locator('main');
+      193 |     await expect(main.getByText(/Booked in Agent portal/).last()).toBeVisible();
+    > 194 |     for (const b of ['Documents', 'Data retention', 'Edit']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+          |                                                                                                                                           ^
+      195 |   });
+      196 |
+      197 |   test('TC-RES-21: Tabs Summary / Itinerary / Travellers 2/2 / Pricing / Accounting / Amendments / Feedback / History', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:194:139
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-d7c18-cuments-Data-retention-Edit-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-d7c18-cuments-Data-retention-Edit-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-d7c18-cuments-Data-retention-Edit-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-d7c18-cuments-Data-retention-Edit-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-d7c18-cuments-Data-retention-Edit-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[46/75] [reservation] › tests\reservation\reservation-ui.spec.ts:197:3 › Reservation - 000003 › TC-RES-21: Tabs Summary / Itinerary / Travellers 2/2 / Pricing / Accounting / Amendments / Feedback / History
+[47/75] [reservation] › tests\reservation\reservation-ui.spec.ts:201:3 › Reservation - 000003 › TC-RES-22: Summary money adds up - Sell = Invoiced + To invoice; Balance due = Sell - Received
+[reservation] › tests\reservation\reservation-ui.spec.ts:201:3 › Reservation - 000003 › TC-RES-22: Summary money adds up - Sell = Invoiced + To invoice; Balance due = Sell - Received
+{ sell: 3456, invoiced: 0, toInvoice: 3456, received: 2784, due: 81 }
+
+  25) [reservation] › tests\reservation\reservation-ui.spec.ts:201:3 › Reservation - 000003 › TC-RES-22: Summary money adds up - Sell = Invoiced + To invoice; Balance due = Sell - Received 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 81
+    Received: 672
+
+      205 |     console.log({ sell, invoiced, toInvoice, received, due });
+      206 |     expect(round2(invoiced + toInvoice)).toBe(round2(sell));
+    > 207 |     expect(round2(sell - received)).toBe(round2(due));
+          |                                     ^
+      208 |     await expect(main.getByText(`AED ${due.toFixed(2)} due from the agent`).or(main.getByText(/672\.00 due from the agent/)).first()).toBeVisible();
+      209 |   });
+      210 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:207:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-e201c-Balance-due-Sell---Received-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-e201c-Balance-due-Sell---Received-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-e201c-Balance-due-Sell---Received-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-e201c-Balance-due-Sell---Received-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-e201c-Balance-due-Sell---Received-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[48/75] [reservation] › tests\reservation\reservation-ui.spec.ts:211:3 › Reservation - 000003 › TC-RES-23: Itinerary - 2 confirmed hotel stays with references and the named travellers
+  26) [crm] › tests\crm\crm-ui.spec.ts:52:3 › Enquiries › TC-ENQ-05: New enquiry form - Source* (Phone / Email / Walk-in), Priority Low / Normal / High / Urgent, who is asking, the trip, follow-up 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'New enquiry' }).visible().first()
+
+
+      51 |
+      52 |   test('TC-ENQ-05: New enquiry form - Source* (Phone / Email / Walk-in), Priority Low / Normal / High / Urgent, who is asking, the trip, follow-up', async ({ page }) => {
+    > 53 |     await visible(page.getByRole('button', { name: 'New enquiry' })).click();
+         |                                                                      ^
+      54 |     const d = panel(page);
+      55 |     await expect(d).toContainText('A call, an email or a walk-in — everything else can be added later.');
+      56 |     for (const b of ['Low', 'Normal', 'High', 'Urgent']) await expect(d.getByRole('button', { name: b, exact: true }), b).toBeVisible();
+        at C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:53:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-05-edd89-s-asking-the-trip-follow-up-crm\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-05-edd89-s-asking-the-trip-follow-up-crm\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-05-edd89-s-asking-the-trip-follow-up-crm\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-05-edd89-s-asking-the-trip-follow-up-crm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-05-edd89-s-asking-the-trip-follow-up-crm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[49/75] [crm] › tests\crm\crm-ui.spec.ts:63:3 › Enquiries › TC-ENQ-06: New enquiry - an invalid e-mail ("abc") is refused before sending
+  27) [reservation] › tests\reservation\reservation-ui.spec.ts:211:3 › Reservation - 000003 › TC-RES-23: Itinerary - 2 confirmed hotel stays with references and the named travellers 
+
+    Error: Change status
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('main').getByText('Change status', { exact: true }).last()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Change status locator('main').getByText('Change status', { exact: true }).last() with timeout 20000ms
+      - waiting for locator('main').getByText('Change status', { exact: true }).last()
+
+
+      214 |     await expect(main.getByText(/Marina Bay Hotel — Deluxe Room Marina View – Twin/)).toHaveCount(2);
+      215 |     await expect(main.getByText(/PH261025-[A-Z0-9]{6}/)).toHaveCount(2);
+    > 216 |     for (const b of ['Change status', 'Add product', 'Add package']) await expect(main.getByText(b, { exact: true }).last(), b).toBeVisible();
+          |                                                                                                                                 ^
+      217 |   });
+      218 |
+      219 |   test('TC-RES-24: Travellers - Room 1, 2 adults, 2 of 2 named, lead traveller marked', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:216:129
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-b354d-es-and-the-named-travellers-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-b354d-es-and-the-named-travellers-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-b354d-es-and-the-named-travellers-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-b354d-es-and-the-named-travellers-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-b354d-es-and-the-named-travellers-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[50/75] [reservation] › tests\reservation\reservation-ui.spec.ts:219:3 › Reservation - 000003 › TC-RES-24: Travellers - Room 1, 2 adults, 2 of 2 named, lead traveller marked
+  28) [reservation] › tests\reservation\reservation-ui.spec.ts:219:3 › Reservation - 000003 › TC-RES-24: Travellers - Room 1, 2 adults, 2 of 2 named, lead traveller marked 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('main').getByText('Add traveller', { exact: true }).last()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('main').getByText('Add traveller', { exact: true }).last() with timeout 20000ms
+      - waiting for locator('main').getByText('Add traveller', { exact: true }).last()
+
+
+      222 |     await expect(main.getByText('2 of 2 named')).toBeVisible();
+      223 |     await expect(main.getByText('Lead', { exact: true })).toBeVisible();
+    > 224 |     await expect(main.getByText('Add traveller', { exact: true }).last()).toBeVisible();
+          |                                                                           ^
+      225 |   });
+      226 |
+      227 |   test('TC-RES-25: Pricing - Margin = Sell - Cost per line; totals add up; base fare + taxes = grand total', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:224:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-6b983-named-lead-traveller-marked-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-6b983-named-lead-traveller-marked-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-6b983-named-lead-traveller-marked-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-6b983-named-lead-traveller-marked-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-6b983-named-lead-traveller-marked-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[51/75] [reservation] › tests\reservation\reservation-ui.spec.ts:227:3 › Reservation - 000003 › TC-RES-25: Pricing - Margin = Sell - Cost per line; totals add up; base fare + taxes = grand total
+[52/75] [reservation] › tests\reservation\reservation-ui.spec.ts:245:3 › Reservation - 000003 › TC-RES-26: Accounting - receipts minus refund = cash position; billed - received = due; supplier lines unpaid
+  29) [reservation] › tests\reservation\reservation-ui.spec.ts:245:3 › Reservation - 000003 › TC-RES-26: Accounting - receipts minus refund = cash position; billed - received = due; supplier lines unpaid 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('main').getByText('Record receipt', { exact: true }).last()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('main').getByText('Record receipt', { exact: true }).last() with timeout 20000ms
+      - waiting for locator('main').getByText('Record receipt', { exact: true }).last()
+
+
+      246 |     await tab(page, 'Accounting').click();
+      247 |     const main = page.locator('main');
+    > 248 |     await expect(main.getByText('Record receipt', { exact: true }).last()).toBeVisible();
+          |                                                                            ^
+      249 |     const rowsText = await main.locator('table', { hasText: 'Mode · reference' }).last().locator('tbody tr:visible').allInnerTexts();
+      250 |     const amounts = rowsText.map(t => { const m = t.match(/([+−-])\s*AED\s*([\d,.]+)/); return m ? (m[1] === '+' ? 1 : -1) * money(m[2]) : 0; });
+      251 |     const cash = money(await main.getByText(/^Cash position/).last().innerText());
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:248:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-fcf43-d-due-supplier-lines-unpaid-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-fcf43-d-due-supplier-lines-unpaid-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-fcf43-d-due-supplier-lines-unpaid-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-fcf43-d-due-supplier-lines-unpaid-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-fcf43-d-due-supplier-lines-unpaid-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[53/75] [reservation] › tests\reservation\reservation-ui.spec.ts:262:3 › Reservation - 000003 › TC-RES-27: Amendments - the accepted change is logged step by step (charges accepted, new booking, difference collected, old booking released)
+[54/75] [reservation] › tests\reservation\reservation-ui.spec.ts:269:3 › Reservation - 000003 › TC-RES-28: History shows readable values (no raw JSON, no internal ids)
+[55/75] [reservation] › tests\reservation\reservation-ui.spec.ts:281:3 › Reservation - 000003 › TC-RES-29: Documents - 10 document types, for whole / chosen services, layouts; Close
+[56/75] [reservation] › tests\reservation\reservation-ui.spec.ts:291:3 › Reservation - 000003 › TC-RES-30: Data retention - Now / In some days, All or some fields, Message* required; Cancel saves nothing
+  30) [crm] › tests\crm\crm-ui.spec.ts:63:3 › Enquiries › TC-ENQ-06: New enquiry - an invalid e-mail ("abc") is refused before sending 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'New enquiry' }).visible().first()
+
+
+      62 |
+      63 |   test('TC-ENQ-06: New enquiry - an invalid e-mail ("abc") is refused before sending', async ({ page }) => {
+    > 64 |     await visible(page.getByRole('button', { name: 'New enquiry' })).click();
+         |                                                                      ^
+      65 |     const d = panel(page);
+      66 |     await d.getByPlaceholder('Full name').fill('QA Auto Enquiry');
+      67 |     await d.locator('input[type=email]').fill('abc');
+        at C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:64:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-06-601d0-c-is-refused-before-sending-crm\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-06-601d0-c-is-refused-before-sending-crm\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-06-601d0-c-is-refused-before-sending-crm\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-06-601d0-c-is-refused-before-sending-crm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-06-601d0-c-is-refused-before-sending-crm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[57/75] [crm] › tests\crm\crm-ui.spec.ts:74:3 › Enquiries › TC-ENQ-07: Cancel / × closes the form without saving
+  31) [reservation] › tests\reservation\reservation-ui.spec.ts:291:3 › Reservation - 000003 › TC-RES-30: Data retention - Now / In some days, All or some fields, Message* required; Cancel saves nothing 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Data retention', exact: true }).visible().first()
+
+
+      290 |
+      291 |   test('TC-RES-30: Data retention - Now / In some days, All or some fields, Message* required; Cancel saves nothing', async ({ page }) => {
+    > 292 |     await visible(page.getByRole('button', { name: 'Data retention', exact: true })).click();
+          |                                                                                      ^
+      293 |     const d = openDialog(page);
+      294 |     await expect(d).toContainText('Remove personal data from 000003');
+      295 |     await expect(d).toContainText('Amounts, payments, invoices and references are kept');
+        at C:\Users\Test Account\Documents\erp-automation\tests\reservation\reservation-ui.spec.ts:292:86
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-699a4-quired-Cancel-saves-nothing-reservation\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-699a4-quired-Cancel-saves-nothing-reservation\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\reservation-ui-Reservation-699a4-quired-Cancel-saves-nothing-reservation\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\reservation-ui-Reservation-699a4-quired-Cancel-saves-nothing-reservation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\reservation-ui-Reservation-699a4-quired-Cancel-saves-nothing-reservation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[58/75] [insights] › tests\insights\insights-ui.spec.ts:19:3 › Dashboard › TC-DSH-01: Greeting with today's date, licences, shortcuts Search products / New reservation / New quote @smoke
+[insights] › tests\insights\insights-ui.spec.ts:19:3 › Dashboard › TC-DSH-01: Greeting with today's date, licences, shortcuts Search products / New reservation / New quote @smoke
+date shown: 2 of 4 licences free | expected like Friday, 27 Nov 2026
+
+  32) [crm] › tests\crm\crm-ui.spec.ts:74:3 › Enquiries › TC-ENQ-07: Cancel / × closes the form without saving 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'New enquiry' }).visible().first()
+
+
+      73 |
+      74 |   test('TC-ENQ-07: Cancel / × closes the form without saving', async ({ page }) => {
+    > 75 |     await visible(page.getByRole('button', { name: 'New enquiry' })).click();
+         |                                                                      ^
+      76 |     await panel(page).getByRole('button', { name: 'Cancel' }).click();
+      77 |     await expect(page.getByText('A call, an email or a walk-in')).toBeHidden();
+      78 |     expect(blocked).toEqual([]);
+        at C:\Users\Test Account\Documents\erp-automation\tests\crm\crm-ui.spec.ts:75:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-07-49423-ses-the-form-without-saving-crm\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-07-49423-ses-the-form-without-saving-crm\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-07-49423-ses-the-form-without-saving-crm\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-07-49423-ses-the-form-without-saving-crm\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\crm-ui-Enquiries-TC-ENQ-07-49423-ses-the-form-without-saving-crm\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  33) [insights] › tests\insights\insights-ui.spec.ts:19:3 › Dashboard › TC-DSH-01: Greeting with today's date, licences, shortcuts Search products / New reservation / New quote @smoke 
+
+    Error: Search products
+
+    expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Search products', exact: true }).visible().first()
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Search products getByRole('button', { name: 'Search products', exact: true }).visible().first() with timeout 20000ms
+      - waiting for getByRole('button', { name: 'Search products', exact: true }).visible().first()
+
+
+      21 |     await expect(page.locator('main').getByText(/licences free/)).toBeVisible();
+      22 |     console.log('date shown: ' + (await page.locator('main').getByText(/licences free/).innerText()) + ' | expected like ' + today);
+    > 23 |     for (const b of ['Search products', 'New reservation', 'New quote']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+         |                                                                                                                                                       ^
+      24 |   });
+      25 |
+      26 |   test('TC-DSH-02: Tabs Overview / Sales / Partners / Contracts / Allotments / Look-to-book / Quotations / Enquiries / Feedback each open', async ({ page }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\insights\insights-ui.spec.ts:23:151
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-b9370-reservation-New-quote-smoke-insights\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-b9370-reservation-New-quote-smoke-insights\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\insights-ui-Dashboard-TC-D-b9370-reservation-New-quote-smoke-insights\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-b9370-reservation-New-quote-smoke-insights\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\insights-ui-Dashboard-TC-D-b9370-reservation-New-quote-smoke-insights\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[59/75] [crm] › tests\crm\crm-ui.spec.ts:92:3 › Amendment Requests › TC-AMD-01: Opens from the menu; "Show" offers To quote / Accepted — to complete / Waiting for the agent / Completed / Didn't go through / All requests @smoke
+[60/75] [insights] › tests\insights\insights-ui.spec.ts:26:3 › Dashboard › TC-DSH-02: Tabs Overview / Sales / Partners / Contracts / Allotments / Look-to-book / Quotations / Enquiries / Feedback each open
+[61/75] [crm] › tests\crm\crm-ui.spec.ts:97:3 › Amendment Requests › TC-AMD-02: A request card shows the AMD number, reservation, who asked and when, the change, and Quote / Reject / Timeline
+[62/75] [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Searchproducts: "Search products" opens /\/product-search$/
+[63/75] [crm] › tests\crm\crm-ui.spec.ts:107:3 › Amendment Requests › TC-AMD-03: Quote - charge to the agent* (AED), supplier charge (hidden from agent), note, valid until; Send quote stays off without a charge
+[64/75] [crm] › tests\crm\crm-ui.spec.ts:119:3 › Amendment Requests › TC-AMD-04: Reject - a reason the agent sees is required; Cancel closes
+[65/75] [crm] › tests\crm\crm-ui.spec.ts:139:3 › Feedback › TC-FBK-01: Rating summary (5..1 stars), tabs All / 5★..1★, search, columns Latest / Booking / Agent / Rating / From @smoke
+[66/75] [crm] › tests\crm\crm-ui.spec.ts:147:3 › Feedback › TC-FBK-02: No feedback -> "No feedback yet." and "0 ratings"
+  34) [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Searchproducts: "Search products" opens /\/product-search$/ 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Search products', exact: true }).visible().first()
+
+
+      33 |   for (const [b, url] of [['Search products', /\/product-search$/], ['New reservation', /\/reservations\/new$/], ['New quote', /\/quotes\/new$/]] as const) {
+      34 |     test(`TC-DSH-03-${b.replace(/ /g, '')}: "${b}" opens ${url}`, async ({ page }) => {
+    > 35 |       await visible(page.getByRole('button', { name: b, exact: true })).click();
+         |                                                                         ^
+      36 |       await expect(page).toHaveURL(url, { timeout: 30_000 });
+      37 |     });
+      38 |   }
+        at C:\Users\Test Account\Documents\erp-automation\tests\insights\insights-ui.spec.ts:35:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-1b0c9-ducts-opens-product-search--insights\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-1b0c9-ducts-opens-product-search--insights\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\insights-ui-Dashboard-TC-D-1b0c9-ducts-opens-product-search--insights\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-1b0c9-ducts-opens-product-search--insights\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\insights-ui-Dashboard-TC-D-1b0c9-ducts-opens-product-search--insights\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[67/75] [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Newreservation: "New reservation" opens /\/reservations\/new$/
+  35) [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Newreservation: "New reservation" opens /\/reservations\/new$/ 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'New reservation', exact: true }).visible().first()
+
+
+      33 |   for (const [b, url] of [['Search products', /\/product-search$/], ['New reservation', /\/reservations\/new$/], ['New quote', /\/quotes\/new$/]] as const) {
+      34 |     test(`TC-DSH-03-${b.replace(/ /g, '')}: "${b}" opens ${url}`, async ({ page }) => {
+    > 35 |       await visible(page.getByRole('button', { name: b, exact: true })).click();
+         |                                                                         ^
+      36 |       await expect(page).toHaveURL(url, { timeout: 30_000 });
+      37 |     });
+      38 |   }
+        at C:\Users\Test Account\Documents\erp-automation\tests\insights\insights-ui.spec.ts:35:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-4cb6e-ion-opens-reservations-new--insights\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-4cb6e-ion-opens-reservations-new--insights\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\insights-ui-Dashboard-TC-D-4cb6e-ion-opens-reservations-new--insights\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-4cb6e-ion-opens-reservations-new--insights\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\insights-ui-Dashboard-TC-D-4cb6e-ion-opens-reservations-new--insights\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[68/75] [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Newquote: "New quote" opens /\/quotes\/new$/
+  36) [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Newquote: "New quote" opens /\/quotes\/new$/ 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'New quote', exact: true }).visible().first()
+
+
+      33 |   for (const [b, url] of [['Search products', /\/product-search$/], ['New reservation', /\/reservations\/new$/], ['New quote', /\/quotes\/new$/]] as const) {
+      34 |     test(`TC-DSH-03-${b.replace(/ /g, '')}: "${b}" opens ${url}`, async ({ page }) => {
+    > 35 |       await visible(page.getByRole('button', { name: b, exact: true })).click();
+         |                                                                         ^
+      36 |       await expect(page).toHaveURL(url, { timeout: 30_000 });
+      37 |     });
+      38 |   }
+        at C:\Users\Test Account\Documents\erp-automation\tests\insights\insights-ui.spec.ts:35:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-ce69f-New-quote-opens-quotes-new--insights\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-ce69f-New-quote-opens-quotes-new--insights\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\insights-ui-Dashboard-TC-D-ce69f-New-quote-opens-quotes-new--insights\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-ce69f-New-quote-opens-quotes-new--insights\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\insights-ui-Dashboard-TC-D-ce69f-New-quote-opens-quotes-new--insights\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[69/75] [insights] › tests\insights\insights-ui.spec.ts:40:3 › Dashboard › TC-DSH-04: Agent network - Approved + On hold + Blocked = all agents, and percentages add to 100
+[insights] › tests\insights\insights-ui.spec.ts:40:3 › Dashboard › TC-DSH-04: Agent network - Approved + On hold + Blocked = all agents, and percentages add to 100
+Agent network View All 43 agents Approved 11 25.6% On hold 1 2.3% Blocked 31 72.1%
+
+  37) [insights] › tests\insights\insights-ui.spec.ts:40:3 › Dashboard › TC-DSH-04: Agent network - Approved + On hold + Blocked = all agents, and percentages add to 100 
+
+    Error: statuses add up to all agents
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 43
+
+      46 |     const [a, ap] = get('Approved'), [h, hp] = get('On hold'), [bl, bp] = get('Blocked');
+      47 |     const total = num(t.match(/View all (\d+) agents/)?.[1] ?? '0');
+    > 48 |     expect(a + h + bl, 'statuses add up to all agents').toBe(total);
+         |                                                         ^
+      49 |     expect(Math.round(ap + hp + bp), 'percentages add to 100').toBe(100);
+      50 |   });
+      51 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\insights\insights-ui.spec.ts:48:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-201c9--and-percentages-add-to-100-insights\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-201c9--and-percentages-add-to-100-insights\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\insights-ui-Dashboard-TC-D-201c9--and-percentages-add-to-100-insights\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-201c9--and-percentages-add-to-100-insights\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\insights-ui-Dashboard-TC-D-201c9--and-percentages-add-to-100-insights\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[70/75] [insights] › tests\insights\insights-ui.spec.ts:52:3 › Dashboard › TC-DSH-05: Agent network does not call Blocked agents "active"
+[insights] › tests\insights\insights-ui.spec.ts:52:3 › Dashboard › TC-DSH-05: Agent network does not call Blocked agents "active"
+{ active: 0, blockedN: 31, totalN: 0 }
+
+[71/75] [insights] › tests\insights\insights-ui.spec.ts:62:3 › Dashboard › TC-DSH-06: Contracts tab - Approved and live / Waiting for approval / Drafts / Ending in 30 days
+[72/75] [insights] › tests\insights\insights-ui.spec.ts:67:3 › Dashboard › TC-DSH-07: Allotments tab - utilisation "x of y room-nights sold" is a correct percentage
+[insights] › tests\insights\insights-ui.spec.ts:67:3 › Dashboard › TC-DSH-07: Allotments tab - utilisation "x of y room-nights sold" is a correct percentage
+utilisation: Utilisation, next 30 days 0.1% 5 of 3,140 room-nights sold Sold-out days 0 Room-days with n
+
+  38) [insights] › tests\insights\insights-ui.spec.ts:67:3 › Dashboard › TC-DSH-07: Allotments tab - utilisation "x of y room-nights sold" is a correct percentage 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0.1
+    Received: 0.2
+
+      73 |     expect(m, 'utilisation line').not.toBeNull();
+      74 |     const [pct, sold, all] = [Number(m![1]), num(m![2]), num(m![3])];
+    > 75 |     expect(Number((sold / all * 100).toFixed(1))).toBe(pct);
+         |                                                   ^
+      76 |   });
+      77 | });
+      78 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\insights\insights-ui.spec.ts:75:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-39bd0-old-is-a-correct-percentage-insights\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-39bd0-old-is-a-correct-percentage-insights\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-mods\insights-ui-Dashboard-TC-D-39bd0-old-is-a-correct-percentage-insights\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-mods\insights-ui-Dashboard-TC-D-39bd0-old-is-a-correct-percentage-insights\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-mods\insights-ui-Dashboard-TC-D-39bd0-old-is-a-correct-percentage-insights\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[73/75] [insights] › tests\insights\insights-ui.spec.ts:82:3 › Reports and Playground › TC-RPT-01: Reports - explains that published Playground reports appear here; "Build a report" opens the Playground @smoke
+[74/75] [insights] › tests\insights\insights-ui.spec.ts:92:3 › Reports and Playground › TC-RPT-02: Playground - prompt box, suggestions, All / Mine / Shared with me, 8 templates, achievements
+[75/75] [insights] › tests\insights\insights-ui.spec.ts:103:3 › Reports and Playground › TC-RPT-03: Playground "New report" - 4 steps Choose tables / Add columns / Pick a visual / Save, data sources listed
+  38 failed
+    [package] › tests\package\package-ui.spec.ts:45:3 › Package module - list › TC-PKG-02: Tabs Packages / Bundles; Bundles has "New bundle" and the empty message 
+    [package] › tests\package\package-ui.spec.ts:51:3 › Package module - list › TC-PKG-03: Active filter offers All / Active / Deactive 
+    [package] › tests\package\package-ui.spec.ts:56:3 › Package module - list › TC-PKG-04: Name search is partial and any case; no match shows the empty message 
+    [package] › tests\package\package-ui.spec.ts:104:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-10: "Add New" asks how to create: AI Generated or Manual 
+    [package] › tests\package\package-ui.spec.ts:121:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-12: Manual form has every section and field 
+    [package] › tests\package\package-ui.spec.ts:132:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-13: Empty Save - Name, Currency, Cities and Base Price are required; nothing is sent 
+    [package] › tests\package\package-ui.spec.ts:148:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-16: Cancel leaves the form and saves nothing 
+    [package] › tests\package\package-ui.spec.ts:156:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-17: "New bundle" opens "Add Bundle" whose button says "Save Bundle" 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:53:3 › Reservation - list › TC-RES-03: Quick filters - Arriving in 7 days / Travelling now / Arriving today follow the travel dates 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:74:3 › Reservation - list › TC-RES-04: Status filter offers Pending / On Request / Held / Confirmed / Ticketed / Vouchered / Cancelled / Failed; Type offers Group / Private 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:79:3 › Reservation - list › TC-RES-05: Status "Confirmed" shows only confirmed reservations 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:89:3 › Reservation - list › TC-RES-06: Search by Ref and by Name; no match gives 0–0 of 0 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:100:3 › Reservation - list › TC-RES-07: Active switch asks "Deactivate reservation?"; Cancel keeps it active 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:110:3 › Reservation - list › TC-RES-08: "Amendment requests" opens the Amendment Requests page 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:133:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-10: Form - Travel Dates*, Agent*, Currency*, Name, Booking Type Private / Group, Room wise / Pax wise, itinerary source, Branch, Department, Exchange Type* 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:142:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-11: Empty Save - every mandatory field gets its message; nothing is sent 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:149:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-12: Branch offers Abu Dhabi branch / Delhi Branch; Department offers Reservations; Exchange Type offers Default Exchange 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:164:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-13: Agent list offers only agents that may do business (no Blocked agents) 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:174:3 › Reservation - Add Reservation (nothing is saved) › TC-RES-14: Cancel goes back to the list and saves nothing 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:191:3 › Reservation - 000003 › TC-RES-20: Header - Confirmed, "Booked in Agent portal", Active; Documents / Data retention / Edit 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:201:3 › Reservation - 000003 › TC-RES-22: Summary money adds up - Sell = Invoiced + To invoice; Balance due = Sell - Received 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:211:3 › Reservation - 000003 › TC-RES-23: Itinerary - 2 confirmed hotel stays with references and the named travellers 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:219:3 › Reservation - 000003 › TC-RES-24: Travellers - Room 1, 2 adults, 2 of 2 named, lead traveller marked 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:245:3 › Reservation - 000003 › TC-RES-26: Accounting - receipts minus refund = cash position; billed - received = due; supplier lines unpaid 
+    [reservation] › tests\reservation\reservation-ui.spec.ts:291:3 › Reservation - 000003 › TC-RES-30: Data retention - Now / In some days, All or some fields, Message* required; Cancel saves nothing 
+    [crm] › tests\crm\crm-ui.spec.ts:22:3 › Enquiries › TC-ENQ-01: Opens from the menu "Enquiries"; New enquiry, search, Source / Assigned to / Follow-up filters, Audit history, Columns @smoke 
+    [crm] › tests\crm\crm-ui.spec.ts:30:3 › Enquiries › TC-ENQ-02: Status tabs Open / New / In progress / Quoted / Won / Lost / Closed / All with counts; columns 
+    [crm] › tests\crm\crm-ui.spec.ts:35:3 › Enquiries › TC-ENQ-03: Filter menus - Source (Phone, Email, Walk-in, Agent portal, Storefront, Public form), Assigned to (Anyone, Me, Nobody), Follow-up (Due or overdue) 
+    [crm] › tests\crm\crm-ui.spec.ts:46:3 › Enquiries › TC-ENQ-04: No enquiries -> "No open enquiries." and every tab count is 0 
+    [crm] › tests\crm\crm-ui.spec.ts:52:3 › Enquiries › TC-ENQ-05: New enquiry form - Source* (Phone / Email / Walk-in), Priority Low / Normal / High / Urgent, who is asking, the trip, follow-up 
+    [crm] › tests\crm\crm-ui.spec.ts:63:3 › Enquiries › TC-ENQ-06: New enquiry - an invalid e-mail ("abc") is refused before sending 
+    [crm] › tests\crm\crm-ui.spec.ts:74:3 › Enquiries › TC-ENQ-07: Cancel / × closes the form without saving 
+    [insights] › tests\insights\insights-ui.spec.ts:19:3 › Dashboard › TC-DSH-01: Greeting with today's date, licences, shortcuts Search products / New reservation / New quote @smoke 
+    [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Searchproducts: "Search products" opens /\/product-search$/ 
+    [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Newreservation: "New reservation" opens /\/reservations\/new$/ 
+    [insights] › tests\insights\insights-ui.spec.ts:34:5 › Dashboard › TC-DSH-03-Newquote: "New quote" opens /\/quotes\/new$/ 
+    [insights] › tests\insights\insights-ui.spec.ts:40:3 › Dashboard › TC-DSH-04: Agent network - Approved + On hold + Blocked = all agents, and percentages add to 100 
+    [insights] › tests\insights\insights-ui.spec.ts:67:3 › Dashboard › TC-DSH-07: Allotments tab - utilisation "x of y room-nights sold" is a correct percentage 
+  6 skipped
+  31 passed (32.8m)

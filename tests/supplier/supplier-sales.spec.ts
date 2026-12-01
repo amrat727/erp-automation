@@ -74,7 +74,11 @@ async function search(page: Page, city: string, checkIn: Date, checkOut: Date, o
   await page.getByRole('option', { name: city }).first().click({ timeout: 30_000 });
   await setDates(page, checkIn, checkOut);
   await setGuests(page, opts.adults ?? 2, opts.childAges ?? []);
-  for (const s of ['TBO Holidays', 'HotelBeds']) await page.getByRole('button', { name: s, exact: true }).click();
+  // own contracts only: untick the online suppliers when offered (25 Nov build: only "Own contracts" is listed)
+  for (const s of ['TBO Holidays', 'HotelBeds']) {
+    const chip = page.getByRole('button', { name: s, exact: true });
+    if (await chip.isVisible({ timeout: 3000 }).catch(() => false)) await chip.click();
+  }
   const sent = page.waitForRequest(r => /\/hotel\/search/.test(r.url()) && r.method() === 'POST');
   await page.getByRole('button', { name: 'Search Hotels' }).click();
   const body = (await sent).postDataJSON();
@@ -123,7 +127,7 @@ test.describe('Supplier contract -> Product Search', () => {
   test('TC-SS-01: Peak season (19-22 Jan 2027) - Twin sells at the contract rate 720 x 3 nights x markup; early bird 15% is taken off; margin = price - cost', async ({ page }) => {
     notPassed(d('2027-01-19'));
     const res = await search(page, 'Dubai', d('2027-01-19'), d('2027-01-22'));
-    const twin = room(res, /Deluxe Room Marina View – Twin/);
+    const twin = room(res, /Deluxe Room Marina View( – Twin)?/);
     markup = r2(twin.was / (720 * 3));
     console.log('measured markup: x' + markup);
     expect(markup, 'sell price is above the contract rate').toBeGreaterThan(1);
@@ -135,13 +139,13 @@ test.describe('Supplier contract -> Product Search', () => {
 
   test('TC-SS-02: Summer season (10-13 May 2027) - Twin uses the Summer rate 580', async ({ page }) => {
     test.skip(!markup, 'needs the markup from TC-SS-01');
-    const twin = room(await search(page, 'Dubai', d('2027-05-10'), d('2027-05-13')), /Deluxe Room Marina View – Twin/);
+    const twin = room(await search(page, 'Dubai', d('2027-05-10'), d('2027-05-13')), /Deluxe Room Marina View( – Twin)?/);
     expect(r2(twin.was)).toBe(r2(580 * 3 * markup));
   });
 
   test('TC-SS-03: A stay across the season change (14-17 Apr 2027) is priced night by night: 720 + 720 + 580', async ({ page }) => {
     test.skip(!markup, 'needs the markup from TC-SS-01');
-    const twin = room(await search(page, 'Dubai', d('2027-04-14'), d('2027-04-17')), /Deluxe Room Marina View – Twin/);
+    const twin = room(await search(page, 'Dubai', d('2027-04-14'), d('2027-04-17')), /Deluxe Room Marina View( – Twin)?/);
     expect(r2(twin.was)).toBe(r2((720 + 720 + 580) * markup));
   });
 
@@ -150,14 +154,14 @@ test.describe('Supplier contract -> Product Search', () => {
     const ci = plus(today, 10);
     test.skip(ci < d('2026-10-25') || ci > d('2027-04-12'), 'pick a Peak date');
     const res = await search(page, 'Dubai', ci, plus(ci, 3));
-    const twin = room(res, /Deluxe Room Marina View – Twin/);
+    const twin = room(res, /Deluxe Room Marina View( – Twin)?/);
     expect(twin.save, 'no early-bird saving 10 days ahead').toBe(0);
     expect(r2(twin.price)).toBe(r2(720 * 3 * markup));
   });
 
   test('TC-SS-05: Early bird needs 3 nights - a 2-night stay (19-21 Jan 2027) gets NO discount', async ({ page }) => {
     test.skip(!markup, 'needs the markup from TC-SS-01');
-    const twin = room(await search(page, 'Dubai', d('2027-01-19'), d('2027-01-21')), /Deluxe Room Marina View – Twin/);
+    const twin = room(await search(page, 'Dubai', d('2027-01-19'), d('2027-01-21')), /Deluxe Room Marina View( – Twin)?/);
     expect(twin.save, 'no early-bird saving for 2 nights').toBe(0);
     expect(r2(twin.price)).toBe(r2(720 * 2 * markup));
   });
@@ -165,7 +169,7 @@ test.describe('Supplier contract -> Product Search', () => {
   test('TC-SS-06: Promotion blackout (24 Dec - 2 Jan) - the hotel is still sold but WITHOUT the early bird', async ({ page }) => {
     test.skip(!markup, 'needs the markup from TC-SS-01');
     notPassed(d('2026-12-26'));
-    const twin = room(await search(page, 'Dubai', d('2026-12-26'), d('2026-12-29')), /Deluxe Room Marina View – Twin/);
+    const twin = room(await search(page, 'Dubai', d('2026-12-26'), d('2026-12-29')), /Deluxe Room Marina View( – Twin)?/);
     expect(twin.save, 'early bird is not applied inside the blackout').toBe(0);
     expect(r2(twin.price)).toBe(r2(720 * 3 * markup));
   });
@@ -186,7 +190,7 @@ test.describe('Supplier contract -> Product Search', () => {
   test('TC-SS-09: 1 adult - the Single rate is used (Deluxe Single 650 Peak)', async ({ page }) => {
     test.skip(!markup, 'needs the markup from TC-SS-01');
     const res = await search(page, 'Dubai', d('2027-01-19'), d('2027-01-22'), { adults: 1 });
-    const single = room(res, /Deluxe Room Marina View – Single/);
+    const single = room(res, /Deluxe Room Marina View( – Single)?/);
     expect(r2(single.was)).toBe(r2(650 * 3 * markup));
     // early bird on a single: 15% of 2,340.00 = 351.00 - the screen shows 350.98 (price 1,989.02)
     const right = r2(single.was * 0.15) === r2(single.save);
@@ -212,9 +216,9 @@ test.describe('Supplier contract -> Product Search', () => {
   test('TC-SS-12: Meal supplements - Half board adds 140 and Full board 260 per adult per night', async ({ page }) => {
     test.skip(!markup, 'needs the markup from TC-SS-01');
     const res = await search(page, 'Dubai', d('2027-01-19'), d('2027-01-22'));
-    const bb = room(res, /Deluxe Room Marina View – Twin/, /Breakfast/);
-    const hb = room(res, /Deluxe Room Marina View – Twin/, /Half Board/);
-    const fb = room(res, /Deluxe Room Marina View – Twin/, /Full Board/);
+    const bb = room(res, /Deluxe Room Marina View( – Twin)?/, /Breakfast/);
+    const hb = room(res, /Deluxe Room Marina View( – Twin)?/, /Half Board/);
+    const fb = room(res, /Deluxe Room Marina View( – Twin)?/, /Full Board/);
     expect(r2(hb.was - bb.was), 'half board supplement').toBe(r2(140 * 2 * 3 * markup));
     expect(r2(fb.was - bb.was), 'full board supplement').toBe(r2(260 * 2 * 3 * markup));
   });

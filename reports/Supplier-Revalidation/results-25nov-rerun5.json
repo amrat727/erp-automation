@@ -1,0 +1,1809 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Test Account\\Documents\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=supplier",
+      "contract-crud",
+      "supplier-crud",
+      "--workers=1",
+      "--reporter=line,json"
+    ],
+    "configFile": "C:\\Users\\Test Account\\Documents\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/0\\d-.*\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "supplier",
+        "testDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier",
+        "snapshotDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1500,
+            "height": 950
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "supplier"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.setup.ts",
+      "file": "auth.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "log in as sahil and save session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4661,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-25T20:56:57.107Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17e3fe6f4d9d8bd79c6b-d60ca3176c9bd9841873",
+          "file": "auth.setup.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "supplier\\contract-crud.spec.ts",
+      "file": "supplier/contract-crud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier contract: end-to-end data flow",
+          "file": "supplier/contract-crud.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-CONC-01: Create \"QA Auto Contract MLRQMR\" (BB, AED, 1 season, 4 prices) -> saved as Draft",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19877,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T20:57:02.562Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-60956f86d5c7998d9ca9",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 81,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-02: The contract is in the product's contract list: code, 4 rates, Draft, Active",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4639,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T20:57:22.719Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-440db53c5d45b8d8d9cf",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-03: The contract is in the global Contracts list under \"Testing season 3\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T20:57:27.376Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-c3aef2876929c45e9e81",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 117,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-04: Re-opened, the contract shows every saved value",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T20:57:29.495Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-036ee346a9341d70a64d",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-05: Rename + change a price -> saved; the list shows the new name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17075,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "SAVE PUT https://pilottest.runasp.net/suppliers/services/contracts/114\n{\"id\":114,\"rowVersion\":\"AAAAAAAAiVI=\",\"supplierId\":18,\"serviceTypeId\":1,\"contractName\":\"QA Auto Contract MLRQMR edited\",\"contractCode\":\"QA-MLRQMR\",\"externalReference\":null,\"currencyId\":161,\"currencyCode\":\"AED\",\"rateBasis\":0,\"priority\":626,\"groupFrom\":0,\"validFrom\":\"2026-11-26\",\"validTo\":\"2027-11-25\",\"stayDays\":{\"monday\":true,\"tuesday\":true,\"wednesday\":true,\"thursday\":true,\"friday\":true,\"saturday\":true,\"sunday\":true},\"checkInDays\":{\"monday\":true,\"tuesday\":true,\"wednesday\":true,\"thursday\":true,\"friday\":true,\"saturday\":true,\"sunday\":true},\"sellFrom\":\"2026-11-26\",\"sellTo\":\"2027-11-25\",\"bookBefore\":0,\"bookBeforeUnit\":0,\"checkInTime\":\"14:00:00\",\"checkOutTime\":\"12:00:00\",\"mealPlanCode\":\"BB\",\"mealPlanName\":\"Bed and breakfast\",\"isMealExcluded\":false,\"mealPrice\":null,\"hasCommission\":false,\"commissionType\":0,\"commissionValue\":0,\"commissionDue\":2,\"commissionOnExtraBed\":false,\"ratesIncludeTax\":false,\"taxPercentage\":null,\"taxScheme\":0,\"rateFor\":2,\"singleMultiplier\":1,\"isSpecialRate\":false,\"isTimeBased\":false,\"timeStart\":null,\"timeEnd\":null,\"isDatedOnly\":false,\"isNoDates\":false,\"isEventOnly\":false,\"hasHeightPolicy\":false,\"status\":0,\"isActive\":true,\"approvedBy\":null,\"approvedAtUtc\":null,\"inclusion\":null,\"termsAndConditions\":null,\"remarks\":null,\"contractDocumentUrl\":null,\"contractDocumentFileName\":null,\"copiedFromContractId\":null,\"marketIds\":[],\"rates\":[{\"id\":416,\"seasonName\":\"QA Season\",\"fromDate\":\"2026-11-26\",\"toDate\":\"2027-11-25\",\"supplierProductId\":31,\"productSubServiceId\":null,\"roomTypeI\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T20:57:34.857Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-d78019d633b7ad56af82",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 137,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-06: A cancellation band is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13021,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "SAVE PUT https://pilottest.runasp.net/suppliers/services/contracts/114\n{\"id\":114,\"rowVersion\":\"AAAAAAAAiVM=\",\"supplierId\":18,\"serviceTypeId\":1,\"contractName\":\"QA Auto Contract MLRQMR edited\",\"contractCode\":\"QA-MLRQMR\",\"externalReference\":null,\"currencyId\":161,\"currencyCode\":\"AED\",\"rateBasis\":0,\"priority\":626,\"groupFrom\":0,\"validFrom\":\"2026-11-26\",\"validTo\":\"2027-11-25\",\"stayDays\":{\"monday\":true,\"tuesday\":true,\"wednesday\":true,\"thursday\":true,\"friday\":true,\"saturday\":true,\"sunday\":true},\"checkInDays\":{\"monday\":true,\"tuesday\":true,\"wednesday\":true,\"thursday\":true,\"friday\":true,\"saturday\":true,\"sunday\":true},\"sellFrom\":\"2026-11-26\",\"sellTo\":\"2027-11-25\",\"bookBefore\":0,\"bookBeforeUnit\":0,\"checkInTime\":\"14:00:00\",\"checkOutTime\":\"12:00:00\",\"mealPlanCode\":\"BB\",\"mealPlanName\":\"Bed and breakfast\",\"isMealExcluded\":false,\"mealPrice\":null,\"hasCommission\":false,\"commissionType\":0,\"commissionValue\":0,\"commissionDue\":2,\"commissionOnExtraBed\":false,\"ratesIncludeTax\":false,\"taxPercentage\":null,\"taxScheme\":0,\"rateFor\":2,\"singleMultiplier\":1,\"isSpecialRate\":false,\"isTimeBased\":false,\"timeStart\":null,\"timeEnd\":null,\"isDatedOnly\":false,\"isNoDates\":false,\"isEventOnly\":false,\"hasHeightPolicy\":false,\"status\":0,\"isActive\":true,\"approvedBy\":null,\"approvedAtUtc\":null,\"inclusion\":null,\"termsAndConditions\":null,\"remarks\":null,\"contractDocumentUrl\":null,\"contractDocumentFileName\":null,\"copiedFromContractId\":null,\"marketIds\":[],\"rates\":[{\"id\":416,\"seasonName\":\"QA Season\",\"fromDate\":\"2026-11-26\",\"toDate\":\"2027-11-25\",\"supplierProductId\":31,\"productSubServiceId\":null,\"roomTypeI\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T20:57:51.954Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-d25514bd25201200552b",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 149,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-07: Approve the contract -> status Approved",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 65375,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })\nExpected substring: \u001b[32m\"Approved\"\u001b[39m\nReceived string:    \u001b[31m\"QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft\"\u001b[39m\nTimeout: 60000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' }) with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })\u001b[22m\n\u001b[2m    119 × locator resolved to <tr class=\"MuiTableRow-root MuiTableRow-hover css-1o7cluh\">…</tr>\u001b[22m\n\u001b[2m        - unexpected value \"QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })\nExpected substring: \u001b[32m\"Approved\"\u001b[39m\nReceived string:    \u001b[31m\"QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft\"\u001b[39m\nTimeout: 60000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' }) with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })\u001b[22m\n\u001b[2m    119 × locator resolved to <tr class=\"MuiTableRow-root MuiTableRow-hover css-1o7cluh\">…</tr>\u001b[22m\n\u001b[2m        - unexpected value \"QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft\"\u001b[22m\n\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts:165:55",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                          "column": 55,
+                          "line": 165
+                        },
+                        "snippet": " \u001b[90m 163 |\u001b[39m     \u001b[36mconst\u001b[39m confirm \u001b[33m=\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m.\u001b[39mlast()\u001b[33m;\u001b[39m\n \u001b[90m 164 |\u001b[39m     \u001b[36mif\u001b[39m (\u001b[36mawait\u001b[39m confirm\u001b[33m.\u001b[39misVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m3000\u001b[39m })\u001b[33m.\u001b[39mcatch(() \u001b[33m=>\u001b[39m \u001b[36mfalse\u001b[39m)) \u001b[36mawait\u001b[39m confirm\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/Approve|Yes|Confirm/\u001b[39m })\u001b[33m.\u001b[39mlast()\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 165 |\u001b[39m     \u001b[36mawait\u001b[39m expect(c\u001b[33m.\u001b[39mrows\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[33mRENAMED\u001b[39m }))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Approved'\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m60_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 166 |\u001b[39m     \u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mopenProduct(\u001b[33mSUP\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Hotel'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Contract'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 167 |\u001b[39m     \u001b[36mawait\u001b[39m expect(c\u001b[33m.\u001b[39mrows\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[33mRENAMED\u001b[39m }))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Approved'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 168 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "column": 55,
+                            "line": 165
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })\nExpected substring: \u001b[32m\"Approved\"\u001b[39m\nReceived string:    \u001b[31m\"QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft\"\u001b[39m\nTimeout: 60000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' }) with timeout 60000ms\u001b[22m\n\u001b[2m  - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract MLRQMR edited' })\u001b[22m\n\u001b[2m    119 × locator resolved to <tr class=\"MuiTableRow-root MuiTableRow-hover css-1o7cluh\">…</tr>\u001b[22m\n\u001b[2m        - unexpected value \"QA Auto Contract MLRQMR editedQA-MLRQMR · AED · All markets26 Nov 2026 – 25 Nov 2027Current4 rates2 room categories626Draft\"\u001b[22m\n\n\n  163 |     const confirm = page.getByRole('dialog').last();\n  164 |     if (await confirm.isVisible({ timeout: 3000 }).catch(() => false)) await confirm.getByRole('button', { name: /Approve|Yes|Confirm/ }).last().click();\n> 165 |     await expect(c.rows.filter({ hasText: RENAMED })).toContainText('Approved', { timeout: 60_000 });\n      |                                                       ^\n  166 |     await c.openProduct(SUP, 'Hotel', 'Contract');\n  167 |     await expect(c.rows.filter({ hasText: RENAMED })).toContainText('Approved');\n  168 |   });\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts:165:55"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "cleanup: Contract \"QA Auto Contract SNSRRL\" -> Active = No\n"
+                        },
+                        {
+                          "text": "cleanup: Contract \"QA Auto Contract SNSRRL\" -> Active = No\n"
+                        },
+                        {
+                          "text": "cleanup: Contract \"QA Auto Contract SNSRRL\" -> Active = No\n"
+                        },
+                        {
+                          "text": "cleanup: Contract \"QA Auto Contract SNSRRL\" -> Active = No\n"
+                        },
+                        {
+                          "text": "cleanup: Contract \"QA Auto Contract SNSRRL\" -> Active = No\n"
+                        },
+                        {
+                          "text": "cleanup: Contract \"QA Auto Contract SNSRRL\" -> Active = No\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T20:58:05.036Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\contract-crud-Supplier-con-18deb--contract---status-Approved-supplier\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "column": 55,
+                        "line": 165
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-0d44483e73a7775beb87",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 160,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-08: Rate check prices a Club stay from this contract",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:10.444Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-4435fe8c3ed6d81720fd",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 170,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-10: Create allotment \"QA Auto Allotment MLRQMR\" (Guaranteed, Club, 5 rooms a day)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:10.444Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-5ce2a79ddb4e5fef1d19",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 181,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-11: Create promotion \"QA Auto Promotion MLRQMR\" (10% discount, AED)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:10.445Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-40beb2dfb66f7a6c191d",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 210,
+              "column": 3
+            },
+            {
+              "title": "TC-CONC-20: Cleanup - every record of this run is switched to Active = No",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:10.445Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "aa2e7733c94b00a0e7f7-b75bc44e063256e2b647",
+              "file": "supplier/contract-crud.spec.ts",
+              "line": 225,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "supplier\\supplier-crud.spec.ts",
+      "file": "supplier/supplier-crud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier: end-to-end data flow",
+          "file": "supplier/supplier-crud.spec.ts",
+          "line": 16,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-SUPC-01: Create \"QA Auto Supplier MLRQMR\" (Dubai, AED, Approved, Hotel) -> success and a code is assigned",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7738,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:10.980Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-79c0d1752a656e432c5e",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 65,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-02: The new supplier is in the list with its code and status \"Approved\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2877,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:18.946Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-e4d285d1a65442b216b6",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-03: The saved values are shown on Overview and Financials",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3769,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:21.864Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-93505d4d23b7fb533da4",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 87,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-05: Rename -> saved; the list shows the new name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6111,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:25.648Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-2ce2da46b20f7c014b9c",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 95,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-06: Add the first contact -> it becomes the primary contact",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "DATA: no active Contact Type (role) in Core - reactivate one (question pending with the product owner)",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 117,
+                        "column": 121
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 11611,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:31.774Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "DATA: no active Contact Type (role) in Core - reactivate one (question pending with the product owner)",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 117,
+                            "column": 121
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-ade80aa1ef3cea6a34af",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 110,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-07: Add a second contact -> both are listed, only ONE is primary",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "DATA: no active Contact Type (role) in Core - reactivate one (question pending with the product owner)",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 134,
+                        "column": 121
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 11204,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:43.401Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "DATA: no active Contact Type (role) in Core - reactivate one (question pending with the product owner)",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 134,
+                            "column": 121
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-600b90452b5eff4e46a9",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 127,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-08: Add currency USD with payment due 15 days -> new row \"15 days after invoice\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:54.620Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-83f1d29be2625ef3790c",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 142,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-09: Add a bank account (IBAN + 8-character SWIFT) to AED -> shown on the currency row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4076,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:00:58.900Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-2937c77052cbaac2a1ff",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 155,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-10: Status \"On Hold\" -> list shows \"On hold\" and the On hold filter finds it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "fail",
+                      "description": "25 Nov build: an Approved supplier offers only Approved / Blocked in edit mode (no On hold) - asked the user whether that is intended",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 170,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60252,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "column": 37,
+                            "line": 174
+                          },
+                          "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'On hold', exact: true })\u001b[22m\n\n\n  172 |     await openMine();\n  173 |     await edit();\n> 174 |     await s.statusButton('On hold').click();\n      |                                     ^\n  175 |     await save().click();\n  176 |     await page.waitForTimeout(3000);\n  177 |     await s.open();\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts:174:37"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "cleanup: \"DXB-031\" set to Blocked\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:01:02.991Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "fail",
+                          "description": "25 Nov build: an Approved supplier offers only Approved / Blocked in edit mode (no On hold) - asked the user whether that is intended",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                            "line": 170,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\supplier-crud-Supplier-end-96937-the-On-hold-filter-finds-it-supplier\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-4b5e8ebec70a97c2dc62",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 169,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-11: Audit history of the list mentions this supplier",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:02:16.771Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-770b24b4095b73af1502",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 183,
+              "column": 3
+            },
+            {
+              "title": "TC-SUPC-12: Creating the SAME name again is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:02:16.771Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-ca68ca53e79579e706e3",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 192,
+              "column": 5
+            },
+            {
+              "title": "TC-SUPC-12: Creating the same name in CAPITALS again is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:02:16.771Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-4011c3ee14b2a98396ba",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 192,
+              "column": 5
+            },
+            {
+              "title": "TC-SUPC-12: Creating the same name with spaces around it again is rejected",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:02:16.771Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-543e9103bdfc51121f0d",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 192,
+              "column": 5
+            },
+            {
+              "title": "TC-SUPC-13: Cleanup - set the supplier to \"Blocked\"; the Blocked filter finds it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-crud.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-25T21:02:16.771Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8866c0e56a1a21ffddc4-a8222aaca5eab8cdb521",
+              "file": "supplier/supplier-crud.spec.ts",
+              "line": 210,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-25T20:56:56.529Z",
+    "duration": 320366.207,
+    "expected": 13,
+    "skipped": 11,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

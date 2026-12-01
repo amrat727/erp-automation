@@ -1,0 +1,152 @@
+
+Running 12 tests using 1 worker
+
+[1/12] [setup] › tests\auth.setup.ts:12:1 › log in as sahil and save session
+[2/12] [supplier] › tests\supplier\contract-crud.spec.ts:81:3 › Supplier contract: end-to-end data flow › TC-CONC-01: Create "QA Auto Contract QRQLMM" (BB, AED, 1 season, 4 prices) -> saved as Draft
+[3/12] [supplier] › tests\supplier\contract-crud.spec.ts:107:3 › Supplier contract: end-to-end data flow › TC-CONC-02: The contract is in the product's contract list: code, 4 rates, Draft, Active
+[4/12] [supplier] › tests\supplier\contract-crud.spec.ts:117:3 › Supplier contract: end-to-end data flow › TC-CONC-03: The contract is in the global Contracts list under "Testing season 3"
+[5/12] [supplier] › tests\supplier\contract-crud.spec.ts:128:3 › Supplier contract: end-to-end data flow › TC-CONC-04: Re-opened, the contract shows every saved value
+[6/12] [supplier] › tests\supplier\contract-crud.spec.ts:137:3 › Supplier contract: end-to-end data flow › TC-CONC-05: Rename + change a price -> saved; the list shows the new name
+[supplier] › tests\supplier\contract-crud.spec.ts:137:3 › Supplier contract: end-to-end data flow › TC-CONC-05: Rename + change a price -> saved; the list shows the new name
+SAVE PUT https://pilottest.runasp.net/suppliers/services/contracts/115
+{"id":115,"rowVersion":"AAAAAAAAiVg=","supplierId":18,"serviceTypeId":1,"contractName":"QA Auto Contract QRQLMM edited","contractCode":"QA-QRQLMM","externalReference":null,"currencyId":161,"currencyCode":"AED","rateBasis":0,"priority":422,"groupFrom":0,"validFrom":"2026-11-26","validTo":"2027-11-25","stayDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"checkInDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"sellFrom":"2026-11-26","sellTo":"2027-11-25","bookBefore":0,"bookBeforeUnit":0,"checkInTime":"14:00:00","checkOutTime":"12:00:00","mealPlanCode":"BB","mealPlanName":"Bed and breakfast","isMealExcluded":false,"mealPrice":null,"hasCommission":false,"commissionType":0,"commissionValue":0,"commissionDue":2,"commissionOnExtraBed":false,"ratesIncludeTax":false,"taxPercentage":null,"taxScheme":0,"rateFor":2,"singleMultiplier":1,"isSpecialRate":false,"isTimeBased":false,"timeStart":null,"timeEnd":null,"isDatedOnly":false,"isNoDates":false,"isEventOnly":false,"hasHeightPolicy":false,"status":0,"isActive":true,"approvedBy":null,"approvedAtUtc":null,"inclusion":null,"termsAndConditions":null,"remarks":null,"contractDocumentUrl":null,"contractDocumentFileName":null,"copiedFromContractId":null,"marketIds":[],"rates":[{"id":420,"seasonName":"QA Season","fromDate":"2026-11-26","toDate":"2027-11-25","supplierProductId":31,"productSubServiceId":null,"roomTypeI
+
+[7/12] [supplier] › tests\supplier\contract-crud.spec.ts:149:3 › Supplier contract: end-to-end data flow › TC-CONC-06: A cancellation band is saved
+[supplier] › tests\supplier\contract-crud.spec.ts:149:3 › Supplier contract: end-to-end data flow › TC-CONC-06: A cancellation band is saved
+SAVE PUT https://pilottest.runasp.net/suppliers/services/contracts/115
+{"id":115,"rowVersion":"AAAAAAAAiVk=","supplierId":18,"serviceTypeId":1,"contractName":"QA Auto Contract QRQLMM edited","contractCode":"QA-QRQLMM","externalReference":null,"currencyId":161,"currencyCode":"AED","rateBasis":0,"priority":422,"groupFrom":0,"validFrom":"2026-11-26","validTo":"2027-11-25","stayDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"checkInDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"sellFrom":"2026-11-26","sellTo":"2027-11-25","bookBefore":0,"bookBeforeUnit":0,"checkInTime":"14:00:00","checkOutTime":"12:00:00","mealPlanCode":"BB","mealPlanName":"Bed and breakfast","isMealExcluded":false,"mealPrice":null,"hasCommission":false,"commissionType":0,"commissionValue":0,"commissionDue":2,"commissionOnExtraBed":false,"ratesIncludeTax":false,"taxPercentage":null,"taxScheme":0,"rateFor":2,"singleMultiplier":1,"isSpecialRate":false,"isTimeBased":false,"timeStart":null,"timeEnd":null,"isDatedOnly":false,"isNoDates":false,"isEventOnly":false,"hasHeightPolicy":false,"status":0,"isActive":true,"approvedBy":null,"approvedAtUtc":null,"inclusion":null,"termsAndConditions":null,"remarks":null,"contractDocumentUrl":null,"contractDocumentFileName":null,"copiedFromContractId":null,"marketIds":[],"rates":[{"id":420,"seasonName":"QA Season","fromDate":"2026-11-26","toDate":"2027-11-25","supplierProductId":31,"productSubServiceId":null,"roomTypeI
+
+[8/12] [supplier] › tests\supplier\contract-crud.spec.ts:161:3 › Supplier contract: end-to-end data flow › TC-CONC-07: Approve on the On hold supplier is refused with a message; the contract is not Approved
+[9/12] [supplier] › tests\supplier\contract-crud.spec.ts:171:3 › Supplier contract: end-to-end data flow › TC-CONC-08: Rate check prices a Club stay from this contract
+[10/12] [supplier] › tests\supplier\contract-crud.spec.ts:182:3 › Supplier contract: end-to-end data flow › TC-CONC-10: Create allotment "QA Auto Allotment QRQLMM" (Guaranteed, Club, 5 rooms a day)
+[supplier] › tests\supplier\contract-crud.spec.ts:182:3 › Supplier contract: end-to-end data flow › TC-CONC-10: Create allotment "QA Auto Allotment QRQLMM" (Guaranteed, Club, 5 rooms a day)
+SAVE POST https://pilottest.runasp.net/suppliers/18/service-types/1/allotments
+{"supplierId":18,"serviceTypeId":1,"allotmentName":"QA Auto Allotment QRQLMM","allotmentType":0,"unitName":"Room","supplierProductId":null,"rooms":[{"supplierProductId":31,"pooledUnits":0,"releaseDays":null,"bookBefore":null}],"serviceContractId":null,"validFrom":"2026-11-26","validTo":"2027-11-25","isPooled":false,"pooledUnits":0,"releaseDays":7,"autoRelease":true,"notifyByEmail":false,"isActive":true,"blocks":[{"fromDate":"2026-11-26","toDate":"2027-11-25","validDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"marketId":null,"maxUnits":5,"bookBefore":0,"isOnRequest":false,"isBlocked":false,"releaseDays":7,"rooms":[{"supplierProductId":31,"maxUnits":5}]}],"days":[]}
+
+[11/12] [supplier] › tests\supplier\contract-crud.spec.ts:211:3 › Supplier contract: end-to-end data flow › TC-CONC-11: Create promotion "QA Auto Promotion QRQLMM" (10% discount, AED)
+[supplier] › tests\supplier\contract-crud.spec.ts:211:3 › Supplier contract: end-to-end data flow › TC-CONC-11: Create promotion "QA Auto Promotion QRQLMM" (10% discount, AED)
+SAVE POST https://pilottest.runasp.net/suppliers/18/service-types/1/promotions
+{"supplierId":18,"serviceTypeId":1,"promotionName":"QA Auto Promotion QRQLMM","hasDiscount":true,"hasStayPay":false,"hasMealUpgrade":false,"hasServiceUpgrade":false,"hasFoc":false,"sellFrom":"2026-11-26","sellTo":"2027-02-24","bookBefore":0,"bookBeforeUnit":0,"bookWithinDays":null,"validDays":{"monday":true,"tuesday":true,"wednesday":true,"thursday":true,"friday":true,"saturday":true,"sunday":true},"minNights":0,"maxNights":0,"isCombinable":false,"isCumulative":false,"combinableWithIds":[],"rateFor":2,"status":0,"isActive":true,"contractIds":[],"productIds":[],"blackouts":[],"discounts":[{"fromDate":"2026-11-26","toDate":"2026-12-26","marketId":null,"supplierProductId":null,"bookBefore":0,"sortOrder":0,"discountType":0,"discountValue":10,"minPax":0,"maxPax":0}],"stayPays":[],"upgrades":[],"focs":[],"currencyId":161,"currencyCode":"AED"}
+
+[12/12] [supplier] › tests\supplier\contract-crud.spec.ts:226:3 › Supplier contract: end-to-end data flow › TC-CONC-20: Cleanup - every record of this run is switched to Active = No
+[supplier] › tests\supplier\contract-crud.spec.ts:226:3 › Supplier contract: end-to-end data flow › TC-CONC-20: Cleanup - every record of this run is switched to Active = No
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Promotions "QA Auto Promotion QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Allotment "QA Auto Allotment QRQLMM" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+cleanup: Contract "QA Auto Contract SNSRRL" -> Active = No
+
+  1) [supplier] › tests\supplier\contract-crud.spec.ts:226:3 › Supplier contract: end-to-end data flow › TC-CONC-20: Cleanup - every record of this run is switched to Active = No 
+
+    Error: Promotions
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: /^QA Auto (Contract|Allotment|Promotion)/ }).getByRole('switch', { checked: true })
+    Expected: 0
+    Received: 1
+    Timeout:  20000ms
+
+    Call log:
+      - Promotions locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: /^QA Auto (Contract|Allotment|Promotion)/ }).getByRole('switch', { checked: true }) with timeout 20000ms
+      - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: /^QA Auto (Contract|Allotment|Promotion)/ }).getByRole('switch', { checked: true })
+        43 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      229 |     for (const sub of ['Promotions', 'Allotment', 'Contract'] as const) {
+      230 |       await c.openProduct(SUP, 'Hotel', sub);
+    > 231 |       await expect(c.rows.filter({ hasText: /^QA Auto (Contract|Allotment|Promotion)/ }).getByRole('switch', { checked: true }), sub).toHaveCount(0);
+          |                                                                                                                                       ^
+      232 |     }
+      233 |   });
+      234 | });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-crud.spec.ts:231:135
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-0d7a8-un-is-switched-to-Active-No-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contract-crud-Supplier-con-0d7a8-un-is-switched-to-Active-No-supplier\error-context.md
+
+    Error Context: test-results\contract-crud-Supplier-con-0d7a8-un-is-switched-to-Active-No-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-crud-Supplier-con-0d7a8-un-is-switched-to-Active-No-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-crud-Supplier-con-0d7a8-un-is-switched-to-Active-No-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [supplier] › tests\supplier\contract-crud.spec.ts:226:3 › Supplier contract: end-to-end data flow › TC-CONC-20: Cleanup - every record of this run is switched to Active = No 
+  1 skipped
+  10 passed (7.1m)

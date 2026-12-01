@@ -1,0 +1,134 @@
+{
+ "space": {
+  "name": "Pilot-API",
+  "key": "PAPI",
+  "note": "Jira project to create - connector cannot create projects, REST token invalid, browser pane not signed in"
+ },
+ "epics": [
+  "Core – Application",
+  "Core – Accounts",
+  "Core – Region",
+  "Core – Product",
+  "Core – System (Restriction Groups)"
+ ],
+ "bugs": [
+  {
+   "id": "BUG-183",
+   "epic": "Core – Application",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-application"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-183: Core API (Application) saves an EMPTY name (HTTP 201) on Roles, Amenities, Themes, Languages",
+   "description": "Module: Core > Application | Type: Validation | Severity: Medium\nSteps: log in via POST /auth/login, then POST {\"name\":\"\", ...required fields} to each list below.\nActual: HTTP 201 - a record with an EMPTY name is created, active, and shows in the list. Lists: Roles /core/application/contacttypes, Amenities, Themes, Languages.\nA name of only spaces (\"   \") is refused with 400, so only the empty string gets through.\nExpected: 4xx validation error as the screen does (\"Name is required\"); nothing saved.\nNote: once one blank record exists the next blank gets a duplicate-name refusal, so repeat on a clean list.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-masters.spec.ts | Earlier single ticket: KAN-209 (BUG-182)"
+  },
+  {
+   "id": "BUG-184",
+   "epic": "Core – Accounts",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-accounts"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-184: Core API (Accounts) saves an EMPTY name (HTTP 201) on Departments and Branches",
+   "description": "Module: Core > Accounts | Type: Validation | Severity: Medium\nSteps: log in via POST /auth/login, then POST {\"name\":\"\", ...required fields} to each list below.\nActual: HTTP 201 - a record with an EMPTY name is created, active, and shows in the list. Lists: Departments /core/accounts/departments, Branches /core/accounts/branches.\nA name of only spaces (\"   \") is refused with 400, so only the empty string gets through.\nExpected: 4xx validation error as the screen does (\"Name is required\"); nothing saved.\nNote: once one blank record exists the next blank gets a duplicate-name refusal, so repeat on a clean list.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-masters.spec.ts | Earlier single ticket: KAN-209 (BUG-182)"
+  },
+  {
+   "id": "BUG-185",
+   "epic": "Core – Region",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-region"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-185: Core API (Region) saves an EMPTY name (HTTP 201) on States, Markets, Landmarks, Provinces",
+   "description": "Module: Core > Region | Type: Validation | Severity: Medium\nSteps: log in via POST /auth/login, then POST {\"name\":\"\", ...required fields} to each list below.\nActual: HTTP 201 - a record with an EMPTY name is created, active, and shows in the list. Lists: States, Markets, Landmarks, Provinces (/core/region/...). Cities not clear: the repeated city code was refused first.\nA name of only spaces (\"   \") is refused with 400, so only the empty string gets through.\nExpected: 4xx validation error as the screen does (\"Name is required\"); nothing saved.\nNote: once one blank record exists the next blank gets a duplicate-name refusal, so repeat on a clean list.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-masters.spec.ts | Earlier single ticket: KAN-209 (BUG-182)"
+  },
+  {
+   "id": "BUG-186",
+   "epic": "Core – Region",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-region"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-186: Core API Countries saves an EMPTY code or EMPTY name (HTTP 201)",
+   "description": "Module: Core > Region > Country | Type: Validation | Severity: Medium\nSteps: POST /core/region/countries {\"code\":\"\",\"name\":\"QA Auto API Land\",\"isActive\":true}, and {\"code\":\"QAZ\",\"name\":\"\",\"isActive\":true}.\nActual: both return 201 and create an active country (empty code / empty name). Codes of 2 or 10 letters and a country not in the reference list ARE refused.\nExpected: 4xx - a country needs a code and a name from the reference list (GET /core/region/countries/reference).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-countries.spec.ts \"empty code / empty name is refused\""
+  },
+  {
+   "id": "BUG-187",
+   "epic": "Core – Region",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-region"
+   ],
+   "priority": "Low",
+   "summary": "BUG-187: Core API Provinces accepts a 151-character name (all other master lists refuse it)",
+   "description": "Module: Core > Region > Province | Type: Validation | Severity: Low\nSteps: POST /core/region/provinces with a name of 151 characters.\nActual: HTTP 201, saved. The 15 other master lists tested refuse a name over 150 characters.\nExpected: refused like the others (screen limit 150).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-masters.spec.ts \"a name over 150 characters is refused\" (Province)"
+  },
+  {
+   "id": "BUG-188",
+   "epic": "Core – Product",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-product"
+   ],
+   "priority": "Medium",
+   "summary": "BUG-188: Core API (Product) saves an EMPTY name (HTTP 201) on Product Types, Classes, Room Types, Supplements, Add-ons",
+   "description": "Module: Core > Product | Type: Validation | Severity: Medium\nSteps: log in via POST /auth/login, then POST {\"name\":\"\", ...required fields} to each list below.\nActual: HTTP 201 - a record with an EMPTY name is created, active, and shows in the list. Lists: Product Types, Product Classes, Room Types, Supplements, Add-ons (/core/product/...).\nA name of only spaces (\"   \") is refused with 400, so only the empty string gets through.\nExpected: 4xx validation error as the screen does (\"Name is required\"); nothing saved.\nNote: once one blank record exists the next blank gets a duplicate-name refusal, so repeat on a clean list.\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-masters.spec.ts | Earlier single ticket: KAN-209 (BUG-182)"
+  },
+  {
+   "id": "BUG-189",
+   "epic": "Core – System (Restriction Groups)",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-system"
+   ],
+   "priority": "High",
+   "summary": "BUG-189: Restriction Groups API saves a group with an EMPTY name (HTTP 201)",
+   "description": "Module: Core > System > Restriction Groups | Type: Validation | Severity: High (access-rights data)\nSteps: POST /core/application/restrictions {\"name\":\"\",\"permissions\":{...}}.\nActual: 201, an active group with no name. A name of only spaces is refused (400).\nExpected: 4xx, as the screen (\"Name is required\").\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-restrictions.spec.ts \"an empty name is refused\""
+  },
+  {
+   "id": "BUG-190",
+   "epic": "Core – System (Restriction Groups)",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-system"
+   ],
+   "priority": "Low",
+   "summary": "BUG-190: Restriction Groups API accepts a name over 150 characters",
+   "description": "Module: Core > System > Restriction Groups | Type: Validation | Severity: Low\nSteps: POST /core/application/restrictions with a 200-character name.\nActual: 201, saved with the full long name.\nExpected: refused (limit 150 on the other master screens).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-restrictions.spec.ts \"a name over 150 characters is refused\""
+  },
+  {
+   "id": "BUG-191",
+   "epic": "Core – System (Restriction Groups)",
+   "labels": [
+    "automation",
+    "api",
+    "validation",
+    "core-system",
+    "security"
+   ],
+   "priority": "High",
+   "summary": "BUG-191: Restriction Groups API saves permissions for a module key that does not exist",
+   "description": "Module: Core > System > Restriction Groups | Type: Validation / security | Severity: High\nSteps: POST /core/application/restrictions {\"name\":\"...\",\"permissions\":{\"no.such.module\":{\"view\":true,\"add\":true,\"modify\":true,\"delete\":true}}}.\nActual: 201 - the unknown module key is stored in the group.\nExpected: 4xx - only keys from GET /core/application/restrictions/module-tree may be granted (within company-ceiling).\nEnvironment: STAGE API https://apiproxy.sahilprojects6856.workers.dev/pilot (Swagger: pilottest.runasp.net/swagger), company sb, 30 Nov 2026 | Automated test: tests/api/api-core-restrictions.spec.ts \"a module key that does not exist is refused\""
+  }
+ ]
+}

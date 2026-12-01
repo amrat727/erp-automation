@@ -1,4 +1,5 @@
 import { Locator, Page, expect } from '@playwright/test';
+import { pickProductType } from './productType';
 
 /**
  * Page Object for a supplier's PRODUCT screens: Supplier -> Products tab -> a product (Hotel / Excursion / ...)
@@ -49,7 +50,7 @@ export class ContractPage {
   }
 
   subTab(name: SubTab): Locator {
-    return this.page.getByRole('tab', { name, exact: true }).last();
+    return this.page.getByRole('tab', { name: new RegExp(`^${name}$`, 'i') }).last();
   }
 
   /** The table on the current sub-tab (the supplier list on the left is the FIRST table, so take the last one) */
@@ -69,8 +70,7 @@ export class ContractPage {
   async openProduct(id: number, product: string, sub: SubTab = 'Products') {
     await this.page.goto(`/suppliers/${id}/products`);
     await expect(this.page.getByRole('tab', { name: 'Products' }).first()).toBeVisible({ timeout: 90_000 });
-    await expect(this.page.getByText('Choose a product type')).toBeVisible({ timeout: 60_000 });
-    await this.page.getByRole('button', { name: product, exact: true }).last().click();
+    await pickProductType(this.page, product);
     await expect(this.subTab('Contract')).toBeVisible({ timeout: 60_000 });
     if (sub !== 'Products') {
       await this.subTab(sub).click();
@@ -159,7 +159,8 @@ export class ContractsListPage {
   constructor(page: Page) {
     this.page = page;
     this.heading = page.getByRole('heading', { name: 'Contracts', exact: true }).first();
-    this.search = page.getByPlaceholder('Contract, code or supplier');
+    // 25 Nov build: no toolbar search any more - the Contract column header has its own 'Search contract' filter
+    this.search = page.locator('main thead').getByPlaceholder('Search contract');
     this.rows = page.locator('main tbody tr:visible');
     this.bulkBar = page.getByText(/\d+ selected/).last();
   }
@@ -170,9 +171,18 @@ export class ContractsListPage {
     await expect(this.rows.first()).toBeVisible({ timeout: 60_000 });
   }
 
-  /** The 4 filter drop-downs: 0 supplier, 1 status, 2 active, 3 ending */
-  filter(i: number): Locator {
-    return this.page.locator('main [role=combobox]:visible').nth(i);
+  /** Open the filter of a column header (Contract -> 'Search contract' box, Status -> 'Any status' list) */
+  async openFilter(header: 'Contract' | 'Supplier' | 'Service' | 'Status' | 'Active') {
+    const th = this.page.getByRole('columnheader', { name: new RegExp('^' + header) }).first();
+    if (header === 'Contract' && await this.search.isVisible().catch(() => false)) return;
+    await th.locator('span[aria-hidden=true]').first().click({ force: true });
+    await this.page.waitForTimeout(800);
+  }
+
+  /** Type into the Contract column filter */
+  async searchFor(text: string) {
+    await this.openFilter('Contract');
+    await this.search.fill(text);
   }
 
   /** Text of column n (1 = tick box, 2 = Contract, 3 = Supplier, 4 = Service, 5 = Valid, 6 = Status, 7 = Rates) */

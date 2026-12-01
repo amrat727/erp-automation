@@ -1,0 +1,87 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [e2e] › tests\e2e\booking-flow.spec.ts:108:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-01: Create the agent "QA Auto B2B Agent" (UAE, AED, credit 10,000) and approve it
+[2/10] [e2e] › tests\e2e\booking-flow.spec.ts:130:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-01b: Access > Products - a new agent has no product access; give it Hotel only -> "1 of N on"
+[3/10] [e2e] › tests\e2e\booking-flow.spec.ts:146:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-02: Product Search - the approved agent finds own-contract hotels in Dubai; price = was - save and margin = price - cost
+[e2e] › tests\e2e\booking-flow.spec.ts:146:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-02: Product Search - the approved agent finds own-contract hotels in Dubai; price = was - save and margin = price - cost
+room: Deluxe Room Marina View Breakfast AED Refundable Early bird 15% (21 da… Policy Wi-Fi AED 2,592.00 Save AED 388.80 AED 2,203.20 3 nights · incl. taxes Cost AED 1,927.80 · Margin AED 275.40 Select Book
+
+[4/10] [e2e] › tests\e2e\booking-flow.spec.ts:189:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-03: Book the room for the agent as a NEW reservation (2 QA guests) -> reservation created
+[e2e] › tests\e2e\booking-flow.spec.ts:189:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-03: Book the room for the agent as a NEW reservation (2 QA guests) -> reservation created
+allotment before booking: {"activeHolds":10,"used":5}
+
+SAVE POST https://pilottest.runasp.net/hotel/book?agentId=35&currency=AED -> 200 
+
+booking reply 200 https://pilottest.runasp.net/hotel/book?agentId=35&currency=AED {"roomId":"PILOT.17.11.BB.20270126.3.2.-","success":true,"confirmationNumber":"PH261127-33BQKU","errorMessage":null,"hotelName":"Marina Bay Hotel","totalPrice":2203.20,"currency":"AED","roomCount":1,"onRequest":false}
+
+after booking: https://erp.nexgenpilot.com/product-search | Ctrl K ​ Product Search 0 0 0 SC Company Core Accounts System Product Search Agent Portal CMS Supplier Contracts Package Enquiries Quotes Reservation Amendment Requests Feedback Playground Reports Product Search View Reservations Q QA Auto B2B Agent AED Flight Hotel Activity Transfer Other products Dubai 26 Jan 2027 – 29 Jan 2027 1 room · 2 guests New Search Modify Search Filters Clear All ​ ​ Free cancellation only Deals only (2) PRICE (TOTAL STAY) AED 2,203.00 AED 7,920.00 AED 2,203.00 AED 7,920.00 STAR RATING 5 stars 2 MEALS Breakfast 2 Half Board 2 Full Board 2 2 hotels available · 3 nights List Map Sort by ​ No photo available Deal Marina Bay Hotel Al Marsa Street, Dubai Marina, Dubai, United Arab Emirates Own contract AED Free cancellation Breakfast Half Board Full Board From Lowest 
+
+[5/10] [e2e] › tests\e2e\booking-flow.spec.ts:227:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-04: The reservation is listed for the agent with the travel dates
+[e2e] › tests\e2e\booking-flow.spec.ts:227:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-04: The reservation is listed for the agent with the travel dates
+row: 000025 QA Auto Lead MPNQLQ Confirmed 26 Jan 2027 29 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 
+
+reservation: https://erp.nexgenpilot.com/reservations/25
+
+[6/10] [e2e] › tests\e2e\booking-flow.spec.ts:251:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-05: Reservation money = the booked offer - Summary, Pricing (cost + margin = sell) and Accounting (agent owes sell, supplier is owed cost)
+[e2e] › tests\e2e\booking-flow.spec.ts:251:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-05: Reservation money = the booked offer - Summary, Pricing (cost + margin = sell) and Accounting (agent owes sell, supplier is owed cost)
+booking cleanup failed: Error: locator.click: Test ended.
+Call log:
+  - waiting for locator('.MuiDialog-paper:visible').last().getByRole('button', { name: /^(Yes|Confirm|Cancel booking|Cancel reservation)/ }).first()
+
+
+cleanup failed: Error: page.goto: Target page, context or browser has been closed
+
+  1) [e2e] › tests\e2e\booking-flow.spec.ts:251:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-05: Reservation money = the booked offer - Summary, Pricing (cost + margin = sell) and Accounting (agent owes sell, supplier is owed cost) 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Sell AED 2,203.20 Received AED 0.00 Balance due AED 2,203.20"
+    Received string:    "000025 Reservations All Arriving Today Arriving in 7 Days Travelling Now Storefront Amendment Requests 1 Add Reservation Audit History Columns Ref Name Status Arrival Departure Agent Type Country Currency Branch Active 000025 QA Auto Lead MPNQLQ Confirmed 26 Jan 2027 29 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 000023 Amrat Choudhary Confirmed 04 Dec 2026 06 Dec 2026 B2B Agent Private United Arab Emirates UAE Dirham — 000022 Amrat Choudhary Confirmed 01 Dec 2026 03 Dec 2026 Amrat Choudhary Private India US Dollar — 000021 QA Lead Auto RWQKMT Cancelled 21 Jan 2027 24 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 000020 QA Lead Auto QKSXLS Cancelled 21 Jan 2027 24 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 000019 QA Lead Auto QXNMTX Cancelled 21 Jan 2027 24 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 000018 QA Lead Auto PWWTVS Cancelled 21 Jan 2027 24 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 000017 QA Lead Auto MKTXPN Cancelled 21 Jan 2027 24 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 000016 QA Lead Auto RMTVMM Cancelled 21 Jan 2027 24 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — 000015 QA Lead Auto RPQRRP Cancelled 21 Jan 2027 24 Jan 2027 QA Auto B2B Agent Private United Arab Emirates UAE Dirham — Rows per page: 10 1–10 of 24 Page 1 of 3 QA Auto Lead MPNQLQ Confirmed 000025 · Private Q QA Auto B2B Agent Documents Data Retention Edit Summary 1 Itinerary 1 Travellers 2/2 Pricing Accounting Due Feedback History Stay 26–Jan 29, 2027 3 nights Travellers QA Auto Lead MPNQLQ + 1 All 2 named Services 1 service All settled Total AED 2,203.20 UAE Dirham Margin AED 275.40 12.5% of sell To check AED 2,203.20 due from the agent Details BOOKING Made in Back office Reservation for QA Auto Lead MPNQLQ TRAVEL Nights 3 Rooms 1 Travellers 2 adults COMMERCIAL Currency UAE Dirham Exchange Type Default Exchange Payments Accounting Balance due 0% received AED 2,203.20 Sell AED 2,203.20 Received AED 0.00 Nexgenpilot © 2026. All rights reserved. v1.0.2"
+
+      254 |     expect(sum).toContain(`Margin ${aed(offer.margin)}`);
+      255 |     expect(sum).toMatch(new RegExp(`${NIGHTS} nights`));
+    > 256 |     expect(sum).toContain(`Sell ${aed(offer.price)} Received AED 0.00 Balance due ${aed(offer.price)}`);
+          |                 ^
+      257 |     const pr = await openTab(/^Pricing/);
+      258 |     expect(pr).toContain(`Total ${aed(offer.cost)} AED 0.00 ${aed(offer.price)} ${aed(offer.margin)}`);
+      259 |     expect(pr).toContain(`Grand total ${aed(offer.price)}`);
+        at C:\Users\Test Account\Documents\erp-automation\tests\e2e\booking-flow.spec.ts:256:17
+
+    TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event "response"
+
+      79 |         await page.getByRole('tab', { name: /^Itinerary/ }).first().click({ timeout: 60_000 });
+      80 |         await page.locator('main').getByRole('button', { name: 'Change status' }).click();
+    > 81 |         const done = page.waitForResponse(r => /\/reservations\/\d+\/status/.test(r.url()), { timeout: 30_000 });
+         |                           ^
+      82 |         await page.getByRole('menuitem', { name: 'Cancelled', exact: true }).click();
+      83 |         const dlg = page.locator('.MuiDialog-paper:visible').last();
+      84 |         if (await dlg.isVisible().catch(() => false)) await dlg.getByRole('button', { name: /^(Yes|Confirm|Cancel booking|Cancel reservation)/ }).first().click();
+        at C:\Users\Test Account\Documents\erp-automation\tests\e2e\booking-flow.spec.ts:81:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-e2e\booking-flow-E2E-agent---p-abd22-sell-supplier-is-owed-cost--e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-e2e\booking-flow-E2E-agent---p-abd22-sell-supplier-is-owed-cost--e2e\error-context.md
+
+    Error Context: test-results-rt27-e2e\booking-flow-E2E-agent---p-abd22-sell-supplier-is-owed-cost--e2e\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-e2e\booking-flow-E2E-agent---p-abd22-sell-supplier-is-owed-cost--e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-e2e\booking-flow-E2E-agent---p-abd22-sell-supplier-is-owed-cost--e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[7/10] [e2e] › tests\e2e\booking-flow.spec.ts:270:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-06: The booked hotel line shows the supplier confirmation and a cancellation table that only goes up (free -> 25% -> 50% -> 100%)
+[8/10] [e2e] › tests\e2e\booking-flow.spec.ts:288:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-07: Cancel the reservation (inside the free-cancellation window) -> status Cancelled, nothing is charged
+[9/10] [e2e] › tests\e2e\booking-flow.spec.ts:310:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-08: After the free cancellation the hotel line is Cancelled and nobody owes anything (agent 0, supplier 0)
+[10/10] [e2e] › tests\e2e\booking-flow.spec.ts:322:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-09: After the cancellation the rooms go back to the allotment (KAN-174) - active holds back to the count before booking
+  1 failed
+    [e2e] › tests\e2e\booking-flow.spec.ts:251:3 › E2E: agent -> product search -> booking -> reservation › TC-E2E-05: Reservation money = the booked offer - Summary, Pricing (cost + margin = sell) and Accounting (agent owes sell, supplier is owed cost) 
+  2 skipped
+  4 did not run
+  3 passed (1.3m)

@@ -1,0 +1,103 @@
+
+Running 5 tests using 1 worker
+
+[1/5] [supplier] › tests\supplier\contract-ui.spec.ts:76:3 › Supplier product: Add contract (nothing is saved) › TC-CON-10: Defaults - Active Yes, Rate for Both, valid & sell dates = today .. one year less a day
+[2/5] [supplier] › tests\supplier\supplier-effects.spec.ts:230:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed)
+[supplier] › tests\supplier\supplier-effects.spec.ts:230:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed)
+Legal name kept 200, External code kept 50; messages: []; sent: ["PUT https://pilottest.runasp.net/suppliers/47"]
+
+  1) [supplier] › tests\supplier\supplier-effects.spec.ts:230:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed) 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-supplier2\supplier-effects-Supplier--3fab9--are-not-accepted-as-typed--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/5] [supplier] › tests\supplier\supplier-rules3.spec.ts:77:3 › Supplier rules - round 3 › TC-R3-05 (S3-10): A contract has tax fields (VAT / tourism fee, rates include tax)
+  2) [supplier] › tests\supplier\supplier-rules3.spec.ts:77:3 › Supplier rules - round 3 › TC-R3-05 (S3-10): A contract has tax fields (VAT / tourism fee, rates include tax) 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-rules3-Supplier-r-a68d2-rism-fee-rates-include-tax--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-rules3-Supplier-r-a68d2-rism-fee-rates-include-tax--supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-rules3-Supplier-r-a68d2-rism-fee-rates-include-tax--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-supplier2\supplier-rules3-Supplier-r-a68d2-rism-fee-rates-include-tax--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/5] [supplier] › tests\supplier\supplier-sales.spec.ts:127:3 › Supplier contract -> Product Search › TC-SS-01: Peak season (19-22 Jan 2027) - Twin sells at the contract rate 720 x 3 nights x markup; early bird 15% is taken off; margin = price - cost
+[supplier] › tests\supplier\supplier-sales.spec.ts:127:3 › Supplier contract -> Product Search › TC-SS-01: Peak season (19-22 Jan 2027) - Twin sells at the contract rate 720 x 3 nights x markup; early bird 15% is taken off; margin = price - cost
+Dubai Tue Jan 19 2027 -> Fri Jan 22 2027 | hotels: Marina Bay Hotel, Desert Rose Resort & Spa
+   Deluxe Room Marina View Breakfast AED | was 2592 save 388.8 price 2203.2 cost 1927.8
+   Deluxe Room Marina View Half Board AED | was 3600 save 388.8 price 3211.2 cost 2809.8
+   Deluxe Room Marina View Full Board AED | was 4464 save 388.8 price 4075.2 cost 3565.8
+   Executive Suite Breakfast AED | was 5040 save 756 price 4284 cost 3748.5
+
+  3) [supplier] › tests\supplier\supplier-sales.spec.ts:127:3 › Supplier contract -> Product Search › TC-SS-01: Peak season (19-22 Jan 2027) - Twin sells at the contract rate 720 x 3 nights x markup; early bird 15% is taken off; margin = price - cost 
+
+    Error: room /Deluxe Room Marina View – Twin/ /Breakfast/ offered (Deluxe Room Marina View Breakfast AED / Deluxe Room Marina View Half Board AED / Deluxe Room Marina View Full Board AED / Executive Suite Breakfast AED)
+
+    expect(received).toBeTruthy()
+
+    Received: undefined
+
+      114 | const room = (res: Result, name: RegExp, meal = /Breakfast/) => {
+      115 |   const r = res.rooms.find(x => name.test(x.name) && meal.test(x.name));
+    > 116 |   expect(r, `room ${name} ${meal} offered (${res.rooms.map(x => x.name).join(' / ')})`).toBeTruthy();
+          |                                                                                         ^
+      117 |   return r!;
+      118 | };
+      119 | const notPassed = (x: Date) => test.skip(x <= plus(today, 21), `${x.toDateString()} is no longer 21+ days ahead - pick new dates`);
+        at room (C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-sales.spec.ts:116:89)
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-sales.spec.ts:130:18
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-sales-Supplier-co-d5c64-ken-off-margin-price---cost-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-sales-Supplier-co-d5c64-ken-off-margin-price---cost-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt27-supplier2\supplier-sales-Supplier-co-d5c64-ken-off-margin-price---cost-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt27-supplier2\supplier-sales-Supplier-co-d5c64-ken-off-margin-price---cost-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt27-supplier2\supplier-sales-Supplier-co-d5c64-ken-off-margin-price---cost-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/5] [supplier] › tests\supplier\supplier-sales.spec.ts:190:3 › Supplier contract -> Product Search › TC-SS-09: 1 adult - the Single rate is used (Deluxe Single 650 Peak)
+  3 failed
+    [supplier] › tests\supplier\supplier-effects.spec.ts:230:3 › Supplier field effects - Basic details edit (read-only, nothing is saved) › TC-EFF-12: Legal name and External code have a length limit (300 / 120 characters are not accepted as typed) 
+    [supplier] › tests\supplier\supplier-rules3.spec.ts:77:3 › Supplier rules - round 3 › TC-R3-05 (S3-10): A contract has tax fields (VAT / tourism fee, rates include tax) 
+    [supplier] › tests\supplier\supplier-sales.spec.ts:127:3 › Supplier contract -> Product Search › TC-SS-01: Peak season (19-22 Jan 2027) - Twin sells at the contract rate 720 x 3 nights x markup; early bird 15% is taken off; margin = price - cost 
+  1 did not run
+  1 passed (52.7s)

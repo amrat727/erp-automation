@@ -60,17 +60,17 @@ test.describe('Documents', () => {
 });
 
 test.describe('Audit history (every change with old and new value)', () => {
-  test('TC-REST-10: Supplier list "Audit history" - filters All / Created / Updated / Deactivated and a change count', async ({ page }) => {
+  test('TC-REST-10: Supplier list "Audit history" - filters All / Created / Updated / Inactive and a change count', async ({ page }) => {
     await page.goto('/suppliers');
-    await page.locator('main button:visible', { hasText: /^Audit history$/ }).click();
+    await page.locator('main button:visible', { hasText: /^Audit history$/i }).click();
     const d = page.getByRole('dialog').last();
-    for (const f of ['All', 'Created', 'Updated', 'Deactivated']) await expect(d.getByText(f, { exact: true }).first(), f).toBeVisible({ timeout: 30_000 });
+    for (const f of ['All', 'Created', 'Updated', 'Inactive']) await expect(d.getByText(f, { exact: true }).first(), f).toBeVisible({ timeout: 30_000 });   // 'Deactivated' renamed 'Inactive' on the 25 Nov build
     await expect(d.getByText(/\d+ changes/).first()).toBeVisible();
   });
 
   test('TC-REST-11: An "updated" entry shows the changed field with its old AND new value', async ({ page }) => {
     await page.goto('/suppliers');
-    await page.locator('main button:visible', { hasText: /^Audit history$/ }).click();
+    await page.locator('main button:visible', { hasText: /^Audit history$/i }).click();
     const d = page.getByRole('dialog').last();
     await d.getByText('Updated', { exact: true }).first().click();
     await expect(d.getByText(/ updated /).first()).toBeVisible({ timeout: 30_000 });
@@ -95,7 +95,7 @@ test.describe('Contact roles come from Core', () => {
     const types = (await page.locator('main tbody tr:visible td:first-child').allInnerTexts()).map(s => s.trim()).filter(Boolean);
     console.log('Core contact types: ' + types.join(' | '));
     await page.goto(`/suppliers/${SUP}/contacts`);
-    await page.getByRole('button', { name: /Add contact$/ }).last().click();
+    await page.getByRole('button', { name: /Add contact$/i }).last().click();
     await page.getByRole('dialog').last().getByPlaceholder('Reservations, Sales, Accounts…').click();
     if (!(await page.getByRole('option').first().waitFor({ timeout: 8_000 }).then(() => true).catch(() => false))) test.skip(true, 'DATA: no active Contact Type (role) in Core - reactivate one (question pending with the product owner)');
     await expect(page.getByRole('option').first()).toBeVisible();

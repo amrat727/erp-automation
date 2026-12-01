@@ -8,7 +8,8 @@ export async function open({ allowWrites = false, log = [], allow = /\/(hotel|ac
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ baseURL: process.env.BASE_URL || 'https://erp.nexgenpilot.com', viewport: { width: 1500, height: 950 } });
   await ctx.addInitScript(d => { if (!sessionStorage.getItem('token')) for (const [k, v] of Object.entries(JSON.parse(d))) sessionStorage.setItem(k, v); }, session);
-  await ctx.route('**/pilottest.runasp.net/**', r => {
+  // API host: pilottest.runasp.net (old builds) or apiproxy.<...>.workers.dev/pilot (28 Nov build) - saves to both are blocked
+  await ctx.route(u => /pilottest\.runasp\.net|apiproxy\./.test(u.host), r => {
     const q = r.request();
     if (['POST', 'PUT', 'DELETE', 'PATCH'].includes(q.method()) && !/negotiate|\/auth\//.test(q.url()) && !allow.test(q.url())) {
       log.push(`${allowWrites ? 'SENT' : 'BLOCKED'} ${q.method()} ${q.url().replace(/^https:\/\/[^/]+/, '')} ${(q.postData() || '').slice(0, 400)}`);
@@ -19,7 +20,7 @@ export async function open({ allowWrites = false, log = [], allow = /\/(hotel|ac
   const page = await ctx.newPage();
   page.on('response', async res => {
     const q = res.request();
-    if (allowWrites && ['POST', 'PUT', 'DELETE', 'PATCH'].includes(q.method()) && /pilottest/.test(res.url()) && !/negotiate|\/auth\//.test(res.url()))
+    if (allowWrites && ['POST', 'PUT', 'DELETE', 'PATCH'].includes(q.method()) && /pilottest|apiproxy\./.test(res.url()) && !/negotiate|\/auth\//.test(res.url()))
       log.push(`  -> ${res.status()} ${(await res.text().catch(() => '')).slice(0, 300)}`);
   });
   return { browser, ctx, page };

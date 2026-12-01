@@ -12,7 +12,9 @@ import { buttonNamed, waitForSave } from '../../pages/FormHelpers';
  * afterAll ALWAYS sets every "QA Auto Agent ..." that is not Blocked to Blocked.
  */
 const STAMP = process.env.RUN_STAMP!;
-const AGENT = `QA Auto Agent E2E ${STAMP}`;
+// E2E_AGENT = an existing APPROVED agent to book for (then the agent is neither created nor blocked by this run)
+const USE_AGENT = process.env.E2E_AGENT || '';
+const AGENT = USE_AGENT || `QA Auto Agent E2E ${STAMP}`;
 const EMAIL = `qa.auto.e2e.${STAMP.toLowerCase()}@example.com`;
 const HOTEL = 'Marina Bay Hotel';
 const NIGHTS = 3;
@@ -40,6 +42,18 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   });
 
   const vbtn = (name: string): Locator => buttonNamed(page, name);
+  /** Dashboard allotment figures (KAN-174: a cancelled booking must give its rooms back) */
+  const holds = async () => page.evaluate(async () => {
+    // API base: apiproxy.<...>.workers.dev/pilot (28 Nov build) or pilottest.runasp.net (older builds)
+    const urls = [...performance.getEntriesByType('resource')].map(e => e.name);
+    const proxy = urls.find(u => /apiproxy\./.test(u));
+    const host = urls.find(u => /pilottest/.test(u)) || '';
+    const base = proxy ? new URL(proxy).origin + '/pilot' : host.slice(0, host.indexOf('/', host.indexOf('pilottest')));
+    const tok = (sessionStorage.getItem('token') || '').replace(/^"|"$/g, '');
+    const d = await (await fetch(base + '/dashboard/ops/allotments', { headers: { Authorization: 'Bearer ' + tok } })).json();
+    return { activeHolds: d.activeHolds, used: d.used };
+  });
+  let holdsBefore: { activeHolds: number; used: number } | null = null;
   const saved = async (click: () => Promise<unknown>, what: RegExp): Promise<Response> => (await waitForSave(page, click, what, { timeout: 90_000, required: true }))!;
   const setStatus = async (status: 'Approved' | 'Blocked') => {
     await page.goto(`${agentUrl}/overview`);
@@ -95,6 +109,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   });
 
   test(`TC-E2E-01: Create the agent "${AGENT}" (UAE, AED, credit 10,000) and approve it`, async () => {
+    test.skip(!!USE_AGENT, 'books for the existing agent E2E_AGENT');
     test.setTimeout(240_000);
     await a.openAdd();
     await a.name.fill(AGENT);
@@ -116,6 +131,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   });
 
   test('TC-E2E-01b: Access > Products - a new agent has no product access; give it Hotel only -> "1 of N on"', async () => {
+    test.skip(!!USE_AGENT, 'books for the existing agent E2E_AGENT');
     await page.goto(`${agentUrl}/access`);
     await expect(page.getByRole('tab', { name: 'Access', exact: true }).first()).toBeVisible({ timeout: 90_000 });
     const card = page.locator('main').getByText('Products', { exact: true }).first().locator('xpath=ancestor::*[.//button[@aria-label="Edit Products"]][1]');
@@ -149,7 +165,11 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     for (let i = 0; i < monthsAhead(CHECK_OUT) - monthsAhead(CHECK_IN); i++) await page.getByRole('button', { name: 'Next month' }).click();
     await page.getByRole('gridcell', { name: String(CHECK_OUT.getDate()), exact: true }).first().click();
     // own contracts ONLY - never send a booking to an outside supplier
-    for (const s of ['TBO Holidays', 'HotelBeds']) await page.getByRole('button', { name: s, exact: true }).click();
+    // (build of 25 Nov 2026: only "Own contracts" is offered - intended for now, user 26 Nov 2026)
+    for (const s of ['TBO Holidays', 'HotelBeds']) {
+      const chip = page.getByRole('button', { name: s, exact: true });
+      if (await chip.isVisible({ timeout: 3000 }).catch(() => false)) await chip.click();
+    }
     const search = page.waitForRequest(r => /\/hotel\/search/.test(r.url()) && r.method() === 'POST');
     await page.getByRole('button', { name: 'Search Hotels' }).click();
     expect((await search).postDataJSON().providerCodes, 'only own contracts are searched').toEqual(['Contracted']);
@@ -171,20 +191,25 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
 
   test('TC-E2E-03: Book the room for the agent as a NEW reservation (2 QA guests) -> reservation created', async () => {
     test.setTimeout(240_000);
+    holdsBefore = await holds().catch(() => null);
+    console.log('allotment before booking: ' + JSON.stringify(holdsBefore));
     await page.locator('main').getByRole('button', { name: 'Book', exact: true }).first().click();
     const d = page.getByRole('dialog').last();
     await expect(d.getByText('Book hotel')).toBeVisible();
     await expect(d.getByRole('textbox', { name: 'Agent' })).toHaveValue(AGENT);
-    await expect(d.getByRole('combobox', { name: 'Reservation' }).or(d.locator('input[aria-label="Reservation"]')).first()).toHaveValue('New reservation');
+    await expect(d.getByRole('combobox', { name: 'Reservation' }).or(d.locator('input[aria-label="Reservation"]')).first()).toHaveValue(/^New reservation$/i);   // "New Reservation" (Title Case) since 27 Nov
     await expect(d).toContainText(`AED ${offer.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`);
     await d.locator('input[aria-label="Email"]').fill(EMAIL);
     await d.locator('input[aria-label="Mobile"]').fill('+971500000000');
     const guests = [['Mr', 'QA Auto', `Lead ${STAMP}`], ['Mrs', 'QA Auto', `Second ${STAMP}`]];
     for (let i = 0; i < guests.length; i++) {
-      await d.locator('input[aria-label="Title"]').nth(i).click();
+      // build of 27 Nov 2026: the guest fields lost their aria-labels - find each by its visible label inside 'Guest N · Adult'
+      const card = d.getByText(new RegExp(`^Guest ${i + 1} · `)).first().locator('xpath=ancestor::*[.//input][1]');
+      const field = (lab: string) => card.locator(`xpath=.//*[normalize-space(text())="${lab}"]/following::input[1]`).first();
+      await field('Title').click();
       await page.getByRole('option', { name: guests[i][0], exact: true }).click();
-      await d.locator('input[aria-label="First Name"]').nth(i).fill(guests[i][1]);
-      await d.locator('input[aria-label="Last Name"]').nth(i).fill(guests[i][2]);
+      await field('First Name').fill(guests[i][1]);
+      await field('Last Name').fill(guests[i][2]);
     }
     const book = d.getByRole('button', { name: 'Book', exact: true });
     await expect(book).toBeEnabled();
@@ -206,7 +231,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     await page.goto('/reservations');
     await expect(page.getByRole('heading', { name: 'Reservation' }).first()).toBeVisible({ timeout: 90_000 });
     await page.waitForTimeout(3000);
-    const row = page.locator('main tbody tr', { hasText: AGENT });
+    const row = page.locator('main tbody tr', { hasText: `Lead ${STAMP}` });
     await expect(row).toHaveCount(1, { timeout: 30_000 });
     console.log('row: ' + (await row.innerText()).replace(/\s+/g, ' '));
     await row.locator('td').first().click();
@@ -271,6 +296,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     // a confirmed booking should not be cancelled by one click without "Are you sure?" and the charge
     const asked = await page.locator('.MuiDialog-paper:visible').last().isVisible().catch(() => false);
     if (asked) await page.locator('.MuiDialog-paper:visible').last().getByRole('button', { name: /^(Yes|Confirm|Cancel booking|Cancel reservation)/ }).first().click();
+    console.log('cancel asked Are you sure: ' + asked + ' | dialog: ' + (asked ? '' : 'none'));
     const sent = await req;
     expect(sent, 'cancel request sent').not.toBeNull();
     const reply = await sent!.response();
@@ -280,7 +306,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     // the header status (next to the lead name) now reads "Cancelled"
     await expect(page.locator('main').getByText(`QA Auto Lead ${STAMP}`).first().locator('xpath=..')).toContainText('Cancelled', { timeout: 30_000 });
     await page.goto('/reservations');
-    await expect(page.locator('main tbody tr', { hasText: AGENT })).toContainText('Cancelled', { timeout: 30_000 });
+    await expect(page.locator('main tbody tr', { hasText: `Lead ${STAMP}` })).toContainText('Cancelled', { timeout: 30_000 });
     if (!asked) test.info().annotations.push({ type: 'known bug', description: 'BUG-130 (SAH-214): a confirmed reservation is cancelled with one click - no "Are you sure?" and no cancellation charge shown' });
   });
 
@@ -294,5 +320,12 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     test.fail(!(lineCancelled && nothingOwed), 'BUG-131 (SAH-215): cancelling the reservation leaves the hotel line Confirmed and the agent / supplier amounts unpaid');
     expect(lineCancelled, 'hotel line cancelled with the reservation').toBe(true);
     expect(nothingOwed, 'nothing owed after a free cancellation').toBe(true);
+  });
+
+  test('TC-E2E-09: After the cancellation the rooms go back to the allotment (KAN-174) - active holds back to the count before booking', async () => {
+    const after = await holds();
+    console.log('allotment after cancel: ' + JSON.stringify(after) + ' | before booking: ' + JSON.stringify(holdsBefore));
+    expect(holdsBefore, 'figures read before booking').not.toBeNull();
+    expect(after.activeHolds, 'active holds after the cancellation').toBe(holdsBefore!.activeHolds);
   });
 });

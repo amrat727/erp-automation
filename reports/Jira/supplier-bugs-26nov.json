@@ -1,0 +1,6 @@
+[
+ {"result": "new", "epic": "KAN-9", "labels": ["automation", "supplier-contracts-and-rates", "ui-text"], "priority": "Low",
+  "summary": "BUG-180: \"Deactivate allotment?\" popup text is broken English: \"Rooms bookings already hold stay held\"",
+  "description": "Module: Supplier > Allotment | Screen: Supplier > Products > Hotel > Allotment > Active switch > \"Deactivate allotment?\" | Type: UI text | Severity: Low\nSteps to reproduce:\n1. Supplier \"Marina Bay Hotel\" > Products > Hotel > Allotment.\n2. Switch off the Active switch of an active allotment (then press Cancel).\nActual result: the popup says: \"... stops selling. Rooms bookings already hold stay held, and you can switch it back on any time.\"\nExpected result: correct English, e.g. \"Rooms that bookings already hold stay held, and you can switch it back on any time.\"\nEnvironment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Bug report ID: BUG-180 (raise confirmed by the user 26 Nov 2026)",
+  "shots": ["screenshots/bugs/BUG-180-allotment-popup-wording.png"]}
+]
