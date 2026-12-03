@@ -1,0 +1,171 @@
+
+Running 14 tests using 1 worker
+
+  ok  1 [setup] › tests\auth.setup.ts:12:1 › log in as sahil and save session (3.2s)
+  x   2 [core] › tests\core\business-rules.spec.ts:23:3 › Business rules - Exchange Rates › TC-BR-XR-01: Every rate has its REVERSE (same type and date, rate = 1 / rate) (5.1s)
+  x   3 [core] › tests\core\master-crud.ts:95:7 › Tax: end-to-end data flow › TC-TAX-01: Add a new Tax -> success message, shown as Active (1.1m)
+  ok  4 [core] › tests\core\readonly-accounts.spec.ts:260:3 › Agent Invoices › TC-AINV-07: Negative Net amount is not accepted (4.1s)
+  ok  5 [core] › tests\core\readonly-accounts.spec.ts:334:1 › TC-REF-01: Refund Payouts page shows content (list or empty message), not a blank page (13.4s)
+  -   6 [core] › tests\core\readonly-accounts.spec.ts:362:3 › Financial Periods › TC-FP-03: "Close year" is not available while the year has NO periods
+  x   7 [supplier] › tests\supplier\contract-ui.spec.ts:76:3 › Supplier product: Add contract (nothing is saved) › TC-CON-10: Defaults - Active Yes, Rate for Both, valid & sell dates = today .. one year less a day (25.6s)
+POPUP: ! Remove USD? US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all. Remove Cancel
+  x   8 [supplier] › tests\supplier\supplier-rules.spec.ts:216:3 › Supplier business rules › TC-RULE-21: Removing USD shows a popup that a contract uses it (24.4s)
+  x   9 [supplier] › tests\supplier\supplier-rules.spec.ts:231:3 › Supplier business rules › TC-RULE-22: After removing USD, the USD contract is Provisional (no bookings possible) (26.3s)
+  x  10 [supplier] › tests\supplier\supplier-rules2.spec.ts:298:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list) (5.0m)
+problems: Fix this to save 1 This supplier already has a contract named 'QA Auto Contract no prices'. Give this one a different name. | sent: 0
+  x  11 [supplier] › tests\supplier\supplier-rules3.spec.ts:26:3 › Supplier rules - round 3 › TC-R3-01 (S-09): A contract with a season but no prices can be saved as Draft (19.2s)
+  x  12 [supplier] › tests\supplier\supplier-rules3.spec.ts:66:3 › Supplier rules - round 3 › TC-R3-04 (S3-05): A promotion lets you choose which promotions it combines with, cumulative or not (9.9s)
+  -  13 [supplier] › tests\supplier\supplier-sales.spec.ts:190:3 › Supplier contract -> Product Search › TC-SS-09: 1 adult - the Single rate is used (Deluxe Single 650 Peak)
+after AI Generated: d KMSMTM vcjg Dubai · 3N / 4D Static 01 Jan 2027 31 Dec 2027 UAE Dirham 1 4 -1 days Draft QA Auto API package bad NPPMSN iz2f Dubai · 3N / 4D Static 01 Jan 2027 31 Dec 2027 UAE Dirham 1 4 0 days Draft Rows per page: 10 1–10 of 53 Page 1 of 6 Create a Package Coming soon AI Generated Let AI build a package for you Manual Build the package step by step Nexgenpilot © 2026. All rights reserved. v1.0.2
+  x  14 [package] › tests\package\package-ui.spec.ts:112:3 › Package module - Add New / New bundle (nothing is saved) › TC-PKG-11: "AI Generated" opens the AI builder (26.5s)
+
+
+  1) [core] › tests\core\readonly-accounts.spec.ts:260:3 › Agent Invoices › TC-AINV-07: Negative Net amount is not accepted 
+
+    Expected to fail, but passed.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt4dec-a\readonly-accounts-Agent-In-e6bd2--Net-amount-is-not-accepted-core\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt4dec-a\readonly-accounts-Agent-In-e6bd2--Net-amount-is-not-accepted-core\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt4dec-a\readonly-accounts-Agent-In-e6bd2--Net-amount-is-not-accepted-core\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt4dec-a\readonly-accounts-Agent-In-e6bd2--Net-amount-is-not-accepted-core\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [supplier] › tests\supplier\contract-ui.spec.ts:76:3 › Supplier product: Add contract (nothing is saved) › TC-CON-10: Defaults - Active Yes, Rate for Both, valid & sell dates = today .. one year less a day 
+
+    Error: expect(locator).toBeChecked() failed
+
+    Locator:  locator('main :text("Active") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()
+    Expected: checked
+    Received: unchecked
+    Timeout:  20000ms
+
+    Call log:
+      - Expect "toBeChecked" locator('main :text("Active") ~ * input[type=checkbox], main input[type=checkbox]:visible').first() with timeout 20000ms
+      - waiting for locator('main :text("Active") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()
+        43 × locator resolved to <input role="switch" type="checkbox" aria-label="Inactive" class="PrivateSwitchBase-input MuiSwitch-input css-j8yymo"/>
+           - unexpected value "unchecked"
+
+
+      77 |     await c.openAddContract(EMPTY, 'Hotel');
+      78 |     await expect(c.notSaved).toBeVisible();
+    > 79 |     await expect(c.page.locator('main :text("Active") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()).toBeChecked();
+         |                                                                                                                              ^
+      80 |     await expect(c.page.locator('main input[value="Both"]:visible')).toBeVisible();
+      81 |     // "today" must be the company's day (Dubai). The app uses the UTC date, which is still yesterday between 00:00 and 04:00 UAE time (BUG-134)
+      82 |     const inZone = (tz: string) => new Date(new Date().toLocaleString('en-US', { timeZone: tz }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\contract-ui.spec.ts:79:126
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt4dec-a\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results-rt4dec-a\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt4dec-a\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt4dec-a\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt4dec-a\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [supplier] › tests\supplier\supplier-rules.spec.ts:216:3 › Supplier business rules › TC-RULE-21: Removing USD shows a popup that a contract uses it 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog').last()
+    Expected substring: "USD is used by contracts"
+    Received string:    "×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel"
+    Timeout: 20000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog').last() with timeout 20000ms
+      - waiting for getByRole('dialog').last()
+        43 × locator resolved to <div tabindex="-1" role="dialog" aria-modal="true" aria-live="assertive" aria-labelledby="swal2-title" aria-describedby="swal2-html-container" class="swal2-popup swal2-modal swal2-icon-warning swal2-show">…</div>
+           - unexpected value "×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel"
+
+
+      223 |     await expect(d, 'no popup when removing a currency that a contract uses').toBeVisible({ timeout: 10_000 });
+      224 |     console.log('POPUP: ' + (await d.innerText()).replace(/\s+/g, ' '));
+    > 225 |     await expect(d).toContainText('USD is used by contracts');
+          |                     ^
+      226 |     await expect(d).toContainText('1 active contract is priced in USD');
+      227 |     await d.getByRole('button', { name: 'Remove anyway' }).click();
+      228 |     await expect(page.getByRole('button', { name: 'Remove USD' })).toHaveCount(0, { timeout: 30_000 });
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules.spec.ts:225:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt4dec-a\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt4dec-a\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\error-context.md
+
+    Error Context: test-results-rt4dec-a\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt4dec-a\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt4dec-a\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [supplier] › tests\supplier\supplier-rules2.spec.ts:298:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list) 
+
+    Test timeout of 300000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByPlaceholder('All active contracts')
+        2 × waiting for "https://erp.nexgenpilot.com/suppliers/18/products" navigation to finish...
+          - navigated to "https://erp.nexgenpilot.com/suppliers/18/products"
+
+
+      300 |     await c.openProduct(SUP, 'Hotel', 'Promotions');
+      301 |     await c.button('Add promotion').click();
+    > 302 |     await page.getByPlaceholder('All active contracts').click();
+          |                                                         ^
+      303 |     await page.waitForTimeout(2000);
+      304 |     const offered = (await page.getByRole('option').allInnerTexts()).map(s => s.replace(/\s+/g, ' '));
+      305 |     console.log('promotion can apply to: ' + offered.join(' | '));
+        at C:\Users\Test Account\Documents\erp-automation\tests\supplier\supplier-rules2.spec.ts:302:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt4dec-a\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt4dec-a\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\error-context.md
+
+    Error Context: test-results-rt4dec-a\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt4dec-a\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt4dec-a\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [supplier] › tests\supplier\supplier-rules2.spec.ts (5.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  4 failed
+    [core] › tests\core\readonly-accounts.spec.ts:260:3 › Agent Invoices › TC-AINV-07: Negative Net amount is not accepted 
+    [supplier] › tests\supplier\contract-ui.spec.ts:76:3 › Supplier product: Add contract (nothing is saved) › TC-CON-10: Defaults - Active Yes, Rate for Both, valid & sell dates = today .. one year less a day 
+    [supplier] › tests\supplier\supplier-rules.spec.ts:216:3 › Supplier business rules › TC-RULE-21: Removing USD shows a popup that a contract uses it 
+    [supplier] › tests\supplier\supplier-rules2.spec.ts:298:3 › Part B - rules the server decides (REAL saves on QA data) › TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list) 
+  2 skipped
+  8 passed (9.6m)

@@ -1,0 +1,1680 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Test Account\\Documents\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=core",
+      "--project=supplier",
+      "--project=package",
+      "--grep",
+      "TC-REF-01|TC-TAX-01|TC-AINV-07|TC-FP-03|TC-BR-XR-01|TC-R3-01|TC-R3-04|TC-R2-32|TC-CON-10|TC-RULE-21|TC-RULE-22|TC-PKG-11|TC-SS-09",
+      "--workers=1",
+      "--reporter=list,json",
+      "--output=test-results-rt4dec-a"
+    ],
+    "configFile": "C:\\Users\\Test Account\\Documents\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/0\\d-.*\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "core",
+        "testDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core",
+        "snapshotDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "core"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "supplier",
+        "testDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier",
+        "snapshotDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1500,
+            "height": 950
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "supplier"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "package",
+        "testDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package",
+        "snapshotDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1500,
+            "height": 950
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [
+          "setup"
+        ],
+        "ignoreSnapshots": false,
+        "__projectId": "package"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.setup.ts",
+      "file": "auth.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "log in as sahil and save session",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3249,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T19:00:49.287Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17e3fe6f4d9d8bd79c6b-d60ca3176c9bd9841873",
+          "file": "auth.setup.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "core\\business-rules.spec.ts",
+      "file": "core/business-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Business rules - Exchange Rates",
+          "file": "core/business-rules.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-BR-XR-01: Every rate has its REVERSE (same type and date, rate = 1 / rate)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG-127: EUR -> INR (100) and USD -> INR (88) of 01 Oct 2026 have no automatic reverse rate",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\business-rules.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "core",
+                  "projectName": "core",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5110,
+                      "error": {
+                        "message": "Error: rates without a matching reverse rate\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Default Exchange: 1 EUR = 100 INR on 01 Oct 2026\",\u001b[39m\n\u001b[31m+   \"Default Exchange: 1 USD = 88 INR on 01 Oct 2026\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: rates without a matching reverse rate\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Default Exchange: 1 EUR = 100 INR on 01 Oct 2026\",\u001b[39m\n\u001b[31m+   \"Default Exchange: 1 USD = 88 INR on 01 Oct 2026\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\business-rules.spec.ts:44:130",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\business-rules.spec.ts",
+                          "column": 130,
+                          "line": 44
+                        },
+                        "snippet": " \u001b[90m 42 |\u001b[39m     \u001b[36mconst\u001b[39m missing \u001b[33m=\u001b[39m list\u001b[33m.\u001b[39mfilter(r \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mlist\u001b[33m.\u001b[39msome(x \u001b[33m=>\u001b[39m x\u001b[33m.\u001b[39mtype \u001b[33m===\u001b[39m r\u001b[33m.\u001b[39mtype \u001b[33m&&\u001b[39m x\u001b[33m.\u001b[39mdate \u001b[33m===\u001b[39m r\u001b[33m.\u001b[39mdate \u001b[33m&&\u001b[39m x\u001b[33m.\u001b[39mfrom \u001b[33m===\u001b[39m r\u001b[33m.\u001b[39mto \u001b[33m&&\u001b[39m x\u001b[33m.\u001b[39mto \u001b[33m===\u001b[39m r\u001b[33m.\u001b[39mfrom\n \u001b[90m 43 |\u001b[39m       \u001b[33m&&\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(x\u001b[33m.\u001b[39mrate \u001b[33m*\u001b[39m r\u001b[33m.\u001b[39mrate \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m) \u001b[33m<\u001b[39m \u001b[35m0.01\u001b[39m))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 44 |\u001b[39m     expect(missing\u001b[33m.\u001b[39mmap(r \u001b[33m=>\u001b[39m \u001b[32m`${r.type}: 1 ${r.from} = ${r.rate} ${r.to} on ${r.date}`\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'rates without a matching reverse rate'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 45 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 46 |\u001b[39m\n \u001b[90m 47 |\u001b[39m   test(\u001b[32m'TC-BR-XR-02: Rate keeps its decimals (83.4567 is not rounded)'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\business-rules.spec.ts",
+                            "column": 130,
+                            "line": 44
+                          },
+                          "message": "Error: rates without a matching reverse rate\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Default Exchange: 1 EUR = 100 INR on 01 Oct 2026\",\u001b[39m\n\u001b[31m+   \"Default Exchange: 1 USD = 88 INR on 01 Oct 2026\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  42 |     const missing = list.filter(r => !list.some(x => x.type === r.type && x.date === r.date && x.from === r.to && x.to === r.from\n  43 |       && Math.abs(x.rate * r.rate - 1) < 0.01));\n> 44 |     expect(missing.map(r => `${r.type}: 1 ${r.from} = ${r.rate} ${r.to} on ${r.date}`), 'rates without a matching reverse rate').toEqual([]);\n     |                                                                                                                                  ^\n  45 |   });\n  46 |\n  47 |   test('TC-BR-XR-02: Rate keeps its decimals (83.4567 is not rounded)', async ({ page }) => {\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\business-rules.spec.ts:44:130"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:00:53.058Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG-127: EUR -> INR (100) and USD -> INR (88) of 01 Oct 2026 have no automatic reverse rate",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\business-rules.spec.ts",
+                            "line": 24,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\business-rules-Business-ru-3dea1--type-and-date-rate-1-rate--core\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\business-rules.spec.ts",
+                        "column": 130,
+                        "line": 44
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "11446598bb454f9fbabf-305ea140af00729bc63d",
+              "file": "core/business-rules.spec.ts",
+              "line": 23,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "core\\more-crud.spec.ts",
+      "file": "core/more-crud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Tax: end-to-end data flow",
+          "file": "core/master-crud.ts",
+          "line": 40,
+          "column": 10,
+          "specs": [
+            {
+              "title": "TC-TAX-01: Add a new Tax -> success message, shown as Active",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG: BUG-118: since v1.0.2 Add Tax with only Name fails - 400 \"appliedId could not be converted\", banner \"Request failed\"; no Tax can be created",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\master-crud.ts",
+                        "line": 45,
+                        "column": 64
+                      }
+                    },
+                    {
+                      "type": "test data",
+                      "description": "QA Auto Tax PPTRKR"
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "core",
+                  "projectName": "core",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 64858,
+                      "error": {
+                        "message": "Error: nothing was sent - the form blocked the save\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeNull\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m",
+                        "stack": "Error: nothing was sent - the form blocked the save\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeNull\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\master-crud.ts:99:73",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\master-crud.ts",
+                          "column": 73,
+                          "line": 99
+                        },
+                        "snippet": " \u001b[90m  97 |\u001b[39m         test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'test data'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m name })\u001b[33m;\u001b[39m\n \u001b[90m  98 |\u001b[39m         \u001b[36mconst\u001b[39m { res\u001b[33m,\u001b[39m dlg } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m addRecord(page\u001b[33m,\u001b[39m name)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m  99 |\u001b[39m         expect(res\u001b[33m,\u001b[39m \u001b[32m\"nothing was sent - the form blocked the save\"\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBeNull()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 100 |\u001b[39m         expect(res\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[36mawait\u001b[39m res\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mtext())\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 101 |\u001b[39m         \u001b[90m// soft: a wrong message is reported, the record checks below still run\u001b[39m\n \u001b[90m 102 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(page\u001b[33m.\u001b[39mgetByText(\u001b[36mnew\u001b[39m \u001b[33mRegExp\u001b[39m(\u001b[32m`^${f.entity} created successfully`\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'i'\u001b[39m))\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\master-crud.ts",
+                            "column": 73,
+                            "line": 99
+                          },
+                          "message": "Error: nothing was sent - the form blocked the save\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBeNull\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mnull\u001b[39m\n\n   97 |         test.info().annotations.push({ type: 'test data', description: name });\n   98 |         const { res, dlg } = await addRecord(page, name);\n>  99 |         expect(res, \"nothing was sent - the form blocked the save\").not.toBeNull();\n      |                                                                         ^\n  100 |         expect(res!.status(), await res!.text()).toBe(201);\n  101 |         // soft: a wrong message is reported, the record checks below still run\n  102 |         await expect.soft(page.getByText(new RegExp(`^${f.entity} created successfully`, 'i')).first()).toBeVisible();\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\master-crud.ts:99:73"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:00:58.286Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG: BUG-118: since v1.0.2 Add Tax with only Name fails - 400 \"appliedId could not be converted\", banner \"Request failed\"; no Tax can be created",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\master-crud.ts",
+                            "line": 45,
+                            "column": 64
+                          }
+                        },
+                        {
+                          "type": "test data",
+                          "description": "QA Auto Tax PPTRKR"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\more-crud-Tax-end-to-end-d-e552f-ess-message-shown-as-Active-core\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\master-crud.ts",
+                        "column": 73,
+                        "line": 99
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ff6c476d454dd5a02f66-497443dfac5f274cd516",
+              "file": "core/master-crud.ts",
+              "line": 95,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "core\\readonly-accounts.spec.ts",
+      "file": "core/readonly-accounts.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-REF-01: Refund Payouts page shows content (list or empty message), not a blank page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "core",
+              "projectName": "core",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13390,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T19:02:07.808Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2e45d978fa8350d979a0-8b57645275b605aebbd4",
+          "file": "core/readonly-accounts.spec.ts",
+          "line": 334,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "Agent Invoices",
+          "file": "core/readonly-accounts.spec.ts",
+          "line": 200,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-AINV-07: Negative Net amount is not accepted",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG-122: since v1.0.2 a negative Net amount is accepted - \"Total -100.00\", no message",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\readonly-accounts.spec.ts",
+                        "line": 262,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "core",
+                  "projectName": "core",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4060,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:02:03.172Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG-122: since v1.0.2 a negative Net amount is accepted - \"Total -100.00\", no message",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\readonly-accounts.spec.ts",
+                            "line": 262,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\readonly-accounts-Agent-In-e6bd2--Net-amount-is-not-accepted-core\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\readonly-accounts-Agent-In-e6bd2--Net-amount-is-not-accepted-core\\video.webm"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\readonly-accounts-Agent-In-e6bd2--Net-amount-is-not-accepted-core\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2e45d978fa8350d979a0-afd6017b0491c873f180",
+              "file": "core/readonly-accounts.spec.ts",
+              "line": 260,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Financial Periods",
+          "file": "core/readonly-accounts.spec.ts",
+          "line": 344,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-FP-03: \"Close year\" is not available while the year has NO periods",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG-123: since v1.0.2 \"Close year\" is enabled for a year with no periods (\"No periods for 2026 yet\")",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\readonly-accounts.spec.ts",
+                        "line": 363,
+                        "column": 10
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "year already has periods",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\readonly-accounts.spec.ts",
+                        "line": 366,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "core",
+                  "projectName": "core",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1983,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:02:21.300Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG-123: since v1.0.2 \"Close year\" is enabled for a year with no periods (\"No periods for 2026 yet\")",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\readonly-accounts.spec.ts",
+                            "line": 363,
+                            "column": 10
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "year already has periods",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\core\\readonly-accounts.spec.ts",
+                            "line": 366,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "2e45d978fa8350d979a0-15ba5f6a993d104c0173",
+              "file": "core/readonly-accounts.spec.ts",
+              "line": 362,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "supplier\\contract-ui.spec.ts",
+      "file": "supplier/contract-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier product: Add contract (nothing is saved)",
+          "file": "supplier/contract-ui.spec.ts",
+          "line": 75,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-CON-10: Defaults - Active Yes, Rate for Both, valid & sell dates = today .. one year less a day",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 25617,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()\nExpected: checked\nReceived: unchecked\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()\u001b[22m\n\u001b[2m    43 × locator resolved to <input role=\"switch\" type=\"checkbox\" aria-label=\"Inactive\" class=\"PrivateSwitchBase-input MuiSwitch-input css-j8yymo\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()\nExpected: checked\nReceived: unchecked\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()\u001b[22m\n\u001b[2m    43 × locator resolved to <input role=\"switch\" type=\"checkbox\" aria-label=\"Inactive\" class=\"PrivateSwitchBase-input MuiSwitch-input css-j8yymo\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-ui.spec.ts:79:126",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-ui.spec.ts",
+                          "column": 126,
+                          "line": 79
+                        },
+                        "snippet": " \u001b[90m 77 |\u001b[39m     \u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mopenAddContract(\u001b[33mEMPTY\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Hotel'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 78 |\u001b[39m     \u001b[36mawait\u001b[39m expect(c\u001b[33m.\u001b[39mnotSaved)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 79 |\u001b[39m     \u001b[36mawait\u001b[39m expect(c\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeChecked()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 80 |\u001b[39m     \u001b[36mawait\u001b[39m expect(c\u001b[33m.\u001b[39mpage\u001b[33m.\u001b[39mlocator(\u001b[32m'main input[value=\"Both\"]:visible'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 81 |\u001b[39m     \u001b[90m// \"today\" must be the company's day (Dubai). The app uses the UTC date, which is still yesterday between 00:00 and 04:00 UAE time (BUG-134)\u001b[39m\n \u001b[90m 82 |\u001b[39m     \u001b[36mconst\u001b[39m inZone \u001b[33m=\u001b[39m (tz\u001b[33m:\u001b[39m string) \u001b[33m=>\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m(\u001b[36mnew\u001b[39m \u001b[33mDate\u001b[39m()\u001b[33m.\u001b[39mtoLocaleString(\u001b[32m'en-US'\u001b[39m\u001b[33m,\u001b[39m { timeZone\u001b[33m:\u001b[39m tz }))\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-ui.spec.ts",
+                            "column": 126,
+                            "line": 79
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeChecked\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()\nExpected: checked\nReceived: unchecked\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeChecked\" locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()\u001b[22m\n\u001b[2m    43 × locator resolved to <input role=\"switch\" type=\"checkbox\" aria-label=\"Inactive\" class=\"PrivateSwitchBase-input MuiSwitch-input css-j8yymo\"/>\u001b[22m\n\u001b[2m       - unexpected value \"unchecked\"\u001b[22m\n\n\n  77 |     await c.openAddContract(EMPTY, 'Hotel');\n  78 |     await expect(c.notSaved).toBeVisible();\n> 79 |     await expect(c.page.locator('main :text(\"Active\") ~ * input[type=checkbox], main input[type=checkbox]:visible').first()).toBeChecked();\n     |                                                                                                                              ^\n  80 |     await expect(c.page.locator('main input[value=\"Both\"]:visible')).toBeVisible();\n  81 |     // \"today\" must be the company's day (Dubai). The app uses the UTC date, which is still yesterday between 00:00 and 04:00 UAE time (BUG-134)\n  82 |     const inZone = (tz: string) => new Date(new Date().toLocaleString('en-US', { timeZone: tz }));\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-ui.spec.ts:79:126"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:02:23.739Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\contract-ui-Supplier-produ-69215-s-today-one-year-less-a-day-supplier\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\contract-ui.spec.ts",
+                        "column": 126,
+                        "line": 79
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6325c6927406e3fd0ae1-df59bad3f58e20c3f09c",
+              "file": "supplier/contract-ui.spec.ts",
+              "line": 76,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "supplier\\supplier-rules.spec.ts",
+      "file": "supplier/supplier-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier business rules",
+          "file": "supplier/supplier-rules.spec.ts",
+          "line": 23,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-RULE-21: Removing USD shows a popup that a contract uses it",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 24387,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').last()\nExpected substring: \u001b[32m\"USD is used by contracts\"\u001b[39m\nReceived string:    \u001b[31m\"×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').last() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').last()\u001b[22m\n\u001b[2m    43 × locator resolved to <div tabindex=\"-1\" role=\"dialog\" aria-modal=\"true\" aria-live=\"assertive\" aria-labelledby=\"swal2-title\" aria-describedby=\"swal2-html-container\" class=\"swal2-popup swal2-modal swal2-icon-warning swal2-show\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').last()\nExpected substring: \u001b[32m\"USD is used by contracts\"\u001b[39m\nReceived string:    \u001b[31m\"×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').last() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').last()\u001b[22m\n\u001b[2m    43 × locator resolved to <div tabindex=\"-1\" role=\"dialog\" aria-modal=\"true\" aria-live=\"assertive\" aria-labelledby=\"swal2-title\" aria-describedby=\"swal2-html-container\" class=\"swal2-popup swal2-modal swal2-icon-warning swal2-show\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel\"\u001b[22m\n\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts:225:21",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                          "column": 21,
+                          "line": 225
+                        },
+                        "snippet": " \u001b[90m 223 |\u001b[39m     \u001b[36mawait\u001b[39m expect(d\u001b[33m,\u001b[39m \u001b[32m'no popup when removing a currency that a contract uses'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m10_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 224 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'POPUP: '\u001b[39m \u001b[33m+\u001b[39m (\u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m \u001b[32m' '\u001b[39m))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 225 |\u001b[39m     \u001b[36mawait\u001b[39m expect(d)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'USD is used by contracts'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 226 |\u001b[39m     \u001b[36mawait\u001b[39m expect(d)\u001b[33m.\u001b[39mtoContainText(\u001b[32m'1 active contract is priced in USD'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 227 |\u001b[39m     \u001b[36mawait\u001b[39m d\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Remove anyway'\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 228 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Remove USD'\u001b[39m }))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m { timeout\u001b[33m:\u001b[39m \u001b[35m30_000\u001b[39m })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                            "column": 21,
+                            "line": 225
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').last()\nExpected substring: \u001b[32m\"USD is used by contracts\"\u001b[39m\nReceived string:    \u001b[31m\"×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel\"\u001b[39m\nTimeout: 20000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog').last() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').last()\u001b[22m\n\u001b[2m    43 × locator resolved to <div tabindex=\"-1\" role=\"dialog\" aria-modal=\"true\" aria-live=\"assertive\" aria-labelledby=\"swal2-title\" aria-describedby=\"swal2-html-container\" class=\"swal2-popup swal2-modal swal2-icon-warning swal2-show\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"×!Remove USD?US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all.RemoveNoCancel\"\u001b[22m\n\n\n  223 |     await expect(d, 'no popup when removing a currency that a contract uses').toBeVisible({ timeout: 10_000 });\n  224 |     console.log('POPUP: ' + (await d.innerText()).replace(/\\s+/g, ' '));\n> 225 |     await expect(d).toContainText('USD is used by contracts');\n      |                     ^\n  226 |     await expect(d).toContainText('1 active contract is priced in USD');\n  227 |     await d.getByRole('button', { name: 'Remove anyway' }).click();\n  228 |     await expect(page.getByRole('button', { name: 'Remove USD' })).toHaveCount(0, { timeout: 30_000 });\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts:225:21"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "POPUP: ! Remove USD? US Dollar is taken off this supplier. Add it again later to bring it back, bank accounts and all. Remove Cancel\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:02:50.330Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules-Supplier-bu-67836-pup-that-a-contract-uses-it-supplier\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                        "column": 21,
+                        "line": 225
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b1d19fcd2019f5eaefcc-825e91372adfe0146d3d",
+              "file": "supplier/supplier-rules.spec.ts",
+              "line": 216,
+              "column": 3
+            },
+            {
+              "title": "TC-RULE-22: After removing USD, the USD contract is Provisional (no bookings possible)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG: the contract that uses the removed currency stays \"Approved\" - it should move to Provisional",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                        "line": 232,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 26329,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' })\nExpected substring: \u001b[32m\"Provisional\"\u001b[39m\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' })\nExpected substring: \u001b[32m\"Provisional\"\u001b[39m\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' })\u001b[22m\n\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts:234:56",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                          "column": 56,
+                          "line": 234
+                        },
+                        "snippet": " \u001b[90m 232 |\u001b[39m     test\u001b[33m.\u001b[39mfail(\u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'BUG: the contract that uses the removed currency stays \"Approved\" - it should move to Provisional'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 233 |\u001b[39m     \u001b[36mawait\u001b[39m c\u001b[33m.\u001b[39mopenProduct(\u001b[33mSUP\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Hotel'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'Contract'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 234 |\u001b[39m     \u001b[36mawait\u001b[39m expect(c\u001b[33m.\u001b[39mrows\u001b[33m.\u001b[39mfilter({ hasText\u001b[33m:\u001b[39m \u001b[33mNAME_USD\u001b[39m }))\u001b[33m.\u001b[39mtoContainText(\u001b[32m'Provisional'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 235 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 236 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 237 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                            "column": 56,
+                            "line": 234
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' })\nExpected substring: \u001b[32m\"Provisional\"\u001b[39m\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for locator('main table:visible').last().locator('tbody tr:visible').filter({ hasText: 'QA Auto Contract PPTRKR USD' })\u001b[22m\n\n\n  232 |     test.fail(true, 'BUG: the contract that uses the removed currency stays \"Approved\" - it should move to Provisional');\n  233 |     await c.openProduct(SUP, 'Hotel', 'Contract');\n> 234 |     await expect(c.rows.filter({ hasText: NAME_USD })).toContainText('Provisional');\n      |                                                        ^\n  235 |   });\n  236 | });\n  237 |\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts:234:56"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:03:23.102Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG: the contract that uses the removed currency stays \"Approved\" - it should move to Provisional",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                            "line": 232,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules-Supplier-bu-d7028-ional-no-bookings-possible--supplier\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules-Supplier-bu-d7028-ional-no-bookings-possible--supplier\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules.spec.ts",
+                        "column": 56,
+                        "line": 234
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b1d19fcd2019f5eaefcc-f491344b583f475fd47b",
+              "file": "supplier/supplier-rules.spec.ts",
+              "line": 231,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "supplier\\supplier-rules2.spec.ts",
+      "file": "supplier/supplier-rules2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Part B - rules the server decides (REAL saves on QA data)",
+          "file": "supplier/supplier-rules2.spec.ts",
+          "line": 170,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R2-32: A promotion can only apply to approved, active contracts (no draft / inactive in the list)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "KAN-196 (BUG-178): Draft / inactive contracts are offered for a promotion (agreed rule: never on draft or inactive contracts)",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules2.spec.ts",
+                        "line": 299,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 300174,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 300000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules2.spec.ts",
+                            "column": 57,
+                            "line": 302
+                          },
+                          "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for getByPlaceholder('All active contracts')\u001b[22m\n\u001b[2m    2 × waiting for \"https://erp.nexgenpilot.com/suppliers/18/products\" navigation to finish...\u001b[22m\n\u001b[2m      - navigated to \"https://erp.nexgenpilot.com/suppliers/18/products\"\u001b[22m\n\n\n  300 |     await c.openProduct(SUP, 'Hotel', 'Promotions');\n  301 |     await c.button('Add promotion').click();\n> 302 |     await page.getByPlaceholder('All active contracts').click();\n      |                                                         ^\n  303 |     await page.waitForTimeout(2000);\n  304 |     const offered = (await page.getByRole('option').allInnerTexts()).map(s => s.replace(/\\s+/g, ' '));\n  305 |     console.log('promotion can apply to: ' + offered.join(' | '));\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules2.spec.ts:302:57"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:03:54.408Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "KAN-196 (BUG-178): Draft / inactive contracts are offered for a promotion (agreed rule: never on draft or inactive contracts)",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules2.spec.ts",
+                            "line": 299,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules2-Part-B---r-eaa1f-draft-inactive-in-the-list--supplier\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "183aa7e1b7e6c9644aae-9783ab2fe35f82d1bd37",
+              "file": "supplier/supplier-rules2.spec.ts",
+              "line": 298,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "supplier\\supplier-rules3.spec.ts",
+      "file": "supplier/supplier-rules3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier rules - round 3",
+          "file": "supplier/supplier-rules3.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-R3-01 (S-09): A contract with a season but no prices can be saved as Draft",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG-96: a contract without prices cannot be saved as Draft (\"Price every room in every season\")",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                        "line": 27,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 19177,
+                      "error": {
+                        "message": "Error: the Draft is sent to the server\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+                        "stack": "Error: the Draft is sent to the server\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts:40:63",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                          "column": 63,
+                          "line": 40
+                        },
+                        "snippet": " \u001b[90m 38 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m`problems: ${why} | sent: ${blocked.length}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 39 |\u001b[39m     \u001b[36mif\u001b[39m (evidence) \u001b[36mawait\u001b[39m bugShot(page\u001b[33m,\u001b[39m \u001b[32m'BUG-96-contract-draft-without-prices-refused'\u001b[39m\u001b[33m,\u001b[39m c\u001b[33m.\u001b[39mproblems\u001b[33m,\u001b[39m c\u001b[33m.\u001b[39msaveButton)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 40 |\u001b[39m     expect(blocked\u001b[33m.\u001b[39mlength\u001b[33m,\u001b[39m \u001b[32m'the Draft is sent to the server'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 41 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 42 |\u001b[39m\n \u001b[90m 43 |\u001b[39m   test(\u001b[32m'TC-R3-02 (S-10): A room can be deactivated - \"Active\" field on the room, Active / Inactive counts on the list'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                            "column": 63,
+                            "line": 40
+                          },
+                          "message": "Error: the Draft is sent to the server\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  38 |     console.log(`problems: ${why} | sent: ${blocked.length}`);\n  39 |     if (evidence) await bugShot(page, 'BUG-96-contract-draft-without-prices-refused', c.problems, c.saveButton);\n> 40 |     expect(blocked.length, 'the Draft is sent to the server').toBeGreaterThan(0);\n     |                                                               ^\n  41 |   });\n  42 |\n  43 |   test('TC-R3-02 (S-10): A room can be deactivated - \"Active\" field on the room, Active / Inactive counts on the list', async ({ page }) => {\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts:40:63"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "problems: Fix this to save 1 This supplier already has a contract named 'QA Auto Contract no prices'. Give this one a different name. | sent: 0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:09:30.477Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG-96: a contract without prices cannot be saved as Draft (\"Price every room in every season\")",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                            "line": 27,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules3-Supplier-r-95c7c-rices-can-be-saved-as-Draft-supplier\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                        "column": 63,
+                        "line": 40
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b2f47e3729fdfb5d1b3b-2502f4d07ede62548729",
+              "file": "supplier/supplier-rules3.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "TC-R3-04 (S3-05): A promotion lets you choose which promotions it combines with, cumulative or not",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG-98: a promotion has only a \"Combinable\" switch - no choice of promotions, no cumulative / non-cumulative",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                        "line": 67,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9884,
+                      "error": {
+                        "message": "Error: cumulative / non-cumulative option\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main').getByText(/cumulative/i).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - cumulative / non-cumulative option locator('main').getByText(/cumulative/i).first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main').getByText(/cumulative/i).first()\u001b[22m\n",
+                        "stack": "Error: cumulative / non-cumulative option\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main').getByText(/cumulative/i).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - cumulative / non-cumulative option locator('main').getByText(/cumulative/i).first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main').getByText(/cumulative/i).first()\u001b[22m\n\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts:73:111",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                          "column": 111,
+                          "line": 73
+                        },
+                        "snippet": " \u001b[90m 71 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Combinable'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m30_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 72 |\u001b[39m     \u001b[36mif\u001b[39m (evidence) \u001b[36mawait\u001b[39m bugShot(page\u001b[33m,\u001b[39m \u001b[32m'BUG-98-promotion-no-combine-options'\u001b[39m\u001b[33m,\u001b[39m page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Combinable'\u001b[39m)\u001b[33m.\u001b[39mfirst())\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 73 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByText(\u001b[35m/cumulative/i\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'cumulative / non-cumulative option'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m5_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 74 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39mgetByText(\u001b[35m/combine with|combinable with/i\u001b[39m)\u001b[33m.\u001b[39mfirst()\u001b[33m,\u001b[39m \u001b[32m'which promotions it combines with'\u001b[39m)\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m5_000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 75 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 76 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                            "column": 111,
+                            "line": 73
+                          },
+                          "message": "Error: cumulative / non-cumulative option\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('main').getByText(/cumulative/i).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - cumulative / non-cumulative option locator('main').getByText(/cumulative/i).first() with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('main').getByText(/cumulative/i).first()\u001b[22m\n\n\n  71 |     await expect(page.getByText('Combinable').first()).toBeVisible({ timeout: 30_000 });\n  72 |     if (evidence) await bugShot(page, 'BUG-98-promotion-no-combine-options', page.getByText('Combinable').first());\n> 73 |     await expect(page.locator('main').getByText(/cumulative/i).first(), 'cumulative / non-cumulative option').toBeVisible({ timeout: 5_000 });\n     |                                                                                                               ^\n  74 |     await expect(page.locator('main').getByText(/combine with|combinable with/i).first(), 'which promotions it combines with').toBeVisible({ timeout: 5_000 });\n  75 |   });\n  76 |\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts:73:111"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:09:49.771Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG-98: a promotion has only a \"Combinable\" switch - no choice of promotions, no cumulative / non-cumulative",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                            "line": 67,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\supplier-rules3-Supplier-r-dc674-ines-with-cumulative-or-not-supplier\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-rules3.spec.ts",
+                        "column": 111,
+                        "line": 73
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b2f47e3729fdfb5d1b3b-992a3be6ef2665beef54",
+              "file": "supplier/supplier-rules3.spec.ts",
+              "line": 66,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "supplier\\supplier-sales.spec.ts",
+      "file": "supplier/supplier-sales.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier contract -> Product Search",
+          "file": "supplier/supplier-sales.spec.ts",
+          "line": 122,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-SS-09: 1 adult - the Single rate is used (Deluxe Single 650 Peak)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-sales.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "needs the markup from TC-SS-01",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-sales.spec.ts",
+                        "line": 191,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "supplier",
+                  "projectName": "supplier",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 220,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:09:59.683Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-sales.spec.ts",
+                            "line": 0,
+                            "column": 0
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "needs the markup from TC-SS-01",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\supplier\\supplier-sales.spec.ts",
+                            "line": 191,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "ef2d84f78d6aaa4318d2-5f8b23e7ebdcb2043d9f",
+              "file": "supplier/supplier-sales.spec.ts",
+              "line": 190,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "package\\package-ui.spec.ts",
+      "file": "package/package-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Package module - Add New / New bundle (nothing is saved)",
+          "file": "package/package-ui.spec.ts",
+          "line": 99,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-PKG-11: \"AI Generated\" opens the AI builder",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "fail",
+                      "description": "BUG-106: clicking \"AI Generated\" only highlights the card - no AI builder opens",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package\\package-ui.spec.ts",
+                        "line": 114,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "failed",
+                  "projectId": "package",
+                  "projectName": "package",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 26536,
+                      "error": {
+                        "message": "Error: still on the choice screen - nothing opened\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: 'Create a Package' })\nExpected: hidden\nReceived: visible\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - still on the choice screen - nothing opened getByRole('heading', { name: 'Create a Package' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Create a Package' })\u001b[22m\n\u001b[2m    43 × locator resolved to <h6 class=\"MuiTypography-root MuiTypography-h6 css-8zs9o6\">Create a Package</h6>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n",
+                        "stack": "Error: still on the choice screen - nothing opened\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: 'Create a Package' })\nExpected: hidden\nReceived: visible\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - still on the choice screen - nothing opened getByRole('heading', { name: 'Create a Package' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Create a Package' })\u001b[22m\n\u001b[2m    43 × locator resolved to <h6 class=\"MuiTypography-root MuiTypography-h6 css-8zs9o6\">Create a Package</h6>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package\\package-ui.spec.ts:118:122",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package\\package-ui.spec.ts",
+                          "column": 122,
+                          "line": 118
+                        },
+                        "snippet": " \u001b[90m 116 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m4000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 117 |\u001b[39m     console\u001b[33m.\u001b[39mlog(\u001b[32m'after AI Generated: '\u001b[39m \u001b[33m+\u001b[39m (\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'main'\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mreplace(\u001b[35m/\\s+/g\u001b[39m\u001b[33m,\u001b[39m \u001b[32m' '\u001b[39m)\u001b[33m.\u001b[39mslice(\u001b[33m-\u001b[39m\u001b[35m400\u001b[39m))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 118 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Create a Package'\u001b[39m })\u001b[33m,\u001b[39m \u001b[32m'still on the choice screen - nothing opened'\u001b[39m)\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 119 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 120 |\u001b[39m\n \u001b[90m 121 |\u001b[39m   test(\u001b[32m'TC-PKG-12: Manual form has every section and field'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package\\package-ui.spec.ts",
+                            "column": 122,
+                            "line": 118
+                          },
+                          "message": "Error: still on the choice screen - nothing opened\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { name: 'Create a Package' })\nExpected: hidden\nReceived: visible\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - still on the choice screen - nothing opened getByRole('heading', { name: 'Create a Package' }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Create a Package' })\u001b[22m\n\u001b[2m    43 × locator resolved to <h6 class=\"MuiTypography-root MuiTypography-h6 css-8zs9o6\">Create a Package</h6>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n\n  116 |     await page.waitForTimeout(4000);\n  117 |     console.log('after AI Generated: ' + (await page.locator('main').innerText()).replace(/\\s+/g, ' ').slice(-400));\n> 118 |     await expect(page.getByRole('heading', { name: 'Create a Package' }), 'still on the choice screen - nothing opened').toBeHidden();\n      |                                                                                                                          ^\n  119 |   });\n  120 |\n  121 |   test('TC-PKG-12: Manual form has every section and field', async ({ page }) => {\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package\\package-ui.spec.ts:118:122"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "after AI Generated: d KMSMTM vcjg Dubai · 3N / 4D Static 01 Jan 2027 31 Dec 2027 UAE Dirham 1 4 -1 days Draft QA Auto API package bad NPPMSN iz2f Dubai · 3N / 4D Static 01 Jan 2027 31 Dec 2027 UAE Dirham 1 4 0 days Draft Rows per page: 10 1–10 of 53 Page 1 of 6 Create a Package Coming soon AI Generated Let AI build a package for you Manual Build the package step by step Nexgenpilot © 2026. All rights reserved. v1.0.2\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T19:10:00.344Z",
+                      "annotations": [
+                        {
+                          "type": "fail",
+                          "description": "BUG-106: clicking \"AI Generated\" only highlights the card - no AI builder opens",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package\\package-ui.spec.ts",
+                            "line": 114,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-rt4dec-a\\package-ui-Package-module--2e351-erated-opens-the-AI-builder-package\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\package\\package-ui.spec.ts",
+                        "column": 122,
+                        "line": 118
+                      }
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d81d97874768b8d497df-17fc08aee9f7c61154b7",
+              "file": "package/package-ui.spec.ts",
+              "line": 112,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T19:00:48.609Z",
+    "duration": 578457.202,
+    "expected": 8,
+    "skipped": 2,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
