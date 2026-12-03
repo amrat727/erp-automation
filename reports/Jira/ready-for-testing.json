@@ -1,5 +1,19 @@
 [
  {
+  "key": "KAN-57",
+  "epic": "Accounts",
+  "labels": [
+   "accounts-configuration",
+   "automation",
+   "bug"
+  ],
+  "summary": "BUG-39: Refund Payouts shows no list and no empty message",
+  "test": "TC-REF-01",
+  "screen": "Refund Payouts",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed and live on stage: ready for testing\n (commit \nc7a42dbd\n, merged to stage and main)What changed:\n while the list loads, Refund Payouts shows a loading table. When \"To pay out / in progress\" is empty, it now says \"There are no refunds to pay out.\" instead of showing a blank page.Note on speed:\n",
+  "desc": "Module:\n Core > Accounts  |  \nScreen:\n Refund Payouts  |  \nType:\n Bug  |  \nSeverity:\n MediumSteps to reproduceCore > Accounts > Transactions > Refund PayoutsWait 15 secondsActual resultOnly the heading and the Show filter (\"To pay out / in progress\") - no table and no \"nothing to pay out\" message, so the user cannot tell if it is empty or still loading. Takes 15s+ to show even this.Expected resultA table of refund payouts, or a clear message such as \"There are no refunds to pay out\"Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-REF-01  |  \nBug report ID:\n BUG-39  |  previously Linear SAH-199"
+ },
+ {
   "key": "KAN-73",
   "epic": "Supplier",
   "labels": [
@@ -10,22 +24,8 @@
   "summary": "BUG-55: Removing a currency that a contract uses leaves the contract Approved (should become Provisional)",
   "test": "TC-RULE-21/22",
   "screen": "Financials > Remove currency / Contract list",
-  "lastComment": "amrat choudhary 2026-11-24: Not validated on 24 Nov 2026: the check needs an APPROVED contract whose currency is then removed, but the QA supplier \"Testing season 3\" is On hold and approving its contracts is now refused (KAN-115 fixed). Needs an Approved test supplier - kept in Ready for Testing.",
+  "lastComment": "amrat choudhary 2026-11-28: Not validated on 27 Nov 2026: the check needs an APPROVED supplier with an APPROVED contract in a currency that is then removed; \"Testing season 3\" is On hold, so its contracts can no longer be approved (KAN-115 fixed). Will be checked with an Approved QA supplier.",
   "desc": "Module:\n Supplier - Contract  |  \nScreen:\n Financials > Remove currency / Contract list  |  \nType:\n Business rule  |  \nSeverity:\n HighSteps to reproduceTesting season 3 > Financials > Add currency USDHotel > Add contract in USD > Save > ApproveFinancials > Remove USD > popup \"USD is used by contracts\" > Remove anywayOpen the contract listActual resultThe popup appears (correct) but the contract stays \"Approved\" and activeExpected resultThe USD contract moves to Provisional, so no booking can be made on itEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-RULE-21/22  |  \nBug report ID:\n BUG-55  |  previously Linear SAH-126"
- },
- {
-  "key": "KAN-100",
-  "epic": "Package",
-  "labels": [
-   "automation",
-   "package-builder",
-   "ui-consistency"
-  ],
-  "summary": "BUG-82: Package list button says \"Add New\" instead of \"Add Package\"",
-  "test": "TC-CONS-Package-01",
-  "screen": "Package list",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Packages\n list: the button reads \n\"Add Package\"\n (was \"Add New\").Bundles\n tab: the button reads \n\"Add Bundle\"\n (was \"New Bundle\").How to test:\n open Package → check the button on the",
-  "desc": "Module:\n Package  |  \nScreen:\n Package list  |  \nType:\n UI consistency  |  \nSeverity:\n LowSteps to reproduceOpen PackageActual resultButton \"Add New\"Expected resultButton \"Add Package\"Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-CONS-Package-01  |  \nBug report ID:\n BUG-82  |  previously Linear SAH-136"
  },
  {
   "key": "KAN-101",
@@ -33,56 +33,14 @@
   "labels": [
    "automation",
    "crm-enquiries",
+   "reopened",
    "ui-consistency"
   ],
   "summary": "BUG-83: Enquiries list is built differently from every other list (button, search, empty message, paging)",
   "test": "TC-CONS-Enquiry-01..05",
   "screen": "Enquiries list",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed and deployed. Ready for testing.The Enquiries list is now built like the Core lists (Countries etc.):The button reads \nAdd Enquiry\n.There's a search box under each column: Ref, Received, Customer, Source, About, Priority, Assigned to and Follow-up.Paging shows \"1–N of N\".An empty tab shows \"Th",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed in commit 544648c9 (merged to stage and main). The Enquiries list no longer uses its own \"No records match these filters.\" message. It now shows the standard \"There are no records in Enquiry\" empty message, the same as every other list.How to test: CRM > Enquiries, search or filter so that not",
   "desc": "Module:\n Enquiries  |  \nScreen:\n Enquiries list  |  \nType:\n UI consistency  |  \nSeverity:\n MediumSteps to reproduceOpen EnquiriesLook at the toolbar, the search and the empty listActual resultButton \"New enquiry\", one search box above the table, empty text \"No open enquiries.\", no pagingExpected resultSame list as Core standard (Country, State ...): \"Add Enquiry\", a Search box per column, \"There are no records in Enquiry\", \"1–10 of N\" pagingEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-CONS-Enquiry-01..05  |  \nBug report ID:\n BUG-83  |  previously Linear SAH-139"
- },
- {
-  "key": "KAN-111",
-  "epic": "Portal CMS",
-  "labels": [
-   "automation",
-   "error-message-consistency",
-   "portal-cms-storefront-and-content"
-  ],
-  "summary": "BUG-93: Portal CMS forms show one banner for the first missing field (\"Give the offer a heading.\") - fields are not marked",
-  "test": "TC-CONS-PortalCMSNewoffer-02/03",
-  "screen": "Sponsored offers, Deal cards, Login slider, Storefront",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed and deployed. Ready for testing.Each required field now gets its own message under it, for example \"Heading is required\" and \"Image is required\", instead of one banner. This covers:Sponsored offersDeal cardsLogin sliderAll the Storefront listsStorefront pagesThe messages appear when you click ",
-  "desc": "Module:\n Portal CMS  |  \nScreen:\n Sponsored offers, Deal cards, Login slider, Storefront  |  \nType:\n Error-message consistency  |  \nSeverity:\n MediumSteps to reproducePortal CMS > Sponsored offers > New offerSave and publish with nothing filledActual resultOne banner \"Give the offer a heading.\"; Image not mentioned; no field redExpected result\"Heading is required\", \"Image is required\" under the fieldsEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-CONS-PortalCMSNewoffer-02/03  |  \nBug report ID:\n BUG-93  |  previously Linear SAH-100"
- },
- {
-  "key": "KAN-112",
-  "epic": "Portal CMS",
-  "labels": [
-   "automation",
-   "portal-cms-emails-and-documents",
-   "validation"
-  ],
-  "summary": "BUG-94: An EMPTY document (no Name, which is mandatory) is sent to the server",
-  "test": "TC-CONS-PortalCMSNewdocument-01",
-  "screen": "Documents > New document",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed and deployed. Ready for testing.Saving a document with no Name now shows \"Name is required\" under the field, and nothing is sent to the server. The Headers & footers editor works the same way.To test:\n Portal CMS > Documents > New Document, clear the Name, then Save and Publish. Check that the",
-  "desc": "Module:\n Portal CMS  |  \nScreen:\n Documents > New document  |  \nType:\n Validation  |  \nSeverity:\n HighSteps to reproducePortal CMS > Documents > New documentSave and publish with nothing filledActual resultThe request is sent (POST /core/portal-content); no field messageExpected result\"Name is required\"; nothing is sentEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-CONS-PortalCMSNewdocument-01  |  \nBug report ID:\n BUG-94  |  previously Linear SAH-102"
- },
- {
-  "key": "KAN-113",
-  "epic": "Cross-module",
-  "labels": [
-   "automation",
-   "cross-module-common-list-screens",
-   "functional-consistency",
-   "reopened"
-  ],
-  "summary": "BUG-95: Supplier and Agent cannot be deactivated like Core records (no Active switch + \"Deactivate ...?\" popup) - only Status = Blocked inside Edit",
-  "test": "TC-CONS-DEACT-supplier, TC-CONS-DEACT-agent",
-  "screen": "Supplier list, Agent list",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \neb8b5bf4\n on stage, merged to main; test on the first stage build that includes it)What changedThe Agent list now has an \nActive\n column with a switch on every row, plus an All / Active / Inactive filter. It works the same way as Supplier and the Core lists.Switchi",
-  "desc": "Module:\n Supplier / Agent  |  \nScreen:\n Supplier list, Agent list  |  \nType:\n Functional consistency  |  \nSeverity:\n MediumSteps to reproduceOpen Supplier list / Agent listActual resultNo switch; deactivation = Edit > Status Blocked, with no confirmationExpected resultAn Active switch per row with the \"Deactivate supplier?\" confirmation, as in Core standard (Country, State ...)Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-CONS-DEACT-supplier, TC-CONS-DEACT-agent  |  \nBug report ID:\n BUG-95  |  previously Linear SAH-107"
  },
  {
   "key": "KAN-114",
@@ -96,7 +54,7 @@
   "summary": "BUG-96: A contract without prices cannot be saved as Draft, although the screen says \"The contract saves as a draft\"",
   "test": "TC-R3-01",
   "screen": "Products > Contract > Add contract",
-  "lastComment": "Sahil Chauhan 2026-11-22: Not changed in this build: prices stay required on save for now.A season only exists through its prices. When a season is added on the contract's season sheet, it isn't stored until at least one price is entered. If a contract were saved as Draft with an unpriced season, that season would be lost on",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. It was still failing because Save checked the contract's \npriority\n against other contracts, and the stage supplier has many Drafts at priority 0. The priority check now runs on \nApprove\n (Draft → Approved), and only against other approved, active contracts. A Draft saves at any priority and ",
   "desc": "Module:\n Supplier  |  \nScreen:\n Products > Contract > Add contract  |  \nType:\n Business rule  |  \nSeverity:\n HighSteps to reproduceTesting season 3 > Hotel > Contract > Add contractName, BB, AED, add one season, no pricesSaveActual result\"1 problem to fix: Price every room in every season — 4 prices missing\"; nothing is savedExpected resultSaved as Draft (product owner, S-09); prices are only needed to approveEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-R3-01  |  \nBug report ID:\n BUG-96  |  previously Linear SAH-110🔁 \nReopened 21 Nov 2026\n - reported as fixed but still reproduced on the stage build of 21 Nov 2026."
  },
  {
@@ -111,151 +69,78 @@
   "summary": "BUG-98: Promotion has only a \"Combinable\" switch - no choice of WHICH promotions it combines with and no cumulative / non-cumulative option",
   "test": "TC-R3-04",
   "screen": "Products > Promotions > Add promotion",
-  "lastComment": "amrat choudhary 2026-11-24: Retested on the stage build of 24 Nov 2026 - STILL BROKEN: a promotion still has only a \"Combinable\" switch - no choice of WHICH promotions it combines with, no cumulative / non-cumulative option. Automated test TC-R3-04.Screenshot: KAN-116-1.png",
+  "lastComment": "Sahil Chauhan 2026-12-02: Live on stage now: ready for testing\n (merged to stage and main, frontend deployed after the 28 Nov retest)The promotion form has three fields under Combinable:Combinable\n (on/off)Combinable with\n: pick the promotions this one can stack with. Leave it empty to allow any combinable promotion.When sta",
   "desc": "Module:\n Supplier  |  \nScreen:\n Products > Promotions > Add promotion  |  \nType:\n Missing feature  |  \nSeverity:\n MediumSteps to reproduceTesting season 3 > Hotel > Promotions > Add promotionActual resultOnly a \"Combinable\" on / off switchExpected resultA field to pick the promotions to combine with, and a cumulative / non-cumulative choice (product owner, S3-05)Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-R3-04  |  \nBug report ID:\n BUG-98  |  previously Linear SAH-116🔁 \nReopened 21 Nov 2026\n - reported as fixed but still reproduced on the stage build of 21 Nov 2026."
  },
  {
-  "key": "KAN-117",
-  "epic": "Supplier",
-  "labels": [
-   "automation",
-   "missing-feature",
-   "reopened",
-   "supplier-contracts-and-rates"
-  ],
-  "summary": "BUG-99: The contract has no tax fields (VAT, tourism fee, \"rates include tax\")",
-  "test": "TC-R3-05",
-  "screen": "Products > Contract > Add contract",
-  "lastComment": "",
-  "desc": "Module:\n Supplier  |  \nScreen:\n Products > Contract > Add contract  |  \nType:\n Missing feature  |  \nSeverity:\n MediumSteps to reproduceTesting season 3 > Hotel > Contract > Add contractActual resultNo tax field anywhere on the contractExpected resultTax settings on the contract (product owner, S3-10)Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-R3-05  |  \nBug report ID:\n BUG-99  |  previously Linear SAH-119🔁 \nReopened 21 Nov 2026\n - reported as fixed but still reproduced on the stage build of 21 Nov 2026."
- },
- {
-  "key": "KAN-120",
+  "key": "KAN-122",
   "epic": "Package",
-  "labels": [
-   "automation",
-   "error-message-consistency",
-   "package-builder"
-  ],
-  "summary": "BUG-104: Add Package: only Name gets \"Name is required\" - Currency*, Cities*, Base Price* get no message and no red outline",
-  "test": "TC-PKG-13",
-  "screen": "Add Package (Manual)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Add Package (Manual), Save with nothing filled: \nName, Currency, Cities and Base Price\n (Static type) each show \n\"<Field> is required\"\n with a red outline. There is no top banner.A B",
-  "desc": "Module:\n Package  |  \nScreen:\n Add Package (Manual)  |  \nType:\n Error-message consistency  |  \nSeverity:\n MediumSteps to reproducePackage > Add New > ManualSave with nothing filledActual resultOnly \"Name is required\" + banner \"Please fix the highlighted fields.\"Expected result\"<Field> is required\" under every mandatory fieldEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-PKG-13  |  \nBug report ID:\n BUG-104  |  previously Linear SAH-128"
- },
- {
-  "key": "KAN-121",
-  "epic": "Package",
-  "labels": [
-   "automation",
-   "package-builder",
-   "ui"
-  ],
-  "summary": "BUG-105: The \"Add Bundle\" form saves with a button called \"Save Package\"",
-  "test": "TC-PKG-17",
-  "screen": "Bundles > Add Bundle",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Package → Bundles → \nAdd Bundle\n: the save button reads \n\"Save Bundle\"\n.Add Package still reads \"Save Package\", and editing either reads \"Save Changes\".How to test:\n open Add Bundle ",
-  "desc": "Module:\n Package  |  \nScreen:\n Bundles > Add Bundle  |  \nType:\n UI  |  \nSeverity:\n LowSteps to reproducePackage > Bundles > Add BundleActual resultButton \"Save Package\"Expected resultButton \"Save Bundle\"Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-PKG-17  |  \nBug report ID:\n BUG-105  |  previously Linear SAH-131"
- },
- {
-  "key": "KAN-125",
-  "epic": "Reservation",
-  "labels": [
-   "automation",
-   "reservation-booking",
-   "ui"
-  ],
-  "summary": "BUG-109: Reservation history shows raw JSON as the changed value instead of readable fields",
-  "test": "TC-RES-28",
-  "screen": "Reservation > History",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGE\n (commit 4247b927, also merged to main).What changed:\n a service's booked offer (its stored JSON) is no longer shown as raw JSON in History. It now reads field by field, e.g. \"Booking · Status: Booked\", \"Booking · Reference: PH261025-ZLABF9\". For an update, only th",
-  "desc": "Module:\n Reservation  |  \nScreen:\n Reservation > History  |  \nType:\n UI  |  \nSeverity:\n MediumSteps to reproduceReservation > 000003 > HistoryActual resultRaw data: \"hotel\",\"itemId\":\"PILOT.17.11.HB.20261101.2.2.-\",\"provider\":\"Contracted\",\"status\":\"Booked\",\"reference\":\"PH261025-ZLABF9\",\"providerBookingId\":null,...Expected resultReadable changes (e.g. \"Status: Booked, Reference PH261025-ZLABF9\")Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-RES-28  |  \nBug report ID:\n BUG-109  |  previously Linear SAH-143"
- },
- {
-  "key": "KAN-126",
-  "epic": "CRM",
-  "labels": [
-   "automation",
-   "crm-enquiries",
-   "validation"
-  ],
-  "summary": "BUG-110: New enquiry accepts the e-mail \"abc\" and sends it to the server (no e-mail check)",
-  "test": "TC-ENQ-06",
-  "screen": "Enquiries > New enquiry",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed and deployed. Ready for testing.Form:\n entering \"abc\" in Email shows \"Enter a valid email address\" under the field, and nothing is sent.Server:\n POST /crm/enquiries now also rejects an email that isn't in name@domain.tld form, with the same message. This is the same rule the back office email ",
-  "desc": "Module:\n Enquiries  |  \nScreen:\n Enquiries > New enquiry  |  \nType:\n Validation  |  \nSeverity:\n MediumSteps to reproduceEnquiries > New enquiryEmail: abcCreate enquiryActual resultNo message; POST /crm/enquiries is sent with customerEmail \"abc\"Expected result\"Enter a valid email address\" (as in Supplier contact / Agent); nothing sentEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-ENQ-06  |  \nBug report ID:\n BUG-110  |  previously Linear SAH-147"
- },
- {
-  "key": "KAN-127",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "data",
-   "insights-dashboard",
-   "reopened"
-  ],
-  "summary": "BUG-111: Agent network counts Blocked and On hold agents as \"active\" (\"19 active\" while 11 are Blocked)",
-  "test": "TC-DSH-05",
-  "screen": "Dashboard > Agent network",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \neb8b5bf4\n on stage, merged to main; test on the first stage build that includes it)What changed:\n only \nApproved\n agents are called active now. The total no longer includes Blocked or On hold agents under \"active\".Dashboard → Partners → \nApproved agents\n tile: the ",
-  "desc": "Module:\n Dashboard  |  \nScreen:\n Dashboard > Agent network  |  \nType:\n Data  |  \nSeverity:\n LowSteps to reproduceDashboard > Agent network cardActual result\"19 active · 18 B2B, 1 B2C\"Expected result\"7 active\" (only Approved agents), matching Approved 7 / On hold 1 / Blocked 11 on the same cardEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-DSH-05  |  \nBug report ID:\n BUG-111  |  previously Linear SAH-151"
- },
- {
-  "key": "KAN-130",
-  "epic": "Cross-module",
-  "labels": [
-   "automation",
-   "cross-module-common-list-screens",
-   "reopened",
-   "ui"
-  ],
-  "summary": "BUG-114: Empty search shows an internal or wrong screen name (new in stage build v1.0.2)",
-  "test": "TC-APP-Role-06, TC-APP-Theme-06, TC-ACC-Account-06, TC-RES-Personnel-06, TC-RES-Asset-06",
-  "screen": "List > search with no match",
-  "lastComment": "Sahil Chauhan 2026-11-27: Ready for testing: Account screen works as designed\n (related commit \neb8b5bf4\n)The rule for every list is that the empty-search message uses the \npage title\n: \"There are no records in <page title>\".Accounts › Configuration is a menu group. The screen inside it is titled \nChart of Accounts\n, so an e",
-  "desc": "Module:\n Core (Application / Accounts)  |  \nScreen:\n List > search with no match  |  \nType:\n UI  |  \nSeverity:\n LowSteps to reproduceCore > Application > RoleType \"zzzqqq\" in the Name searchActual resultRole: \"There are no records in Contact Type\"; Theme: \"...in Property Theme\"; Chart of Accounts: \"...in Chart Of Accounts\"; Personnel and Asset: \"...in Resource\"Expected result\"There are no records in Role\"Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-APP-Role-06, TC-APP-Theme-06, TC-ACC-Account-06, TC-RES-Personnel-06, TC-RES-Asset-06  |  \nBug report ID:\n BUG-114  |  previously Linear SAH-159🔁 \nReopened 21 Nov 2026\n - reported as fixed but still reproduced on the stage build of 21 Nov 2026."
- },
- {
-  "key": "KAN-137",
-  "epic": "Accounts",
-  "labels": [
-   "accounts-journals",
-   "automation",
-   "error-message-consistency"
-  ],
-  "summary": "BUG-121: \"Post journal\" / \"Save\" is just disabled on an empty form - nothing says which fields are missing (new in stage build v1.0.2)",
-  "test": "TC-JRN-04, TC-RJ-03",
-  "screen": "Journals, Recurring Journals",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)On an empty \nJournal / Recurring Journal\n form, \nSave / Post Journal\n is clickable instead of greyed out.Clicking it shows \n\"<Field> is required\"\n under each missing field (Narration",
-  "desc": "Module:\n Core > Accounts > Transactions  |  \nScreen:\n Journals, Recurring Journals  |  \nType:\n Error-message consistency  |  \nSeverity:\n LowSteps to reproduceAccounts > Journals > New journalLeave everything emptyActual resultThe button is greyed out with no messageExpected result\"<Field> is required\" under each missing field (Core standard), or a hint why the button is disabledEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-JRN-04, TC-RJ-03  |  \nBug report ID:\n BUG-121  |  previously Linear SAH-170"
- },
- {
-  "key": "KAN-146",
-  "epic": "Reservation",
-  "labels": [
-   "automation",
-   "business-rule",
-   "reservation-booking"
-  ],
-  "summary": "BUG-130: A confirmed reservation is cancelled with one click from the status menu - no \"Are you sure?\" and no cancellation charge shown",
-  "test": "tests/e2e/booking-flow.spec.ts",
-  "screen": "Reservation > status menu",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \neb8b5bf4\n on stage, merged to main; test on the first stage build that includes it)What changed:\n choosing \nCancelled\n from a reservation's status menu no longer cancels it in one click.A \n\"Cancel Reservation\"\n dialog opens with every open service already set to Ca",
-  "desc": "Module:\n Reservation  |  \nScreen:\n Reservation > status menu  |  \nType:\n Business rule  |  \nSeverity:\n HighSteps to reproduceReservation > open a CONFIRMED QA bookingStatus menu > CancelledActual resultThe booking is cancelled at once, no confirmation, no charge shownExpected resultA confirmation that shows the cancellation policy / charge before the booking is cancelledEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n tests/e2e/booking-flow.spec.ts  |  \nBug report ID:\n BUG-130  |  previously Linear SAH-214"
- },
- {
-  "key": "KAN-147",
-  "epic": "Reservation",
   "labels": [
    "automation",
    "functional",
-   "reservation-money-and-cancellation"
+   "package-builder"
   ],
-  "summary": "BUG-131: Cancelling a reservation leaves its hotel line Confirmed, and the agent and supplier amounts stay unpaid / open",
-  "test": "tests/e2e/booking-flow.spec.ts",
-  "screen": "Reservation > cancel",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \neb8b5bf4\n on stage, merged to main; test on the first stage build that includes it)What changed:\n cancelling a reservation now cancels every service line, through the same flow as cancelling a single service (see KAN-146 for the dialog). On Save:every open service ",
-  "desc": "Module:\n Reservation  |  \nScreen:\n Reservation > cancel  |  \nType:\n Functional  |  \nSeverity:\n HighSteps to reproduceReservation 000007 (confirmed QA booking)Cancel the reservationLook at the hotel line and the accountingActual resultReservation is Cancelled but the hotel line stays Confirmed; agent and supplier amounts remain as unpaidExpected resultEvery service line is cancelled and the agent / supplier amounts are reversed or follow the cancellation policyEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n tests/e2e/booking-flow.spec.ts  |  \nBug report ID:\n BUG-131  |  previously Linear SAH-215"
+  "summary": "BUG-106: \"AI Generated\" only highlights the card - no AI builder opens (Manual works)",
+  "test": "TC-PKG-11",
+  "screen": "Add New > AI Generated",
+  "lastComment": "Sahil Chauhan 2026-12-03: The AI package builder is still a later phase. Until then, \"AI Generated\" on Package > Add New is shown disabled with a \"Coming soon\" chip, so it no longer looks like a broken button. Manual works as before. On stage in commit ab2e2c2b.To test: Package > Add New. The AI Generated card should be grey",
+  "desc": "Module:\n Package  |  \nScreen:\n Add New > AI Generated  |  \nType:\n Functional  |  \nSeverity:\n MediumSteps to reproducePackage > Add NewChoose \"AI Generated\"Actual resultNothing happens apart from the card being highlightedExpected resultThe AI package builder opensEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-PKG-11  |  \nBug report ID:\n BUG-106  |  previously Linear SAH-134"
+ },
+ {
+  "key": "KAN-134",
+  "epic": "Accounts",
+  "labels": [
+   "accounts-configuration",
+   "automation",
+   "functional"
+  ],
+  "summary": "BUG-118: No Tax can be created: saving with only Name (other fields optional) fails with 400 and \"Request failed\" (new in stage build v1.0.2)",
+  "test": "TC-TAX-01",
+  "screen": "Tax > Add Tax",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed and live on stage: ready for testing\n (commit \nc7a42dbd\n, merged to stage and main)Cause:\n an empty \"Applied On\", \"Tax-In\" or \"Tax-Out\" picker was sent as text (\"\"), so the server rejected it with a 400.What changed:\n empty pickers are now sent as empty values, so a Tax with only a Name saves.",
+  "desc": "Module:\n Core > Accounts > Configuration  |  \nScreen:\n Tax > Add Tax  |  \nType:\n Functional  |  \nSeverity:\n HighSteps to reproduceCore > Accounts > Configuration > Tax > Add TaxName \"QA Auto Tax X\" > SaveActual resultBanner \"Request failed\"; server 400 \"The JSON value could not be converted ... $.appliedId\" (empty \"Applied On\" is sent as text)Expected resultTax created (\"Tax created successfully\")Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-TAX-01  |  \nBug report ID:\n BUG-118  |  previously Linear SAH-165"
+ },
+ {
+  "key": "KAN-138",
+  "epic": "Accounts",
+  "labels": [
+   "accounts-invoices",
+   "automation",
+   "validation"
+  ],
+  "summary": "BUG-122: A negative Net amount is accepted - the invoice total shows \"Total -100.00\" (new in stage build v1.0.2)",
+  "test": "TC-AINV-07",
+  "screen": "Agent Invoices > Raise invoice",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed and live on stage: ready for testing\n (commit \nc7a42dbd\n, merged to stage and main)What changed:\n a negative Net on an Agent or Supplier invoice line now shows \"Net must be more than 0\" on the line. It no longer pulls the invoice total below 0.How to test (TC-AINV-07):\n Agent Invoices > Raise ",
+  "desc": "Module:\n Core > Accounts > Transactions  |  \nScreen:\n Agent Invoices > Raise invoice  |  \nType:\n Validation  |  \nSeverity:\n MediumSteps to reproduceAgent Invoices > Raise invoiceNet = -100Actual result\"Tax 0.00 · Total -100.00\", no messageExpected resultRefused (\"must be more than 0\"); total not negativeEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-AINV-07  |  \nBug report ID:\n BUG-122  |  previously Linear SAH-172"
+ },
+ {
+  "key": "KAN-139",
+  "epic": "Accounts",
+  "labels": [
+   "accounts-periods-and-bank",
+   "automation",
+   "business-rule"
+  ],
+  "summary": "BUG-123: \"Close year\" is enabled for a year that has no periods (new in stage build v1.0.2)",
+  "test": "TC-FP-03",
+  "screen": "Financial Periods",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed and live on stage: ready for testing\n (commit \nc7a42dbd\n, merged to stage and main)What changed:\n \"Close year\" is disabled for a year that has no periods. The server also refuses to close such a year.How to test (TC-FP-03):\n Accounts > Financial Periods, pick a year with no periods (\"No period",
+  "desc": "Module:\n Core > Accounts  |  \nScreen:\n Financial Periods  |  \nType:\n Business rule  |  \nSeverity:\n MediumSteps to reproduceAccounts > Financial Periods, year 2026 (\"No periods for 2026 yet\")Actual result\"Close year\" is enabledExpected result\"Close year\" disabled until the year has periodsEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-FP-03  |  \nBug report ID:\n BUG-123  |  previously Linear SAH-174"
+ },
+ {
+  "key": "KAN-143",
+  "epic": "Accounts",
+  "labels": [
+   "accounts-configuration",
+   "automation",
+   "business-rule"
+  ],
+  "summary": "BUG-127: Two rates have no automatic reverse rate: EUR -> INR 100 and USD -> INR 88 (01 Oct 2026)",
+  "test": "TC-BR-XR-01",
+  "screen": "Exchange Rates",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed and live on stage: ready for testing\n (commit \nc7a42dbd\n, merged to stage and main)What changed:Saving an exchange rate also saves its reverse at 1 / rate. The reverse is updated when the rate is edited and deactivated along with it.A one-off data update added the missing reverse for existing ",
+  "desc": "Module:\n Core > Accounts  |  \nScreen:\n Exchange Rates  |  \nType:\n Business rule  |  \nSeverity:\n MediumSteps to reproduceAccounts > Exchange RatesLook for INR -> EUR and INR -> USD on 01 Oct 2026Actual resultNo INR -> EUR / INR -> USD row for that dateExpected resultEvery rate has its reverse with 1 / rate (product owner rule, 13 Nov)Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-BR-XR-01  |  \nBug report ID:\n BUG-127  |  previously Linear SAH-180"
  },
  {
   "key": "KAN-148",
@@ -269,7 +154,7 @@
   "summary": "BUG-132: Early-bird saving on single rooms is 2 fils off (350.98 instead of 351.00)",
   "test": "tests/supplier/supplier-sales.spec.ts",
   "screen": "Product Search > hotel price (early-bird promotion)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fix applied: ready for testing, please retest TC-SS-09\n (commit \neb8b5bf4\n in Pilot and \n01cb088\n in Pilot.Business on stage, merged to main)FindingsThe contract pricing already rounds the early-bird saving once for the whole stay. With your example (780 × 15 % × 3 nights) it comes to exactly \n351.0",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed and deployed to stage: ready for testing\n (Pilot.Connect \n73b1dff\n, Pilot.Business \na6717d9\n, Pilot \n2092a05c\n; merged to stage and main)Cause (found on the Marina Bay contract, AED, no currency conversion):\n each night has a 15% margin and 5% tax, both on cost, so a night sells at cost × 1.2.",
   "desc": "Module:\n Supplier / Product Search  |  \nScreen:\n Product Search > hotel price (early-bird promotion)  |  \nType:\n Calculation  |  \nSeverity:\n LowSteps to reproduceContract with an early-bird promotion (Testing season 3)Product Search: single room, stay inside the promotionCompare the saving with contract price x discountActual resultSaving = 350.98 (rounded per night / per step)Expected resultSaving = 351.00 (rounded once, at the end)Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n tests/supplier/supplier-sales.spec.ts  |  \nBug report ID:\n BUG-132  |  previously Linear SAH-216🔁 \nReopened 21 Nov 2026\n - reported as fixed but still reproduced on the stage build of 21 Nov 2026."
  },
  {
@@ -283,92 +168,8 @@
   "summary": "BUG-134: New contract dates default to the UTC date - between 00:00 and 04:00 UAE time Valid from / Sell from is yesterday",
   "test": "TC-CON-10",
   "screen": "Products > Hotel > Contract > Add contract",
-  "lastComment": "amrat choudhary 2026-11-24: Not validated on 24 Nov 2026: the wrong default date only appears between 00:00 and 04:00 UAE time (UTC date); the test ran in the afternoon. Kept in Ready for Testing - to be checked in that window.",
+  "lastComment": "amrat choudhary 2026-11-28: Not validated on 27 Nov 2026: the wrong default date only appears between 00:00 and 04:00 UAE time - will be checked in that window. TC-CON-10 passes outside it.",
   "desc": "Module:\n Supplier - Contract  |  \nScreen:\n Products > Hotel > Contract > Add contract  |  \nType:\n Date / time zone  |  \nSeverity:\n LowSteps to reproduceAfter midnight in Dubai (seen 01:01 on 21 Nov 2026 Dubai = 21:01 on 20 Nov UTC)Testing season 3 > Products > Hotel > Contract > Add contractRead Valid from / Sell fromActual result20 Nov 2026 (the UTC date)Expected result21 Nov 2026 (the company / user day)Environment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n TC-CON-10  |  \nBug report ID:\n BUG-134  |  previously Linear SAH-217"
- },
- {
-  "key": "KAN-156",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "insights-dashboard",
-   "ui-text"
-  ],
-  "summary": "BUG-141: Dashboard shortcut buttons are not Title Case: \"Search products\", \"New reservation\", \"New quote\", \"View all\"",
-  "test": "scripts/reports/ui-text-audit.mjs",
-  "screen": "Dashboard greeting, Dashboard greeting, Dashboard greeting",
-  "lastComment": "Sahil Chauhan 2026-11-27: Ready for testing: no code change neededThe current code already uses Title Case for these buttons:Dashboard greeting: \n\"Search Products\"\n, \n\"New Reservation\"\n, \n\"New Quote\"\n.Agent network card: \n\"View All\"\n.The stage build tested was probably older than the change.How to test:\n on the next stage bu",
-  "desc": "Module:\n Dashboard  |  \nScreen:\n Dashboard greeting, Dashboard greeting, Dashboard greeting  |  \nType:\n UI text  |  \nSeverity:\n LowSteps to reproduceOpen the screens listed below and read the button / label text.\"Search products\" → \"Search Products\" (Dashboard greeting)\"New reservation\" → \"New Reservation\" (Dashboard greeting)\"New quote\" → \"New Quote\" (Dashboard greeting)\"View all\" → \"View All\" (Dashboard > Agent network)Actual result\"Search products\" → \"Search Products\" (Dashboard greeting); \"New reservation\" → \"New Reservation\" (Dashboard greeting); \"New quote\" → \"New Quote\" (Dashboard greeting); \"View all\" → \"View All\" (Dashboard > Agent network)Expected resultButtons in Title Case (\"Add Currency\", \"Yes, Deactivate\"); the same label written the same way everywhereEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n scripts/reports/ui-text-audit.mjs  |  \nBug report ID:\n BUG-141  |  previously Linear SAH-224"
- },
- {
-  "key": "KAN-157",
-  "epic": "Reservation",
-  "labels": [
-   "automation",
-   "reservation-booking",
-   "ui-text"
-  ],
-  "summary": "BUG-142: Reservation / Quote buttons are not Title Case: \"Send to customer\", \"Add room\", \"Build now\", \"From a quote\", \"From a package\"",
-  "test": "scripts/reports/ui-text-audit.mjs",
-  "screen": "Quote detail, Add Reservation / Add Quote, Add Reservation itinerary source",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Add Reservation now reads \n\"Build Now\"\n, \n\"From a Quote\"\n, \n\"From a Package\"\n, \n\"Room Wise\"\n and \n\"Pax Wise\"\n.\"Send to Customer\" and \"Add Room\" were already in Title Case.Also fixed:",
-  "desc": "Module:\n Reservation / Quotes  |  \nScreen:\n Quote detail, Add Reservation / Add Quote, Add Reservation itinerary source  |  \nType:\n UI text  |  \nSeverity:\n LowSteps to reproduceOpen the screens listed below and read the button / label text.\"Send to customer\" → \"Send to Customer\" (Quote detail)\"Add room\" → \"Add Room\" (Add Reservation / Add Quote)\"Build now / From a quote / From a package\" → \"Build Now / From a Quote / From a Package\" (Add Reservation itinerary source)\"Room wise / Pax wise\" → \"Room Wise / Pax Wise\" (Add Reservation)Actual result\"Send to customer\" → \"Send to Customer\" (Quote detail); \"Add room\" → \"Add Room\" (Add Reservation / Add Quote); \"Build now / From a quote / From a package\" → \"Build Now / From a Quote / From a Package\" (Add Reservation itinerary source); \"Room wise / Pax wise\" → \"Room Wise / Pax Wise\" (Add Reservation)Expected resultButtons in Title Case (\"Add Currency\", \"Yes, Deactivate\"); the same label written the same way everywhereEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n scripts/reports/ui-text-audit.mjs  |  \nBug report ID:\n BUG-142  |  previously Linear SAH-225"
- },
- {
-  "key": "KAN-158",
-  "epic": "CRM",
-  "labels": [
-   "automation",
-   "crm-enquiries",
-   "ui-text"
-  ],
-  "summary": "BUG-143: Enquiry buttons are not Title Case: \"New enquiry\", \"Create enquiry\"",
-  "test": "scripts/reports/ui-text-audit.mjs",
-  "screen": "Enquiries list, New enquiry form",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed and deployed. Ready for testing.Enquiries list:\n the button is now \nAdd Enquiry\n, matching the other lists' \"Add ...\" buttons (see KAN-101).Enquiry form:\n reads \nNew Enquiry\n / \nCreate Enquiry\n in Title Case.To test:\n open Enquiries, check the list button, then open the form and check its titl",
-  "desc": "Module:\n Enquiries  |  \nScreen:\n Enquiries list, New enquiry form  |  \nType:\n UI text  |  \nSeverity:\n LowSteps to reproduceOpen the screens listed below and read the button / label text.\"New enquiry\" → \"New Enquiry\" (Enquiries list)\"Create enquiry\" → \"Create Enquiry\" (New enquiry form)Actual result\"New enquiry\" → \"New Enquiry\" (Enquiries list); \"Create enquiry\" → \"Create Enquiry\" (New enquiry form)Expected resultButtons in Title Case (\"Add Currency\", \"Yes, Deactivate\"); the same label written the same way everywhereEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n scripts/reports/ui-text-audit.mjs  |  \nBug report ID:\n BUG-143  |  previously Linear SAH-226"
- },
- {
-  "key": "KAN-159",
-  "epic": "Portal CMS",
-  "labels": [
-   "automation",
-   "portal-cms-storefront-and-content",
-   "ui-text"
-  ],
-  "summary": "BUG-144: Portal CMS buttons are not Title Case: \"Save draft\", \"Save and publish\", \"New offer\", \"New deal card\", \"Reset to default\"...",
-  "test": "scripts/reports/ui-text-audit.mjs",
-  "screen": "Storefront, Offers, Deals, Slider, Documents, Emails editors, same editors, Sponsored offers",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed and deployed. Ready for testing.Most of the listed labels were already fixed. These remaining ones are now in Title Case:\"New Sponsored Offer\", \"New Deal Card\", \"New Photo\"\"New Slide\", \"New Offer\" and the other new-item buttons on the Storefront lists\"Reset to Default\" everywhere, with one spe",
-  "desc": "Module:\n Portal CMS  |  \nScreen:\n Storefront, Offers, Deals, Slider, Documents, Emails editors, same editors, Sponsored offers  |  \nType:\n UI text  |  \nSeverity:\n LowSteps to reproduceOpen the screens listed below and read the button / label text.\"Save draft\" → \"Save Draft\" (Storefront, Offers, Deals, Slider, Documents, Emails editors)\"Save and publish\" → \"Save and Publish\" (same editors)\"New offer / New sponsored offer\" → \"New Offer / New Sponsored Offer\" (Sponsored offers)\"New deal card\" → \"New Deal Card\" (Deal cards)\"New document\" → \"New Document\" (Documents)\"Add a slide / Add a photo\" → \"Add a Slide / Add a Photo\" (Storefront / Login slider)\"Reset to default / Reset to defaults\" → \"Reset to Default (one spelling)\" (Listing layout, Package options / Checkout fields)\"Start from built-in / Add block / Insert field / Add field\" → \"Start from Built-in / Add Block / Insert Field / Add Field\" (Documents, Emails, Checkout fields)\"Search flights\" → \"Search Flights\" (Offer editor preview)Actual result\"Save draft\" → \"Save Draft\" (Storefront, Offers, Deals, Slider, Documents, Emails editors); \"Save and publish\" → \"Save and Publish\" (same editors); \"New offer / New sponsored offer\" → \"New Offer / New Sponsored Offer\" (Sponsored offers); \"New deal card\" → \"New Deal Card\" (Deal cards)Expected resultButtons in Title Case (\"Add Currency\", \"Yes, Deactivate\"); the same label written the same way everywhereEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated "
- },
- {
-  "key": "KAN-160",
-  "epic": "Accounts",
-  "labels": [
-   "accounts-journals",
-   "automation",
-   "ui-text"
-  ],
-  "summary": "BUG-145: Accounts buttons are not Title Case: \"New journal voucher\", \"Post journal\", \"Close year\", \"Raise invoice\"...",
-  "test": "scripts/reports/ui-text-audit.mjs",
-  "screen": "Journals, Journal / Recurring journal form, Journal form",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Journals: \n\"Add Journal Voucher\"\n. Recurring Journals: \n\"Add Recurring Journal\"\n. Both follow KAN-178's \"Add <Item>\" standard instead of \"New\".Agent Invoices: \n\"Raise Invoice\"\n. Supp",
-  "desc": "Module:\n Accounts  |  \nScreen:\n Journals, Journal / Recurring journal form, Journal form  |  \nType:\n UI text  |  \nSeverity:\n LowSteps to reproduceOpen the screens listed below and read the button / label text.\"New journal voucher\" → \"New Journal Voucher\" (Journals)\"Add line\" → \"Add Line\" (Journal / Recurring journal form)\"Post journal\" → \"Post Journal\" (Journal form)\"New recurring journal / Post due now\" → \"New Recurring Journal / Post Due Now\" (Recurring Journals)\"Revalue currencies\" → \"Revalue Currencies\" (Financial Periods)\"Close year\" → \"Close Year\" (Financial Periods)\"Raise invoice\" → \"Raise Invoice\" (Agent Invoices)\"Enter supplier invoice\" → \"Enter Supplier Invoice\" (Supplier Invoices)Actual result\"New journal voucher\" → \"New Journal Voucher\" (Journals); \"Add line\" → \"Add Line\" (Journal / Recurring journal form); \"Post journal\" → \"Post Journal\" (Journal form); \"New recurring journal / Post due now\" → \"New Recurring Journal / Post Due Now\" (Recurring Journals)Expected resultButtons in Title Case (\"Add Currency\", \"Yes, Deactivate\"); the same label written the same way everywhereEnvironment:\n STAGE https://erp.nexgenpilot.com (company \"sb\", Chrome)  |  \nAutomated test:\n scripts/reports/ui-text-audit.mjs  |  \nBug report ID:\n BUG-145  |  previously Linear SAH-228"
- },
- {
-  "key": "KAN-165",
-  "epic": "Core",
-  "labels": [
-   "automation",
-   "core-application",
-   "regression"
-  ],
-  "summary": "BUG-150: Status - Audit history shows \"0 changes / No changes yet\" although Status records were created, edited and deactivated today",
-  "test": "\"QA Auto Status PVSLRQ\").3. Click Audit history.Actual result: Audit history says \"0 changes - No changes yet. Changes to these records will show up here.\"Expected result: the created / updated / deactivated entries are listed, like on every other Core screen (e.g. State shows 122 changes).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 22 Nov 2026",
-  "screen": "Status",
-  "lastComment": "",
-  "desc": "Module: Core > Application | Screen: Status | Type: Regression | Severity: MediumSteps to reproduce:1. Core > Application > Status.2. Add a Status, rename it, deactivate it (done today by the automated test: \"QA Auto Status PVSLRQ\").3. Click Audit history.Actual result: Audit history says \"0 changes - No changes yet. Changes to these records will show up here.\"Expected result: the created / updated / deactivated entries are listed, like on every other Core screen (e.g. State shows 122 changes).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 22 Nov 2026 | Automated test: TC-STATUS-14 (passed on the 21 Nov build) | Bug report ID: BUG-150"
  },
  {
   "key": "KAN-166",
@@ -381,158 +182,18 @@
   "desc": "Deployed to \nstage\n and \nmain\n (commit \n6aa72346\n, merge \nf595509b\n). DB migrations \nTwoFactorAuth\n and \nCompanyTwoFactorRequired\n applied on deploy.What changedTwo-step sign-in:\n after the password, users enter a 6-digit code from an authenticator app (Google Authenticator / Microsoft Authenticator).First sign-in setup:\n the user sees Install → Scan → Enter step icons, a QR code to scan, and a \"Can't Scan?\" link that shows the setup key (one line, with Copy Key).Company switch:\n Company Overview → Restrictions → \nTwo-Step Sign-In\n (before Restriction Group). Platform admin only. On by default for every company.Platform admins\n (sign in without a company code) follow the switch on the \nPlatform (Global)\n company.Authenticator entry name\n per environment: \nTwoFactor:Issuer\n setting, else \"Pilot\" in Production and \"Pilot (environment)\" elsewhere.Bug fix:\n saving the Restrictions section no longer blanks the company's other details (contact person, address, phone, website, PAN/TAN, time zone, logos, Publisher/Subscriber).Also in this deploy: Supplier list shows Code before Name; Amendment Requests count badge is red.What to testSign in as a company user → QR setup screen shows. Scan with Google or Microsoft Authenticator, enter the code → signed in.Sign out and in again → only the code field shows (no QR). A wrong code shows an error; 5 wrong codes send you back to the password screen.\"Can't Scan?\" → setup key shows on one line; Copy Key copies it; entering the key manually in t"
  },
  {
-  "key": "KAN-167",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "insights-dashboard",
-   "suggestion"
-  ],
-  "summary": "Suggestion: Dashboard - show confirmed and cancelled bookings separately (today cancelled bookings are left out: \"Reservations · last 30 days 0\" while 18 were booked and cancelled)",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Done — ready for testing on STAGE\n (commit 4247b927, also merged to main).What changed:\n cancelled reservations are now shown beside confirmed ones instead of being left out (failed bookings are still excluded):KPI tile is now \"Confirmed reservations · last 30 days\", with \"· N cancelled\" after the c",
-  "desc": "Suggestion (product owner, 24 Nov 2026) - not a bug.Module: Insights > Dashboard | Tabs: Overview, SalesToday the Dashboard counts only bookings that are not cancelled. Example on the stage build of 24 Nov 2026: \"Reservations · last 30 days 0, -100% vs previous 30 days\" and the highlight \"Reservations are down 100% - 0 in the last 30 days against 3 before\", although 18 reservations were made in the last 30 days (000004-000021, 20-22 Nov 2026) - all of them cancelled. The 3 earlier ones (000001-000003, 24/25 Oct) are not cancelled.Suggestion: show CONFIRMED and CANCELLED bookings separately, so the Dashboard shows both how much was booked and how much was cancelled - e.g. \"Reservations · last 30 days: 0 confirmed · 18 cancelled\", and the same split in the \"Quotes and reservations\" monthly chart (Nov: 0 confirmed / 18 cancelled), the Highlights, Top agents, Services booked and Sales by country.Source data checked: reservation list + audit trail (creation timestamps)."
- },
- {
-  "key": "KAN-168",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "data",
-   "insights-dashboard"
-  ],
-  "summary": "BUG-152: Dashboard Quotations \"Won value AED 3,358\" is rounded - the quote total is AED 3,357.60",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGE\n (commit 4247b927, also merged to main).What changed:\n dashboard amounts are now shown exactly, in the currency's own decimals — no rounding to whole units. The API already returned the exact figure; the screen was rounding it.How to test:\n Dashboard > Quotations —",
-  "desc": "Module: Insights > Dashboard | Tab: Quotations | Type: Wrong data | Severity: MediumSteps to reproduce:1. Dashboard > Quotations (period 27 Aug - 24 Nov 2026).2. Read \"Won value\" and \"By agent\".3. Open the quote QT-000001 (Gulf Horizons Travel LLC, Booked): Total AED 3,357.60.Actual result: \"Won value AED 3,358\" and \"Gulf Horizons Travel LLC ... AED 3,358\" - rounded to whole dirhams.Expected result: the exact amount AED 3,357.60 (product owner, 24 Nov 2026: the Dashboard must show exact amounts, no rounding).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | Bug report ID: BUG-152"
- },
- {
-  "key": "KAN-169",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "data",
-   "insights-dashboard"
-  ],
-  "summary": "BUG-153: Dashboard Contracts \"Recently rolled over\" lists 6 DEACTIVATED contracts, while every count on the tab leaves inactive contracts out",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGE\n (commit 4247b927, also merged to main).What changed:\n \"Recently rolled over\" now leaves out deactivated contracts, the same as every other count on the Contracts tab.How to test:\n Dashboard > Contracts — the 6 inactive \"QA Auto Contract … actions copy\" contracts n",
-  "desc": "Module: Insights > Dashboard | Tab: Contracts | Type: Wrong data | Severity: MediumSteps to reproduce:1. Dashboard > Contracts, section \"Recently rolled over\".2. Compare with Contracts list (all, Active filter cleared).Actual result: \"Recently rolled over\" shows 6 copies - QA Auto Contract PKVVKP / VMPNTK / RSSRML / LVQPRS / SMPSLP / QLNMVS actions copy (Testing season 3, Draft) - all of them are Inactive in the Contracts list. The counts on the same tab (15 contracts: Approved 12, Draft 3) correctly leave inactive contracts out.Expected result: deactivated contracts are not shown on the Dashboard (product owner, 24 Nov 2026).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | Bug report ID: BUG-153"
- },
- {
-  "key": "KAN-170",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "insights-dashboard",
-   "missing-data"
-  ],
-  "summary": "BUG-154: Dashboard Look-to-book shows \"No search log yet\" although agents searched on the agent portal",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Code fix ready for testing on STAGE\n (commit 4247b927, also merged to main) — \nbut stage config also needs a check, see below.Root cause:\n the agent portal records hotel, activity and transfer searches correctly. \"No search log yet\" appeared whenever the ERP's request to the agent portal (Pilot.Busi",
-  "desc": "Module: Insights > Dashboard | Tab: Look-to-book | Type: Missing data | Severity: MediumSteps to reproduce:1. On the agent portal (b2b.nexgenpilot.com) search hotels, activities and transfers (done many times on 22-24 Nov 2026 by the QA agent AG-00035).2. ERP Dashboard > Look-to-book (period 26 Oct - 24 Nov 2026).Actual result: \"No search log yet - searches from the agent portal will show here once it records them.\"Expected result: the agent portal searches are recorded and shown with the bookings made from them (product owner, 24 Nov 2026: they should show).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | Bug report ID: BUG-154"
- },
- {
-  "key": "KAN-171",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "insights-dashboard",
-   "ui"
-  ],
-  "summary": "BUG-155: Dashboard Contracts shows contract dates without the year (\"Summer 2026 · 24 Oct – 23 Oct\") - looks like it ends before it starts",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Dashboard → \nContracts\n: the \nDrafts\n and \nRecently rolled over\n sections now show the year, e.g. \n\"24 Oct 2026 – 23 Oct 2027\"\n.Expiring soon\n still reads \"ends 23 Oct\". It's a singl",
-  "desc": "Module: Insights > Dashboard | Tab: Contracts | Type: UI | Severity: LowSteps to reproduce:1. Dashboard > Contracts, sections \"Drafts\" and \"Recently rolled over\".Actual result: dates have no year - \"Summer 2026 · 24 Oct – 23 Oct\", \"testing · 09 Nov – 08 Nov\", \"actions copy · 20 Nov – 19 Nov\" (the contract runs 24 Oct 2026 - 23 Oct 2027). A one-year contract reads as if it ends before it starts.Expected result: the year is shown (\"24 Oct 2026 – 23 Oct 2027\") - the same fix that was made in the Contracts list (BUG-101).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | Bug report ID: BUG-155"
- },
- {
-  "key": "KAN-172",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "data",
-   "insights-dashboard"
-  ],
-  "summary": "BUG-156: Dashboard Partners \"Supply by product\" shows Excursion 4 / Transfer 2 and no Flight - there are 5 / 3 / 1 approved suppliers",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGE\n (commit 4247b927, also merged to main).What changed:\n \"Supply by product\" now counts \napproved, active\n suppliers by the services each one offers (its \"Services offered\"). Before, it counted the product rows set up under any active supplier. So a supplier offering",
-  "desc": "Module: Insights > Dashboard | Tab: Partners | Type: Wrong data | Severity: MediumSteps to reproduce:1. Dashboard > Partners, widget \"Supply by product\".2. Compare with Supplier list (Approved suppliers and the service types each offers).Actual result: Accommodation 8, Excursion 4, Transfer 2 - no Flight line.Expected result (product owner, 24 Nov 2026: the number of APPROVED suppliers per product):- Accommodation 8: Amrat Testing Partner, Amrat Choudhary, Corniche Grand Hotel, Desert Rose Resort & Spa, Marina Bay Hotel, The Connaught Residency, Sahil Holidays, Ace Travels (correct)- Excursion 5: Amrat Testing Partner, Amrat Choudhary, Arabian Nights Tours, Sahil Holidays, Ace Travels (shown 4)- Transfer 3: Amrat Testing Partner, Amrat Choudhary, Desert Line Transfers (shown 2)- Flight 1: Sahil Holidays (not shown)Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | Bug report ID: BUG-156"
- },
- {
-  "key": "KAN-173",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "data",
-   "insights-dashboard"
-  ],
-  "summary": "BUG-157: Dashboard Allotments leaves out ACTIVE allotments that have no room linked - Ace Travels \"10/26 - 10/27 Allotments\" and \"Full Allotment\" (1,000 units each)",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGE\n (commit 4247b927, also merged to main).Root cause:\n the two Ace Travels allotments are most likely \npooled\n allotments: one shared pool of 1,000 units for the whole year. A pool has no per-day limit, and its day rows only record what was booked. Utilisation was bu",
-  "desc": "Module: Insights > Dashboard | Tab: Allotments | Type: Wrong data | Severity: MediumSteps to reproduce:1. Dashboard > Allotments, \"Utilisation, next 30 days\" and \"Utilisation by hotel and room\".2. Compare with the allotments of supplier Ace Travels (Approved): \"10/26 - 10/27 Allotments\" (Hotel, 24 Oct 2026 - 23 Oct 2027, 1,000 units, 1 consumed, active) and \"Full Allotment\" (24 Oct 2026 - 23 Oct 2027, 1,000 units, active) - neither has a room / product linked.Actual result: both are missing from \"Utilisation by hotel and room\" and from the total \"0 of 1,140 room-nights sold\" (1,140 = only the 7 allotments with a room).Expected result: active allotments are counted in Utilisation even without a room linked (product owner, 24 Nov 2026).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | Bug report ID: BUG-157"
- },
- {
-  "key": "KAN-174",
-  "epic": "Reservation",
-  "labels": [
-   "automation",
-   "business-rule",
-   "reservation-money-and-cancellation"
-  ],
-  "summary": "BUG-158: Cancelling a reservation does not give the rooms back to the allotment - Marina Bay \"Deluxe Room Marina View\" shows 19 consumed, 15 of them from cancelled bookings",
-  "test": "",
-  "screen": "",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \neb8b5bf4\n on stage, merged to main; test on the first stage build that includes it)Cause:\n the reservation status menu changed only the reservation's own status. The hotel lines stayed Confirmed, so their allotment was never given back.What changed:Cancelling a res",
-  "desc": "Module: Reservation (cancellation) / Supplier allotment | Type: Business rule | Severity: HighSteps to reproduce:1. Supplier Marina Bay Hotel > Products > Hotel > Allotment: \"Marina Bay Hotel – Deluxe Room Marina View\" shows \"19 of 2976 · 1%\" consumed.2. Compare with the reservations on that room: 000002 (20-24 Nov 2026, Pending) = 4 room-nights; 000004, 000005, 000006, 000007, 000008 (19-22 Jan 2027, 3 nights each) = 15 room-nights - all five are CANCELLED.Actual result: 19 consumed = 4 + 15 - the cancelled bookings still use the allotment, so 15 room-nights in January cannot be sold again.Expected result: cancelling a reservation releases its rooms back to the allotment (product owner, 24 Nov 2026) - consumed should be 4.Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | Bug report ID: BUG-158 | found while validating the Dashboard (Allotments)"
- },
- {
-  "key": "KAN-175",
-  "epic": "Insights",
-  "labels": [
-   "automation",
-   "insights-dashboard",
-   "suggestion"
-  ],
-  "summary": "Suggestion: Dashboard Allotments - show WHICH bookings / quotes hold the rooms behind \"Active holds\"",
-  "test": "",
-  "screen": "lists the holds themselves, so the numbers cannot be checked against bookings (e.g. whether the 3 AgentPortal holds belong to agent-portal checkouts that were never paid).Suggestion: make \"Active holds\" open a list of the holds - room, dates, rooms held, source (back office / agent portal), the reservation or checkout it belongs to, when it was made and when it is released.",
-  "lastComment": "Sahil Chauhan 2026-11-27: Done — ready for testing on STAGE\n (commit 4247b927, also merged to main).What changed:\n the Allotments tab has a new \nActive holds\n list, and clicking the \"Active holds\" tile scrolls to it. Each hold shows hotel and room, check-in and nights, rooms held, source (Back office / Agent portal / Storefr",
-  "desc": "Suggestion (product owner, 24 Nov 2026) - not a bug.Module: Insights > Dashboard | Tab: AllotmentsToday the Dashboard shows \"Active holds 8 - Rooms held, not yet released\" and \"Holds by source: BackOffice 5, AgentPortal 3\", but no screen lists the holds themselves, so the numbers cannot be checked against bookings (e.g. whether the 3 AgentPortal holds belong to agent-portal checkouts that were never paid).Suggestion: make \"Active holds\" open a list of the holds - room, dates, rooms held, source (back office / agent portal), the reservation or checkout it belongs to, when it was made and when it is released."
- },
- {
-  "key": "KAN-177",
+  "key": "KAN-176",
   "epic": "Cross-module",
   "labels": [
    "automation",
    "cross-module-common-list-screens",
    "ui-text"
   ],
-  "summary": "BUG-160: Page titles are not Title Case on 7 Portal CMS screens (\"Checkout fields\", \"Deal cards\", \"Email templates\" ...)",
+  "summary": "BUG-159: Deactivate popup titles are not Title Case on 28 screens (\"Deactivate state?\" - should be \"Deactivate State?\")",
   "test": "",
   "screen": "s)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Portal CMS page titles and the overview tiles are now Title Case: \nCheckout Fields, Deal Cards, Email Templates, Listing Layout, Sponsored Offers, Package Options, Login Slider\n.How ",
-  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: Page titles in Title Case like every other screen: \"Checkout Fields\", \"Deal Cards\", \"Email Templates\", \"Listing Layout\", \"Sponsored Offers\", \"Package Options\", \"Login Slider\".Actual - 7 screen(s):- /portal-cms/checkout: Title in Title Case -> shown \"Checkout fields\"- /portal-cms/deals: Title in Title Case -> shown \"Deal cards\"- /portal-cms/emails: Title in Title Case -> shown \"Email templates\"- /portal-cms/listing: Title in Title Case -> shown \"Listing layout\"- /portal-cms/offers: Title in Title Case -> shown \"Sponsored offers\"- /portal-cms/packages: Title in Title Case -> shown \"Package options\"- /portal-cms/slider: Title in Title Case -> shown \"Login slider\"Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX consistency check (85 screens, every save blocked) | Bug report ID: BUG-160"
- },
- {
-  "key": "KAN-178",
-  "epic": "Cross-module",
-  "labels": [
-   "automation",
-   "cross-module-common-list-screens",
-   "ui-consistency"
-  ],
-  "summary": "BUG-161: \"New ...\" / \"Create ...\" instead of \"Add <Item>\" on 9 screens (button and form title)",
-  "test": "",
-  "screen": "s)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)\"Add <Item>\"\n now replaces \"New …\" / \"Create …\" on the button and the dialog title for:Journal Voucher and Recurring JournalReport (Playground)Deal Card, Sponsored Offer, Login Photo",
-  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: The toolbar button and the form title both say \"Add <Item>\" (\"Add Journal Voucher\", \"Add Document\", \"Add Offer\"), and the form opens as a dialog titled \"Add <Item>\" like Add State.Actual - 9 screen(s):- /journals: Toolbar \"Add <Screen>\" -> shown \"New Journal Voucher\"; Add opens \"Add <Screen>\" -> shown \"dialog: New Journal Voucher\"- /playground: Add button says \"Add <Screen>\" -> shown \"New Report\"; Add opens a dialog titled \"Add ...\" -> shown \"page: (no form title found)\"- /portal-cms/deals: Add button says \"Add <Screen>\" -> shown \"New Deal Card\"; Add opens a dialog titled \"Add ...\" -> shown \"dialog: New Deal Card New · draft\"- /portal-cms/documents: Toolbar \"Add <Screen>\" -> shown \"New Document\"; Add opens \"Add <Screen>\" -> shown \"dialog: Itinerary Itinerary\"- /portal-cms/emails: Add button says \"Add <Screen>\" -> shown \"New\"; Add opens a dialog titled \"Add ...\" -> shown \"same page: (no form title found)\"- /portal-cms/offers: Add button says \"Add <Screen>\" -> shown \"New Offer\"; Add opens a dialog titled \"Add ...\" -> shown \"dialog: New Sponsored Offer New · draft\"- /portal-cms/slider: Add opens a dialog titled \"Add ...\" -> shown \"dialog: New Login Photo New · draft\"- /portal-cms/storefront: Add opens a dialog titled \"Add ...\" -> shown \"dialog: New slide New · draft until\"- /recurringjournal"
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. Activate/Deactivate popup titles are now Title Case (\"Deactivate Room Category?\") in the shared Active switch, so all 28 screens get it. The popup body text stays a sentence. The Flex bulk-deactivate popup, Product, Supplier Contacts, User, Feedback Questions and Contracts popups are fixed to",
+  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: MediumStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: Every dialog / popup title in Title Case: \"Deactivate State?\", \"Deactivate Room Category?\" (product owner 24 Nov 2026: Title Case everywhere - replaces the lower-case wording accepted in KAN-26). The popup text stays a sentence: \"This will mark the state as inactive.\"Actual - 28 screen(s):- /airports: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate airport?\"- /amenities: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate amenity?\"- /cities: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate city?\"- /countries: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate country?\"- /currency: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate currency?\"- /exchangerates: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate exchange rate?\"- /exchangetypes: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate exchange type?\"- /landmarks: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate landmark?\"- /languages: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Deactivate language?\"- /markets: Deactivate popup title in Title Case \"Deactivate <Item>?\" -> shown \"Dea"
  },
  {
   "key": "KAN-179",
@@ -549,18 +210,46 @@
   "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: Every Add / Edit form ends with the same two buttons: \"Cancel\" and \"Save\".Actual - 7 screen(s):- /agents: Form buttons \"Cancel\" + \"Save\" -> shown \"Add Agent / Cancel / Create Agent\"- /enquiries: Form buttons \"Cancel\" + \"Save\" -> shown \"Cancel / Create Enquiry\"- /journals: Form buttons \"Cancel\" + \"Save\" -> shown \"Add Line / Cancel / Post Journal\"- /portal-cms/documents: Form buttons \"Cancel\" + \"Save\" -> shown \"Add Block / Cancel / Save Draft / Save and Publish\"- /reservations: Form buttons \"Cancel\" + \"Save\" -> shown \"Add Reservation / Add Room / Cancel / Save Reservation\"- /restrictions: Form buttons \"Cancel\" + \"Save\" -> shown \"Cancel / Create & Continue\"- /suppliers: Form buttons \"Cancel\" + \"Save\" -> shown \"Add Supplier / Cancel / Create Supplier\"Already reported (not repeated here): /packages (KAN-100)Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX consistency check (85 screens, every save blocked) | Bug report ID: BUG-162"
  },
  {
-  "key": "KAN-183",
+  "key": "KAN-180",
   "epic": "Cross-module",
   "labels": [
    "automation",
    "cross-module-common-list-screens",
-   "ui-consistency"
+   "error-message-consistency"
   ],
-  "summary": "BUG-166: No \"Audit History\" button on 18 list screens (Flex 1-10, Journals, Invoices, Feedback ...)",
+  "summary": "BUG-163: Empty Save does not mark every required (*) field on 19 screens (e.g. Add Supplier: 1 message for 5 required fields)",
   "test": "",
   "screen": "s)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Audit History\n is now on: Agent Invoices, Supplier Invoices, Journals, Recurring Journals, Financial Periods, \nFlex 1–10\n, Feedback, Data Retention, and Portal CMS Documents (both li",
-  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: Every list has \"Audit History\" next to \"Columns\", opening the drawer with All / Created / Updated / Inactive.Actual - 18 screen(s):- /agentinvoices: Toolbar \"Audit History\" -> shown \"(missing)\"- /feedback: Toolbar \"Audit History\" -> shown \"(missing)\"- /financialperiods: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/1: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/10: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/2: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/3: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/4: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/5: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/6: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/7: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/8: Toolbar \"Audit History\" -> shown \"(missing)\"- /flex/9: Toolbar \"Audit History\" -> shown \"(missing)\"- /journals: Toolbar \"Audit History\" -> shown \"(missing)\"- /portal-cms/documents: Toolbar \"Audit History\" -> shown \"(missing)\"- /recurringjournals: Toolbar \"Audit History\" -> shown \"(missing)\"- /supplierinvoices: Toolbar \"Audit History\" -> shown \"(missing)\"- /system/data-retention: Toolbar \"Audit History\" -> shown \"(missing)\"Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX c"
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. An empty Save now shows \"<Field> is required\" under every required (*) field on all 19 listed screens: Agents, Desk Locations, Enquiries, Exchange Rates, Feedback Questions, Flex 1-10, Reservations, Resource Mapping, Resource Types and Suppliers. Errors on selects now show on the select itsel",
+  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: MediumStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: An empty Save shows \"<Field> is required\" under EVERY required (*) field, like Add State (\"Name is required\", \"Country is required\").Actual - 19 screen(s):- /agents: Every required (*) field gets its message -> shown \"2 message(s) for 7 required field(s)\"- /desk-locations: Every required (*) field gets its message -> shown \"1 message(s) for 2 required field(s)\"- /enquiries: Every required (*) field gets its message -> shown \"0 message(s) for 1 required field(s)\"- /exchangerates: Every required (*) field gets its message -> shown \"1 message(s) for 5 required field(s)\"- /feedback-questions: Every required (*) field gets its message -> shown \"0 message(s) for 3 required field(s)\"- /flex/1: Every required (*) field gets its message -> shown \"2 message(s) for 3 required field(s)\"- /flex/10: Every required (*) field gets its message -> shown \"2 message(s) for 3 required field(s)\"- /flex/2: Every required (*) field gets its message -> shown \"2 message(s) for 3 required field(s)\"- /flex/3: Every required (*) field gets its message -> shown \"2 message(s) for 3 required field(s)\"- /flex/4: Every required (*) field gets its message -> shown \"2 message(s) for 3 required field(s)\"- /flex/5: Every required (*) field gets its message -> shown \"2 message(s) for 3 required field(s)\"- /flex/6: Every req"
+ },
+ {
+  "key": "KAN-181",
+  "epic": "Cross-module",
+  "labels": [
+   "automation",
+   "cross-module-common-list-screens",
+   "error-message-consistency"
+  ],
+  "summary": "BUG-164: Empty Save shows a different message or a banner instead of \"<Field> is required\" on 10 screens",
+  "test": "",
+  "screen": "s)",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. On the 10 listed screens an empty Save now shows only \"<Field> is required\" under each missing field: no banner, no other wording, and Save is never just disabled. The screens are Enquiries, Exchange Rates, Feedback Questions, Markets, Playground, Portal CMS Emails, Provinces, Resource Mappin",
+  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: MediumStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: \"<Field> is required\" under each missing field - no banner, no other wording (\"Select at least one country\", \"Rate must be greater than 0\", \"Write the article before saving\"), Save not just disabled, required fields marked *.Actual - 10 screen(s):- /enquiries: Empty Save: \"<Field> is required\" under the fields, no banner -> shown \"(none) | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.\"- /exchangerates: Empty Save: \"<Field> is required\" under the fields, no banner -> shown \"Rate must be greater than 0\"- /feedback-questions: Empty Save: \"<Field> is required\" under the fields, no banner -> shown \"(none) | banner: Write the question in English — it's what the form falls back to.; Write the question in English — it's what the form falls back to.\"- /markets: Empty Save: \"<Field> is required\" under the fields, no banner -> shown \"Name is required; Select at least one country\"- /playground: Empty Save: \"<Field> is required\" under the fields, no banner -> shown \"(none) | Save disabled\"- /portal-cms/emails: Empty Save: \"<Field> is required\" under the fields, no banner -> shown \"(none) | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.; i Give the "
+ },
+ {
+  "key": "KAN-182",
+  "epic": "Cross-module",
+  "labels": [
+   "automation",
+   "cross-module-common-list-screens",
+   "validation"
+  ],
+  "summary": "BUG-165: An EMPTY form is sent to the server on 1 screen(s) - no check in the screen first",
+  "test": "",
+  "screen": "s)",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. Add Enquiry now checks its required fields in the screen first, so an empty Save sends no request and shows \"<Field> is required\".Test on STAGE:\n /enquiries > Add > Save with everything empty. The Network tab shows no request.Commit 08be0766 (stage and main @ f17a568e).",
+  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: MediumStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: An empty Save is stopped in the screen (\"<Field> is required\") and nothing is sent, like Add State. (The test blocked the request, so the screen then said \"Pilot can't be reached right now.\")Actual - 1 screen(s):- /enquiries: Nothing is sent on an empty Save -> shown \"1 request(s)\"Already reported (not repeated here): /portal-cms/documents (KAN-112)Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX consistency check (85 screens, every save blocked) | Bug report ID: BUG-165"
  },
  {
   "key": "KAN-184",
@@ -575,20 +264,6 @@
   "screen": "s)",
   "lastComment": "Sahil Chauhan 2026-11-27: Partly fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)Column search (\"Search <column>\") added on: Recurring Journals, Financial Periods, Feedback, Data Retention (\"Search record\") and CMS Documents.Feedback Questions: the \nGroup\n",
   "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: Each column title opens a search box with the placeholder \"Search <column>\" (\"Search name\").Actual - 7 screen(s):- /feedback: Column search (\"Search <column>\") -> shown \"(no column search)\"- /feedback-questions: Column search (\"Search <column>\") -> shown \"opens on click, \"Search\"\"- /financialperiods: Column search (\"Search <column>\") -> shown \"(no column search)\"- /portal-cms/documents: Column search (\"Search <column>\") -> shown \"(no column search)\"- /recurringjournals: Column search (\"Search <column>\") -> shown \"(no column search)\"- /system/data-retention: Column search (\"Search <column>\") -> shown \"(no column search)\"- /taxdetail: Column search (\"Search <column>\") -> shown \"opens on click, \"All\"\"Already reported (not repeated here): /enquiries (KAN-101)Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX consistency check (85 screens, every save blocked) | Bug report ID: BUG-167"
- },
- {
-  "key": "KAN-185",
-  "epic": "Cross-module",
-  "labels": [
-   "automation",
-   "cross-module-common-list-screens",
-   "ui-consistency"
-  ],
-  "summary": "BUG-168: No paging (\"1-N of N\", \"Page X of Y\") on 5 list screens",
-  "test": "",
-  "screen": "s)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)The standard paging (\"1–N of N\", \"Page X of Y\", rows per page) is now on: \nFeedback, Financial Periods, Recurring Journals, Data Retention and CMS Documents\n.Data Retention's rows-pe",
-  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: Every list shows \"1–N of N\" and \"Page X of Y\" (and \"Rows per page\" when there are more than 10 rows).Actual - 5 screen(s):- /feedback: Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows) -> shown \"- | - | -\"- /financialperiods: Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows) -> shown \"- | - | -\"- /portal-cms/documents: Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows) -> shown \"- | - | -\"- /recurringjournals: Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows) -> shown \"- | - | -\"- /system/data-retention: Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows) -> shown \"- | - | -\"Already reported (not repeated here): /enquiries (KAN-101)Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX consistency check (85 screens, every save blocked) | Bug report ID: BUG-168"
  },
  {
   "key": "KAN-186",
@@ -610,13 +285,28 @@
   "labels": [
    "automation",
    "cross-module-common-list-screens",
+   "reopened",
    "ui-text"
   ],
   "summary": "BUG-170: A search with no match shows a different message on 6 list screens (\"No records match these filters.\")",
   "test": "",
   "screen": "s)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed: ready for testing\n (commit \n5fc11a7f\n on stage, merged to main; test on the first stage build that includes it)A search with no match now shows the standard \n\"There are no records in <screen>\"\n on: \nAgent Invoices, Supplier Invoices, Airports, Contracts, Journals, Feedback Questions\n. Recurri",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. A search with no match now shows \"There are no records in <Item>\" and \"0–0 of 0\" on the listed screens: Agent Invoices, Airports, Contracts, Feedback Questions, Journals and Supplier Invoices.Test on STAGE:\n on each listed screen, search for text that matches nothing.Commit 95ed81d6 (stage an",
   "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: A search with no match shows \"There are no records in <Item>\" and \"0–0 of 0\".Actual - 6 screen(s):- /agentinvoices: Empty search message -> shown \"No invoices match these filters.\"- /airports: Empty search message -> shown \"No records match these filters.\"- /contracts: Empty search message -> shown \"No contracts match these filters.\"- /feedback-questions: Empty search message -> shown \"(none)\"- /journals: Empty search message -> shown \"No journals match these filters.\"- /supplierinvoices: Empty search message -> shown \"No invoices match these filters.\"Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX consistency check (85 screens, every save blocked) | Bug report ID: BUG-170"
+ },
+ {
+  "key": "KAN-188",
+  "epic": "Cross-module",
+  "labels": [
+   "automation",
+   "cross-module-common-list-screens",
+   "ui-consistency"
+  ],
+  "summary": "BUG-171: No Active switch per row (or the row opens nothing) on 3 list screens (Company, Contracts, Documents)",
+  "test": "",
+  "screen": "s)",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed, with one known gap./contracts: each row now has the Active switch with the \"Deactivate Contract?\" popup. It uses the same switch as the supplier's Contract tab./portal-cms/documents: clicking a row now opens the document's editor.Known gap:\n Portal CMS Documents still has \nno Active switch\n, ",
+  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: MediumStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: Each row has an Active switch with the \"Deactivate <Item>?\" popup, and clicking a row opens the record - like the Core lists.Actual - 3 screen(s):- /companies: Active switch on each row -> shown \"(no switch)\"- /contracts: Active switch on each row -> shown \"(no switch)\"- /portal-cms/documents: Clicking a row opens the record -> shown \"nothing\"; Active switch on each row -> shown \"(no switch)\"Already reported (not repeated here): /agents (KAN-113)Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 24 Nov 2026 | found by the ERP UI/UX consistency check (85 screens, every save blocked) | Bug report ID: BUG-171"
  },
  {
   "key": "KAN-189",
@@ -647,140 +337,138 @@
   "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: The same sizes as Add State / the States list: dialog 600 px wide, inputs 40 px, labels 13 px, Save 37 px / Cancel 31 px, list rows 43 px, header 46 px, toolbar Add 37 px, Audit History 31 px. (Wider dialogs for long forms may be intended - please confirm per screen.)Actual - 36 screen(s):- /chartofaccounts: Add dialog width 600 px -> shown \"900 px\"- /contracts: List row height 43 px -> shown \"55 px\"; List header height 46 px -> shown \"44 px\"- /enquiries: Add dialog width 600 px -> shown \"900 px\"- /exchangerates: List row height 43 px -> shown \"37 px\"; List header height 46 px -> shown \"44 px\"- /feedback-questions: Add dialog width 600 px -> shown \"900 px\"- /flex/1: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/10: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/2: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/3: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/4: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/5: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/6: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/7: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/8: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/9: Toolbar Add button height 37 px -> shown \"39 px\"- /journals: Add dialog width 600 px -> shown \"1200 px"
  },
  {
-  "key": "KAN-191",
-  "epic": "Login & Access",
-  "labels": [],
-  "summary": "Inline create: \"+ Add new\" from dropdowns for 23 record types",
-  "test": "",
-  "screen": "",
-  "lastComment": "",
-  "desc": "What changedWhen a record isn't in a dropdown, the user can pick \n+ Add new <Type>\n, or \n+ Create \"<typed text>\"\n when what they typed has no match. The record's own create popup opens over the form. After Save, the new record is already selected in the dropdown and nothing else on the form is lost. Cancel changes nothing.Each record type now has one create/edit popup, used both by its own list page (Add/Edit) and by inline create.Record types:\n Tax, Exchange Type, Account Group, Agent Tier, Amenity, Code Master, Contact Type, Currency, Theme, Branch, Department, Restriction, Addon, Product Type, Room Category, Room Type, View Type, City, Country, Landmark, Market, State, Resource Type.Forms with the new dropdowns:\n Agent, Supplier (form, overview, contacts, financial), Quote, Package, CRM Enquiry and Convert, Reservation panels, finance documents (Document Lines, Lookup Picker), Address sections, User.What to testOn the forms above, open a dropdown, choose \n+ Add new\n, save, and check that the new record is selected and the rest of the form is unchanged.Type a name that doesn't exist and choose \n+ Create \"<name>\"\n. The popup should be pre-filled with that name.Cancel the popup and check that nothing changes.Log in as a user without create permission for that record type. \n+ Add new\n should not appear.On each record type's list page, check that Add and Edit still work, including validation and duplicate-name errors.Deployed to stage. Code commit: f20e248e."
- },
- {
-  "key": "KAN-192",
-  "epic": "Supplier",
-  "labels": [
-   "automation",
-   "crash",
-   "supplier-excursions"
-  ],
-  "summary": "BUG-174: Product Search > Activity crashes (\"This screen hit a problem\") - the contracted excursions cannot be sold",
-  "test": "tests/supplier/supplier-effects.spec.ts TC-EFF-01",
-  "screen": "Product Search > Activity",
-  "lastComment": "Sahil Chauhan 2026-11-27: Bug fixed, please re-validate.",
-  "desc": "Module: Supplier > Excursion contracts -> Product Search | Screen: Product Search > Activity | Type: Crash | Severity: HighSteps to reproduce:1. Product Search, agent \"QA Auto B2B Agent\".2. Activity tab: destination Dubai, date 30 days ahead, 2 adults.3. Press Search Activities.Actual result: the screen shows \"This screen hit a problem\" - no excursion is listed, nothing can be booked.Expected result: the excursions of the approved, active excursion contracts for Dubai are listed with their prices.Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Automated test: tests/supplier/supplier-effects.spec.ts TC-EFF-01 | Bug report ID: BUG-174"
- },
- {
-  "key": "KAN-193",
-  "epic": "Supplier",
-  "labels": [
-   "automation",
-   "calculation",
-   "supplier-contracts-and-rates"
-  ],
-  "summary": "BUG-175: Transfers are sold at cost - the contract markup (15-20%) is not added (shuttle sells AED 90 instead of 108)",
-  "test": "tests/supplier/supplier-effects.spec.ts TC-EFF-05",
-  "screen": "Product Search > Transfer",
-  "lastComment": "Sahil Chauhan 2026-11-27: Not a bug, works as designed.Transfer contracts carry no markup of their own. A contracted transfer is priced at the contract cost (plus tax when the rates exclude it), and the selling margin is controlled from the markup screens (Commercial › Pricing rules), not at supplier/contract level. Saving a",
-  "desc": "Module: Supplier > Transfer contracts -> Product Search | Screen: Product Search > Transfer | Type: Calculation | Severity: HighSteps to reproduce:1. Product Search, agent \"QA Auto B2B Agent\", Transfer tab: Dubai, Arrival, 30 days ahead, 2 passengers.2. Compare each offer with its contract (Desert Line Transfers): contract rate and markup %.Actual result: sell price = cost, margin AED 0.00:- DXB Airport Shared Shuttle: sold 90, cost 90, markup 20% (should be 108)- DXB Airport Private Sedan: sold 150, cost 150, markup 20% (should be 180)- DXB Airport to Downtown Sedan: sold 160, cost 160, markup 20% (should be 192)- Downtown to Marina Van: sold 260, cost 260, markup 15% (should be 299)Expected result: sell price = cost + contract markup, as for hotels (a hotel contract sells at x1.2 on the same build).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Automated test: tests/supplier/supplier-effects.spec.ts TC-EFF-05 | Bug report ID: BUG-175"
- },
- {
-  "key": "KAN-194",
-  "epic": "Supplier",
-  "labels": [
-   "automation",
-   "calculation",
-   "supplier-excursions"
-  ],
-  "summary": "BUG-176: Excursions are sold at cost - the contract markup is not added (Desert Safari sells AED 350 instead of 420)",
-  "test": "tests/supplier/supplier-effects.spec.ts TC-EFF-06",
-  "screen": "Product Search > Activity (search response)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Not a bug, works as designed.Excursion contracts carry no markup of their own. A contracted excursion is priced at the contract rate × participants (plus tax when the rates exclude it), and the selling margin is controlled from the markup screens (Commercial › Pricing rules), not at supplier/contrac",
-  "desc": "Module: Supplier > Excursion contracts -> Product Search | Screen: Product Search > Activity (search response) | Type: Calculation | Severity: HighSteps to reproduce:1. Product Search, agent \"QA Auto B2B Agent\", Activity: Dubai, 30 days ahead, 2 adults (the screen crashes - BUG-174 - so the prices were read from the search response).2. Compare each option with its excursion contract: adult rate x 2 + markup %.Actual result: sold at the contract rate, no markup:- Desert Safari with BBQ Dinner / Shared safari 15:00: sold 350, expected 420- Dubai City Tour / Shared coach tour 09:00: sold 240, expected 288- Dubai City Tour / Shared coach tour 14:00: sold 240, expected 288- Dhow Cruise Dinner - Marina / Standard deck 20:00: sold 320, expected 384Expected result: sell price = contract rate x participants + contract markup, as for hotels.Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Automated test: tests/supplier/supplier-effects.spec.ts TC-EFF-06 | Bug report ID: BUG-176"
- },
- {
-  "key": "KAN-195",
-  "epic": "Supplier",
-  "labels": [
-   "automation",
-   "supplier-list-and-overview",
-   "validation"
-  ],
-  "summary": "BUG-177: Supplier Legal name and External code have no length limit - 300 / 120 characters are accepted and sent",
-  "test": "tests/supplier/supplier-effects.spec.ts TC-EFF-12",
-  "screen": "Supplier > Overview > Edit (Basic details)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Bug fixed, please re-validate.",
-  "desc": "Module: Supplier | Screen: Supplier > Overview > Edit (Basic details) | Type: Validation | Severity: MediumSteps to reproduce:1. Open supplier \"B2b Service testing\" > Overview > Edit.2. Type 300 characters in Legal name and 120 characters in External code.3. Press Save.Actual result: every character is kept, no message is shown and the save is sent to the server. (In the test the save was blocked on purpose, so nothing was changed - that is why the screenshot shows \"Pilot can't be reached\".)Expected result: both fields have a maximum length like the other text fields (Name, bank fields 200, PAN 20 ...), and a longer value is refused with a message.Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Automated test: tests/supplier/supplier-effects.spec.ts TC-EFF-12 | Bug report ID: BUG-177"
- },
- {
   "key": "KAN-196",
   "epic": "Supplier",
   "labels": [
    "automation",
    "business-rule",
+   "reopened",
    "supplier-contracts-and-rates"
   ],
   "summary": "BUG-178: Add promotion offers Draft and inactive contracts (a promotion may only apply to approved, active contracts)",
   "test": "tests/supplier/supplier-rules2.spec.ts TC-R2-32",
   "screen": "Supplier > Products > Hotel > Promotions > Add Promotion > contracts",
-  "lastComment": "Sahil Chauhan 2026-11-27: Bug fixed, please re-validate.",
+  "lastComment": "Sahil Chauhan 2026-12-02: Live on stage now: ready for testing\n (merged to stage and main, frontend deployed after the 28 Nov retest)What changed:\n Add Promotion's \"Applies to contracts\" lists only approved, active contracts. Its placeholder now reads \"All approved contracts\". The old one, \"All active contracts\", means you a",
   "desc": "Module: Supplier > Promotions | Screen: Supplier > Products > Hotel > Promotions > Add Promotion > contracts | Type: Business rule | Severity: MediumSteps to reproduce:1. Supplier \"Testing season 3\" > Products > Hotel > Promotions > Add Promotion.2. Open the contracts list (\"All active contracts\").3. Compare with the Contract tab.Actual result: Draft / Pending approval and inactive contracts are offered, e.g. \"QA Auto Contract SNSRRL\", \"QA Auto Contract SNSRRL USD\", \"QA Auto Contract KRKSRS same name\" (all Draft).Expected result: only approved, active contracts can be chosen (product owner: promotions never apply to draft or inactive contracts).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Automated test: tests/supplier/supplier-rules2.spec.ts TC-R2-32 | Bug report ID: BUG-178"
  },
  {
-  "key": "KAN-197",
+  "key": "KAN-198",
   "epic": "Supplier",
   "labels": [
    "automation",
-   "business-rule",
-   "supplier-financials"
+   "supplier-contracts-and-rates",
+   "ui-text"
   ],
-  "summary": "BUG-179: The supplier's default currency can be removed (\"Remove anyway\" makes another currency the default)",
-  "test": "tests/supplier/supplier-rules2.spec.ts TC-R2-07",
-  "screen": "Supplier > Financials > currencies",
-  "lastComment": "Sahil Chauhan 2026-11-27: Bug fixed, please re-validate.",
-  "desc": "Module: Supplier | Screen: Supplier > Financials > currencies | Type: Business rule | Severity: MediumSteps to reproduce:1. Supplier \"Testing season 3\" > Financials (AED is the default currency, USD is a second currency).2. Press \"Remove AED\".Actual result: the button is enabled and a popup offers \"Remove anyway\": \"AED is the default currency. USD becomes the default instead.\" (6 active contracts are priced in AED). In the test the delete was blocked, so nothing was removed.Expected result: the default currency can be changed but never removed (product owner) - \"Remove\" is not offered on the default currency, or it is refused with a message.Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Automated test: tests/supplier/supplier-rules2.spec.ts TC-R2-07 | Bug report ID: BUG-179"
+  "summary": "BUG-180: \"Deactivate allotment?\" popup text is broken English: \"Rooms bookings already hold stay held\"",
+  "test": "",
+  "screen": "Supplier > Products > Hotel > Allotment > Active switch > \"Deactivate allotment?\"",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. The popup now reads: \"... stops selling. Rooms that bookings already hold stay held, and you can switch it back on any time.\"Test on STAGE:\n Supplier \"Marina Bay Hotel\" > Products > Hotel > Allotment, switch off an active allotment, read the popup, then Cancel.Commit 4f023006 (stage and main ",
+  "desc": "Module: Supplier > Allotment | Screen: Supplier > Products > Hotel > Allotment > Active switch > \"Deactivate allotment?\" | Type: UI text | Severity: LowSteps to reproduce:1. Supplier \"Marina Bay Hotel\" > Products > Hotel > Allotment.2. Switch off the Active switch of an active allotment (then press Cancel).Actual result: the popup says: \"... stops selling. Rooms bookings already hold stay held, and you can switch it back on any time.\"Expected result: correct English, e.g. \"Rooms that bookings already hold stay held, and you can switch it back on any time.\"Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 25 Nov 2026 | Bug report ID: BUG-180 (raise confirmed by the user 26 Nov 2026)"
  },
  {
-  "key": "PB2B-17",
-  "epic": "Users",
+  "key": "KAN-199",
+  "epic": "Insights",
   "labels": [
    "automation",
-   "users-agent-users",
-   "validation"
+   "data",
+   "insights-dashboard"
   ],
-  "summary": "B2B-001: Add a user: an empty Save shows only \"Enter the person's name.\" - Sign-in ID and Password (also required) get no message",
+  "summary": "BUG-181: Dashboard Look-to-book shows \"38 : 1\" - the ratio is 37.5 (75 searches / 2 bookings), rounded on screen",
   "test": "",
-  "screen": "Users > Add user",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedAdd a user: saving with required fields empty now shows a message under each one (Name, Sign-in ID, Password), not only under Name.How to testUsers → Add user, then click Save without filling anything in.Expected: Name, Sign-in ID and Password each show ",
-  "desc": "Module: \nUsers  |  \nScreen: \nUsers > Add user  |  \nType: \nValidation  |  \nSeverity: \nMediumSteps to reproduceUsers > Add userLeave every field emptyClick Add userActual resultOne banner \"Enter the person's name.\" at the bottom. Sign-in ID * and Password * are not marked and have no message; the user only learns about them one by one.Expected resultEvery required field (Name, Sign-in ID, Password) is marked red with its own message at the same time (like Add sub-agent shows a message per field).Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nsweep: Users form  |  \nBug ID: \nB2B-001"
+  "screen": "",
+  "lastComment": "Sahil Chauhan 2026-12-02: Fixed in commit 544648c9 (merged to stage and main). The look-to-book ratio is no longer rounded to a whole number from 10 upwards. It now shows up to 2 decimals with no trailing zeros, so 75 searches / 2 bookings shows \"37.5 : 1\".How to test: Dashboard > Look-to-book. Check the headline and the row",
+  "desc": "Module: Insights > Dashboard | Tab: Look-to-book | Type: Wrong data (rounding) | Severity: LowSteps to reproduce:1. Dashboard > Look-to-book (period 29 Oct 2026 - 27 Nov 2026).2. Read the Look-to-book tile.Actual result: \"38 : 1\". The server answer (/dashboard/ops/look-to-book) says lookToBook 37.5 - 75 searches, 2 bookings.Expected result: \"37.5 : 1\" - Dashboard figures are shown exactly, without rounding (product owner rule; same as KAN-168, fixed for money on this build).Environment: STAGE https://erp.nexgenpilot.com (company sb, Chrome), build of 27 Nov 2026 | Bug report ID: BUG-181 (raise confirmed by the user 27 Nov 2026)"
  },
  {
-  "key": "PB2B-19",
-  "epic": "Search & Book",
+  "key": "KAN-200",
+  "epic": "Portal CMS",
   "labels": [
    "automation",
-   "search-cart-and-checkout",
-   "ux"
+   "data",
+   "portal-cms-storefront-and-content"
   ],
-  "summary": "B2B-003: Checkout: \"Pay\" stays disabled and nothing says which fields are missing",
-  "test": "",
-  "screen": "Checkout (hotel)",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changed\"Pay\" on Checkout is no longer greyed out when details are missing.Clicking it marks every missing field with its message, opens the first incomplete step and scrolls to it.If the terms box is unticked, it turns red with \"Tick to accept the booking terms",
-  "desc": "Module: \nSearch & Book  |  \nScreen: \nCheckout (hotel)  |  \nType: \nUX  |  \nSeverity: \nMediumSteps to reproduceSearch hotels Dubai > Marina Bay Hotel > BookOn Checkout leave the form emptyTry to click \"Pay AED 2,203.20\"Actual resultThe Pay button is greyed out; no field is marked and no message tells the agent that Email, Mobile, Your reference, guest Title / First name / Last name and the terms tick are still needed.Expected resultPay is clickable (or the missing fields are listed); clicking it marks every missing required field with a message.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nprobe-book: checkout empty Pay  |  \nBug ID: \nB2B-003"
+  "summary": "BUG-182: Portal CMS Sponsored Offers header says \"4 live\" but only 3 offers are Live - the Ended offer is counted (same wrong 4 in Overview > Content areas)",
+  "test": "tests/portal-cms/portal-cms-e2e.spec.ts (E2E-CMS-02, E2E-CMS-08)",
+  "screen": "Sponsored Offers, Overview",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. The Sponsored Offers title chip and the Overview > Content areas tile now count only Live offers. Ended, Scheduled and Draft offers are not counted, so the figures match the Live tab and the Overview top figure.Test on STAGE:\n Portal CMS > Sponsored Offers, the chip equals the Live tab count ",
+  "desc": "Module:\n Portal CMS  |  \nScreen:\n Sponsored Offers, Overview  |  \nType:\n Wrong data (count)  |  \nSeverity:\n MediumSteps to reproducePortal CMS > Sponsored Offers. Read the chip next to the title and the tab counts.Portal CMS > Overview > Content areas. Read the \"Sponsored Offers\" tile.Actual resultSponsored Offers title chip: \"4 live\". Tabs: All · 4, Live · 3, Scheduled · 0, Drafts · 0, Ended · 1. The ended offer (\"Flash net fares to Dubai\", ended 24 Nov 2026) is counted as live.\nOverview > Content areas tile says \"Sponsored Offers 4 live\". The Overview top figure \"Sponsored offers live\" says 3, so the Overview contradicts itself.\nAfter publishing one more QA offer the chip said 5 and the Live tab 4: the chip is always Live + Ended.Expected resultThe chip and the Overview tile count only Live offers (3), the same as the Live tab and the Overview top figure.Environment:\n STAGE \n\n (company \"sb\", Chrome), build of 27-28 Nov 2026  |  \nAutomated test:\n tests/portal-cms/portal-cms-e2e.spec.ts (E2E-CMS-02, E2E-CMS-08)  |  \nBug report ID:\n BUG-182 (raise confirmed by the user 28 Nov 2026)"
  },
  {
-  "key": "PB2B-20",
-  "epic": "Wallet & Credit",
+  "key": "KAN-201",
+  "epic": "Portal CMS",
   "labels": [
    "automation",
-   "bug",
-   "wallet-transactions"
+   "data",
+   "portal-cms-storefront-and-content"
   ],
-  "summary": "B2B-004: Wallet transactions show internal codes (\"Booking chk_9\", \"Refund ldg_25\") instead of the booking number / confirmation",
+  "summary": "BUG-183: Portal CMS Deal Cards header says \"10 live\" but only 9 cards are Live - the Ended card is counted (same wrong 10 in Overview > Content areas)",
+  "test": "tests/portal-cms/portal-cms-e2e.spec.ts (E2E-CMS-08)",
+  "screen": "Deal Cards, Overview",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. The Deal Cards title chip and the Overview > Content areas tile now count only Live cards. The Ended \"Dubai flash fares\" card is no longer counted.Test on STAGE:\n Portal CMS > Deal Cards, the chip shows 9 live. Overview, the \"Deal Cards\" tile and the \"Deal cards live\" top figure both show 9.C",
+  "desc": "Module:\n Portal CMS  |  \nScreen:\n Deal Cards, Overview  |  \nType:\n Wrong data (count)  |  \nSeverity:\n MediumSteps to reproducePortal CMS > Deal Cards. Read the chip next to the title and count the cards marked Live.Portal CMS > Overview. Compare \"Deal cards live\" (top) with the \"Deal Cards\" tile under Content areas.Actual resultDeal Cards chip: \"10 live\". 10 cards exist, 9 are Live and 1 is Ended (\"Dubai flash fares\", until 24 Nov 2026).\nOverview top figure \"Deal cards live\" = 9 (right), but Content areas tile \"Deal Cards 10 live\" = 10 (wrong). The Overview contradicts itself.Expected resultThe chip and the tile count only Live cards (9).Environment:\n STAGE \n\n (company \"sb\", Chrome), build of 27-28 Nov 2026  |  \nAutomated test:\n tests/portal-cms/portal-cms-e2e.spec.ts (E2E-CMS-08)  |  \nBug report ID:\n BUG-183 (raise confirmed by the user 28 Nov 2026)"
+ },
+ {
+  "key": "KAN-202",
+  "epic": "Portal CMS",
+  "labels": [
+   "automation",
+   "functional",
+   "portal-cms-storefront-and-content"
+  ],
+  "summary": "BUG-184: Portal CMS offer card shows \"No photo available\" for an offer whose photo was uploaded successfully",
+  "test": "tests/portal-cms/portal-cms-e2e.spec.ts (E2E-CMS-01)",
+  "screen": "Sponsored Offers > Add Sponsored Offer, offer list",
+  "lastComment": "Sahil Chauhan 2026-11-28: Fixed. The offer card in the list now shows the uploaded photo instead of the \"No photo available\" placeholder.Test on STAGE:\n Portal CMS > Sponsored Offers > Add Sponsored Offer. Type a Heading, upload a PNG and Save Draft. The new card in the list shows the photo.Commit 46a28f03 (stage and main @ ",
+  "desc": "Module:\n Portal CMS  |  \nScreen:\n Sponsored Offers > Add Sponsored Offer, offer list  |  \nType:\n Functional  |  \nSeverity:\n MediumSteps to reproducePortal CMS > Sponsored Offers > Add Sponsored Offer.Type a Heading. Under Image click Upload and choose a PNG (the upload answers 200 and the Image field fills with /uploads/portal/....png).Save Draft.Look at the new offer card in the list.Actual resultThe card shows the grey placeholder (aria-label \"No photo available\") instead of the uploaded photo.Expected resultThe card shows the uploaded photo. (On B2B the published offer is shown, so the image path is saved.)Environment:\n STAGE \n\n (company \"sb\", Chrome), build of 27-28 Nov 2026  |  \nAutomated test:\n tests/portal-cms/portal-cms-e2e.spec.ts (E2E-CMS-01)  |  \nBug report ID:\n BUG-184 (raise confirmed by the user 28 Nov 2026)"
+ },
+ {
+  "key": "KAN-204",
+  "epic": "Cross-module",
+  "labels": [],
+  "summary": "Pricing access: Show Cost / Show Sell / Edit Cost / Edit Sell on restriction group (user override)",
   "test": "",
-  "screen": "Wallet & credit > Transactions",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedEach wallet transaction for a booking (the charge, its refund, a paid change) now shows \"Booking #000009\" as a link to the booking, with its confirmation codes underneath.Internal codes (\"chk_9\", \"ldg_25\", \"amq_…\", \"wbn_…\") are no longer shown. Top-ups a",
-  "desc": "Module: \nWallet & Credit  |  \nScreen: \nWallet & credit > Transactions  |  \nType: \nBug  |  \nSeverity: \nMediumSteps to reproduceBook a hotel on the credit line (booking #000009, confirmation PH261121-W4TUYR)Cancel itWallet & credit > TransactionsActual resultCharge row: \"Credit · Booking · chk_9\"; refund row: \"Credit · Refund · ldg_25\". The booking number #000009 is not shown at all; the charge row has no confirmation number.Expected resultBoth rows show the booking number (#000009) and confirmation (PH261121-W4TUYR) so the agent can match money to bookings and invoices.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nbook-and-cancel journey  |  \nBug ID: \nB2B-004"
+  "screen": "new",
+  "lastComment": "Sahil Chauhan 2026-11-28: Merged and deployed. Ready to test on \nSTAGE\n (erp.nexgenpilot.com); it's on main (UAT) as well.Commit \n052b73ac\n (feature), merged into stage as \naeb6fb76\n; main fast-forwarded to the same commit.All existing restriction groups were switched ON for all four pricing switches by the migration, so not",
+  "desc": "WhatFour new switches control who can see and change prices:SwitchEffectShow CostSee supplier cost / net prices (cost, cost tax, commission)Edit CostChange them (needs Show Cost)Show SellSee prices charged to the client / agentEdit SellChange them (needs Show Sell)Restriction Group\n screen: new \nPricing Access\n card above Module Access. This is the default for everyone in the group.User › Security\n tab (edit mode): the same card. It can only \ntake access away\n from that one user, never add more than the group gives (same \"revoke only\" rule as Module Access).A company's own groups and users can never get more than the company itself is allowed.Turning Edit on turns Show on; turning Show off turns Edit off.Margin and markup only show to someone who can see \nboth\n cost and sell.Existing groups:\n all four are switched ON by a migration, so nothing changes for anyone until an admin turns one off.Where it appliesQuote and reservation itinerary: the line price editor (Cost / Sell / Commission cards, Totals), the service detail popup, the itinerary overview (Sell / Net / Margin columns, subtotals, grand total).Pricing tab: pricing summary (cost / commission / margin block), markup table, \nEdit Markup\n button.Quote and reservation header tiles: Total (needs Show Sell), Margin (needs both), the \"Selling below cost\" warning.Reservation accounting: the Payable card (needs Show Cost).Staff document PDFs / preview include supplier costs only with Show Cost.The server enforces it too: hidde"
+ },
+ {
+  "key": "KAN-205",
+  "epic": "Cross-module",
+  "labels": [],
+  "summary": "Base products control agent access: remove Portal menus \"Book\" tab, add Combined products, redesign Base products picker",
+  "test": "",
+  "screen": "",
+  "lastComment": "Sahil Chauhan 2026-11-28: Ready for testing on STAGE. Steps and expected results are in the description (\"How to test on STAGE\"). Commits: Pilot \nad58cff0\n (main + stage), Pilot.Business \n0ceaf85\n (stage) / \nf2c18e7\n (main). Note: the B2B Multicentre tab now only shows for agents that have a Flight product.",
+  "desc": "HierarchyPlatform Admin base products → tagged to a company (Company › Mapping › Base products) → company builds main products (product types) on them → main products tagged to suppliers and agents. Everything an agent can book is now controlled by this chain.What changedBase products\n (seeded on API start)Added: \nCruise (CS)\n, \nRail (RL)\n.Removed: \nDeals\n, \nGuide\n (deleted; skipped only if a product type is built on them).Kept: Accommodation, Excursion, Transfer, Flight, Visa, Package, Bundle Service, Car Rental, Restaurant, Insurance, Other.Agent › Access › Portal menusThe \nBook\n group (Visa, Cruise, Rail, Flight + Hotel, Multicentre) is removed. Only Manage, Finance, Business remain.Agent › Access › ProductsNew \nCombined\n group: \nFlight + Hotel\n (needs a Flight and an Accommodation product) and \nMulti-center\n (needs a Flight product). Locked until the agent has those; if they're taken away, shown as hidden and dropped on save.Agent portal (B2B)Visa, Cruise, Rail menus open only from the agent's product grants.Flight + Hotel shows only with Flight + Accommodation granted; Multicentre only with Flight granted.Company › Mapping › Base products\n (Platform Admin)Redesigned: grouped picker (Stays & tours / Transport / Packages / Travel services) with icons and Edit / Save / Cancel, same look as Agent › Access › Products.How to test on STAGEPlatform Admin → Companies → a company → Mapping → \nBase products\n: check the new layout; Cruise and Rail listed, Deals and Guide gone. Edit,"
+ },
+ {
+  "key": "KAN-206",
+  "epic": "Portal CMS",
+  "labels": [],
+  "summary": "Portal CMS › Documents: open documents and headers/footers as journey-strip screens instead of popups",
+  "test": "",
+  "screen": "(☰ breadcrumb) and every document or header/footer you open gets its own closable screen beside it, instead of a popup over the list.Edit, Customise, Add Document, Add Header and Add Footer each open a new screen with a breadcrumb.Several can be open at once; moving between them with the breadcrumbs keeps unsaved edits.The breadcrumb shows the document's name and follows it as you type.× on a breadcrumb asks \"Discard unsaved changes?\" when that screen has unsaved edits; \"Close All\" appears once two or more are open.Cancel / Save Draft / Save and Publish sit in a bar that stays at the bottom while the screen scrolls.Commit 6aec765d (main and stage).",
+  "lastComment": "Sahil Chauhan 2026-11-28: Update on STAGE (commit be06e933): the document and header/footer editor screens were redesigned.What to check (Portal CMS › Documents → Customise / Edit a document, and Headers & footers → Add Header):Sections: Document, Letterhead, Page Setup and Body (header/footer editor: Details and Header Cont",
+  "desc": "Portal CMS › Documents now works like the other modules' journeys (Quotes, Suppliers, Agents): the list is the first screen (☰ breadcrumb) and every document or header/footer you open gets its own closable screen beside it, instead of a popup over the list.Edit, Customise, Add Document, Add Header and Add Footer each open a new screen with a breadcrumb.Several can be open at once; moving between them with the breadcrumbs keeps unsaved edits.The breadcrumb shows the document's name and follows it as you type.× on a breadcrumb asks \"Discard unsaved changes?\" when that screen has unsaved edits; \"Close All\" appears once two or more are open.Cancel / Save Draft / Save and Publish sit in a bar that stays at the bottom while the screen scrolls.Commit 6aec765d (main and stage)."
+ },
+ {
+  "key": "KAN-207",
+  "epic": "Agent (B2B)",
+  "labels": [],
+  "summary": "Agent detail: larger profile photo (48px), always-on camera badge removed",
+  "test": "",
+  "screen": ", the profile photo in the header card is now 48px (was 40px), and the small always-on camera badge on its corner is gone. Hovering the photo still shows the camera overlay, and clicking it still uploads / changes the photo.Commit d339b422 (main and stage).",
+  "lastComment": "Sahil Chauhan 2026-11-28: Ready for testing on STAGE (commit d339b422).How to test: open any agent's detail screen.The profile photo in the header card is a little bigger (48px).No camera badge on its corner.Hover the photo — the camera overlay appears; click it — upload / change photo still works.",
+  "desc": "On an agent's detail screen, the profile photo in the header card is now 48px (was 40px), and the small always-on camera badge on its corner is gone. Hovering the photo still shows the camera overlay, and clicking it still uploads / changes the photo.Commit d339b422 (main and stage)."
+ },
+ {
+  "key": "KAN-208",
+  "labels": [],
+  "summary": "Reservation / Quote itinerary grid (design spec) and room photo in Service Detail",
+  "test": "",
+  "screen": "",
+  "lastComment": "",
+  "desc": "Deployed to \nstage\n (commit 574fa94e, also merged to main).Itinerary grid (Reservation Itinerary — Design Spec)The default itinerary view on a \nreservation\n and a \nquote\n (Grid · Cards · Table).To testItinerary tab → \nAdd Product\n (bottom right) adds a blank row.Fill the row left to right: \nProduct Type → City → Partner → Service / Room\n. Each list only shows what fits the picks to its left; Service / Room options show their price, and ones with no contract on the date are greyed with the reason.Picking a Service / Room adds the line straight away, with Cost and Sell filled from the contract.Type over \nCost\n or \nSell\n in the row — saved on Enter / leaving the cell. Totals and margin at the foot follow.Change the \ndate\n of a contracted line → it is re-priced in place. A line booked with the supplier (or from a supplier search) is read-only.Hover a row → \ncopy\n and \nbin\n at its right end; the bin tints the row. A booked line can't be removed (cancel it instead).Click a row → panel under it: \nParty\n (rooms, nights, adults, children, teens, infants, extra beds → Re-price), \nAdd-ons\n (each its own line; its bin tints only that add-on), \nItinerary Details\n (pick-up, drop-off, start time, note → Save) and \nPrice\n with \nService Detail\n.Status pill per line (Confirmed / Ticketed asks for the supplier confirmation number; Cancelled asks for the charge).Tick rows → \nVouchers (n)\n opens Documents on just those services.Header \nProduct Search\n opens the supplier search (flight / hotel / a"
  },
  {
   "key": "PB2B-21",
@@ -793,22 +481,8 @@
   "summary": "B2B-005: Same booking shows two dates: \"Booked 21 Nov 2026\" in Bookings but \"22 Nov 2026 01:32\" in Wallet transactions (UTC vs local time)",
   "test": "",
   "screen": "Bookings list / detail, Wallet & credit > Transactions",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedThe portal now shows every date and time in the company's time zone (the company's time-zone setting in Pilot), not the browser's clock. This covers Bookings, the booking page, its history and payments, and Wallet transactions.Payments recorded against a",
+  "lastComment": "amrat choudhary 2026-11-28: Retested on the portal build of 27 Nov 2026 - STILL BROKEN: Wallet & Credit > Transactions still shows two different days on one row - the date column says \"22 Nov\" while the line under it says \"21 Nov 2026, 22:09\" (booking #000020). The same day must appear everywhere.Screenshot: PB2B-21-1.png",
   "desc": "Module: \nBookings  |  \nScreen: \nBookings list / detail, Wallet & credit > Transactions  |  \nType: \nBug  |  \nSeverity: \nMediumSteps to reproduceBook after midnight local time (here 22 Nov 2026 01:32 India time = 21 Nov 20:02 UTC)Compare Bookings (Booked ...) with Wallet & credit > TransactionsActual resultBookings list and detail: \"Booked 21 Nov 2026\"; Wallet transactions: \"22 Nov 2026 01:32\" for the same booking. The confirmation number PH261121-... also carries the UTC date.Expected resultOne date everywhere, in the agent's / company's time zone.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nbook-and-cancel journey  |  \nBug ID: \nB2B-005"
- },
- {
-  "key": "PB2B-22",
-  "epic": "Bookings",
-  "labels": [
-   "automation",
-   "bookings-cancellation-and-amendments",
-   "ux"
-  ],
-  "summary": "B2B-006: Cancellation table is ambiguous: \"Free cancellation until 6 Jan\" but the table says no charge until 7 Jan, boundary days appear in two rows, and \"21 Jan → 21 Jan 100%\" is listed twice",
-  "test": "",
-  "screen": "Checkout > Cancellation & details, Booking > Cancel booking",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedCancellation table rows no longer overlap: each row ends the day before the next one starts (or the minute before, when the table shows times).The first \"No charge\" row now ends on the same day that \"Free cancellation until …\" names.A band that repeats t",
-  "desc": "Module: \nBookings  |  \nScreen: \nCheckout > Cancellation & details, Booking > Cancel booking  |  \nType: \nUX  |  \nSeverity: \nLowSteps to reproduceMarina Bay Hotel 21-24 Jan 2027 > Book > Cancellation & details (or Cancel booking on the booking)Actual resultHeader \"Free cancellation until 6 Jan 2027\"; rows: Booking → 7 Jan no charge, 7 Jan → 14 Jan 25%, 14 Jan → 19 Jan 50%, 19 Jan → 21 Jan 100%, 21 Jan → 21 Jan 100%. 7, 14 and 19 Jan are in two rows each - the agent cannot tell which charge applies on those days.Expected resultRows that do not overlap (e.g. until 6 Jan no charge, 7-13 Jan 25% ...), the same last free day in the header and the table, and no duplicate row.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nprobe-book: Cancellation & details; cancel dialog  |  \nBug ID: \nB2B-006"
  },
  {
   "key": "PB2B-23",
@@ -821,50 +495,8 @@
   "summary": "B2B-007: Buttons and menu items are not Title Case (\"Add user\", \"New booking\", \"Request higher limit\", \"Search & book\") and \"Add a user\" title vs \"Add user\" button",
   "test": "",
   "screen": "whole portal",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedPage titles, buttons and menu items are now in Title Case, for example: New Booking, Modify Search, New Quotation, My Quotations, Trip Builder, Package Builder, Wallet & Credit, My Wallet, Markup Earnings, Sub-Agents, AI Assistant.\"Request higher limit\" ",
+  "lastComment": "amrat choudhary 2026-11-28: Retested on the portal build of 27 Nov 2026 - STILL BROKEN (a few left): most labels are Title Case now, but these are still not: \"Keep open\" (side menu), \"Cancellation & details\" (booking page), \"Payments & summary\" (booking page).",
   "desc": "Module: \nCross-module  |  \nScreen: \nwhole portal  |  \nType: \nUI text  |  \nSeverity: \nLowSteps to reproduceOpen the menu and the list screens; read the buttonsActual resultSentence case on ~48 buttons / menu items, e.g. menu \"Search & book\", \"Trip builder\", \"My quotations\", \"Package builder\", \"AI assistant\", \"Wallet & credit\", \"Markup earnings\"; buttons \"New booking\", \"New quotation\", \"Build package\", \"Add sub-agent\", \"Add user\", \"Request higher limit\", \"Go to cart\", \"Modify search\", \"New search\", \"Start searching\". The Add user dialog is titled \"Add a user\" while its button says \"Add user\".Expected resultTitle Case for buttons and menu items (\"Search & Book\", \"New Booking\", \"Add User\", \"Request Higher Limit\") and the same wording in dialog title and button - the standard agreed for the ERP.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nsweep: text audit  |  \nBug ID: \nB2B-007"
- },
- {
-  "key": "PB2B-27",
-  "epic": "Bookings",
-  "labels": [
-   "automation",
-   "bookings-booking-detail",
-   "bug"
-  ],
-  "summary": "B2B-011: Payments & summary of a cancelled booking shows only the refund - the original payment from the credit line is missing (\"Paid AED 0.00\")",
-  "test": "",
-  "screen": "Bookings > #000009 > Payments & summary",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedOn a booking paid from the credit line, Payments & summary now lists the original payment (\"Payment · Credit line · #booking number\") before the refund.Internal references such as \"rf_…\" / \"chk_…\" / \"ldg_…\" are shown as the booking number instead.How to ",
-  "desc": "Module: \nBookings  |  \nScreen: \nBookings > #000009 > Payments & summary  |  \nType: \nBug  |  \nSeverity: \nMediumSteps to reproduceBook a hotel paid from the credit line (AED 2,203.20)Cancel it (free)Open the booking > Payments & summaryActual resultOne line only: \"Refund · Credit line · 21 Nov 2026 · rf_90c92516... - AED 2,203.20\"; Total 0.00, Paid 0.00, Balance 0.00. The AED 2,203.20 charge to the credit line is not listed, so a refund appears for money that was never paid. (The refund is dated 21 Nov here but 22 Nov 01:36 in History - see the date bug.)Expected resultBoth movements: the payment +AED 2,203.20 (credit line, booking date) and the refund -AED 2,203.20, with readable references (booking / confirmation number instead of rf_... ids).Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nbooking-tabs probe  |  \nBug ID: \nB2B-011"
- },
- {
-  "key": "PB2B-29",
-  "epic": "Users",
-  "labels": [
-   "automation",
-   "users-agent-users",
-   "validation"
-  ],
-  "summary": "B2B-013: Add a user accepts an invalid email (\"not-an-email\") and sends it to the server",
-  "test": "",
-  "screen": "Users > Add user",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedAdd / Edit user now checks the Email field. An invalid address shows \"Enter a valid email address\", and the form isn't sent to the server.Email stays optional: an empty Email is still allowed.How to testUsers → Add user, fill in the required fields and e",
-  "desc": "Module: \nUsers  |  \nScreen: \nUsers > Add user  |  \nType: \nValidation  |  \nSeverity: \nMediumSteps to reproduceUsers > Add userName, Sign-in ID, a valid password, Email = not-an-emailAdd userActual resultNo message on Email; the form sends {\"email\":\"not-an-email\", ...} to POST /agency-users (blocked by the test - nothing was created).Expected result\"Enter a valid email address\" under Email; nothing is sent.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nforms probe  |  \nBug ID: \nB2B-013"
- },
- {
-  "key": "PB2B-30",
-  "epic": "Sub-agents",
-  "labels": [
-   "automation",
-   "sub-agents-accounts",
-   "validation"
-  ],
-  "summary": "B2B-014: Add sub-agent accepts an invalid email (\"not-an-email\") and sends it to the server",
-  "test": "",
-  "screen": "Sub-agents > Add sub-agent",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedAdd / Edit sub-agent now checks the Email field. An invalid address shows \"Enter a valid email address\", and nothing is sent to the server. Email stays required.How to testSub-Agents → Add sub-agent, fill in the required fields and enter \"not-an-email\" a",
-  "desc": "Module: \nSub-agents  |  \nScreen: \nSub-agents > Add sub-agent  |  \nType: \nValidation  |  \nSeverity: \nMediumSteps to reproduceSub-agents > Add sub-agentAgency name, Contact person, Sign-in ID, a valid password, Email = not-an-emailSaveActual resultNo message on Email; the form sends {\"email\":\"not-an-email\", ...} to POST /subagents (blocked by the test - nothing was created).Expected result\"Enter a valid email address\"; nothing is sent.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nforms probe  |  \nBug ID: \nB2B-014"
  },
  {
   "key": "PB2B-31",
@@ -877,91 +509,7 @@
   "summary": "B2B-015: Markup accepts a NEGATIVE value (-10 %) and absurd values (1000 %) - selling below cost is possible",
   "test": "",
   "screen": "Markup > My customers > All products",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedMarkup values are now limited to the same ranges the API enforces:a negative value → \"Markup can't be negative\"a percentage over 100 → \"A percentage markup can be at most 100%\"a fixed amount over 100,000 → \"A fixed markup can be at most 100,000\"Fields wi",
+  "lastComment": "amrat choudhary 2026-11-28: Retested on the portal build of 27 Nov 2026 - STILL BROKEN: -10 % and 1001 % are refused now, but 0 % is still saved, and 1000 % is refused because percentages now stop at 100 %. Product owner rule (Q-01, 22 Nov 2026): a markup must be ABOVE 0 and AT MOST 1000 %.",
   "desc": "Module: \nMarkup  |  \nScreen: \nMarkup > My customers > All products  |  \nType: \nValidation  |  \nSeverity: \nHighSteps to reproduceMarkup > My customersAll products: type -10 (then 1000) as % markupSaveActual resultNo message; the page sends PUT /markup {\"type\":\"Percentage\",\"value\":-10} and {\"value\":1000} (blocked by the test - nothing was saved).Expected resultMarkup cannot be negative and a sensible maximum (agreed with the business) is enforced, with a clear message.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nforms probe  |  \nBug ID: \nB2B-015"
- },
- {
-  "key": "PB2B-32",
-  "epic": "Wallet & Credit",
-  "labels": [
-   "automation",
-   "ux",
-   "wallet-credit-requests"
-  ],
-  "summary": "B2B-016: Request higher limit: 0, a negative amount or a limit below the current one only greys out the button - no message why",
-  "test": "",
-  "screen": "Wallet & credit > Request higher limit",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedThe dialog is now \"Request a new credit limit\". Per the product owner (Q-08), an agent can ask for any limit, higher or lower than the current one, above 0 and at most 1,000,000.The field now says why it can't be sent, instead of only greying out the but",
-  "desc": "Module: \nWallet & Credit  |  \nScreen: \nWallet & credit > Request higher limit  |  \nType: \nUX  |  \nSeverity: \nLowSteps to reproduceWallet & credit > Request higher limitNew limit = 0, then -500, then 1000 (current limit 50,000)Actual resultThe send button just becomes disabled; nothing says the new limit must be higher than AED 50,000.00.Expected resultA message under New limit, e.g. \"Enter a limit higher than your current AED 50,000.00\".Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nforms probe  |  \nBug ID: \nB2B-016"
- },
- {
-  "key": "PB2B-33",
-  "epic": "Reports",
-  "labels": [
-   "automation",
-   "bug",
-   "reports-finance-reports"
-  ],
-  "summary": "B2B-017: Reports shows made-up \"sample\" margins (incl. a Visa line) and Export downloads nothing",
-  "test": "",
-  "screen": "Reports (menu) > Product-line performance",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedReports showed hard-coded sample margins and an Export that did nothing, because live reporting isn't connected yet.Reports is now hidden until real reporting is built: it's removed from the menu and from the Wallet & Credit tabs.Old links to /finance/re",
-  "desc": "Module: \nReports  |  \nScreen: \nReports (menu) > Product-line performance  |  \nType: \nBug  |  \nSeverity: \nMediumSteps to reproduceReports > Product-line performanceClick ExportActual result\"Sample figures - live reporting isn't connected yet.\" with fixed margins Flights 11.0 %, Hotels 13.8 %, Packages 17.9 %, Activities 21.7 %, Visa 19.0 %, Transfers 23.2 % for an agent with no completed booking (Visa is not a product). Export: no file and no message.Expected resultReal figures from the agent's own bookings (or an empty state) and a working Export - or hide the report until it is connected.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nother probe  |  \nBug ID: \nB2B-017"
- },
- {
-  "key": "PB2B-34",
-  "epic": "Users",
-  "labels": [
-   "automation",
-   "bug",
-   "users-agent-users"
-  ],
-  "summary": "B2B-018: Users list shows \"Last sign-in —\" for an agent that signs in every day",
-  "test": "",
-  "screen": "Users",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedThe agency's main login now shows its real last sign-in, taken from its newest session. Before, it always showed \"—\".Last sign-in is shown with the time (\"27 Nov 2026, 10:15\") in the viewer's time. Users who have never signed in show \"Never\".How to testS",
-  "desc": "Module: \nUsers  |  \nScreen: \nUsers  |  \nType: \nBug  |  \nSeverity: \nLowSteps to reproduceSign in as the QA agent (done many times on 21-22 Nov 2026)Open UsersActual resultQA Auto B2B Agent (you): \"Last sign-in —\".Expected resultThe date and time of the last sign-in.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nother probe  |  \nBug ID: \nB2B-018"
- },
- {
-  "key": "PB2B-35",
-  "epic": "Bookings",
-  "labels": [
-   "automation",
-   "bookings-list",
-   "bug"
-  ],
-  "summary": "B2B-019: A booking that was just confirmed and charged is missing from Bookings (\"0 upcoming\") - the list shows it only after reloading",
-  "test": "",
-  "screen": "Bookings",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedThe reservation is recorded in Pilot as soon as the booking is confirmed (the background queue stays as a fallback).The Bookings list reloads each time you come back to it, or come back to the tab.How to testSearch and book something until \"Booking confi",
-  "desc": "Module: \nBookings  |  \nScreen: \nBookings  |  \nType: \nBug  |  \nSeverity: \nMediumSteps to reproduceBook a hotel and pay from the credit line (\"Booking confirmed\")Open Bookings right away (menu or \"Bookings\" button)Wait on the pageActual resultThe header already shows the credit charged (Credit AED 47,796.80) but Bookings says \"0 upcoming · 2 in all\" / \"No upcoming bookings.\" The list does not refresh by itself; the booking appears only after reloading the page (seen on 3 automated runs, 22 Nov 2026).Expected resultThe new booking is listed as soon as it is confirmed (or the list refreshes on its own).Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \ntests/booking/hotel-booking.spec.ts TC-BOOK-05  |  \nBug ID: \nB2B-019"
- },
- {
-  "key": "PB2B-36",
-  "epic": "Bookings",
-  "labels": [
-   "automation",
-   "bookings-booking-detail",
-   "bug"
-  ],
-  "summary": "B2B-020: Right after a cancellation the booking page still shows \"Confirmed\" and \"Still to pay AED 2,203.20\" (although the credit was already refunded)",
-  "test": "",
-  "screen": "Bookings > booking detail",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedWhen a cancellation succeeds, the booking is brought up to date in Pilot before the portal answers. The page shows the new status straight away instead of waiting for the background queue.How to testBook something on the credit line, then cancel it from ",
-  "desc": "Module: \nBookings  |  \nScreen: \nBookings > booking detail  |  \nType: \nBug  |  \nSeverity: \nHighSteps to reproduceBook a hotel on the credit line (AED 2,203.20)Cancel booking > accept charges (AED 0.00) and cancel - \"Cancelled - AED 2,203.20 is back in your account\"Open / reload the booking pageActual resultFor about a minute or more after the cancellation the page shows: status Confirmed (booking and hotel), \"AED 0.00 paid\", \"Still to pay AED 2,203.20\", Modify booking and Add service active (Cancel booking disabled) - while the header already shows Credit AED 50,000.00 (refunded). Later it switches to Cancelled. Seen on booking #000017, 22 Nov 2026.Expected resultAs soon as the cancellation is confirmed the page shows Cancelled, nothing still to pay, and no Modify / Add service.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \ntests/booking/hotel-booking.spec.ts TC-BOOK-08  |  \nBug ID: \nB2B-020"
- },
- {
-  "key": "PB2B-37",
-  "epic": "Search & Book",
-  "labels": [
-   "automation",
-   "bug",
-   "search-flights"
-  ],
-  "summary": "B2B-021: Flight search: typing \"Dubai\" offers DWC (Al Maktoum) first - DXB (Dubai International) should come first",
-  "test": "",
-  "screen": "Search & book > Flights",
-  "lastComment": "Sahil Chauhan 2026-11-27: Fixed — ready for testing on STAGEWhat changedAirport type-ahead lists a city's main airport (the one named after the city) first.This applies to the server search and to the pickers that filter in the browser: Flight search, Flight + Hotel, Multi-centre and New Quotation.How to testIn Flight search",
-  "desc": "Module: \nSearch & Book  |  \nScreen: \nSearch & book > Flights  |  \nType: \nBug  |  \nSeverity: \nLowSteps to reproduceSearch & book > FlightsClick \"Enter origin\" and type DubaiActual resultThe first option is \"DWC — Al Maktoum International Airport, Dubai\", DXB comes second - an agent who picks the first option searches from the wrong airport.Expected result\"DXB — Dubai International Airport\" first (product owner, answer to Q-16 on 22 Nov 2026: raise as bug).Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nTC-SRCH-08  |  \nBug ID: \nB2B-021"
  }
 ]

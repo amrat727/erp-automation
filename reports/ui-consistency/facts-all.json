@@ -70,7 +70,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "39 changes"
   },
   "addForm": {
    "button": null
@@ -114,8 +114,8 @@
   "sortButtons": 5,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 43",
-   "pageOf": "Page 1 of 5"
+   "range": "1–10 of 481",
+   "pageOf": "Page 1 of 49"
   },
   "rows": 10,
   "listSizes": {
@@ -164,7 +164,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate agent? This will mark the agent as inactive. An approved agent is put On hold. Still in use 29 records Agent Notifications 19 Agent On Behalf Grant",
+   "text": "! Deactivate Agent? This will mark the agent as inactive. An approved agent is put On hold. Still in use 34 records Agent Notifications 21 Agent Ledger Entries ",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -182,7 +182,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "134 changes"
+   "changes": "662 changes"
   },
   "addForm": {
    "sizes": {
@@ -221,7 +221,7 @@
     "State",
     "City",
     "Nationality",
-    "Account manager",
+    "Account manager *",
     "Status",
     "Sales channel",
     "Default currency *",
@@ -233,8 +233,11 @@
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
    "messages": [
-    "Agent Name is required",
-    "Email is required"
+    "Agent name is required",
+    "Email is required",
+    "Exchange Type is required",
+    "Country is required",
+    "Default currency is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -262,8 +265,8 @@
   "sortButtons": 3,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 44",
-   "pageOf": "Page 1 of 5"
+   "range": "1–10 of 286",
+   "pageOf": "Page 1 of 29"
   },
   "rows": 10,
   "listSizes": {
@@ -310,17 +313,12 @@
    "share": true
   },
   "deactivatePopup": {
-   "tested": true,
-   "popup": true,
-   "text": "! Deactivate supplier? This will mark the supplier as inactive. An approved supplier is put On hold. Still in use 1 records Supplier Bank 1 Existing records kee",
-   "buttons": [
-    "Yes, Deactivate",
-    "Cancel"
-   ]
+   "tested": false,
+   "reason": "no active switch"
   },
   "rowClick": {
    "opens": "page",
-   "url": "/suppliers/51/overview"
+   "url": "/suppliers/319/overview"
   },
   "audit": {
    "button": true,
@@ -330,7 +328,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "321 changes"
+   "changes": "521 changes"
   },
   "addForm": {
    "sizes": {
@@ -384,7 +382,9 @@
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
    "messages": [
-    "Name is required"
+    "Name is required",
+    "City is required",
+    "Default currency is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -416,10 +416,10 @@
   "sortButtons": 0,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–16 of 16",
+   "range": "1–18 of 18",
    "pageOf": "Page 1 of 1"
   },
-  "rows": 16,
+  "rows": 18,
   "listSizes": {
    "rowHeight": 51,
    "rowHeights": [
@@ -437,7 +437,7 @@
    "found": true,
    "how": "opens on click",
    "placeholder": "Search contract",
-   "emptyMessage": "There are no records in Contract Rows per page: 50 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+   "emptyMessage": "There are no records in Contract 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
    "range": "0–0 of 0"
   },
   "filters": [
@@ -462,12 +462,17 @@
    }
   ],
   "rowControls": {
-   "switch": false,
+   "switch": true,
    "share": true
   },
   "deactivatePopup": {
-   "tested": false,
-   "reason": "no active switch"
+   "tested": true,
+   "popup": true,
+   "text": "! Deactivate Contract? \"Connaught Demo 2026-27 BAR\" stays in the list and can be reactivated any time. Still in use 2 records Service Allotment 1 Service Promot",
+   "buttons": [
+    "Yes, Deactivate",
+    "Cancel"
+   ]
   },
   "rowClick": {
    "opens": "page",
@@ -481,7 +486,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "716 changes"
+   "changes": "878 changes"
   },
   "addForm": {
    "sizes": {
@@ -541,14 +546,15 @@
   ],
   "sortButtons": 2,
   "paging": {
-   "rowsPerPage": false,
-   "range": "1–2 of 2",
-   "pageOf": "Page 1 of 1"
+   "rowsPerPage": true,
+   "range": "1–10 of 53",
+   "pageOf": "Page 1 of 6"
   },
-  "rows": 2,
+  "rows": 10,
   "listSizes": {
    "rowHeight": 43,
    "rowHeights": [
+    43,
     43,
     43
    ],
@@ -600,12 +606,14 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "4 changes"
+   "changes": "107 changes"
   },
   "addForm": {
    "sizes": {
-    "inputHeights": [],
-    "inputCount": 0,
+    "inputHeights": [
+     30
+    ],
+    "inputCount": 1,
     "labelFont": null,
     "buttonHeights": [
      37
@@ -638,14 +646,14 @@
   "title": "Enquiries",
   "toolbarButtons": [
    "Add Enquiry",
-   "Open (0)",
-   "New (0)",
+   "Open (1)",
+   "New (1)",
    "In progress (0)",
    "Quoted (0)",
    "Won (0)",
-   "Lost (0)",
+   "Lost (18)",
    "Closed (0)",
-   "All (0)",
+   "All (19)",
    "Audit History",
    "Columns"
   ],
@@ -664,25 +672,27 @@
   ],
   "sortButtons": 4,
   "paging": {
-   "rowsPerPage": false,
-   "range": "0–0 of 0",
+   "rowsPerPage": true,
+   "range": "1–1 of 1",
    "pageOf": "Page 1 of 1"
   },
-  "rows": 0,
+  "rows": 1,
   "listSizes": {
-   "rowHeight": null,
-   "rowHeights": [],
+   "rowHeight": 55,
+   "rowHeights": [
+    55
+   ],
    "headerHeight": 44,
    "addButtonHeight": 37,
    "auditButtonHeight": 31,
-   "cellFont": null,
+   "cellFont": "14px",
    "headerFont": "14px"
   },
   "search": {
    "found": true,
    "how": "opens on click",
    "placeholder": "Search ref",
-   "emptyMessage": "No records match these filters.",
+   "emptyMessage": "There are no records in Enquiry 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
    "range": "0–0 of 0"
   },
   "filters": [
@@ -693,13 +703,16 @@
   ],
   "rowControls": {
    "switch": false,
-   "share": false
+   "share": true
   },
   "deactivatePopup": {
    "tested": false,
    "reason": "no active switch"
   },
-  "rowClick": "no rows",
+  "rowClick": {
+   "opens": "page",
+   "url": "/enquiries/1"
+  },
   "audit": {
    "button": true,
    "tabs": [
@@ -708,7 +721,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "79 changes"
   },
   "addForm": {
    "sizes": {
@@ -737,10 +750,10 @@
    "labels": [
     "Source*",
     "Agent",
-    "Customer name",
+    "Customer name*",
     "Email",
     "Phone",
-    "Subject",
+    "Subject*",
     "Destination",
     "Travel from",
     "Travel to",
@@ -756,12 +769,12 @@
    ],
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
-   "messages": [],
-   "banner": [
-    "Pilot can't be reached right now. Try again in a moment.",
-    "Pilot can't be reached right now. Try again in a moment."
+   "messages": [
+    "Customer name is required",
+    "Subject is required"
    ],
-   "sentToServer": 1
+   "banner": [],
+   "sentToServer": 0
   }
  },
  "/quotes": {
@@ -797,14 +810,16 @@
   ],
   "sortButtons": 10,
   "paging": {
-   "rowsPerPage": false,
-   "range": "1–1 of 1",
-   "pageOf": "Page 1 of 1"
+   "rowsPerPage": true,
+   "range": "1–10 of 38",
+   "pageOf": "Page 1 of 4"
   },
-  "rows": 1,
+  "rows": 10,
   "listSizes": {
    "rowHeight": 43,
    "rowHeights": [
+    43,
+    43,
     43
    ],
    "headerHeight": 46,
@@ -850,17 +865,12 @@
    "share": true
   },
   "deactivatePopup": {
-   "tested": true,
-   "popup": true,
-   "text": "! Deactivate quote? This will mark the quote as inactive. Yes, Deactivate Cancel",
-   "buttons": [
-    "Yes, Deactivate",
-    "Cancel"
-   ]
+   "tested": false,
+   "reason": "no active switch"
   },
   "rowClick": {
    "opens": "page",
-   "url": "/quotes/1"
+   "url": "/quotes/74"
   },
   "audit": {
    "button": true,
@@ -870,14 +880,15 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "6 changes"
+   "changes": "118 changes"
   },
   "addForm": {
    "sizes": {
     "inputHeights": [
+     30,
      40
     ],
-    "inputCount": 7,
+    "inputCount": 8,
     "labelFont": "13px",
     "buttonHeights": [
      37,
@@ -943,21 +954,20 @@
    "Ref",
    "Name",
    "Status",
+   "Services",
    "Arrival",
    "Departure",
    "Agent",
    "Type",
-   "Country",
    "Currency",
-   "Branch",
    "Active",
    ""
   ],
-  "sortButtons": 11,
+  "sortButtons": 9,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 23",
-   "pageOf": "Page 1 of 3"
+   "range": "1–10 of 179",
+   "pageOf": "Page 1 of 18"
   },
   "rows": 10,
   "listSizes": {
@@ -1011,7 +1021,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate reservation? This will mark the reservation as inactive. Yes, Deactivate Cancel",
+   "text": "! Deactivate Reservation? This will mark the reservation as inactive. Yes, Deactivate Cancel",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -1019,7 +1029,7 @@
   },
   "rowClick": {
    "opens": "page",
-   "url": "/reservations/23"
+   "url": "/reservations/234"
   },
   "audit": {
    "button": true,
@@ -1029,7 +1039,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "145 changes"
+   "changes": "807 changes"
   },
   "addForm": {
    "sizes": {
@@ -1086,7 +1096,10 @@
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
    "messages": [
-    "Travel Dates is required"
+    "Travel Dates is required",
+    "Agent is required",
+    "Currency is required",
+    "Exchange Type is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -1254,14 +1267,15 @@
   ],
   "sortButtons": 4,
   "paging": {
-   "rowsPerPage": false,
-   "range": "1–2 of 2",
-   "pageOf": "Page 1 of 1"
+   "rowsPerPage": true,
+   "range": "1–10 of 31",
+   "pageOf": "Page 1 of 4"
   },
-  "rows": 2,
+  "rows": 10,
   "listSizes": {
    "rowHeight": 43,
    "rowHeights": [
+    43,
     43,
     43
    ],
@@ -1308,7 +1322,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "31 changes"
+   "changes": "92 changes"
   },
   "addForm": {
    "sizes": {
@@ -1375,14 +1389,16 @@
   ],
   "sortButtons": 2,
   "paging": {
-   "rowsPerPage": false,
-   "range": "1–1 of 1",
-   "pageOf": "Page 1 of 1"
+   "rowsPerPage": true,
+   "range": "1–10 of 24",
+   "pageOf": "Page 1 of 3"
   },
-  "rows": 1,
+  "rows": 10,
   "listSizes": {
    "rowHeight": 43,
    "rowHeights": [
+    43,
+    43,
     43
    ],
    "headerHeight": 46,
@@ -1415,7 +1431,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate restriction group? This will mark the restriction group as inactive. Still in use 1 records User 1 Existing records keep working; new ones can't pi",
+   "text": "! Deactivate Restriction Group? This will mark the restriction group as inactive. Still in use 1 records User 1 Existing records keep working; new ones can't pi",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -1433,7 +1449,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "2 changes"
+   "changes": "54 changes"
   },
   "addForm": {
    "sizes": {
@@ -1474,8 +1490,7 @@
   "kind": "page",
   "title": "Configurations",
   "toolbarButtons": [
-   "Discard",
-   "Save Changes"
+   "Show"
   ],
   "addForm": {
    "button": null
@@ -1527,7 +1542,7 @@
    "saveEnabledWhenEmpty": true,
    "messages": [
     "Title is required",
-    "Write the article before saving"
+    "Article is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -1625,8 +1640,8 @@
   "sortButtons": 4,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 15",
-   "pageOf": "Page 1 of 2"
+   "range": "1–10 of 74",
+   "pageOf": "Page 1 of 8"
   },
   "rows": 10,
   "listSizes": {
@@ -1679,7 +1694,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "45 changes"
+   "changes": "178 changes"
   },
   "addForm": {
    "sizes": {
@@ -1750,8 +1765,8 @@
   "sortButtons": 2,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 20",
-   "pageOf": "Page 1 of 2"
+   "range": "1–10 of 33",
+   "pageOf": "Page 1 of 4"
   },
   "rows": 10,
   "listSizes": {
@@ -1804,7 +1819,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "52 changes"
+   "changes": "85 changes"
   },
   "addForm": {
    "sizes": {
@@ -1848,7 +1863,7 @@
   "kind": "list",
   "title": "Agent Invoices",
   "toolbarButtons": [
-   "To Invoice 11",
+   "To Invoice 10",
    "Download Excel",
    "Upload Excel",
    "Raise Invoice",
@@ -1983,7 +1998,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate airport? This will mark the airport as inactive. Yes, Deactivate Cancel",
+   "text": "! Deactivate Airport? This will mark the airport as inactive. Yes, Deactivate Cancel",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -2135,8 +2150,8 @@
   "sortButtons": 2,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 46",
-   "pageOf": "Page 1 of 5"
+   "range": "1–10 of 417",
+   "pageOf": "Page 1 of 42"
   },
   "rows": 10,
   "listSizes": {
@@ -2176,16 +2191,13 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate amenity? This will mark the amenity as inactive. Yes, Deactivate Cancel",
+   "text": "! Deactivate Amenity? This will mark the amenity as inactive. Yes, Deactivate Cancel",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
    ]
   },
-  "rowClick": {
-   "opens": "dialog",
-   "title": "Edit Amenity Name* Cancel Save"
-  },
+  "rowClick": "no rows",
   "audit": {
    "button": true,
    "tabs": [
@@ -2194,7 +2206,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "46 changes"
+   "changes": "927 changes"
   },
   "addForm": {
    "sizes": {
@@ -2381,8 +2393,8 @@
   "sortButtons": 2,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 32",
-   "pageOf": "Page 1 of 4"
+   "range": "1–10 of 44",
+   "pageOf": "Page 1 of 5"
   },
   "rows": 10,
   "listSizes": {
@@ -2422,7 +2434,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate city? This will mark the city as inactive. Still in use 55 records Suppliers 35 Supplier Products 13 Landmarks 4 Package Cities 2 Agent Address 1 E",
+   "text": "! Deactivate City? This will mark the city as inactive. Still in use 120 records Package Cities 53 Suppliers 35 Supplier Products 14 Supplier Addresses 13 Landm",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -2440,7 +2452,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "82 changes"
+   "changes": "113 changes"
   },
   "addForm": {
    "sizes": {
@@ -2499,8 +2511,8 @@
   "sortButtons": 2,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 31",
-   "pageOf": "Page 1 of 4"
+   "range": "1–10 of 43",
+   "pageOf": "Page 1 of 5"
   },
   "rows": 10,
   "listSizes": {
@@ -2553,7 +2565,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "89 changes"
+   "changes": "121 changes"
   },
   "addForm": {
    "sizes": {
@@ -2606,8 +2618,8 @@
   "sortButtons": 2,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 20",
-   "pageOf": "Page 1 of 2"
+   "range": "1–10 of 22",
+   "pageOf": "Page 1 of 3"
   },
   "rows": 10,
   "listSizes": {
@@ -2647,7 +2659,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate country? This will mark the country as inactive. Still in use 42 records Market Countries 27 Cities 5 Agents 4 States 4 Agent Address 1 Supplier 1 ",
+   "text": "! Deactivate Country? This will mark the country as inactive. Still in use 50 records Market Countries 35 Cities 5 Agents 4 States 4 Agent Address 1 Supplier 1 ",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -2665,7 +2677,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "31 changes"
+   "changes": "47 changes"
   },
   "addForm": {
    "sizes": {
@@ -2718,11 +2730,11 @@
   ],
   "sortButtons": 3,
   "paging": {
-   "rowsPerPage": false,
-   "range": "1–4 of 4",
-   "pageOf": "Page 1 of 1"
+   "rowsPerPage": true,
+   "range": "1–10 of 18",
+   "pageOf": "Page 1 of 2"
   },
-  "rows": 4,
+  "rows": 10,
   "listSizes": {
    "rowHeight": 43,
    "rowHeights": [
@@ -2760,7 +2772,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate currency? This will mark the currency as inactive. Still in use 10 records Exchange Rates 5 Agent Currencies 3 Supplier Currencies 2 Existing recor",
+   "text": "! Deactivate Currency? This will mark the currency as inactive. Still in use 11 records Exchange Rates 6 Agent Currencies 3 Supplier Currencies 2 Existing recor",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -2778,7 +2790,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "5 changes"
+   "changes": "35 changes"
   },
   "addForm": {
    "sizes": {
@@ -2818,7 +2830,7 @@
   "path": "/dashboard",
   "url": "/dashboard",
   "kind": "page",
-  "title": "Good evening, Sahil",
+  "title": "Good morning, Sahil",
   "toolbarButtons": [
    "Search Products",
    "New Reservation",
@@ -2891,7 +2903,10 @@
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
    "messages": [
-    "Travel Dates is required"
+    "Travel Dates is required",
+    "Agent is required",
+    "Currency is required",
+    "Exchange Type is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -2916,18 +2931,22 @@
   ],
   "sortButtons": 2,
   "paging": {
-   "rowsPerPage": false,
-   "range": "0–0 of 0",
+   "rowsPerPage": true,
+   "range": "1–5 of 5",
    "pageOf": "Page 1 of 1"
   },
-  "rows": 0,
+  "rows": 5,
   "listSizes": {
-   "rowHeight": null,
-   "rowHeights": [],
+   "rowHeight": 41,
+   "rowHeights": [
+    41,
+    41,
+    41
+   ],
    "headerHeight": 44,
    "addButtonHeight": 37,
    "auditButtonHeight": 31,
-   "cellFont": null,
+   "cellFont": "14px",
    "headerFont": "14px"
   },
   "search": {
@@ -2948,14 +2967,17 @@
    }
   ],
   "rowControls": {
-   "switch": false,
+   "switch": true,
    "share": false
   },
   "deactivatePopup": {
    "tested": false,
    "reason": "no active switch"
   },
-  "rowClick": "no rows",
+  "rowClick": {
+   "opens": "dialog",
+   "title": "Edit Desk Location Name* Partner hotels* B2B supplier 2 — Ab"
+  },
   "audit": {
    "button": true,
    "tabs": [
@@ -2964,7 +2986,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "15 changes"
   },
   "addForm": {
    "sizes": {
@@ -2988,12 +3010,13 @@
    ],
    "labels": [
     "Name*",
-    "Partner hotels *"
+    "Partner hotels*"
    ],
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
    "messages": [
-    "Name is required"
+    "Name is required",
+    "Partner hotels is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -3022,8 +3045,8 @@
   "sortButtons": 1,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 11",
-   "pageOf": "Page 1 of 2"
+   "range": "1–10 of 44",
+   "pageOf": "Page 1 of 5"
   },
   "rows": 10,
   "listSizes": {
@@ -3061,17 +3084,12 @@
    "share": true
   },
   "deactivatePopup": {
-   "tested": true,
-   "popup": true,
-   "text": "! Deactivate exchange rate? This will mark the exchange rate as inactive. Yes, Deactivate Cancel",
-   "buttons": [
-    "Yes, Deactivate",
-    "Cancel"
-   ]
+   "tested": false,
+   "reason": "no active switch"
   },
   "rowClick": {
    "opens": "dialog",
-   "title": "Edit Exchange Rate Exchange Type * From Currency * To Curren"
+   "title": "Edit Exchange Rate Exchange Type* From Currency* To Currency"
   },
   "audit": {
    "button": true,
@@ -3081,7 +3099,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "9 changes"
+   "changes": "81 changes"
   },
   "addForm": {
    "sizes": {
@@ -3104,16 +3122,19 @@
     "Save"
    ],
    "labels": [
-    "Exchange Type *",
-    "From Currency *",
-    "To Currency *",
+    "Exchange Type*",
+    "From Currency*",
+    "To Currency*",
     "Rate*",
     "Effective Date*"
    ],
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
    "messages": [
-    "Rate must be greater than 0"
+    "Exchange Type is required",
+    "From Currency is required",
+    "To Currency is required",
+    "Rate is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -3138,8 +3159,8 @@
   "sortButtons": 2,
   "paging": {
    "rowsPerPage": true,
-   "range": "1–10 of 19",
-   "pageOf": "Page 1 of 2"
+   "range": "1–10 of 42",
+   "pageOf": "Page 1 of 5"
   },
   "rows": 10,
   "listSizes": {
@@ -3179,7 +3200,7 @@
   "deactivatePopup": {
    "tested": true,
    "popup": true,
-   "text": "! Deactivate exchange type? This will mark the exchange type as inactive. Still in use 79 records Agents 43 Reservations 24 Exchange Rates 11 Quote 1 Existing r",
+   "text": "! Deactivate Exchange Type? This will mark the exchange type as inactive. Still in use 235 records Reservations 179 Agents 43 Exchange Rates 12 Quote 1 Existing",
    "buttons": [
     "Yes, Deactivate",
     "Cancel"
@@ -3197,7 +3218,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "55 changes"
+   "changes": "116 changes"
   },
   "addForm": {
    "sizes": {
@@ -3285,7 +3306,7 @@
    "found": true,
    "how": "opens on click",
    "placeholder": "Search group",
-   "emptyMessage": "",
+   "emptyMessage": "There are no records in Feedback Questions 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
    "range": "0–0 of 0"
   },
   "filters": [
@@ -3315,7 +3336,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "47 changes"
   },
   "addForm": {
    "sizes": {
@@ -3349,11 +3370,10 @@
    ],
    "saveLabel": "Save",
    "saveEnabledWhenEmpty": true,
-   "messages": [],
-   "banner": [
-    "Write the question in English — it's what the form falls back to.",
-    "Write the question in English — it's what the form falls back to."
+   "messages": [
+    "Question in English is required"
    ],
+   "banner": [],
    "sentToServer": 0
   }
  },
@@ -3368,7 +3388,27 @@
    "Close Year",
    "Create 2026",
    "Audit History",
-   "Columns"
+   "Columns",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close",
+   "Close"
   ],
   "headers": [
    "Period",
@@ -3379,18 +3419,22 @@
   ],
   "sortButtons": 0,
   "paging": {
-   "rowsPerPage": false,
-   "range": "0–0 of 0",
-   "pageOf": "Page 1 of 1"
+   "rowsPerPage": true,
+   "range": "1–10 of 12",
+   "pageOf": "Page 1 of 2"
   },
-  "rows": 0,
+  "rows": 10,
   "listSizes": {
-   "rowHeight": null,
-   "rowHeights": [],
+   "rowHeight": 44,
+   "rowHeights": [
+    44,
+    44,
+    44
+   ],
    "headerHeight": 44,
    "addButtonHeight": 37,
    "auditButtonHeight": 31,
-   "cellFont": null,
+   "cellFont": "14px",
    "headerFont": "14px"
   },
   "search": {
@@ -3403,13 +3447,15 @@
   "filters": [],
   "rowControls": {
    "switch": false,
-   "share": false
+   "share": true
   },
   "deactivatePopup": {
    "tested": false,
    "reason": "no active switch"
   },
-  "rowClick": "no rows",
+  "rowClick": {
+   "opens": "nothing"
+  },
   "audit": {
    "button": true,
    "tabs": [
@@ -3418,14 +3464,15 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "14 changes"
   },
   "addForm": {
    "sizes": {
     "inputHeights": [
+     30,
      40
     ],
-    "inputCount": 1,
+    "inputCount": 2,
     "labelFont": null,
     "buttonHeights": [
      37
@@ -3440,17 +3487,46 @@
     "Close Year",
     "Create 2026",
     "Audit History",
-    "Columns"
+    "Columns",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close",
+    "Close"
    ],
    "labels": [],
    "saveLabel": "Create 2026",
    "saveEnabledWhenEmpty": true,
    "messages": [],
    "banner": [
-    "Pilot can't be reached right now. Try again in a moment.",
-    "Pilot can't be reached right now. Try again in a moment."
+    "Something went wrong Pilot can't be reached right now. Try again in a moment."
    ],
-   "sentToServer": 1
+   "sentToServer": 0
   }
  },
  "/flex/1": {
@@ -3474,18 +3550,22 @@
   ],
   "sortButtons": 3,
   "paging": {
-   "rowsPerPage": false,
-   "range": "0–0 of 0",
-   "pageOf": "Page 1 of 1"
+   "rowsPerPage": true,
+   "range": "1–10 of 24",
+   "pageOf": "Page 1 of 3"
   },
-  "rows": 0,
+  "rows": 10,
   "listSizes": {
-   "rowHeight": null,
-   "rowHeights": [],
+   "rowHeight": 55,
+   "rowHeights": [
+    55,
+    55,
+    55
+   ],
    "headerHeight": 44,
    "addButtonHeight": 37,
    "auditButtonHeight": 31,
-   "cellFont": null,
+   "cellFont": "14px",
    "headerFont": "14px"
   },
   "search": {
@@ -3506,14 +3586,16 @@
    }
   ],
   "rowControls": {
-   "switch": false,
-   "share": false
+   "switch": true,
+   "share": true
   },
   "deactivatePopup": {
    "tested": false,
    "reason": "no active switch"
   },
-  "rowClick": "no rows",
+  "rowClick": {
+   "opens": "nothing"
+  },
   "audit": {
    "button": true,
    "tabs": [
@@ -3522,7 +3604,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "54 changes"
   },
   "addForm": {
    "sizes": {
@@ -3553,7 +3635,8 @@
    "saveEnabledWhenEmpty": true,
    "messages": [
     "Code is required",
-    "Description is required"
+    "Description is required",
+    "Module is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -3628,7 +3711,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "54 changes"
   },
   "addForm": {
    "sizes": {
@@ -3659,7 +3742,8 @@
    "saveEnabledWhenEmpty": true,
    "messages": [
     "Code is required",
-    "Description is required"
+    "Description is required",
+    "Module is required"
    ],
    "banner": [],
    "sentToServer": 0
@@ -3734,7 +3818,7 @@
     "Updated",
     "Inactive"
    ],
-   "changes": "0 changes"
+   "changes": "54 changes"
   },
   "addForm": {
    "sizes": {
@@ -3765,7 +3849,8 @@
    "saveEnabledWhenEmpty": true,
    "messages": [
     "Code is required",
-    "Description is required"
+    "Description is required",
+    "Module is required"
    ],
    "banner": [],
    "sentToServer": 0
