@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-296: Reservation Itinerary shows every hotel stay one night short (\"1 Nov – 2 Nov · 1N\" for a 2-night booking 1 Nov – 3 Nov)",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-booking", "data-display", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (6 Dec 2026), Sandbox company, reservation 000003 (booked in the Agent portal).\n\nSteps:\n1. Reservation > open 000003.\n2. Open the Itinerary tab.\n\nActual: both Marina Bay Hotel lines read \"1 Nov – 2 Nov · 1N\" and \"21 Nov – 22 Nov · 1N\".\n\nExpected: \"1 Nov – 3 Nov · 2N\" and \"21 Nov – 23 Nov · 2N\". Every other place shows 2 nights for the same lines:\n- the line's Product detail (i icon): Check-in Sun 01 Nov 2026, Check-out Tue 03 Nov 2026, Nights 2; header \"2 nights · 2 guests\";\n- Documents > Products list: \"1 Nov – 3 Nov 2026\" and \"21 Nov – 23 Nov 2026\";\n- Audit History: Service end date 03 Nov 2026 / 23 Nov 2026;\n- Amendments AMD-3: \"1 Nov 2026 – 3 Nov 2026\" -> \"21 Nov 2026 – 23 Nov 2026\".\n\nThe Itinerary takes the last night as the check-out date (one night less), so staff reading the itinerary see the wrong stay length and check-out day.\n\nAutomation: tests/reservation/reservation-ui.spec.ts TC-RES-31 (compares each Itinerary line with the booked dates in the Documents products list).\nRelated: KAN-208 (itinerary grid design).",
+    "shots": ["screenshots/res6dec/tab-2-Itinerary_2.png", "screenshots/res6dec/itin-info.png"]
+  }
+]

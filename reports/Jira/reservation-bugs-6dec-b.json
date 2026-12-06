@@ -1,0 +1,29 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-297: Agent > Access > Products counts hidden \"Flight + Accommodation\" and \"Multi-center\" as ON - a new agent shows \"2 of 10 on\" with nothing sellable, and \"None\" / Hotel only still says \"3 of 10 on\"",
+    "epic": "KAN-10",
+    "labels": ["automation", "agent-product-access", "functional", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (6 Dec 2026), Sandbox company, QA agents AG-00495..00500 (created by the automated e2e test).\n\nSteps:\n1. Agent > Add Agent, save a new agent (no product access chosen).\n2. Open the agent > Access tab > Products.\n3. Edit > tick Hotel only > Save (PUT /agent/agents/{id}/products body {\"productTypeIds\":[1]} -> 204), reload.\n4. Edit again > click \"None\".\n\nActual:\n- Step 2: the counter reads \"2 of 10 on\", although nothing can be sold. The 2 are \"Flight + Accommodation\" and \"Multi-center\": shown in orange with an eye-off icon (\"Flight + Accommodation: hidden\"), greyed out and not clickable; tooltips \"Needs Flight and Accommodation ticked first\" / \"Needs Flight ticked first\".\n- Step 3: after saving Hotel only the counter reads \"3 of 10 on\" (expected 1). The save sends only Hotel, but the two hidden products stay on.\n- Step 4: after \"None\" every product looks off, but the counter still reads \"3 of 10 on\".\n- The two products cannot be switched off by the user at all (disabled while Flight is off).\n\nExpected (old rule: a new agent starts with NO product access):\n- a new agent starts with 0 of 10 on;\n- products that are hidden / need a parent product are not stored as on and not counted;\n- the counter matches what is ticked (Hotel only = 1 of 10, None = 0 of 10).\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-01b (logs the default count, the PUT body and the count after reload). Probe: scripts/probes/res6dec-access4.mjs (read-only).",
+    "shots": ["screenshots/res6dec/agent-access.png", "screenshots/res6dec/agent-access-edit.png", "screenshots/res6dec/access-none.png"]
+  },
+  {
+    "result": "new",
+    "summary": "BUG-298: Reservation > Documents no longer offers \"LPO (purchase order)\" - only 8 document types on build v1.0.2",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-booking", "functional", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (6 Dec 2026), Sandbox company, reservation 000003.\n\nSteps:\n1. Reservation > open 000003.\n2. Click Documents > open the \"Documents*\" list.\n\nActual: 8 types - Itinerary, Customer invoice, Agent invoice, Receipt, Credit note, Service voucher, Booking confirmation, Payment statement.\n\nExpected: the 9 types of the earlier build, including \"LPO (purchase order)\" (the purchase order sent to the supplier). It was offered before v1.0.2 and is now missing with no replacement.\n\nIf removing it was intended, please say so and close this as not a bug.\n\nAutomation: tests/reservation/reservation-ui.spec.ts TC-RES-29 (the earlier version of the test checked LPO). Probe: scripts/probes/res6dec-docs-cols.mjs (read-only).",
+    "shots": ["screenshots/res6dec/documents-types.png"]
+  },
+  {
+    "result": "new",
+    "summary": "BUG-299: Reservations list lost the Country and Branch columns on build v1.0.2 - not in the table and not in the Columns menu",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-booking", "ui", "build-v1.0.2"],
+    "priority": "Low",
+    "description": "Build v1.0.2 (6 Dec 2026), Sandbox company.\n\nSteps:\n1. Reservation (list).\n2. Look at the table headers, then open Columns.\n\nActual: headers Ref, Name, Status, Products, Arrival, Departure, Agent, Type, Currency, Active. The Columns menu lists the same 10 - Country and Branch cannot be switched back on.\n\nExpected: the Country and Branch columns of the earlier build (Ref, Name, Status, Arrival, Departure, Agent, Type, Country, Currency, Branch, Active), or at least available in the Columns menu, so staff can see / sort by the branch that owns a booking. Branch is still a field on the reservation form.\n\nIf dropping them was intended, please say so and close this as not a bug.\n\nAutomation: tests/reservation/reservation-ui.spec.ts TC-RES-02. Probe: scripts/probes/res6dec-docs-cols.mjs (read-only).",
+    "shots": ["screenshots/res6dec/columns.png", "screenshots/res6dec/columns-menu-end.png"]
+  }
+]

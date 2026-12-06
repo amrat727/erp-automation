@@ -25,6 +25,9 @@ class ReservationModule {
   /** the filter inside a column header shows when the mouse is over the header */
   async headerCombo(name: string) { await this.th(name).hover(); return this.th(name).locator('[role=combobox]').first(); }
   async search(column: 'Ref' | 'Name', value: string) {
+    // a filter kept from an earlier visit shows as a chip with "Clear <column> filter" instead of the search box
+    const chip = this.page.getByRole('button', { name: `Clear ${column} filter` }).first();
+    if (await chip.isVisible().catch(() => false)) { await chip.click(); await this.page.waitForTimeout(1500); }
     await this.th(column).hover();
     await this.page.getByPlaceholder(`Search ${column.toLowerCase()}`).fill(value);
   }
@@ -170,7 +173,7 @@ test.describe('Reservation - Add Reservation (nothing is saved)', () => {
     for (const t of ['Configuration', 'Itinerary', 'Additional']) await expect(main.getByText(t, { exact: true }).last(), t).toBeVisible();
     for (const l of ['Travel Dates', 'Agent', 'Currency', 'Exchange Type']) await expect(main.locator('label:visible', { hasText: new RegExp(`^${l}\\s*\\*$`) }).last(), `${l} *`).toBeVisible();
     for (const l of ['Reservation Name', 'Booking Type', 'Branch', 'Department', 'Remarks', 'Reservation For', 'Client Reference']) await expect(main.locator('label:visible', { hasText: new RegExp(`^${l}$`) }).last(), l).toBeVisible();
-    for (const b of ['Private', 'Group', 'Room Wise', 'Pax Wise', 'Build Now', 'From a Quote', 'From a Package']) await expect(visible(main.getByRole('radio', { name: b, exact: true })), b).toBeVisible();
+    for (const b of ['Private', 'Group', 'Room Wise', 'Pax Wise', 'Build Now', 'From a Quote', 'From a Package']) await expect(visible(main.getByRole('radio', { name: new RegExp('^' + b) })), b).toBeVisible();
     await expect(visible(main.getByRole('button', { name: 'Add Room', exact: true }))).toBeVisible();
     await expect(main.getByText('Coming soon').last()).toBeVisible();
     for (const t of ['Client default itinerary', 'AI-built itinerary']) await expect(main.getByText(t, { exact: true }).last(), t).toBeVisible();
@@ -224,6 +227,15 @@ test.describe(`Reservation - ${R3.ref}`, () => {
   test.afterEach(() => expect(blocked, 'nothing may be saved').toEqual([]));
   const tab = (page: Page, t: string | RegExp) => page.getByRole('tab', { name: typeof t === 'string' ? new RegExp('^' + t) : t });
   const icon = (page: Page, label: string) => page.locator(`main [aria-label="${label}"]:visible`).first();
+  /** the AED amount right after a label in the visible text of <main> (labels such as TOTAL are upper-cased by CSS) */
+  const after = async (page: Page, label: string) => {
+    const re = new RegExp(label + '\\s+AED\\s+([\\d,]+\\.\\d\\d)', 'i');
+    let v = NaN;
+    // the cards load a moment after the tab - keep reading until the amount is there
+    await expect.poll(async () => { const m = clean(await page.locator('main').innerText()).match(re); v = m ? money(m[1]) : NaN; return !Number.isNaN(v); },
+      { message: `amount after "${label}"`, timeout: 20_000 }).toBe(true);
+    return v;
+  };
   /** a card value: the text of the label's card without the label */
   const card = async (page: Page, label: string) => clean(await page.locator('main').getByText(label, { exact: true }).last().locator('xpath=../..').innerText());
   /** Pricing tab lines: [product, sell, cost, margin, margin %] (last line = Total) */
@@ -239,8 +251,8 @@ test.describe(`Reservation - ${R3.ref}`, () => {
     const main = page.locator('main');
     await expect(main.getByText(R3.ref, { exact: true }).first()).toBeVisible();
     await expect(visible(main.getByRole('button', { name: 'Confirmed' }))).toBeVisible();
-    expect(clean(await main.getByText('TOTAL', { exact: true }).last().locator('..').innerText())).toBe('TOTAL AED 3,456.00');
-    expect(clean(await main.getByText('AGENT', { exact: true }).last().locator('..').innerText())).toContain('Sahil Chauhan');
+    expect(await after(page, 'TOTAL')).toBe(3456);
+    expect(clean(await main.innerText())).toMatch(/AGENT\s+S?\s*Sahil Chauhan/i);
     await expect(visible(main.getByRole('button', { name: 'Documents', exact: true }))).toBeVisible();
     for (const l of ['Copy reference', 'Audit History', 'Send Feedback Form', 'Data Retention']) await expect(icon(page, l), l).toBeVisible();
     await expect(visible(main.getByRole('button', { name: 'Edit', exact: true }))).toBeVisible();
@@ -273,9 +285,11 @@ test.describe(`Reservation - ${R3.ref}`, () => {
       expect(c.slice(2, 5), `row ${i + 1}`).toEqual(['Hotel', 'Contracted', 'Marina Bay Hotel — Deluxe Room Marina View – Twin']);
       expect(c[8], `row ${i + 1} status`).toBe('Confirmed');
     }
-    const foot = clean(await main.getByText('Total', { exact: true }).last().locator('xpath=..').innerText());
-    expect(foot).toContain('3,456.00');
-    for (const b of ['Product Search', 'Add Package', 'Re-price all', 'Add Product']) await expect(visible(main.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+    const foot = clean(await main.innerText()).match(/Margin ([\d,.]+) Total ([\d,]+\.\d\d) ([\d,]+\.\d\d)/);
+    expect(foot, 'itinerary footer: Margin m Total cost sell').not.toBeNull();
+    expect([money(foot![2]), money(foot![3])], 'footer cost, sell').toEqual([3456, 3456]);
+    expect(money(foot![1]), 'footer margin = sell - cost').toBe(round2(money(foot![3]) - money(foot![2])));
+    for (const b of ['Product Search', 'Add Package', 'Re-price all', 'Add Product']) await expect(main.locator('button:visible').filter({ hasText: new RegExp(`^\\s*${b}\\s*$`) }).first(), b).toBeVisible();
   });
 
   test('TC-RES-24: Travellers - 2 of 2 named, lead traveller marked, both Adult with 2 services; Add Traveller', async ({ page }) => {
@@ -310,7 +324,7 @@ test.describe(`Reservation - ${R3.ref}`, () => {
     const main = page.locator('main');
     await expect(visible(main.getByRole('button', { name: 'Record Receipt', exact: true }))).toBeVisible({ timeout: 20_000 });
     await expect(visible(main.getByRole('button', { name: 'Pay Supplier', exact: true }))).toBeVisible();
-    const amount = async (label: string) => money(clean(await main.getByText(label, { exact: true }).last().locator('xpath=..').innerText()).replace(label, ''));
+    const amount = (label: string) => after(page, label);
     const due = await amount('DUE FROM AGENT'), billed = await amount('BILLED'), received = await amount('RECEIVED');
     console.log({ due, billed, received });
     expect(round2(billed - received)).toBe(round2(due));
@@ -323,7 +337,7 @@ test.describe(`Reservation - ${R3.ref}`, () => {
     await expect(tx.locator('tbody tr').first()).toBeVisible({ timeout: 20_000 });
     const txText = (await tx.locator('tbody tr').allInnerTexts()).map(clean);
     const amounts = txText.map(t => { const m = t.match(/([+−-])\s*AED\s*([\d,.]+)/); return m ? (m[1] === '+' ? 1 : -1) * money(m[2]) : NaN; });
-    const cash = money(clean(await main.getByText('Cash position', { exact: true }).last().locator('xpath=..').innerText()));
+    const cash = await amount('Cash position');
     console.log({ txText, amounts, cash });
     expect(amounts.every(a => !Number.isNaN(a)), 'every transaction has a signed amount').toBe(true);
     expect(round2(amounts.reduce((a, b) => a + b, 0))).toBe(round2(cash));
@@ -411,6 +425,6 @@ test.describe(`Reservation - ${R3.ref}`, () => {
       const n = Math.round((new Date(`${m[2]} ${m[3]}`).getTime() - new Date(`${m[1]} ${m[3]}`).getTime()) / 864e5);
       return `${m[1]} – ${m[2]} · ${n}N`;
     });
-    expect(shown.sort()).toEqual(expected.sort());
+    expect(shown.sort(), 'BUG-296 (KAN-210): the Itinerary shows each stay one night short').toEqual(expected.sort());
   });
 });

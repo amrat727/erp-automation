@@ -26,7 +26,7 @@ for (const list of ['/reservations', '/quotes']) {
     test('paging: pages do not overlap and add up to the total', async ({ api }) => {
       const first = await (await api.get(`${list}?Page=1&PageSize=1000`)).json();
       const seen = new Set<number>(); let total = 0;
-      for (let p = 1; p <= 40; p++) { const l = rows(await (await api.get(`${list}?Page=${p}&PageSize=4`)).json()); if (!l.length) break; for (const r of l) { expect(seen.has(r.id), 'record ' + r.id + ' twice').toBe(false); seen.add(r.id); total++; } }
+      for (let p = 1; p <= Math.ceil(first.totalCount / 4) + 1; p++) { const l = rows(await (await api.get(`${list}?Page=${p}&PageSize=4`)).json()); if (!l.length) break; for (const r of l) { expect(seen.has(r.id), 'record ' + r.id + ' twice').toBe(false); seen.add(r.id); total++; } }
       expect(total).toBe(first.totalCount);
     });
     test('search by the reference finds exactly that record', async ({ api }) => {
