@@ -1,0 +1,23 @@
+// Retest 4 Dec 2026 (READ-ONLY): KAN-205 Portal menus, KAN-206 Customise screen. Saves blocked.
+import { open } from '../lib/probe-lib.mjs';
+const log = [];
+const { browser, page } = await open({ log });
+page.setDefaultTimeout(30000);
+await page.setViewportSize({ width: 1500, height: 1000 });
+const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+const SH = 'screenshots/rt4dec/';
+await page.goto('/agents'); await page.waitForTimeout(6000);
+await page.locator('tbody tr').first().click(); await page.waitForTimeout(5000);
+await page.getByRole('tab', { name: /^Access/ }).click(); await page.waitForTimeout(5000);
+const t = clean(await page.locator('main').innerText());
+const i = t.indexOf('Portal menus');
+console.log('KAN-205 Portal menus section:', i < 0 ? 'NOT FOUND' : t.slice(i, i + 500));
+console.log('  has "Book" group word:', /\bBook\b/.test(t.slice(i)), '| Manage/Finance/Business:', ['Manage', 'Finance', 'Business'].map(w => t.slice(i).includes(w)).join('/'));
+await page.screenshot({ path: SH + 'KAN-205-agent-access.png', fullPage: true });
+await page.goto('/portal-cms/documents'); await page.waitForTimeout(7000);
+await page.getByText('Customise', { exact: true }).first().click(); await page.waitForTimeout(5000);
+console.log('KAN-206 Customise: dialog count', await page.getByRole('dialog').count(), '| breadcrumb tabs:', JSON.stringify((await page.locator('main [class*=readcrumb], main [role=tab]').allInnerTexts()).map(clean).slice(0, 8)));
+console.log('  text:', clean(await page.locator('main').innerText()).slice(0, 900));
+console.log('  bottom buttons:', JSON.stringify([...new Set((await page.getByRole('button').allInnerTexts()).map(clean).filter(x => /Cancel|Save|Publish|Close/.test(x)))]));
+await page.screenshot({ path: SH + 'KAN-206-customise.png' });
+await browser.close();

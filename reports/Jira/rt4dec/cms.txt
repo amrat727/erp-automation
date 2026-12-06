@@ -1,0 +1,125 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 [setup] › tests\auth.setup.ts:12:1 › log in as sahil and save session (5.8s)
+B2B / no longer shows "QA Auto Offer NPSTRS" after 7 s; sponsored seen: 
+STEP OK    E2E-CMS-01: Sponsored offer DRAFT - counted under Drafts, NOT shown to agents on B2B (48 s)
+B2B /search/flight shows "QA Auto Offer NPSTRS" after 5 s; sponsored seen: QA Auto Sponsor QA Auto Offer NPSTRS —
+B2B /search/hotel no longer shows "QA Auto Offer NPSTRS" after 5 s; sponsored seen: Jumeirah Stay 4, pay 3 in Dubai — A fre
+NOTE home sponsored after publish:  Jumeirah Stay 4, pay 3 in Dubai A free fourth night with br | QA offer on home: false
+STEP OK    E2E-CMS-02: Publish the offer - Live +1, header and Overview agree, B2B home and Flights search show it with sponsor / badge / price (31 s)
+B2B / no longer shows "QA Auto Offer NPSTRS" after 5 s; sponsored seen: Jumeirah Stay 4, pay 3 in Dubai A free
+B2B /search/flight no longer shows "QA Auto Offer NPSTRS" after 37 s; sponsored seen: QA Auto Sponsor QA Auto Offer NPSTRS —
+STEP OK    E2E-CMS-03: Delete the offer - gone from every CMS count and from B2B (55 s)
+B2B / shows "QA Auto Deal NPSTRS" after 50 s; sponsored seen: Jumeirah Stay 4, pay 3 in Dubai A free
+B2B /search/flight shows "QA Auto Deal NPSTRS" after 5 s; sponsored seen: 
+B2B /search/hotel no longer shows "QA Auto Deal NPSTRS" after 5 s; sponsored seen: Jumeirah Stay 4, pay 3 in Dubai — A fre
+STEP OK    E2E-CMS-04: Deal card - Home page + Search screen switches decide WHERE agents see it on B2B (72 s)
+B2B / no longer shows "QA Auto Deal NPSTRS" after 43 s; sponsored seen: Jumeirah Stay 4, pay 3 in Dubai A free
+B2B /search/flight shows "QA Auto Deal NPSTRS" after 5 s; sponsored seen: 
+STEP OK    E2E-CMS-05: Deal card - switch Home page OFF: leaves the B2B home, stays on Flights search; counts follow (58 s)
+B2B /search/flight no longer shows "QA Auto Deal NPSTRS" after 43 s; sponsored seen: 
+STEP OK    E2E-CMS-06: Delete the deal card - gone from CMS counts and B2B (55 s)
+STEP OK    E2E-CMS-07: Login slider - a published photo appears on the B2B sign-in page; deleting it brings the default back (23 s)
+{
+  offLive: 3,
+  offHdr: 3,
+  offEnded: 1,
+  dealAll: 10,
+  dealHdr: 9,
+  dealLiveRows: 9,
+  ov: "Portal CMS · Sandbox 29 live 2 ended Sponsored offers live 3 0 drafts · 2 ending this week Deal cards live 9 4 on the home page · 0 drafts Screens customised 4 of 5 The rest use the portal's defaults Last published 30 Oct 2026 by sahil What agents see now agen"
+}
+STEP OK    E2E-CMS-08: Overview figures equal the figures on each screen (nothing counted twice, ended items not "live") (14 s)
+B2B / shows "Deals for your clients" after 6 s; sponsored seen: Jumeirah Stay 4, pay 3 in Dubai A free
+STEP OK    E2E-CMS-09: Overview "What agents see now" equals the real B2B home (same sponsored offer, same deal cards, same order) (10 s)
+STEP FAIL  E2E-CMS-10: Documents "Add Document" preview works (no "Pilot can't be reached") -> expect(locator).toBeVisible() failed |  | Locator: locator('.MuiDialog-paper:visible, .MuiDrawer-paper:visible').last().getByText('Name*').first()
+B2B hotel checkout labels: ["Email","Dial code","Mobile","Country","City","Address","Address line 2","Your reference","GST number","Invoice in the name of","First name","Last name","First name","Last name","Estimated arrival","Smoking room","Special requests","I accept the booking terms","I accept the booking terms"]
+STEP OK    E2E-CMS-11: Checkout fields - Hotel + Lead contact configured in the CMS are exactly what the B2B hotel checkout asks (24 s)
+CMS deal-card products: Hotels, Activities, Flights, Transfers, Visa, Packages, Self Drive | B2B search tabs found: Flights, Hotels, Activities, Packages, Transfers
+STEP OK    E2E-CMS-12: Products the CMS can decorate (deal cards, listing layout, checkout) all exist as B2B search tabs (23 s)
+  x  2 [portal-cms] › tests\portal-cms\portal-cms-e2e.spec.ts:300:3 › Portal CMS end to end -> B2B › Portal CMS -> B2B: every step runs, every problem is listed at the end (7.5m)
+
+
+  1) [portal-cms] › tests\portal-cms\portal-cms-e2e.spec.ts:300:3 › Portal CMS end to end -> B2B › Portal CMS -> B2B: every step runs, every problem is listed at the end 
+
+    Error: Deal card product "Visa" has no search tab on B2B, so its deal card can never be seen there
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "Visa"
+    Received array: ["Flights", "Hotels", "Activities", "Packages", "Transfers"]
+
+      295 |     const onB2B = tabs.filter(t => new RegExp(`(^| )${t}( |$)`).test(nav.split('SPONSORED')[0].split('Keep open')[1] ?? nav));
+      296 |     console.log('CMS deal-card products: ' + [...cmsProducts].join(', ') + ' | B2B search tabs found: ' + onB2B.join(', '));
+    > 297 |     for (const p of cmsProducts) expect.soft(onB2B, `Deal card product "${p}" has no search tab on B2B, so its deal card can never be seen there`).toContain(p);
+          |                                                                                                                                                    ^
+      298 |   });
+      299 |
+      300 |   test('Portal CMS -> B2B: every step runs, every problem is listed at the end', async ({ browser }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\portal-cms\portal-cms-e2e.spec.ts:297:148
+        at C:\Users\Test Account\Documents\erp-automation\tests\portal-cms\portal-cms-e2e.spec.ts:306:13
+
+    Error: Deal card product "Self Drive" has no search tab on B2B, so its deal card can never be seen there
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "Self Drive"
+    Received array: ["Flights", "Hotels", "Activities", "Packages", "Transfers"]
+
+      295 |     const onB2B = tabs.filter(t => new RegExp(`(^| )${t}( |$)`).test(nav.split('SPONSORED')[0].split('Keep open')[1] ?? nav));
+      296 |     console.log('CMS deal-card products: ' + [...cmsProducts].join(', ') + ' | B2B search tabs found: ' + onB2B.join(', '));
+    > 297 |     for (const p of cmsProducts) expect.soft(onB2B, `Deal card product "${p}" has no search tab on B2B, so its deal card can never be seen there`).toContain(p);
+          |                                                                                                                                                    ^
+      298 |   });
+      299 |
+      300 |   test('Portal CMS -> B2B: every step runs, every problem is listed at the end', async ({ browser }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\portal-cms\portal-cms-e2e.spec.ts:297:148
+        at C:\Users\Test Account\Documents\erp-automation\tests\portal-cms\portal-cms-e2e.spec.ts:306:13
+
+    Error: problems found
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "E2E-CMS-10: Documents \"Add Document\" preview works (no \"Pilot can't be reached\") -> expect(locator).toBeVisible() failed |  | Locator: locator('.MuiDialog-paper:visible, .MuiDrawer-paper:visible').last().getByText('Name*').first()",
+    + ]
+
+      307 |       catch (e) { const msg = (e as Error).message.split('\n').slice(0, 3).join(' | ').slice(0, 400); problems.push(name + ' -> ' + msg); console.log('STEP FAIL  ' + name + ' -> ' + msg); try { await page.screenshot({ path: 'test-results-cms-e2e/' + name.slice(0, 10) + '.png' }); } catch {} }
+      308 |     }
+    > 309 |     expect(problems, 'problems found').toEqual([]);
+          |                                        ^
+      310 |   });
+      311 | });
+      312 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\portal-cms\portal-cms-e2e.spec.ts:309:40
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt4dec-cms\portal-cms-e2e-Portal-CMS--29963-roblem-is-listed-at-the-end-portal-cms\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results-rt4dec-cms\portal-cms-e2e-Portal-CMS--29963-roblem-is-listed-at-the-end-portal-cms\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results-rt4dec-cms\portal-cms-e2e-Portal-CMS--29963-roblem-is-listed-at-the-end-portal-cms\error-context.md
+
+    Error Context: test-results-rt4dec-cms\portal-cms-e2e-Portal-CMS--29963-roblem-is-listed-at-the-end-portal-cms\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-rt4dec-cms\portal-cms-e2e-Portal-CMS--29963-roblem-is-listed-at-the-end-portal-cms\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-rt4dec-cms\portal-cms-e2e-Portal-CMS--29963-roblem-is-listed-at-the-end-portal-cms\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [portal-cms] › tests\portal-cms\portal-cms-e2e.spec.ts (7.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    [portal-cms] › tests\portal-cms\portal-cms-e2e.spec.ts:300:3 › Portal CMS end to end -> B2B › Portal CMS -> B2B: every step runs, every problem is listed at the end 
+  1 passed (8.2m)
