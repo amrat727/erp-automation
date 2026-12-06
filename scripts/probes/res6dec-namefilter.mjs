@@ -1,0 +1,21 @@
+// 6 Dec 2026 (READ-ONLY): Name column filter once it already has a value (list filter kept after leaving the page). Saves blocked.
+import { open } from '../lib/probe-lib.mjs';
+const log = []; const { browser, page } = await open({ log });
+await page.setViewportSize({ width: 1500, height: 950 });
+const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+await page.goto('/reservations'); await page.waitForTimeout(8000);
+const th = page.locator('main thead th').filter({ hasText: /^Name/ }).first();
+await th.hover(); await page.waitForTimeout(800);
+await page.getByPlaceholder('Search name').fill('QA Auto Lead'); await page.waitForTimeout(3000);
+await page.goto('/reservations/239'); await page.waitForTimeout(6000);
+await page.goto('/reservations'); await page.waitForTimeout(8000);
+const inp = page.getByPlaceholder('Search name');
+console.log('after return: value=', await inp.inputValue().catch(e => e.message.slice(0, 80)), 'visible=', await inp.isVisible());
+console.log('Name th html:', (await th.innerHTML()).replace(/class="[^"]*"/g, '').slice(0, 1500));
+await page.mouse.move(5, 5); await th.hover(); await page.waitForTimeout(1000);
+console.log('after hover visible=', await inp.isVisible());
+await page.screenshot({ path: 'screenshots/res6dec/name-filter-kept.png' });
+console.log('buttons in th:', JSON.stringify(await th.locator('button, [role=button]').evaluateAll(es => es.map(e => (e.getAttribute('aria-label') || '') + '|' + e.innerText))));
+console.log('rows:', await page.locator('main tbody tr:visible').count());
+console.log('BLOCKED WRITES:', JSON.stringify(log));
+await browser.close();

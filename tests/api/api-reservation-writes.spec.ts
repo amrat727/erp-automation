@@ -135,7 +135,7 @@ test.describe('Reservation API: quote input that must be refused', () => {
 
 // ------------------------------------------------------------------ reservations
 const trav = (over: object = {}) => ({ id: 0, reservationConfigurationId: 0, sortOrder: 1, type: 1, title: 'Mr', firstName: 'QA', lastName: 'Lead', age: 0, isLead: true, ...over });
-const resBody = (over: object = {}) => ({ arrivalDate: '2027-03-01', departureDate: '2027-03-05', agentId, currencyId: 161, name: `QA Auto API reservation ${RUN} ${Math.random().toString(36).slice(2, 6)}`, exchangeTypeId: 1, isGroupBooking: false, itinerarySource: 1, reservationFor: 'QA Lead', configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [trav()] }], isActive: true, ...over });
+const resBody = (over: object = {}) => ({ arrivalDate: '2027-03-01', departureDate: '2027-03-05', agentId, currencyId: 161, name: `QA Auto API reservation ${RUN} ${Math.random().toString(36).slice(2, 6)}`, exchangeTypeId: 1, isGroupBooking: false, itinerarySource: 1, reservationFor: 'QA Lead', configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true, ...over });   // v1.0.2: travellers are added after the save (TRAVELLERS_NOT_ON_CREATE)
 const mkRes = async (api: any, over: object = {}) => { const r = await api.raw('POST', '/reservations', { data: resBody(over) }); const t = await r.text(); const id = idOf(t); if (id) resIds.push(id); return { r, t, id }; };
 const cancel = (api: any, id: number) => api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: 2 } });
 
@@ -147,7 +147,7 @@ test.describe.serial('Reservation API: create, edit, travellers, status, cancel'
     expect(d).toMatchObject({ agentId, arrivalDate: '2027-03-01', departureDate: '2027-03-05', currencyId: 161, isActive: true });
     expect(d.status.name).toBe('Pending'); expect(d.ref).toMatch(/^\d{6}$/);
     expect(d.configurations.length).toBe(1);
-    test.info().annotations.push({ type: 'note', description: 'travellers sent in the create body are saved: ' + (d.configurations[0].travelers?.length ?? 0) });
+    expect(d.configurations[0].travelers?.length ?? 0).toBe(0);
     rv = d.rowVersion; cfg = d.configurations[0].id; name = d.name;
     expect(rows(await (await api.get(`/reservations?Page=1&PageSize=1000`)).json()).some((x: any) => x.id === id)).toBe(true);
   });
@@ -179,11 +179,13 @@ test.describe.serial('Reservation API: create, edit, travellers, status, cancel'
   test('status values that do not exist are refused', async ({ api }) => {
     for (const s of [0, -1, 99, 'x', null]) expect(isRefused((await api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: s } })).status()), 'status ' + s).toBe(true);
   });
-  test('status: Pending -> Confirmed -> Pending works on a reservation without services (noted: Ticketed with no ticket)', async ({ api }) => {
-    for (const s of [1, 3]) { const r = await api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: s } }); expect(r.status(), 'status ' + s + ' ' + (await r.text()).slice(0, 150)).toBeLessThan(300); }
-    const t = await api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: 6 } });
-    test.info().annotations.push({ type: 'note', description: 'Ticketed on a reservation with no services: HTTP ' + t.status() });
-    await api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: 3 } });
+  test('status: a reservation without services cannot be Confirmed or Ticketed (v1.0.2 rule), and stays Pending', async ({ api }) => {
+    for (const s of [1, 6]) {
+      const r = await api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: s } }); const t = await r.text();
+      test.info().annotations.push({ type: 'note', description: 'status ' + s + ' with no services: HTTP ' + r.status() + ' ' + t.slice(0, 160) });
+      expect(isRefused(r.status()), 'status ' + s + ' ' + t.slice(0, 150)).toBe(true);
+    }
+    expect((await (await api.get(`/reservations/${id}`)).json()).status.name).toBe('Pending');
   });
   test('itinerary: an item with bad input is refused, status board and documents list answer', async ({ api }) => {
     const fails: string[] = [];
@@ -254,6 +256,12 @@ test.describe('Reservation API: reservation input that must be refused (each che
     ['itinerary source 99', () => ({ itinerarySource: 99 })], ['name of 300 characters', () => ({ name: 'N'.repeat(300) })], ['remarks of 100000 characters', () => ({ remarks: 'R'.repeat(100000) })], ['client reference of 300 characters', () => ({ clientReference: 'C'.repeat(300) })],
     ['no travellers group', () => ({ configurations: [] })], ['a group with 0 adults', () => ({ configurations: [{ id: 0, groupIndex: 1, adult: 0, child: 0, infant: 0, travelers: [] }] })], ['a group with -1 adults', () => ({ configurations: [{ id: 0, groupIndex: 1, adult: -1, child: 0, infant: 0, travelers: [] }] })], ['a group with 100000 adults', () => ({ configurations: [{ id: 0, groupIndex: 1, adult: 100000, child: 0, infant: 0, travelers: [] }] })],
   ];
+  test('v1.0.2: travellers sent in the create body are refused (TRAVELLERS_NOT_ON_CREATE) - add them to the room after the save', async ({ api }) => {
+    const m = await mkRes(api, { configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [trav()] }] });
+    if (m.id) await cancel(api, m.id);
+    expect(m.r.status(), m.t.slice(0, 200)).toBe(400);
+    expect(m.t).toContain('TRAVELLERS_NOT_ON_CREATE');
+  });
   for (const [label, over] of cases) test(`reservation create refused: ${label}`, async ({ api }) => {
     const m = await mkRes(api, over());
     if (m.id) await cancel(api, m.id);
