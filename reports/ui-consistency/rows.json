@@ -227,7 +227,7 @@
   "screen": "/agents",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 43 | Page 1 of 5",
+  "shown": "Rows per page | 1–10 of 481 | Page 1 of 49",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -258,8 +258,8 @@
  {
   "screen": "/agents",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate agent?",
+  "result": "OK",
+  "shown": "Deactivate Agent?",
   "expected": "Deactivate Agent?",
   "note": ""
  },
@@ -267,7 +267,7 @@
   "screen": "/agents",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the agent as inactive. An approved agent is put On hold. Still in use 29 re",
+  "shown": "This will mark the agent as inactive. An approved agent is put On hold. Still in use 34 re",
   "expected": "This will mark the agent as inactive.",
   "note": ""
  },
@@ -347,7 +347,7 @@
   "screen": "/agents",
   "rule": "S10c Required fields marked *",
   "result": "OK",
-  "shown": "6 field(s) with *",
+  "shown": "7 field(s) with *",
   "expected": "every required field ends with *",
   "note": ""
  },
@@ -355,7 +355,7 @@
   "screen": "/agents",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Agent Name is required; Email is required",
+  "shown": "Agent name is required; Email is required; Exchange Type is required; Country is required; Default currency is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -363,7 +363,7 @@
   "screen": "/agents",
   "rule": "S10e Every required (*) field gets its message",
   "result": "DIFFERENT",
-  "shown": "2 message(s) for 6 required field(s)",
+  "shown": "5 message(s) for 7 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -443,7 +443,7 @@
   "screen": "/suppliers",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 44 | Page 1 of 5",
+  "shown": "Rows per page | 1–10 of 286 | Page 1 of 29",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -459,7 +459,7 @@
   "screen": "/suppliers",
   "rule": "S7 Clicking a row opens the record",
   "result": "OK",
-  "shown": "page: /suppliers/51/overview",
+  "shown": "page: /suppliers/319/overview",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
@@ -473,27 +473,11 @@
  },
  {
   "screen": "/suppliers",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate supplier?",
-  "expected": "Deactivate Supplier?",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "OK",
-  "shown": "This will mark the supplier as inactive. An approved supplier is put On hold. Still in use",
-  "expected": "This will mark the supplier as inactive.",
-  "note": ""
- },
- {
-  "screen": "/suppliers",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "OK",
-  "shown": "Yes, Deactivate / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
+  "rule": "S8b Deactivate popup",
+  "result": "n/a",
+  "shown": "no active switch",
+  "expected": "",
+  "note": "no active record on page 1 to test safely"
  },
  {
   "screen": "/suppliers",
@@ -571,7 +555,7 @@
   "screen": "/suppliers",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Name is required",
+  "shown": "Name is required; City is required; Default currency is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -579,7 +563,7 @@
   "screen": "/suppliers",
   "rule": "S10e Every required (*) field gets its message",
   "result": "DIFFERENT",
-  "shown": "1 message(s) for 5 required field(s)",
+  "shown": "3 message(s) for 5 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -643,7 +627,7 @@
   "screen": "/contracts",
   "rule": "S4a Empty search message",
   "result": "OK",
-  "shown": "There are no records in Contract Rows per page: 50 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "shown": "There are no records in Contract 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Contract",
   "note": ""
  },
@@ -659,7 +643,7 @@
   "screen": "/contracts",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–16 of 16 | Page 1 of 1",
+  "shown": "Rows per page | 1–18 of 18 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -682,18 +666,34 @@
  {
   "screen": "/contracts",
   "rule": "S8a Active switch on each row",
-  "result": "DIFFERENT",
-  "shown": "(no switch)",
+  "result": "OK",
+  "shown": "switch",
   "expected": "Active switch",
   "note": ""
  },
  {
   "screen": "/contracts",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
+  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
+  "result": "OK",
+  "shown": "Deactivate Contract?",
+  "expected": "Deactivate Contract?",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
+  "result": "DIFFERENT",
+  "shown": "\"Connaught Demo 2026-27 BAR\" stays in the list and can be reactivated any time. Still in u",
+  "expected": "This will mark the contract as inactive.",
+  "note": ""
+ },
+ {
+  "screen": "/contracts",
+  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
+  "result": "OK",
+  "shown": "Yes, Deactivate / Cancel",
+  "expected": "Yes, Deactivate / Cancel",
+  "note": ""
  },
  {
   "screen": "/contracts",
@@ -891,7 +891,7 @@
   "screen": "/packages",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 1–2 of 2 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 53 | Page 1 of 6",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -1090,8 +1090,8 @@
  {
   "screen": "/enquiries",
   "rule": "S4a Empty search message",
-  "result": "DIFFERENT",
-  "shown": "No records match these filters.",
+  "result": "OK",
+  "shown": "There are no records in Enquiry 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Enquiry",
   "note": ""
  },
@@ -1107,7 +1107,7 @@
   "screen": "/enquiries",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "shown": "Rows per page | 1–1 of 1 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -1122,15 +1122,15 @@
  {
   "screen": "/enquiries",
   "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
+  "result": "OK",
+  "shown": "page: /enquiries/1",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/enquiries",
   "rule": "S8a Active switch on each row",
-  "result": "n/a",
+  "result": "DIFFERENT",
   "shown": "(no switch)",
   "expected": "Active switch",
   "note": ""
@@ -1149,6 +1149,30 @@
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S16a List row height 43 px",
+  "result": "DIFFERENT",
+  "shown": "55 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S16b List header height 46 px",
+  "result": "DIFFERENT",
+  "shown": "44 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/enquiries",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
   "note": ""
  },
  {
@@ -1187,15 +1211,15 @@
   "screen": "/enquiries",
   "rule": "S10c Required fields marked *",
   "result": "OK",
-  "shown": "1 field(s) with *",
+  "shown": "3 field(s) with *",
   "expected": "every required field ends with *",
   "note": ""
  },
  {
   "screen": "/enquiries",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.",
+  "result": "OK",
+  "shown": "Customer name is required; Subject is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -1203,15 +1227,15 @@
   "screen": "/enquiries",
   "rule": "S10e Every required (*) field gets its message",
   "result": "DIFFERENT",
-  "shown": "0 message(s) for 1 required field(s)",
+  "shown": "2 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
  {
   "screen": "/enquiries",
   "rule": "S10f Nothing is sent on an empty Save",
-  "result": "DIFFERENT",
-  "shown": "1 request(s)",
+  "result": "OK",
+  "shown": "0 request(s)",
   "expected": "0",
   "note": ""
  },
@@ -1315,7 +1339,7 @@
   "screen": "/quotes",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 1–1 of 1 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 38 | Page 1 of 4",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -1331,7 +1355,7 @@
   "screen": "/quotes",
   "rule": "S7 Clicking a row opens the record",
   "result": "OK",
-  "shown": "page: /quotes/1",
+  "shown": "page: /quotes/74",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
@@ -1345,27 +1369,11 @@
  },
  {
   "screen": "/quotes",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate quote?",
-  "expected": "Deactivate Quote?",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "OK",
-  "shown": "This will mark the quote as inactive. Yes, Deactivate Cancel",
-  "expected": "This will mark the quote as inactive.",
-  "note": ""
- },
- {
-  "screen": "/quotes",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "OK",
-  "shown": "Yes, Deactivate / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
+  "rule": "S8b Deactivate popup",
+  "result": "n/a",
+  "shown": "no active switch",
+  "expected": "",
+  "note": "no active record on page 1 to test safely"
  },
  {
   "screen": "/quotes",
@@ -1531,7 +1539,7 @@
   "screen": "/reservations",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 23 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 179 | Page 1 of 18",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -1547,7 +1555,7 @@
   "screen": "/reservations",
   "rule": "S7 Clicking a row opens the record",
   "result": "OK",
-  "shown": "page: /reservations/23",
+  "shown": "page: /reservations/234",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
@@ -1562,8 +1570,8 @@
  {
   "screen": "/reservations",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate reservation?",
+  "result": "OK",
+  "shown": "Deactivate Reservation?",
   "expected": "Deactivate Reservation?",
   "note": ""
  },
@@ -1659,15 +1667,15 @@
   "screen": "/reservations",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Travel Dates is required",
+  "shown": "Travel Dates is required; Agent is required; Currency is required; Exchange Type is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/reservations",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "1 message(s) for 4 required field(s)",
+  "result": "OK",
+  "shown": "4 message(s) for 4 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -1931,7 +1939,7 @@
   "screen": "/users",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 1–2 of 2 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 31 | Page 1 of 4",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -2163,7 +2171,7 @@
   "screen": "/restrictions",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 1–1 of 1 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 24 | Page 1 of 3",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -2194,8 +2202,8 @@
  {
   "screen": "/restrictions",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate restriction group?",
+  "result": "OK",
+  "shown": "Deactivate Restriction Group?",
   "expected": "Deactivate Restriction Group?",
   "note": ""
  },
@@ -2394,8 +2402,8 @@
  {
   "screen": "/system/help",
   "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "Title is required; Write the article before saving",
+  "result": "OK",
+  "shown": "Title is required; Article is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -2627,7 +2635,7 @@
   "screen": "/accountgroup",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 15 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 74 | Page 1 of 8",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -2875,7 +2883,7 @@
   "screen": "/addons",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 20 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 33 | Page 1 of 4",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -3258,8 +3266,8 @@
  {
   "screen": "/airports",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate airport?",
+  "result": "OK",
+  "shown": "Deactivate Airport?",
   "expected": "Deactivate Airport?",
   "note": ""
  },
@@ -3619,7 +3627,7 @@
   "screen": "/amenities",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 46 | Page 1 of 5",
+  "shown": "Rows per page | 1–10 of 417 | Page 1 of 42",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -3634,15 +3642,15 @@
  {
   "screen": "/amenities",
   "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "dialog: Edit Amenity Name* Cancel Save",
+  "result": "n/a",
+  "shown": "no rows",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/amenities",
   "rule": "S8a Active switch on each row",
-  "result": "OK",
+  "result": "n/a",
   "shown": "switch",
   "expected": "Active switch",
   "note": ""
@@ -3650,8 +3658,8 @@
  {
   "screen": "/amenities",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate amenity?",
+  "result": "OK",
+  "shown": "Deactivate Amenity?",
   "expected": "Deactivate Amenity?",
   "note": ""
  },
@@ -4091,7 +4099,7 @@
   "screen": "/cities",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 32 | Page 1 of 4",
+  "shown": "Rows per page | 1–10 of 44 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -4122,8 +4130,8 @@
  {
   "screen": "/cities",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate city?",
+  "result": "OK",
+  "shown": "Deactivate City?",
   "expected": "Deactivate City?",
   "note": ""
  },
@@ -4131,7 +4139,7 @@
   "screen": "/cities",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the city as inactive. Still in use 55 records Suppliers 35 Supplier Product",
+  "shown": "This will mark the city as inactive. Still in use 120 records Package Cities 53 Suppliers ",
   "expected": "This will mark the city as inactive.",
   "note": ""
  },
@@ -4339,7 +4347,7 @@
   "screen": "/contacttype",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 31 | Page 1 of 4",
+  "shown": "Rows per page | 1–10 of 43 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -4571,7 +4579,7 @@
   "screen": "/countries",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 20 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 22 | Page 1 of 3",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -4602,8 +4610,8 @@
  {
   "screen": "/countries",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate country?",
+  "result": "OK",
+  "shown": "Deactivate Country?",
   "expected": "Deactivate Country?",
   "note": ""
  },
@@ -4611,7 +4619,7 @@
   "screen": "/countries",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the country as inactive. Still in use 42 records Market Countries 27 Cities",
+  "shown": "This will mark the country as inactive. Still in use 50 records Market Countries 35 Cities",
   "expected": "This will mark the country as inactive.",
   "note": ""
  },
@@ -4819,7 +4827,7 @@
   "screen": "/currency",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 1–4 of 4 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 18 | Page 1 of 2",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -4850,8 +4858,8 @@
  {
   "screen": "/currency",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate currency?",
+  "result": "OK",
+  "shown": "Deactivate Currency?",
   "expected": "Deactivate Currency?",
   "note": ""
  },
@@ -4859,7 +4867,7 @@
   "screen": "/currency",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the currency as inactive. Still in use 10 records Exchange Rates 5 Agent Cu",
+  "shown": "This will mark the currency as inactive. Still in use 11 records Exchange Rates 6 Agent Cu",
   "expected": "This will mark the currency as inactive.",
   "note": ""
  },
@@ -5003,7 +5011,7 @@
   "screen": "/dashboard",
   "rule": "S1 Title in Title Case",
   "result": "n/a",
-  "shown": "Good evening, Sahil",
+  "shown": "Good morning, Sahil",
   "expected": "Title Case",
   "note": "greeting, not a title"
  },
@@ -5020,7 +5028,7 @@
   "rule": "S10a Add button says \"Add <Screen>\"",
   "result": "DIFFERENT",
   "shown": "New Reservation",
-  "expected": "Add Good evening, Sahil",
+  "expected": "Add Good morning, Sahil",
   "note": ""
  },
  {
@@ -5028,14 +5036,14 @@
   "rule": "S10b Add opens a dialog titled \"Add ...\"",
   "result": "DIFFERENT",
   "shown": "page: Add Reservation",
-  "expected": "dialog \"Add Good evening, Sahil\"",
+  "expected": "dialog \"Add Good morning, Sahil\"",
   "note": ""
  },
  {
   "screen": "/dashboard",
   "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Travel Dates is required",
+  "shown": "Travel Dates is required; Agent is required; Currency is required; Exchange Type is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -5115,7 +5123,7 @@
   "screen": "/desk-locations",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "shown": "Rows per page | 1–5 of 5 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -5130,16 +5138,16 @@
  {
   "screen": "/desk-locations",
   "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
+  "result": "OK",
+  "shown": "dialog: Edit Desk Location Name* Partn",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/desk-locations",
   "rule": "S8a Active switch on each row",
-  "result": "n/a",
-  "shown": "(no switch)",
+  "result": "OK",
+  "shown": "switch",
   "expected": "Active switch",
   "note": ""
  },
@@ -5157,6 +5165,30 @@
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/desk-locations",
+  "rule": "S16a List row height 43 px",
+  "result": "DIFFERENT",
+  "shown": "41 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/desk-locations",
+  "rule": "S16b List header height 46 px",
+  "result": "DIFFERENT",
+  "shown": "44 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/desk-locations",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
   "note": ""
  },
  {
@@ -5203,15 +5235,15 @@
   "screen": "/desk-locations",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Name is required",
+  "shown": "Name is required; Partner hotels is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/desk-locations",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "1 message(s) for 2 required field(s)",
+  "result": "OK",
+  "shown": "2 message(s) for 2 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -5323,7 +5355,7 @@
   "screen": "/exchangerates",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 11 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 44 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -5353,27 +5385,11 @@
  },
  {
   "screen": "/exchangerates",
-  "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate exchange rate?",
-  "expected": "Deactivate Exchange Rate?",
-  "note": ""
- },
- {
-  "screen": "/exchangerates",
-  "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
-  "result": "OK",
-  "shown": "This will mark the exchange rate as inactive. Yes, Deactivate Cancel",
-  "expected": "This will mark the exchange rate as inactive.",
-  "note": ""
- },
- {
-  "screen": "/exchangerates",
-  "rule": "S8d Popup buttons \"Yes, Deactivate\" + \"Cancel\"",
-  "result": "OK",
-  "shown": "Yes, Deactivate / Cancel",
-  "expected": "Yes, Deactivate / Cancel",
-  "note": ""
+  "rule": "S8b Deactivate popup",
+  "result": "n/a",
+  "shown": "no active switch",
+  "expected": "",
+  "note": "no active record on page 1 to test safely"
  },
  {
   "screen": "/exchangerates",
@@ -5450,8 +5466,8 @@
  {
   "screen": "/exchangerates",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "Rate must be greater than 0",
+  "result": "OK",
+  "shown": "Exchange Type is required; From Currency is required; To Currency is required; Rate is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -5459,7 +5475,7 @@
   "screen": "/exchangerates",
   "rule": "S10e Every required (*) field gets its message",
   "result": "DIFFERENT",
-  "shown": "1 message(s) for 5 required field(s)",
+  "shown": "4 message(s) for 5 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -5571,7 +5587,7 @@
   "screen": "/exchangetypes",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 19 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 42 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -5602,8 +5618,8 @@
  {
   "screen": "/exchangetypes",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate exchange type?",
+  "result": "OK",
+  "shown": "Deactivate Exchange Type?",
   "expected": "Deactivate Exchange Type?",
   "note": ""
  },
@@ -5611,7 +5627,7 @@
   "screen": "/exchangetypes",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the exchange type as inactive. Still in use 79 records Agents 43 Reservatio",
+  "shown": "This will mark the exchange type as inactive. Still in use 235 records Reservations 179 Ag",
   "expected": "This will mark the exchange type as inactive.",
   "note": ""
  },
@@ -5818,8 +5834,8 @@
  {
   "screen": "/feedback-questions",
   "rule": "S4a Empty search message",
-  "result": "DIFFERENT",
-  "shown": "(none)",
+  "result": "OK",
+  "shown": "There are no records in Feedback Questions 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
   "expected": "There are no records in Feedback Question",
   "note": ""
  },
@@ -5922,8 +5938,8 @@
  {
   "screen": "/feedback-questions",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Write the question in English — it's what the form falls back to.; Write the question in English — it's what the form falls back to.",
+  "result": "OK",
+  "shown": "Question in English is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -5931,7 +5947,7 @@
   "screen": "/feedback-questions",
   "rule": "S10e Every required (*) field gets its message",
   "result": "DIFFERENT",
-  "shown": "0 message(s) for 3 required field(s)",
+  "shown": "1 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -6043,7 +6059,7 @@
   "screen": "/financialperiods",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 12 | Page 1 of 2",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -6058,15 +6074,15 @@
  {
   "screen": "/financialperiods",
   "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
+  "result": "DIFFERENT",
+  "shown": "nothing",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/financialperiods",
   "rule": "S8a Active switch on each row",
-  "result": "n/a",
+  "result": "DIFFERENT",
   "shown": "(no switch)",
   "expected": "Active switch",
   "note": ""
@@ -6085,6 +6101,30 @@
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/financialperiods",
+  "rule": "S16a List row height 43 px",
+  "result": "DIFFERENT",
+  "shown": "44 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/financialperiods",
+  "rule": "S16b List header height 46 px",
+  "result": "DIFFERENT",
+  "shown": "44 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/financialperiods",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
   "note": ""
  },
  {
@@ -6179,7 +6219,7 @@
   "screen": "/flex/1",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 24 | Page 1 of 3",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -6194,16 +6234,16 @@
  {
   "screen": "/flex/1",
   "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
+  "result": "DIFFERENT",
+  "shown": "nothing",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/flex/1",
   "rule": "S8a Active switch on each row",
-  "result": "n/a",
-  "shown": "(no switch)",
+  "result": "OK",
+  "shown": "switch",
   "expected": "Active switch",
   "note": ""
  },
@@ -6221,6 +6261,30 @@
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/flex/1",
+  "rule": "S16a List row height 43 px",
+  "result": "DIFFERENT",
+  "shown": "55 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/1",
+  "rule": "S16b List header height 46 px",
+  "result": "DIFFERENT",
+  "shown": "44 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/flex/1",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
   "note": ""
  },
  {
@@ -6267,15 +6331,15 @@
   "screen": "/flex/1",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/1",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -6475,15 +6539,15 @@
   "screen": "/flex/10",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/10",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -6683,15 +6747,15 @@
   "screen": "/flex/2",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/2",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -6891,15 +6955,15 @@
   "screen": "/flex/3",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/3",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -7099,15 +7163,15 @@
   "screen": "/flex/4",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/4",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -7307,15 +7371,15 @@
   "screen": "/flex/5",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/5",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -7515,15 +7579,15 @@
   "screen": "/flex/6",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/6",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -7723,15 +7787,15 @@
   "screen": "/flex/7",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/7",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -7931,15 +7995,15 @@
   "screen": "/flex/8",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/8",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -8139,15 +8203,15 @@
   "screen": "/flex/9",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "OK",
-  "shown": "Code is required; Description is required",
+  "shown": "Code is required; Description is required; Module is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/flex/9",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "2 message(s) for 3 required field(s)",
+  "result": "OK",
+  "shown": "3 message(s) for 3 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -8467,7 +8531,7 @@
   "screen": "/landmarks",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 19 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 32 | Page 1 of 4",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -8498,8 +8562,8 @@
  {
   "screen": "/landmarks",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate landmark?",
+  "result": "OK",
+  "shown": "Deactivate Landmark?",
   "expected": "Deactivate Landmark?",
   "note": ""
  },
@@ -8715,7 +8779,7 @@
   "screen": "/languages",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 26 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 212 | Page 1 of 22",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -8746,8 +8810,8 @@
  {
   "screen": "/languages",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate language?",
+  "result": "OK",
+  "shown": "Deactivate Language?",
   "expected": "Deactivate Language?",
   "note": ""
  },
@@ -8963,7 +9027,7 @@
   "screen": "/markets",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 27 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 35 | Page 1 of 4",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -8994,8 +9058,8 @@
  {
   "screen": "/markets",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate market?",
+  "result": "OK",
+  "shown": "Deactivate Market?",
   "expected": "Deactivate Market?",
   "note": ""
  },
@@ -9090,8 +9154,8 @@
  {
   "screen": "/markets",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "Name is required; Select at least one country",
+  "result": "OK",
+  "shown": "Name is required; Countries is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -9211,7 +9275,7 @@
   "screen": "/organization/branches",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 28 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 38 | Page 1 of 4",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -9242,8 +9306,8 @@
  {
   "screen": "/organization/branches",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate branch?",
+  "result": "OK",
+  "shown": "Deactivate Branch?",
   "expected": "Deactivate Branch?",
   "note": ""
  },
@@ -9459,7 +9523,7 @@
   "screen": "/organization/departments",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 20 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 219 | Page 1 of 22",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -9490,8 +9554,8 @@
  {
   "screen": "/organization/departments",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate department?",
+  "result": "OK",
+  "shown": "Deactivate Department?",
   "expected": "Deactivate Department?",
   "note": ""
  },
@@ -9817,7 +9881,7 @@
  },
  {
   "screen": "/portal-cms/documents",
-  "rule": "S2a Toolbar \"Add <Screen>\"",
+  "rule": "S10a Add button says \"Add <Screen>\"",
   "result": "OK",
   "shown": "Add Document",
   "expected": "Add Document",
@@ -9825,211 +9889,27 @@
  },
  {
   "screen": "/portal-cms/documents",
-  "rule": "S2b Toolbar \"Audit History\"",
-  "result": "OK",
-  "shown": "Audit History",
-  "expected": "Audit History",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S2c Toolbar \"Columns\"",
-  "result": "OK",
-  "shown": "Columns",
-  "expected": "Columns",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S3 Column search (\"Search <column>\")",
-  "result": "OK",
-  "shown": "opens on click, \"Search document\"",
-  "expected": "opens on click, \"Search <column>\"",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Documents 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
-  "expected": "There are no records in Document",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
-  "expected": "0–0 of 0",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
-  "result": "OK",
-  "shown": "Rows per page | 1–10 of 10 | Page 1 of 1",
-  "expected": "Rows per page | 1–N of N | Page X of Y",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S6 Active filter \"All / Active / Inactive\"",
+  "rule": "S10b Add opens a dialog titled \"Add ...\"",
   "result": "DIFFERENT",
-  "shown": "(no Active filter)",
-  "expected": "All / Active / Inactive",
+  "shown": "same page: (no form title found)",
+  "expected": "dialog \"Add Document\"",
   "note": ""
  },
  {
   "screen": "/portal-cms/documents",
-  "rule": "S7 Clicking a row opens the record",
+  "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "DIFFERENT",
-  "shown": "nothing",
-  "expected": "opens Edit dialog / record page",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S8a Active switch on each row",
-  "result": "DIFFERENT",
-  "shown": "(no switch)",
-  "expected": "Active switch",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S8b Deactivate popup",
-  "result": "n/a",
-  "shown": "no active switch",
-  "expected": "",
-  "note": "no active record on page 1 to test safely"
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S9 Audit History tabs All / Created / Updated / Inactive",
-  "result": "OK",
-  "shown": "All / Created / Updated / Inactive",
-  "expected": "All / Created / Updated / Inactive",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S16a List row height 43 px",
-  "result": "DIFFERENT",
-  "shown": "44 px",
-  "expected": "43 px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S16b List header height 46 px",
-  "result": "DIFFERENT",
-  "shown": "44 px",
-  "expected": "46 px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S16c List text size 14 px",
-  "result": "OK",
-  "shown": "cells 14px, header 14px",
-  "expected": "14px / 14px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S17a Toolbar Add button height 37 px",
-  "result": "OK",
-  "shown": "37 px",
-  "expected": "37 px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S17b Audit History button height 31 px",
-  "result": "OK",
-  "shown": "31 px",
-  "expected": "31 px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S10a Add opens \"Add <Screen>\"",
-  "result": "OK",
-  "shown": "dialog: Add Document Itinerary",
-  "expected": "\"Add Document\"",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S10b Form buttons \"Cancel\" + \"Save\"",
-  "result": "DIFFERENT",
-  "shown": "Add Block / Cancel / Save Draft / Save and Publish",
-  "expected": "Cancel / Save",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S10c Required fields marked *",
-  "result": "OK",
-  "shown": "1 field(s) with *",
-  "expected": "every required field ends with *",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.",
+  "shown": "(none) | banner: Something went wrong Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/portal-cms/documents",
-  "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "0 message(s) for 1 required field(s)",
-  "expected": "one message per required field",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S10f Nothing is sent on an empty Save",
+  "rule": "S10d Nothing is sent on an empty Save",
   "result": "DIFFERENT",
   "shown": "1 request(s)",
   "expected": "0",
   "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S12 Form input / dropdown height 40 px",
-  "result": "OK",
-  "shown": "40 px (16 fields)",
-  "expected": "40 px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S13 Form label size 13 px",
-  "result": "OK",
-  "shown": "13px",
-  "expected": "13px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S14 Form button heights like Add State",
-  "result": "DIFFERENT",
-  "shown": "31 / 37 / 33 px",
-  "expected": "37 / 31 px",
-  "note": ""
- },
- {
-  "screen": "/portal-cms/documents",
-  "rule": "S15 Add dialog width 600 px",
-  "result": "DIFFERENT",
-  "shown": "1490 px",
-  "expected": "600 px",
-  "note": "wider - check if the form needs it"
  },
  {
   "screen": "/portal-cms/emails",
@@ -10067,7 +9947,7 @@
   "screen": "/portal-cms/emails",
   "rule": "S10c Empty Save: \"<Field> is required\" under the fields, no banner",
   "result": "DIFFERENT",
-  "shown": "(none) | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.; i Give the template a name. OK",
+  "shown": "Template name is required; Subject is required | banner: Pilot can't be reached right now. Try again in a moment.; Pilot can't be reached right now. Try again in a moment.",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -10451,7 +10331,7 @@
   "screen": "/productclass",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 28 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 41 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -10683,7 +10563,7 @@
   "screen": "/producttype",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 40 | Page 1 of 4",
+  "shown": "Rows per page | 1–10 of 53 | Page 1 of 6",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -10714,8 +10594,8 @@
  {
   "screen": "/producttype",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate product type?",
+  "result": "OK",
+  "shown": "Deactivate Product Type?",
   "expected": "Deactivate Product Type?",
   "note": ""
  },
@@ -10723,7 +10603,7 @@
   "screen": "/producttype",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the product type as inactive. Still in use 53 records Supplier Products 34 ",
+  "shown": "This will mark the product type as inactive. Still in use 58 records Supplier Products 36 ",
   "expected": "This will mark the product type as inactive.",
   "note": ""
  },
@@ -10931,7 +10811,7 @@
   "screen": "/provinces",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 37 | Page 1 of 4",
+  "shown": "Rows per page | 1–10 of 57 | Page 1 of 6",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -11042,8 +10922,8 @@
  {
   "screen": "/provinces",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "Name is required; Country is required; Select at least one city",
+  "result": "OK",
+  "shown": "Name is required; Country is required; Cities is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -11403,7 +11283,7 @@
   "screen": "/resourcemapping",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 1–1 of 1 | Page 1 of 1",
+  "shown": "Rows per page | 1–8 of 8 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -11434,8 +11314,8 @@
  {
   "screen": "/resourcemapping",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate mapping?",
+  "result": "OK",
+  "shown": "Deactivate Mapping?",
   "expected": "Deactivate Resource Mapping?",
   "note": ""
  },
@@ -11530,16 +11410,16 @@
  {
   "screen": "/resourcemapping",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Select both a source resource and a target resource.; Select both a source resource and a target resource.",
+  "result": "OK",
+  "shown": "Source Resource (Personnel) is required; Target Resource (Asset) is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
  {
   "screen": "/resourcemapping",
   "rule": "S10e Every required (*) field gets its message",
-  "result": "DIFFERENT",
-  "shown": "0 message(s) for 2 required field(s)",
+  "result": "OK",
+  "shown": "2 message(s) for 2 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -11651,7 +11531,7 @@
   "screen": "/resources/assets",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 24 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 43 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -11682,8 +11562,8 @@
  {
   "screen": "/resources/assets",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate asset?",
+  "result": "OK",
+  "shown": "Deactivate Asset?",
   "expected": "Deactivate Asset?",
   "note": ""
  },
@@ -11899,7 +11779,7 @@
   "screen": "/resources/personnel",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 1–1 of 1 | Page 1 of 1",
+  "shown": "Rows per page | 1–8 of 8 | Page 1 of 1",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -11930,8 +11810,8 @@
  {
   "screen": "/resources/personnel",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate personnel?",
+  "result": "OK",
+  "shown": "Deactivate Personnel?",
   "expected": "Deactivate Personnel?",
   "note": ""
  },
@@ -12147,7 +12027,7 @@
   "screen": "/resourcetypes",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 31 | Page 1 of 4",
+  "shown": "Rows per page | 1–10 of 42 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -12178,8 +12058,8 @@
  {
   "screen": "/resourcetypes",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate resource type?",
+  "result": "OK",
+  "shown": "Deactivate Resource Type?",
   "expected": "Deactivate Resource Type?",
   "note": ""
  },
@@ -12274,8 +12154,8 @@
  {
   "screen": "/resourcetypes",
   "rule": "S10d Empty Save: \"<Field> is required\" under the fields, no banner",
-  "result": "DIFFERENT",
-  "shown": "(none) | banner: Name is required; Name is required",
+  "result": "OK",
+  "shown": "Name is required",
   "expected": "\"<Field> is required\" under every required field",
   "note": ""
  },
@@ -12283,7 +12163,7 @@
   "screen": "/resourcetypes",
   "rule": "S10e Every required (*) field gets its message",
   "result": "DIFFERENT",
-  "shown": "0 message(s) for 2 required field(s)",
+  "shown": "1 message(s) for 2 required field(s)",
   "expected": "one message per required field",
   "note": ""
  },
@@ -12395,7 +12275,7 @@
   "screen": "/roles",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 31 | Page 1 of 4",
+  "shown": "Rows per page | 1–10 of 43 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -12627,7 +12507,7 @@
   "screen": "/roomcategories",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 25 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 216 | Page 1 of 22",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -12642,15 +12522,15 @@
  {
   "screen": "/roomcategories",
   "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "dialog: Edit Room Category Name* Cance",
+  "result": "n/a",
+  "shown": "no rows",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/roomcategories",
   "rule": "S8a Active switch on each row",
-  "result": "OK",
+  "result": "n/a",
   "shown": "switch",
   "expected": "Active switch",
   "note": ""
@@ -12658,8 +12538,8 @@
  {
   "screen": "/roomcategories",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate room category?",
+  "result": "OK",
+  "shown": "Deactivate Room Category?",
   "expected": "Deactivate Room Category?",
   "note": ""
  },
@@ -12875,7 +12755,7 @@
   "screen": "/roomtypes",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 21 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 29 | Page 1 of 3",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -12906,8 +12786,8 @@
  {
   "screen": "/roomtypes",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate room type?",
+  "result": "OK",
+  "shown": "Deactivate Room Type?",
   "expected": "Deactivate Room Type?",
   "note": ""
  },
@@ -13123,7 +13003,7 @@
   "screen": "/states",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 43 | Page 1 of 5",
+  "shown": "Rows per page | 1–10 of 56 | Page 1 of 6",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -13154,8 +13034,8 @@
  {
   "screen": "/states",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate state?",
+  "result": "OK",
+  "shown": "Deactivate State?",
   "expected": "Deactivate State?",
   "note": ""
  },
@@ -13371,7 +13251,7 @@
   "screen": "/status",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 38 | Page 1 of 4",
+  "shown": "Rows per page | 1–10 of 45 | Page 1 of 5",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -13402,8 +13282,8 @@
  {
   "screen": "/status",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate status?",
+  "result": "OK",
+  "shown": "Deactivate Status?",
   "expected": "Deactivate Statuse?",
   "note": ""
  },
@@ -13619,7 +13499,7 @@
   "screen": "/supplements",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 25 | Page 1 of 3",
+  "shown": "Rows per page | 1–10 of 38 | Page 1 of 4",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -13650,8 +13530,8 @@
  {
   "screen": "/supplements",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate supplement?",
+  "result": "OK",
+  "shown": "Deactivate Supplement?",
   "expected": "Deactivate Supplement?",
   "note": ""
  },
@@ -13987,7 +13867,7 @@
   "screen": "/tax",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 63 | Page 1 of 7",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -14002,16 +13882,16 @@
  {
   "screen": "/tax",
   "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
+  "result": "OK",
+  "shown": "dialog: Edit Tax Name* Factor Applied ",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/tax",
   "rule": "S8a Active switch on each row",
-  "result": "n/a",
-  "shown": "(no switch)",
+  "result": "OK",
+  "shown": "switch",
   "expected": "Active switch",
   "note": ""
  },
@@ -14029,6 +13909,30 @@
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/tax",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/tax",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/tax",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
   "note": ""
  },
  {
@@ -14178,16 +14082,16 @@
  {
   "screen": "/taxdetail",
   "rule": "S4a Empty search message",
-  "result": "OK",
-  "shown": "There are no records in Tax Detail 0–0 of 0 Page 1 of 1 Nexgenpilot © 2026",
+  "result": "DIFFERENT",
+  "shown": "QA Auto API probe tax mx44ozsg Haryana Hotel Percentage 01 Jan 2027 0 100 5 QA Auto API td tax PRLMLS ipma Haryana Hotel",
   "expected": "There are no records in Tax Detail",
   "note": ""
  },
  {
   "screen": "/taxdetail",
   "rule": "S4b Empty search shows \"0–0 of 0\"",
-  "result": "OK",
-  "shown": "0–0 of 0",
+  "result": "DIFFERENT",
+  "shown": "1–10 of 19",
   "expected": "0–0 of 0",
   "note": ""
  },
@@ -14195,7 +14099,7 @@
   "screen": "/taxdetail",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "- | 0–0 of 0 | Page 1 of 1",
+  "shown": "Rows per page | 1–10 of 19 | Page 1 of 2",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -14210,16 +14114,16 @@
  {
   "screen": "/taxdetail",
   "rule": "S7 Clicking a row opens the record",
-  "result": "n/a",
-  "shown": "no rows",
+  "result": "OK",
+  "shown": "dialog: Edit Tax Detail Tax* State Ser",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/taxdetail",
   "rule": "S8a Active switch on each row",
-  "result": "n/a",
-  "shown": "(no switch)",
+  "result": "OK",
+  "shown": "switch",
   "expected": "Active switch",
   "note": ""
  },
@@ -14237,6 +14141,30 @@
   "result": "OK",
   "shown": "All / Created / Updated / Inactive",
   "expected": "All / Created / Updated / Inactive",
+  "note": ""
+ },
+ {
+  "screen": "/taxdetail",
+  "rule": "S16a List row height 43 px",
+  "result": "OK",
+  "shown": "43 px",
+  "expected": "43 px",
+  "note": ""
+ },
+ {
+  "screen": "/taxdetail",
+  "rule": "S16b List header height 46 px",
+  "result": "OK",
+  "shown": "46 px",
+  "expected": "46 px",
+  "note": ""
+ },
+ {
+  "screen": "/taxdetail",
+  "rule": "S16c List text size 14 px",
+  "result": "OK",
+  "shown": "cells 14px, header 14px",
+  "expected": "14px / 14px",
   "note": ""
  },
  {
@@ -14403,7 +14331,7 @@
   "screen": "/themes",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 50 | Page 1 of 5",
+  "shown": "Rows per page | 1–10 of 60 | Page 1 of 6",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -14418,15 +14346,15 @@
  {
   "screen": "/themes",
   "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "dialog: Edit Theme Name* Cancel Save",
+  "result": "n/a",
+  "shown": "no rows",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/themes",
   "rule": "S8a Active switch on each row",
-  "result": "OK",
+  "result": "n/a",
   "shown": "switch",
   "expected": "Active switch",
   "note": ""
@@ -14434,8 +14362,8 @@
  {
   "screen": "/themes",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate theme?",
+  "result": "OK",
+  "shown": "Deactivate Theme?",
   "expected": "Deactivate Theme?",
   "note": ""
  },
@@ -14651,7 +14579,7 @@
   "screen": "/viewtypes",
   "rule": "S5 Paging (1–N of N, Page X of Y; Rows per page when more than 10 rows)",
   "result": "OK",
-  "shown": "Rows per page | 1–10 of 17 | Page 1 of 2",
+  "shown": "Rows per page | 1–10 of 28 | Page 1 of 3",
   "expected": "Rows per page | 1–N of N | Page X of Y",
   "note": ""
  },
@@ -14666,15 +14594,15 @@
  {
   "screen": "/viewtypes",
   "rule": "S7 Clicking a row opens the record",
-  "result": "OK",
-  "shown": "dialog: Edit View Type Name* Cancel Sa",
+  "result": "n/a",
+  "shown": "no rows",
   "expected": "opens Edit dialog / record page",
   "note": ""
  },
  {
   "screen": "/viewtypes",
   "rule": "S8a Active switch on each row",
-  "result": "OK",
+  "result": "n/a",
   "shown": "switch",
   "expected": "Active switch",
   "note": ""
@@ -14682,8 +14610,8 @@
  {
   "screen": "/viewtypes",
   "rule": "S8b Deactivate popup title in Title Case \"Deactivate <Item>?\"",
-  "result": "DIFFERENT",
-  "shown": "Deactivate view type?",
+  "result": "OK",
+  "shown": "Deactivate View Type?",
   "expected": "Deactivate View Type?",
   "note": ""
  },
@@ -14691,7 +14619,7 @@
   "screen": "/viewtypes",
   "rule": "S8c Popup text \"This will mark the <screen> as inactive.\"",
   "result": "OK",
-  "shown": "This will mark the view type as inactive. Still in use 13 records Supplier Products 13 Exi",
+  "shown": "This will mark the view type as inactive. Still in use 14 records Supplier Products 14 Exi",
   "expected": "This will mark the view type as inactive.",
   "note": ""
  },

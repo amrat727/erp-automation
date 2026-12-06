@@ -1,0 +1,135 @@
+screens: 85 | checks: 1845 | OK 1681 | DIFFERENT 84 | n/a 80
+
+S10a Add button says "Add <Screen>" - 1 screen(s):
+  /dashboard [New Reservation]
+
+S10a Add opens "Add <Screen>" - 2 screen(s):
+  /packages [page: Create a Package]
+  /enquiries [dialog: New Enquiry A call, an email]
+
+S10b Add opens a dialog titled "Add ..." - 4 screen(s):
+  /playground [page: (no form title found)]
+  /dashboard [page: Add Reservation]
+  /portal-cms/documents [same page: (no form title found)]
+  /portal-cms/emails [same page: (no form title found)]
+
+S10b Form buttons "Cancel" + "Save" - 4 screen(s):
+  /contracts [Cancel]
+  /packages [Add Package]
+  /quotes [Add Quote / Cancel / Save Quote]
+  /journals [Add Line / Cancel / Post Journal]
+
+S10c Empty Save: "<Field> is required" under the fields, no banner - 3 screen(s):
+  /playground [(none) | Save disabled]
+  /portal-cms/documents [(none) | banner: Something went wrong Pilot can't ]
+  /portal-cms/emails [Template name is required; Subject is required | b]
+
+S10c Required fields marked * - 1 screen(s):
+  /packages [0 field(s) with *]
+
+S10d Empty Save: "<Field> is required" under the fields, no banner - 4 screen(s):
+  /contracts [(none)]
+  /packages [(none)]
+  /journals [(none)]
+  /recurringjournals [Name is required; Narration is required | banner: ]
+
+S10d Nothing is sent on an empty Save - 1 screen(s):
+  /portal-cms/documents [1 request(s)]
+
+S10e Every required (*) field gets its message - 10 screen(s):
+  /agents [5 message(s) for 7 required field(s)]
+  /suppliers [3 message(s) for 5 required field(s)]
+  /contracts [0 message(s) for 2 required field(s)]
+  /enquiries [2 message(s) for 3 required field(s)]
+  /quotes [2 message(s) for 5 required field(s)]
+  /exchangerates [4 message(s) for 5 required field(s)]
+  /feedback-questions [1 message(s) for 3 required field(s)]
+  /journals [0 message(s) for 2 required field(s)]
+  /recurringjournals [2 message(s) for 4 required field(s)]
+  /resourcetypes [1 message(s) for 2 required field(s)]
+
+S14 Form button heights like Add State - 5 screen(s):
+  /contracts [37 px]
+  /portal-cms/deals [37 / 33 / 31 px]
+  /portal-cms/offers [37 / 33 / 31 px]
+  /portal-cms/slider [37 / 33 / 31 px]
+  /portal-cms/storefront [37 / 33 / 31 px]
+
+S15 Add dialog width 600 px - 13 screen(s):
+  /enquiries [900 px]
+  /users [900 px]
+  /system/help [900 px]
+  /feedback-questions [900 px]
+  /journals [1200 px]
+  /portal-cms/deals [1200 px]
+  /portal-cms/offers [1200 px]
+  /portal-cms/slider [1200 px]
+  /portal-cms/storefront [900 px]
+  /recurringjournals [1200 px]
+  /resources/assets [900 px]
+  /resources/personnel [900 px]
+  /status [900 px]
+
+S16a List row height 43 px - 5 screen(s):
+  /contracts [51 px]
+  /enquiries [55 px]
+  /desk-locations [41 px]
+  /financialperiods [44 px]
+  /flex/1 [55 px]
+
+S16b List header height 46 px - 4 screen(s):
+  /enquiries [44 px]
+  /desk-locations [44 px]
+  /financialperiods [44 px]
+  /flex/1 [44 px]
+
+S2a Toolbar "Add <Screen>" - 6 screen(s):
+  /companies [(no Add button)]
+  /feedback [(no Add button)]
+  /system/data-retention [(no Add button)]
+  /agentinvoices [(no Add button)]
+  /financialperiods [Create 2026]
+  /supplierinvoices [(no Add button)]
+
+S3 Column search ("Search <column>") - 1 screen(s):
+  /taxdetail [opens on click, "All"]
+
+S4a Empty search message - 3 screen(s):
+  /feedback [(none)]
+  /system/data-retention [nothing is removed.]
+  /taxdetail [QA Auto API probe tax mx44ozsg Haryana Hotel Perce]
+
+S4b Empty search shows "0–0 of 0" - 1 screen(s):
+  /taxdetail [1–10 of 19]
+
+S6 Active filter "All / Active / Inactive" - 7 screen(s):
+  /enquiries [(no Active filter)]
+  /feedback [(no Active filter)]
+  /system/data-retention [(no Active filter)]
+  /agentinvoices [(no Active filter)]
+  /financialperiods [(no Active filter)]
+  /journals [(no Active filter)]
+  /supplierinvoices [(no Active filter)]
+
+S7 Clicking a row opens the record - 2 screen(s):
+  /financialperiods [nothing]
+  /flex/1 [nothing]
+
+S8a Active switch on each row - 2 screen(s):
+  /enquiries [(no switch)]
+  /financialperiods [(no switch)]
+
+S8b Deactivate asks for confirmation - 1 screen(s):
+  /companies [no popup]
+
+S8b Deactivate popup title in Title Case "Deactivate <Item>?" - 1 screen(s):
+  /packages [! Unpublish package? Agents won't find D]
+
+S8c Popup text "This will mark the <screen> as inactive." - 2 screen(s):
+  /contracts ["Connaught Demo 2026-27 BAR" stays in the list and]
+  /packages [Agents won't find Dubai Delights 4N/5D in the port]
+
+S8d Popup buttons "Yes, Deactivate" + "Cancel" - 1 screen(s):
+  /packages [Yes, Unpublish / Cancel]
+
+written reports/UI-Consistency/ERP-UI-Consistency.xlsx

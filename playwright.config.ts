@@ -28,10 +28,12 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,                      // tests use page.goto('/suppliers')
     screenshot: process.env.SHOT_ALL ? 'on' : 'only-on-failure',   // save a picture when a test fails (SHOT_ALL=1: after every test, for fix evidence)
-    video: 'retain-on-failure',             // save a video when a test fails
+    video: process.env.PW_CHANNEL ? 'off' : 'retain-on-failure',   // save a video when a test fails (off in live-watch runs: no ffmpeg for installed Chrome)
     trace: 'retain-on-failure',             // save a step-by-step trace when a test fails
     // Slow motion for watching: set SLOWMO=800 to pause 0.8s between every action
     launchOptions: { slowMo: Number(process.env.SLOWMO || 0) },
+    // Watch live in the installed Google Chrome: set PW_CHANNEL=chrome and run with --headed
+    ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
   },
   projects: [
     // 1) Login tests - they log in themselves
