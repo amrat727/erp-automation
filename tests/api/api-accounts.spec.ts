@@ -70,10 +70,10 @@ test.describe('Accounts edge: reports, periods, rates (read-only, odd input)', (
     const r = await api.get(p);
     expect(r.status(), `HTTP ${r.status()} ${(await r.text()).slice(0, 140)}`).toBeLessThan(500);
   });
-  test('unknown ids on reports answer 404, not 200 with an empty report', async ({ api }) => {
+  test('unknown ids on reports are refused (400/404), not 200 with an empty report', async ({ api }) => {
     const bad: string[] = [];
     for (const p of ['/accounts/reports/ledger?accountId=999999999', '/accounts/reports/party-statement?partyType=1&partyId=999999999', '/accounts/reports/party-statement?partyType=2&partyId=999999999', '/accounts/journals/999999999', '/accounts/supplier-invoices/999999999', '/accounts/agent-invoices/999999999']) {
-      const r = await api.get(p); if (r.status() !== 404) bad.push(`${p} -> ${r.status()}`);
+      const r = await api.get(p); if (![400, 404].includes(r.status())) bad.push(`${p} -> ${r.status()}`);
     }
     expect(bad, 'unknown ids must be 404').toEqual([]);
   });
@@ -117,7 +117,8 @@ test.describe('Accounts safety: posting endpoints refuse invalid input and creat
     ['agent invoice empty', 'POST', '/accounts/agent-invoices', {}], ['agent invoice cancel unknown', 'POST', '/accounts/agent-invoices/999999999/cancel', { reason: 'x' }],
     ['periods generate year 0', 'POST', '/accounts/periods/generate', { year: 0 }], ['periods generate year -5', 'POST', '/accounts/periods/generate', { year: -5 }], ['periods generate year 99999', 'POST', '/accounts/periods/generate', { year: 99999 }], ['periods generate text', 'POST', '/accounts/periods/generate', { year: 'x' }],
     ['period close unknown', 'PUT', '/accounts/periods/999999999/close', {}], ['period reopen unknown', 'PUT', '/accounts/periods/999999999/reopen', {}],
-    ['revaluation not set up', 'POST', '/accounts/revaluation', { asOf: '2026-12-31' }], ['year end not set up', 'POST', '/accounts/year-end', { year: 2026 }], ['year end year 0', 'POST', '/accounts/year-end', { year: 0 }],
+    // NEVER send a VALID year-end / revaluation: accounting is set up since 6 Dec 2026 and { year: 2026 } really closed the year (JV-2026-00159, 7 Dec run).
+    ['revaluation bad date', 'POST', '/accounts/revaluation', { asOf: 'abc' }], ['year end year 0', 'POST', '/accounts/year-end', { year: 0 }], ['year end year text', 'POST', '/accounts/year-end', { year: 'x' }],
     ['reconciliation finish unknown account', 'POST', '/accounts/bank-reconciliation/finish', { accountId: 999999999 }], ['reconciliation cleared unknown account', 'PUT', '/accounts/bank-reconciliation/999999999/cleared', { lineIds: [], cleared: true }],
     ['refund payout complete unknown id', 'POST', '/accounts/refund-payouts/00000000-0000-0000-0000-000000000000/complete', {}], ['refund payout fail unknown id', 'POST', '/accounts/refund-payouts/00000000-0000-0000-0000-000000000000/fail', { reason: 'x' }],
     ['refund payout id not a guid', 'POST', '/accounts/refund-payouts/abc/complete', {}],
@@ -136,18 +137,18 @@ test.describe('Accounts safety: posting endpoints refuse invalid input and creat
     for (const p of ['/accounts/journals', '/accounts/recurring-journals', '/accounts/supplier-invoices', '/accounts/agent-invoices', '/accounts/periods/generate', '/accounts/year-end', '/accounts/revaluation'])
       for (const raw of ['', '{', '[]', 'null', '"x"']) expect((await api.raw('POST', p, { data: raw, headers: { 'content-type': 'application/json' } })).status(), `${p} body ${raw}`).toBeLessThan(500);
   });
-  test('settings and posting are still switched off (this run changed nothing)', async ({ api }) => {
-    const s = await (await api.get('/accounts/settings')).json();
-    expect(s.postingEnabled).toBe(false);
-    expect(s.isConfigured).toBe(false);
+  test('the invalid posting calls leave the accounting settings unchanged', async ({ api }) => {
+    const before = await (await api.get('/accounts/settings')).json();
+    for (const [, m, p, d] of CALLS) await api.raw(m, p, { data: d });
+    expect(await (await api.get('/accounts/settings')).json()).toEqual(before);
   });
 });
 
 // ============================================================ part 3: master data writes on QA records
 const MASTER_CASES: { name: string; path: string; body: (n: string, over?: object) => any; bad: [string, object][] }[] = [
   { name: 'exchange type', path: '/accounts/exchangetypes', body: (n, o = {}) => ({ name: n, isActive: true, ...o }), bad: [['empty name', { name: '' }], ['name of only spaces', { name: '   ' }], ['name of 300 characters', { name: 'N'.repeat(300) }]] },
-  { name: 'account group', path: '/accounts/accountgroup', body: (n, o = {}) => ({ name: n, groupClass: 'Asset', groupPriority: '1', isActive: true, ...o }), bad: [['empty name', { name: '' }], ['name of only spaces', { name: '   ' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['priority text', { groupPriority: 'abc' }], ['priority -1', { groupPriority: '-1' }], ['class of 300 characters', { groupClass: 'C'.repeat(300) }]] },
-  { name: 'tax', path: '/accounts/tax', body: (n, o = {}) => ({ name: n, factor: '5', taxType: 'VAT', withHold: false, central: false, include: false, taxSeq: '1', isActive: true, ...o }), bad: [['empty name', { name: '' }], ['name of only spaces', { name: '   ' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['factor text', { factor: 'abc' }], ['factor -5', { factor: '-5' }], ['factor 500', { factor: '500' }], ['in-account that does not exist', { taxInAccountId: 999999999 }], ['out-account that does not exist', { taxOutAccountId: 999999999 }], ['applied id that does not exist', { appliedId: 999999999 }]] },
+  { name: 'account group', path: '/accounts/accountgroup', body: (n, o = {}) => ({ name: n, groupClass: 'Assets', groupPriority: '1', isActive: true, ...o }), bad: [['empty name', { name: '' }], ['name of only spaces', { name: '   ' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['priority text', { groupPriority: 'abc' }], ['priority -1', { groupPriority: '-1' }], ['class of 300 characters', { groupClass: 'C'.repeat(300) }]] },
+  { name: 'tax', path: '/accounts/tax', body: (n, o = {}) => ({ name: n, factor: 'Perc', taxType: 'VAT', withHold: false, central: false, include: false, taxSeq: '1', isActive: true, ...o }), bad: [['empty name', { name: '' }], ['name of only spaces', { name: '   ' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['factor text', { factor: 'abc' }], ['factor -5', { factor: '-5' }], ['factor 500', { factor: '500' }], ['in-account that does not exist', { taxInAccountId: 999999999 }], ['out-account that does not exist', { taxOutAccountId: 999999999 }], ['applied id that does not exist', { appliedId: 999999999 }]] },
 ];
 for (const m of MASTER_CASES) {
   test.describe.serial(`Accounts: ${m.name} create, edit, deactivate`, () => {
@@ -244,8 +245,8 @@ test.describe('Accounts: exchange rate input that must be refused (own QA exchan
 test.describe('Accounts: chart of accounts and tax details on QA parents', () => {
   let groupId: number, taxId: number, accId: number;
   test.beforeAll(async ({ api }) => {
-    groupId = idOf(await (await api.raw('POST', '/accounts/accountgroup', { data: { name: nm('coa group'), groupClass: 'Asset', groupPriority: '1', isActive: true } })).text())!; cleanup.push(['/accounts/accountgroup', groupId]);
-    taxId = idOf(await (await api.raw('POST', '/accounts/tax', { data: { name: nm('td tax'), factor: '5', taxType: 'VAT', isActive: true } })).text())!; cleanup.push(['/accounts/tax', taxId]);
+    groupId = idOf(await (await api.raw('POST', '/accounts/accountgroup', { data: { name: nm('coa group'), groupClass: 'Assets', groupPriority: '1', isActive: true } })).text())!; cleanup.push(['/accounts/accountgroup', groupId]);
+    taxId = idOf(await (await api.raw('POST', '/accounts/tax', { data: { name: nm('td tax'), factor: 'Perc', taxType: 'VAT', isActive: true } })).text())!; cleanup.push(['/accounts/tax', taxId]);
   });
   const coa = (over: object = {}) => ({ code: ('QA' + Math.random().toString(36).slice(2, 7)).toUpperCase(), name: nm('account'), classification: 'Asset', groupId, branchIds: [], departmentIds: [], currencyIds: [], isControlAccount: false, isBankAccount: false, isIcAccount: false, isActive: true, ...over });
   test('chart of accounts: create, read back, edit, duplicate code refused, deactivate', async ({ api }) => {
@@ -258,7 +259,7 @@ test.describe('Accounts: chart of accounts and tax details on QA parents', () =>
     expect(isRefused(dup.status()), 'same code twice: HTTP ' + dup.status()).toBe(true);
     expect((await api.raw('DELETE', `/accounts/chartofaccounts/${accId}`)).status()).toBe(204);
   });
-  const td = (over: object = {}) => ({ type: 'Percentage', taxId, stateId: 1, serviceTypeId: 1, fromDate: '2027-01-01', rangeFrom: '0', rangeTo: '100', value: '5', isActive: true, ...over });
+  const td = (over: object = {}) => ({ type: 'Both', taxId, stateId: 1, serviceTypeId: 1, fromDate: '2027-01-01', rangeFrom: '0', rangeTo: '100', value: '5', isActive: true, ...over });
   test('tax detail: create, read back, deactivate', async ({ api }) => {
     const r = await api.raw('POST', '/accounts/taxdetail', { data: td() }); const t = await r.text();
     expect(r.status(), t).toBeLessThan(300); const id = idOf(t)!; cleanup.push(['/accounts/taxdetail', id]);

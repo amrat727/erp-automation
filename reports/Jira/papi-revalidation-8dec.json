@@ -1,0 +1,780 @@
+[
+ {
+  "key": "PAPI-6",
+  "epic": "Core",
+  "summary": "BUG-183: Core API (Application) saves an EMPTY name (HTTP 201) on Roles, Amenities, Themes, Languages",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-7",
+  "epic": "Core",
+  "summary": "BUG-184: Core API (Accounts) saves an EMPTY name (HTTP 201) on Departments and Branches",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-8",
+  "epic": "Core",
+  "summary": "BUG-185: Core API (Region) saves an EMPTY name (HTTP 201) on States, Markets, Landmarks, Provinces",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-9",
+  "epic": "Core",
+  "summary": "BUG-186: Core API Countries saves an EMPTY code or EMPTY name (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-10",
+  "epic": "Core",
+  "summary": "BUG-187: Core API Provinces accepts a 151-character name (all other master lists refuse it)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-11",
+  "epic": "Core",
+  "summary": "BUG-188: Core API (Product) saves an EMPTY name (HTTP 201) on Product Types, Classes, Room Types, Supplements, Add-ons",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-12",
+  "epic": "Core",
+  "summary": "BUG-189: Restriction Groups API saves a group with an EMPTY name (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-13",
+  "epic": "Core",
+  "summary": "BUG-190: Restriction Groups API accepts a name over 150 characters",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-14",
+  "epic": "Core",
+  "summary": "BUG-191: Restriction Groups API saves permissions for a module key that does not exist",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-15",
+  "epic": "Core",
+  "summary": "BUG-192: Users API saves a user with an empty user name, an invalid email, an empty name, no restriction group or an invalid role (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-16",
+  "epic": "Core",
+  "summary": "BUG-193: Users API set-active on an unknown user id returns HTTP 500 instead of 404",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-17",
+  "epic": "Core",
+  "summary": "BUG-194: A company admin can deactivate their OWN company through the API (HTTP 200) - the whole company is locked out and the admin cannot undo it",
+  "result": "not retested",
+  "note": "not retested: a failed fix would deactivate the Sandbox company again - needs the user OK"
+ },
+ {
+  "key": "PAPI-18",
+  "epic": "Core",
+  "summary": "BUG-195: Company API saves an invalid email and an EMPTY company name (HTTP 200)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-19",
+  "epic": "Core",
+  "summary": "BUG-196: Resource Types API saves an EMPTY name (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-20",
+  "epic": "Core",
+  "summary": "BUG-197: Feedback Questions API deletes a group that still has questions and leaves the question without a group",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-21",
+  "epic": "Core",
+  "summary": "BUG-198: Flex API returns HTTP 500 when the same Flex code is created twice",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-22",
+  "epic": "Core",
+  "summary": "BUG-199: Flex bulk-active says {\"updatedCount\":1} but the row stays active",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-23",
+  "epic": "Core",
+  "summary": "BUG-200: New Flex rows are saved with createdBy = 0 and updatedBy = 0 instead of the logged-in user",
+  "result": "still broken",
+  "note": "Flex: a new row still has createdBy = 0 (test api-core-setup \"Flex: a new row records WHO created it\": expected the user id 2, got 0)."
+ },
+ {
+  "key": "PAPI-24",
+  "epic": "Core",
+  "summary": "BUG-201: Notification schedules list and run history answer HTTP 400 \"Pilot.Business isn't answering right now, so nothing was sent\"",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-25",
+  "epic": "Core",
+  "summary": "BUG-202: Currencies API saves an empty name, a currency that is not in the reference list, and codes of 2 or 10 letters (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-26",
+  "epic": "Core",
+  "summary": "BUG-203: Statuses API saves an EMPTY name (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-27",
+  "epic": "Core",
+  "summary": "BUG-204: Every Core list answers HTTP 500 for page=0, a negative page or a negative page size",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-28",
+  "epic": "Core",
+  "summary": "BUG-205: The \"Search\" parameter of every Core list is ignored - a search for a name that does not exist returns every row",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-29",
+  "epic": "Core",
+  "summary": "BUG-206: A very large request (1 MB name) returns HTTP 500 instead of 400 / 413",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-30",
+  "epic": "Core",
+  "summary": "BUG-207: Provinces API returns HTTP 500 when the province lists a city id that does not exist",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-31",
+  "epic": "Core",
+  "summary": "BUG-208: Deactivating a State leaves its Cities active (an active city under an inactive state)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-32",
+  "epic": "Core",
+  "summary": "BUG-209: Deactivating a Product Type leaves its Classes active (an active class under an inactive type)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-33",
+  "epic": "Core",
+  "summary": "BUG-210: A Resource Type cannot be deactivated even after ALL its resources are deactivated (\"Deactivate its resources first\")",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-34",
+  "epic": "Core",
+  "summary": "BUG-211: Master lists accept the same name twice when it differs only by a double space inside (\"Edge  Twin\" next to \"Edge Twin\")",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-35",
+  "epic": "Core",
+  "summary": "BUG-212: Editing a master record accepts a name of 151 characters (a create refuses it)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-36",
+  "epic": "Core",
+  "summary": "BUG-213: A create with \"isActive\": false is saved ACTIVE - the flag in the create body is ignored",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-38",
+  "epic": "Supplier",
+  "summary": "BUG-214: Supplier API saves a supplier with an invalid status (0, 4, 99, -1) (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-39",
+  "epic": "Supplier",
+  "summary": "BUG-215: Supplier API returns HTTP 500 for a legal name of 300 characters",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-40",
+  "epic": "Supplier",
+  "summary": "BUG-216: Supplier API saves a name of 151 characters (the limit is 150)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-41",
+  "epic": "Supplier",
+  "summary": "BUG-217: Supplier API saves an email that is not an email (\"not-an-email\")",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-42",
+  "epic": "Supplier",
+  "summary": "BUG-218: Supplier API saves a supplier whose only currency is NOT marked default",
+  "result": "still broken",
+  "note": "A supplier whose only currency is NOT marked default is still saved (HTTP 201) - test api-supplier-crud \"a default currency that is not marked default is refused\"."
+ },
+ {
+  "key": "PAPI-43",
+  "epic": "Supplier",
+  "summary": "BUG-219: QUESTION - the API refuses a second supplier with the same name (DUPLICATE_SUPPLIER_NAME) but the signed-off rule says the same name is allowed",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-44",
+  "epic": "Supplier",
+  "summary": "BUG-220: Supplier sub-resources of a supplier that does not exist answer HTTP 200 with an empty list (not 404)",
+  "result": "still broken",
+  "note": "Most sub-resources now answer 404 for an unknown supplier, but GET /suppliers/999999999/change-requests and GET /suppliers/999999999/invoice-submissions still answer 200 [] (test api-supplier-other)."
+ },
+ {
+  "key": "PAPI-45",
+  "epic": "Supplier",
+  "summary": "BUG-221: A contact can be added to a BLOCKED supplier (Blocked = nothing can be saved)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-46",
+  "epic": "Supplier",
+  "summary": "BUG-222: Supplier contacts: the same email is saved twice in one supplier (also in other capitals) - rule says no duplicate emails",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-47",
+  "epic": "Supplier",
+  "summary": "BUG-223: Supplier contacts: a contact with an EMPTY name or a name of only spaces is saved (HTTP 201)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-48",
+  "epic": "Supplier",
+  "summary": "BUG-224: Supplier contacts: HTTP 500 for a name of 151 characters, a contact role that does not exist, no role (0) or an 80 character phone number",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-49",
+  "epic": "Supplier",
+  "summary": "BUG-225: Supplier currency: an advance type that does not exist (99) is saved",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-50",
+  "epic": "Supplier",
+  "summary": "BUG-226: Supplier bank details: an account number with letters is saved, and a 500 character \"Pay to\" gives HTTP 500",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-51",
+  "epic": "Supplier",
+  "summary": "BUG-227: Supplier address: an invalid email, an address type that does not exist (9) and an empty address line are saved",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-52",
+  "epic": "Supplier",
+  "summary": "BUG-228: Supplier address: HTTP 500 for a country or city that does not exist, and for an address line of 1000 characters",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-53",
+  "epic": "Supplier",
+  "summary": "BUG-229: Supplier documents: tax numbers are not validated (PAN \"XYZ\" and \"!!!!!!!!!!\" saved) and brochure values / frequency accept nonsense",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-54",
+  "epic": "Supplier",
+  "summary": "BUG-230: Supplier products: DELETE removes the product completely (next GET is 404) - rule says products are deactivated, never deleted",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-55",
+  "epic": "Supplier",
+  "summary": "BUG-231: Supplier products: a product name of 151 characters is saved",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-56",
+  "epic": "Core",
+  "summary": "BUG-232: Audit history: the \"Deactivated\" entry of a record lists no changed field (isActive true -> false is missing)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-57",
+  "epic": "Supplier",
+  "summary": "BUG-233: Creating suppliers at the same moment fails: about half answer 400 DUPLICATE_KEY although every name is different",
+  "result": "not retested",
+  "note": "not retested: the check creates 8 suppliers that cannot be removed - needs the user OK"
+ },
+ {
+  "key": "PAPI-58",
+  "epic": "Supplier",
+  "summary": "BUG-234: The supplier list answers HTTP 500 for page=0, a negative page or a negative page size",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-59",
+  "epic": "Supplier",
+  "summary": "BUG-235: The \"Search\" parameter of the supplier list is ignored - a search for a name that does not exist returns every supplier",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-60",
+  "epic": "Supplier",
+  "summary": "BUG-236: Supplier names that differ only by a double space inside are saved as two suppliers",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-61",
+  "epic": "Supplier",
+  "summary": "BUG-237: A supplier create with a 1 MB name returns HTTP 500 instead of 400 / 413",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-62",
+  "epic": "Supplier",
+  "summary": "BUG-238: Supplier detail PUT (/suppliers/{id}) does not validate: a 151 character name, a name of only spaces, an invalid email, a 300 character legal name and status 99 are all saved",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-63",
+  "epic": "Supplier",
+  "summary": "BUG-239: POST /suppliers demands a \"Code\" but ignores it - the supplier gets the next system code",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-64",
+  "epic": "Supplier",
+  "summary": "BUG-240: POST /suppliers/{id}/contacts always answers \"Contact Type 'Admin' is deactivated\" - no contact can be added through this endpoint",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-65",
+  "epic": "Supplier",
+  "summary": "BUG-241: PUT /suppliers/{id}/contacts/{contactId} lets the ONLY primary contact become non-primary (HTTP 204) - a supplier must have a primary contact",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-66",
+  "epic": "Supplier",
+  "summary": "BUG-242: Uploaded supplier documents (PAN / TAN / VAT scans) can be read by ANYONE without logging in",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-67",
+  "epic": "Supplier",
+  "summary": "BUG-243: A document can be uploaded for a supplier that does not exist (HTTP 200, file stored)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-68",
+  "epic": "Supplier",
+  "summary": "BUG-244: A document can be uploaded to a BLOCKED supplier (Blocked = nothing can be saved)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-69",
+  "epic": "Supplier",
+  "summary": "BUG-245: Image upload accepts a program file named .png / .pdf (content is not checked), and a PDF is accepted as an \"image\"",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-70",
+  "epic": "Supplier",
+  "summary": "BUG-246: Image upload over the size limit answers \"supplierId: The value 'undefined' is not valid\" instead of a size message",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-72",
+  "epic": "Agent",
+  "summary": "BUG-247: Agent create and edit accept status 0, 4 and 99 - the agent is saved with that number and the summary stops adding up",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-73",
+  "epic": "Agent",
+  "summary": "BUG-248: Agent name can be empty or only spaces on create and on edit (HTTP 201 / 200)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-74",
+  "epic": "Agent",
+  "summary": "BUG-249: Agent name of 300 characters answers HTTP 500 \"An unexpected error occurred\" (create and edit)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-75",
+  "epic": "Agent",
+  "summary": "BUG-250: Agent create with an unknown country, currency or exchange type, and edit with an unknown country, answer HTTP 500",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-76",
+  "epic": "Agent",
+  "summary": "BUG-251: Agent segment 0 / 3 (create) and 9 (edit), and payment term type 0 / 9 (create) are accepted and saved",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-77",
+  "epic": "Agent",
+  "summary": "BUG-252: Agent can be created without an account manager (business rule: account manager is required)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-78",
+  "epic": "Agent",
+  "summary": "BUG-253: Agent edit accepts a sales channel that does not exist (HTTP 200); create refuses the same value",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-79",
+  "epic": "Agent",
+  "summary": "BUG-254: Agent address PUT accepts an invalid e-mail and address type 9 (HTTP 204)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-80",
+  "epic": "Agent",
+  "summary": "BUG-255: Agent sub-resources for an agent that does not exist: currencies / addresses / products answer 200 [], wallet / ledger / credit-requests / top-ups / currencies / products answer 400, addresses PUT answers 500",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-81",
+  "epic": "Agent",
+  "summary": "BUG-256: Agent list answers HTTP 500 for page=0, page=-1 and pageSize=-5",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-82",
+  "epic": "Agent",
+  "summary": "BUG-257: POST /agent/agents/{id}/cart/items with an item that does not exist answers HTTP 500",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-83",
+  "epic": "Agent",
+  "summary": "BUG-258: Agent tier can be saved with a negative rank (-1)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-84",
+  "epic": "Agent",
+  "summary": "BUG-259: Agent profile image upload accepts a program file named .png (content is not checked)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-85",
+  "epic": "Agent",
+  "summary": "BUG-260: Agent currency line calls (bank-accounts, active, set-default, edit, delete) for a currency the agent does not have answer 400, not 404",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-87",
+  "epic": "Contract",
+  "summary": "BUG-261: Contract can be created for a service type that does not exist (HTTP 201, saved against id 999999999)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-88",
+  "epic": "Contract",
+  "summary": "BUG-262: Contract, allotment and promotion lists for a supplier or service type that does not exist answer 200 []",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-89",
+  "epic": "Contract",
+  "summary": "BUG-263: Contract flagged \"time based\" can be saved without a start and end time",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-91",
+  "epic": "Reservation",
+  "summary": "BUG-264: A reservation can be created for a BLOCKED agent (rule: Blocked agent = no bookings)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-92",
+  "epic": "Reservation",
+  "summary": "BUG-265: POST /reservations answers HTTP 500 for a missing / unknown agent, currency, exchange type, branch or department",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-93",
+  "epic": "Reservation",
+  "summary": "BUG-266: POST /quotes answers HTTP 500 for a missing / unknown agent, currency or exchange type",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-94",
+  "epic": "Reservation",
+  "summary": "BUG-267: Long text answers HTTP 500: reservation name (300), remarks (100000), client reference (300); quote name and contact person (300); traveller name (300)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-95",
+  "epic": "Reservation",
+  "summary": "BUG-268: Reservation create accepts a quote that does not exist, itinerary source 99, 100000 adults, an arrival in 1990 and a stay of 400 nights",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-96",
+  "epic": "Reservation",
+  "summary": "BUG-269: Quote create accepts source 99, a group of -2 or 100000 people, group type 99, and SIC without a name",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-97",
+  "epic": "Reservation",
+  "summary": "BUG-270: Traveller: age -1 and 200 and an empty first name are saved; a second lead traveller in one room is accepted; travellers in the create body are silently dropped",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-98",
+  "epic": "Reservation",
+  "summary": "BUG-271: A reservation with no service can be set to Ticketed (status 6)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-99",
+  "epic": "Reservation",
+  "summary": "BUG-272: Reservation transaction is posted with an unknown currency (\"ZZZ\") and an unknown supplier id",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-100",
+  "epic": "Reservation",
+  "summary": "BUG-273: Reservation and quote lists answer HTTP 500 for Page=0, Page=-1 and PageSize=-5",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-101",
+  "epic": "Reservation",
+  "summary": "BUG-274: GET /reservations/{id}/itinerary and /quotes/{id}/itinerary for an id that does not exist answer 200 []",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-102",
+  "epic": "Reservation",
+  "summary": "BUG-275: Amendment reject / complete for an id that does not exist answer 400, and complete forwards the call to the B2B service first (503 text in the error)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-103",
+  "epic": "Reservation",
+  "summary": "BUG-276: Enquiry accepts 0 travellers in total and a phone number like \"abc!!\"",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-105",
+  "epic": "Accounts",
+  "summary": "BUG-277: All six Accounts lists answer HTTP 500 for Page=0, Page=-1 and PageSize=-5 (exchange types, tax, tax details, account groups, chart of accounts, exchange rates)",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-106",
+  "epic": "Accounts",
+  "summary": "BUG-278: GET /accounts/periods?year=0, year=-1 and year=99999 answer HTTP 500",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-107",
+  "epic": "Accounts",
+  "summary": "BUG-279: Trial balance and ageing without dates answer the year 0001 (\"from\": \"0001-01-01\", \"asOf\": \"0001-01-01\") instead of a default period or an error",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-108",
+  "epic": "Accounts",
+  "summary": "BUG-280: Exchange type, account group and tax: an EMPTY name is saved (HTTP 201), a 300 character name answers HTTP 500",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-109",
+  "epic": "Accounts",
+  "summary": "BUG-281: Tax factor \"abc\", \"-5\" and \"500\", account group priority \"abc\" and \"-1\", and a 300 character group class are accepted; tax \"applied id\" that does not exist answers HTTP 500",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-110",
+  "epic": "Accounts",
+  "summary": "BUG-282: Exchange rate: rate 1e15, an unknown from / to currency and an unknown exchange type answer HTTP 500; effective date 9999-12-31 is accepted",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-111",
+  "epic": "Accounts",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-117",
+  "epic": "Commercial",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-118",
+  "epic": "Commercial",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-119",
+  "epic": "Packages",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-120",
+  "epic": "Packages",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-121",
+  "epic": "Packages",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-122",
+  "epic": "Packages",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-123",
+  "epic": "Packages",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-124",
+  "epic": "Tasks",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-125",
+  "epic": "Tasks",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-126",
+  "epic": "Disruptions",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-127",
+  "epic": "Packages",
+  "result": "fixed",
+  "note": ""
+ },
+ {
+  "key": "PAPI-128",
+  "epic": "Reservation",
+  "result": "fixed",
+  "note": ""
+ }
+]

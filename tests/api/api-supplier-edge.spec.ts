@@ -136,11 +136,13 @@ test.describe('Supplier API edge: names and codes', () => {
     await api.send('PUT', `${SUP}/${s.id}`, supplierBody(l, `   ${n}   `));
     expect((await (await api.get(`${SUP}/${s.id}`)).json()).name, 'name after an edit with spaces').toBe(n);
   });
-  test('a name that differs only by a double space inside is the same name (BUG on Core lists: saved twice)', async ({ api }) => {
+  // 7 Dec build (PAPI-60): a double space inside a name is stored as one space. Two suppliers with the same name are ALLOWED (rule of 16 Nov, see PAPI-43).
+  test('a double space inside a name is stored as one space', async ({ api }) => {
     const n = `${MARK} Twin`;
-    await api.post(SUP, supplierBody(l, n));
     await api.post(SUP, supplierBody(l, n.replace(' Twin', '  Twin')));
-    expect((await byPrefix(api, `${MARK}`)).filter((s: any) => String(s.name).replace(/\s+/g, ' ') === n)).toHaveLength(1);
+    const mine = (await byPrefix(api, `${MARK}`)).filter((s: any) => String(s.name).replace(/\s+/g, ' ') === n);
+    expect(mine.length).toBeGreaterThan(0);
+    for (const s of mine) expect(s.name, 'no double space stored').toBe(n);
   });
   test('a create that sends the id of an existing supplier does not overwrite it', async ({ api }) => {
     const a = `${MARK} Owner A`;

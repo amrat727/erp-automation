@@ -1,0 +1,282 @@
+[
+ {
+  "key": "PAPI-6",
+  "summary": "BUG-183: Core API (Application) saves an EMPTY name (HTTP 201) on Roles, Amenities, Themes, Languages",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** an empty or spaces-only name is refused with HTTP 400 on create (POST) and on edit (PUT) for Roles (contact types), Amenities, Themes and Languages. The response is `errorCode: NAME_REQUIRED`, \"Name is required\", `field: name`. One rule on save covers every endpoint, and spaces around a valid name are still trimmed.\n\n**How to test (stage):**\n\n1. POST `/core/application/contacttypes`, `/amenities`, `/themes`, `/languages` with `\"name…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-7",
+  "summary": "BUG-184: Core API (Accounts) saves an EMPTY name (HTTP 201) on Departments and Branches",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** an empty or spaces-only name is refused with HTTP 400 on create and on edit for Departments and Branches. The response is `errorCode: NAME_REQUIRED`, \"Name is required\", `field: name`. Spaces around a valid name are trimmed.\n\n**How to test (stage):**\n\n1. POST a Department and a Branch with `\"name\": \"\"` and with `\"name\": \"   \"`. Expect 400 NAME_REQUIRED.\n2. PUT an existing Department or Branch with a blank name. Expect 400.\n3. POST w…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-8",
+  "summary": "BUG-185: Core API (Region) saves an EMPTY name (HTTP 201) on States, Markets, Landmarks, Provinces",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** an empty or spaces-only name is refused with HTTP 400 on create and on edit for States, Markets, Landmarks and Provinces, and also for Cities (code and name) and Countries. The response is `errorCode: NAME_REQUIRED` (or `CODE_REQUIRED`), \"Name is required\", `field: name`.\n\n**How to test (stage):**\n\n1. POST each of `/core/region/states`, `/markets`, `/landmarks`, `/provinces`, `/cities` with `\"name\": \"\"` and with `\"name\": \"   \"`. Exp…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-9",
+  "summary": "BUG-186: Core API Countries saves an EMPTY code or EMPTY name (HTTP 201)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a Country with an empty or spaces-only code is refused with HTTP 400 `CODE_REQUIRED` (\"Code is required\", `field: code`). An empty or spaces-only name is refused with HTTP 400 `NAME_REQUIRED` (\"Name is required\", `field: name`). Both apply on create and on edit.\n\n**How to test (stage):**\n\n1. POST `/core/region/countries` with `\"code\": \"\"` (and `\"   \"`) and a valid name. Expect 400 CODE_REQUIRED.\n2. POST with a valid code and `\"name\"…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-10",
+  "summary": "BUG-187: Core API Provinces accepts a 151-character name (all other master lists refuse it)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** one length rule now runs on every save (create and edit). Province names have no column limit, so they get the screens' limit of 150. Over the limit → **400** `VALUE_TOO_LONG` \"Name can't be longer than 150 characters.\" (field `name`).\n\n**How to test:**\n\n1. POST /core/region/provinces with a 151-character name → 400 VALUE_TOO_LONG, nothing saved.\n2. A 150-character name → 201.\n3. PUT an existing province to a 151-character name → 40…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-11",
+  "summary": "BUG-188: Core API (Product) saves an EMPTY name (HTTP 201) on Product Types, Classes, Room Types, Supplements, Add-ons",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** an empty or spaces-only name is refused with HTTP 400 on create and on edit for Product Types, Classes, Room Types, Supplements and Add-ons. The response is `errorCode: NAME_REQUIRED`, \"Name is required\", `field: name`.\n\n**How to test (stage):**\n\n1. POST each of the five under `/core/product/...` with `\"name\": \"\"` and with `\"name\": \"   \"`. Expect 400 NAME_REQUIRED.\n2. PUT an existing record with a blank name. Expect 400.\n3. POST wit…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-12",
+  "summary": "BUG-189: Restriction Groups API saves a group with an EMPTY name (HTTP 201)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a Restriction Group with an empty or spaces-only name is refused with HTTP 400 on create and on edit. The response is `errorCode: NAME_REQUIRED`, \"Name is required\", `field: name`.\n\n**How to test (stage):**\n\n1. POST `/core/application/restrictions` with `\"name\": \"\"` and with `\"name\": \"   \"`. Expect 400 NAME_REQUIRED.\n2. PUT an existing group with a blank name. Expect 400.\n3. POST with a normal name. Expect 201.\n\nNote: if stage alrea…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-13",
+  "summary": "BUG-190: Restriction Groups API accepts a name over 150 characters",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** the shared save rule limits a restriction group's name to 150 characters (its column has no limit of its own), on create and edit. Over → **400** `VALUE_TOO_LONG` \"Name can't be longer than 150 characters.\" (field `name`).\n\n**How to test:**\n\n1. POST /core/application/restrictions with a 200-character name → 400 VALUE_TOO_LONG.\n2. A 150-character name → 201.\n3. PUT an existing group to a 151-character name → 400, the old name stays.…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-14",
+  "summary": "BUG-191: Restriction Groups API saves permissions for a module key that does not exist",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a restriction group may only grant keys from the module tree (GET /core/application/restrictions/module-tree, i.e. the menu template's keys) plus the two pricing switches (`pricing-cost`, `pricing-sell`). An unknown key with any flag on is refused with **400** `UNKNOWN_MODULE` (\"'no.such.module' is not a module that can be granted.\", field `permissions`), on create and on edit. An unknown key with every flag off is dropped quietly (…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-15",
+  "summary": "BUG-192: Users API saves a user with an empty user name, an invalid email, an empty name, no restriction group or an invalid role (HTTP 201)",
+  "partly": true,
+  "note": "Partly fixed, merged to stage (commit 2092a05c). **The empty-name part only.**\n\n**Shipped:** a user with an empty or spaces-only user name is refused with HTTP 400 `USERNAME_REQUIRED` (\"User name is required\", `field: userName`). An empty or spaces-only name is refused with HTTP 400 `NAME_REQUIRED`. Both apply on create and on edit.\n\n**To test (stage):** POST and PUT a user with `\"userName\": \"\"` or `\"   \"`, and with `\"name\": \"\"` or `\"   \"`. Expect 400.\n\n**Still open in this issue:** invalid emai…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-16",
+  "summary": "BUG-193: Users API set-active on an unknown user id returns HTTP 500 instead of 404",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** this endpoint switches a row of the menu template (not a user), despite its route. An id that isn't a menu row now answers **404** instead of 500. Because it changes the menu for every company, it is now **Platform admin only** (403 for a company admin). The web app doesn't call it.\n\n**How to test:**\n\n1. As a Platform admin, POST /core/application/users/setactive/999999999?isActive=false → 404.\n2. As a company admin, the same call →…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-17",
+  "summary": "BUG-194: A company admin can deactivate their OWN company through the API (HTTP 200) - the whole company is locked out and the admin cannot undo it",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** only a Platform admin can activate or deactivate a company. A company admin who sends a different `isActive` on PUT /core/Companies/{own id} now gets **400** `COMPANY_ACTIVE_PLATFORM_ONLY` (\"Only a platform admin can activate or deactivate a company.\", field `isActive`), and nothing is saved. On the company page the Active switch is disabled for non-platform users.\n\n**How to test:**\n\n1. As a company admin, PUT /core/Companies/{own i…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-18",
+  "summary": "BUG-195: Company API saves an invalid email and an EMPTY company name (HTTP 200)",
+  "partly": true,
+  "note": "Partly fixed, merged to stage (commit 2092a05c). **The empty-name part only.**\n\n**Shipped:** a company with an empty or spaces-only code or name is refused with HTTP 400 `CODE_REQUIRED` / `NAME_REQUIRED`. This now applies on edit (PUT) too, not only on create.\n\n**To test (stage):** PUT a company with `\"name\": \"\"` or `\"   \"`. Expect 400 NAME_REQUIRED. Do the same with the code. Expect 400 CODE_REQUIRED.\n\n**Still open in this issue:** an invalid email is accepted. The status stays as it is until i…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-19",
+  "summary": "BUG-196: Resource Types API saves an EMPTY name (HTTP 201)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a Resource Type with an empty or spaces-only name is refused with HTTP 400 on create and on edit. The response is `errorCode: NAME_REQUIRED`, \"Name is required\", `field: name`.\n\n**How to test (stage):**\n\n1. POST a Resource Type with `\"name\": \"\"` and with `\"name\": \"   \"`. Expect 400 NAME_REQUIRED.\n2. PUT an existing Resource Type with a blank name. Expect 400.\n3. POST with a normal name. Expect 201.\n4. An old blank-name record can st…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-21",
+  "summary": "BUG-198: Flex API returns HTTP 500 when the same Flex code is created twice",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a duplicate Flex code (same flex id and module, any letter case) answers **400** `DUPLICATE_CODE` \"Code 'QA1' already exists for module 'x'.\" (field `code`) instead of 500.\n\n**How to test:** POST /core/application/flex/create `{\"flexId\":1,\"code\":\"QA1\",\"description\":\"x\",\"module\":\"x\",\"displayName\":\"x\",\"active\":true}` twice → first 201, second 400 DUPLICATE_CODE.",
+  "truncated": false
+ },
+ {
+  "key": "PAPI-22",
+  "summary": "BUG-199: Flex bulk-active says {\"updatedCount\":1} but the row stays active",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** bulk-active switched every row ON whatever was sent. It now honours the value, sent as `active` (API) or `isActive` (what the web screen sends); left out = on.\n\n**How to test:**\n\n1. Create a Flex row, then POST /core/application/flex/bulk-active `{\"ids\":[<id>],\"active\":false}` → `{\"updatedCount\":1}`, and GET /core/application/flex-id/1 shows `\"active\": false`.\n2. Same with `\"isActive\": false` → off.\n3. `{\"ids\":[<id>],\"active\":true}`…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-23",
+  "summary": "BUG-200: New Flex rows are saved with createdBy = 0 and updatedBy = 0 instead of the logged-in user",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a new Flex row records the logged-in user as createdBy and updatedBy; an edit records updatedBy.\n\n**How to test:**\n\n1. As the company admin, create a Flex row and GET /core/application/flex-id/1 → `createdBy` and `updatedBy` = your userId (GET /auth/me).\n2. Edit it (PUT /core/application/flex/{id}) → `updatedBy` = your userId.  \n  (Rows created before this fix keep 0.)\n\n",
+  "truncated": false
+ },
+ {
+  "key": "PAPI-24",
+  "summary": "BUG-201: Notification schedules list and run history answer HTTP 400 \"Pilot.Business isn't answering right now, so nothing was sent\"",
+  "partly": true,
+  "note": "Partly fixed in code (merged to stage, commit 2092a05c) — **Pilot.Business needs checking on stage.**\n\n**What changed:** only the wording. When Pilot.Business doesn't answer, the schedules list and run history now say \"The schedules can't be loaded right now because the agent portal (Pilot.Business) isn't answering — try again in a moment.\" instead of \"…so nothing was sent\".\n\n**Not changed, and why:**\n\n* The cause is environmental: the schedules live in Pilot.Business, and it wasn't answering on…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-25",
+  "summary": "BUG-202: Currencies API saves an empty name, a currency that is not in the reference list, and codes of 2 or 10 letters (HTTP 201)",
+  "partly": true,
+  "note": "Partly fixed, merged to stage (commit 2092a05c). **The empty-name and empty-code part only.**\n\n**Shipped:** an empty or spaces-only code or name is refused with HTTP 400 `CODE_REQUIRED` / `NAME_REQUIRED`, on create and on edit. This covers countries, cities and currencies.\n\n**To test (stage):** POST and PUT with `\"code\": \"\"` or `\"   \"`, and with `\"name\": \"\"` or `\"   \"`. Expect 400.\n\n**Still open in this issue:** a code that is not in the reference list, and codes of 2 or 10 letters. The status s…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-26",
+  "summary": "BUG-203: Statuses API saves an EMPTY name (HTTP 201)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a Status with an empty or spaces-only name is refused with HTTP 400 on create and on edit. The response is `errorCode: NAME_REQUIRED`, \"Name is required\", `field: name`.\n\n**How to test (stage):**\n\n1. POST a Status with `\"name\": \"\"` and with `\"name\": \"   \"`. Expect 400 NAME_REQUIRED.\n2. PUT an existing Status with a blank name. Expect 400.\n3. POST with a normal name. Expect 201.\n\nNote: if stage already holds a blank-name row, the dup…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-27",
+  "summary": "BUG-204: Every Core list answers HTTP 500 for page=0, a negative page or a negative page size",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a page that can't exist is corrected instead of crashing: page 0 or a negative page shows page 1; a page size of 0 or below uses the default size (10). Fixed once in the shared paging request, so every Core list is covered (and other lists that use the same request).\n\n**How to test:**\n\n1. GET /core/application/amenities?page=0&pageSize=5 → 200, `page: 1`, `pageSize: 5`.\n2. ?page=-1&pageSize=5 → 200, page 1.\n3. ?page=1&pageSize=-5 →…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-28",
+  "summary": "BUG-205: The \"Search\" parameter of every Core list is ignored - a search for a name that does not exist returns every row",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** the documented `Search` parameter now filters every Core list (region, product, resource, organisation, application masters, restriction groups, users, companies): rows whose name, code, user name or email contains the text, ignoring letter case and spaces around it. `Filters[...]`, IsActive and sorting work as before.\n\n**How to test:**\n\n1. GET /core/application/amenities?page=1&pageSize=50&Search=zzzz-no-such-name-qq9 → 200, `total…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-29",
+  "summary": "BUG-206: A very large request (1 MB name) returns HTTP 500 instead of 400 / 413",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** text longer than its column is refused before it reaches the database, so a 1 MB name answers **400** `VALUE_TOO_LONG` \"Name can't be longer than 150 characters.\" instead of a 500. The rule applies to every save, so any over-long text field now gives a 400 with the field name rather than a database error.\n\n**How to test:**\n\n1. POST /core/application/amenities (also departments, languages) with a name of 1,000,000 characters → 400 VA…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-30",
+  "summary": "BUG-207: Provinces API returns HTTP 500 when the province lists a city id that does not exist",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a province may only list cities that exist in the company. An unknown city id answers **400** `CITY_NOT_FOUND` \"City 999999999 wasn't found.\" (field `cityIds`), on create and on edit, instead of 500.\n\n**How to test:**\n\n1. POST /core/region/provinces `{\"id\":0,\"name\":\"x\",\"countryId\":<valid>,\"cityIds\":[999999999],\"isActive\":true}` → 400 CITY_NOT_FOUND.\n2. PUT an existing province with that city id → 400.\n3. With valid city ids → saved…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-31",
+  "summary": "BUG-208: Deactivating a State leaves its Cities active (an active city under an inactive state)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a state that still has an active city can't be deactivated (same rule as resource types): **400** `STATE_IN_USE` \"Cannot deactivate a state that still has active cities. Deactivate its cities first.\" This applies to DELETE and to PUT with `isActive: false`.\n\n**How to test:**\n\n1. Create a state and an active city in it; DELETE /core/region/states/{id} → 400 STATE_IN_USE, state stays active.\n2. PUT the state with `isActive: false` → 4…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-32",
+  "summary": "BUG-209: Deactivating a Product Type leaves its Classes active (an active class under an inactive type)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a product type that still has an active class can't be deactivated: **400** `PRODUCTTYPE_IN_USE` \"Cannot deactivate a product type that still has active classes. Deactivate its classes first.\" This applies to DELETE and to PUT with `isActive: false`.\n\n**How to test:**\n\n1. Create a product type and an active class in it; DELETE /core/product/types/{id} → 400 PRODUCTTYPE_IN_USE.\n2. PUT the type with `isActive: false` → 400.\n3. Deactiv…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-33",
+  "summary": "BUG-210: A Resource Type cannot be deactivated even after ALL its resources are deactivated (\"Deactivate its resources first\")",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** only ACTIVE resources block deactivating their resource type. The message now reads \"…still has active resources…\". The same rule now also applies to PUT with `isActive: false`.\n\n**How to test:**\n\n1. Create a resource type with two resources; DELETE /core/resource/types/{id} → 400 RESOURCETYPE_IN_USE.\n2. Deactivate both resources, then DELETE the type → success.\n3. The QA test types whose resources are all inactive can now be deacti…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-34",
+  "summary": "BUG-211: Master lists accept the same name twice when it differs only by a double space inside (\"Edge  Twin\" next to \"Edge Twin\")",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** spaces inside a name or code are reduced to one (as well as trimmed at the ends) when the request arrives and again when it is saved. So \"QA Edge  Twin\" is stored and checked as \"QA Edge Twin\" and the duplicate check refuses it.\n\n**How to test:**\n\n1. POST /core/application/amenities `{\"name\":\"QA Edge Twin\"}` → 201.\n2. POST `{\"name\":\"QA Edge  Twin\"}` (two spaces) → 400 duplicate name.\n3. POST `{\"name\":\"  QA   Other  Name \"}` → 201, s…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-35",
+  "summary": "BUG-212: Editing a master record accepts a name of 151 characters (a create refuses it)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** the length check now runs on every save, so an edit gets the same limit as a create (the column's own limit, 150 for master names). Over → **400** `VALUE_TOO_LONG` \"Name can't be longer than 150 characters.\" An old row that is already too long can still be switched off (only values a save writes are checked).\n\n**How to test:**\n\n1. Create an amenity / department / language with a normal name.\n2. PUT /core/.../{id} `{\"name\":\"<151 char…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-36",
+  "summary": "BUG-213: A create with \"isActive\": false is saved ACTIVE - the flag in the create body is ignored",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** the Core master creates (application, region, product, resource, department, branch, restriction group) save `isActive` as sent; when it is left out the record is active as before. Department, branch and restriction-group creates now accept the field. (Currency and user creates still always save active.)\n\n**How to test:**\n\n1. POST /core/application/amenities `{\"name\":\"QA Inactive on create\",\"isActive\":false}` → 201, `isActive: false…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-47",
+  "summary": "BUG-223: Supplier contacts: a contact with an EMPTY name or a name of only spaces is saved (HTTP 201)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** a supplier contact with an empty or spaces-only name is refused with HTTP 400 on add and on edit. The response is `errorCode: NAME_REQUIRED`, \"Name is required\", `field: name`.\n\n**How to test (stage):**\n\n1. POST a contact to a supplier with `\"name\": \"\"` and with `\"name\": \"   \"`. Expect 400 NAME_REQUIRED.\n2. PUT an existing contact with a blank name. Expect 400.\n3. POST with a normal name. Expect 201.\n\nData note from the issue: exist…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-56",
+  "summary": "BUG-232: Audit history: the \"Deactivated\" entry of a record lists no changed field (isActive true -> false is missing)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** the change was always stored; the history read dropped the IsActive line once the entry was labelled Deactivated / Reactivated. It now keeps it, so the entry lists `IsActive` True → False (or False → True), as every changed field is. The Deactivated filter still works.\n\n**How to test:**\n\n1. GET /core/audit?Page=1&PageSize=20&entityName=ContactType&entityId=1 → the \"Deactivated\" entry has `changes: [{\"propertyName\":\"IsActive\",\"oldVal…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-62",
+  "summary": "BUG-238: Supplier detail PUT (/suppliers/{id}) does not validate: a 151 character name, a name of only spaces, an invalid email, a 300 character legal name and status 99 are all saved",
+  "partly": true,
+  "note": "Partly fixed, merged to stage (commit 2092a05c). **The empty-name part only.**\n\n**Shipped:** a supplier with an empty or spaces-only name is refused with HTTP 400 `NAME_REQUIRED` (\"Name is required\", `field: name`), on create and on edit.\n\n**To test (stage):** POST and PUT `/suppliers` with `\"name\": \"\"` or `\"   \"`. Expect 400.\n\n**Still open in this issue:**\n\n* a name of 151 characters (the same commit adds a shared length rule, so please retest this one);\n* an invalid email;\n* a legal name of 30…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-73",
+  "summary": "BUG-248: Agent name can be empty or only spaces on create and on edit (HTTP 201 / 200)",
+  "partly": false,
+  "note": "Fixed and merged to stage (commit 2092a05c).\n\n**What changed:** an agent name that is empty or only spaces is refused with HTTP 400 on create and on edit. The response is `errorCode: AGENT_NAME_REQUIRED`, \"Agent name is required\", `field: agentName`.\n\n**How to test (stage):**\n\n1. POST an agent with `\"agentName\": \"\"` and with `\"agentName\": \"   \"`. Expect 400 AGENT_NAME_REQUIRED.\n2. PUT an existing agent with a blank agent name. Expect 400.\n3. POST with a normal name. Expect 201.\n\n",
+  "truncated": false
+ },
+ {
+  "key": "PAPI-87",
+  "summary": "BUG-261: Contract can be created for a service type that does not exist (HTTP 201, saved against id 999999999)",
+  "partly": false,
+  "note": "Fixed on stage (commit 449f17ba). POST /suppliers/{id}/service-types/{id}/contracts now answers 404 \"Service type {id} was not found.\" when the service type doesn't exist, and nothing is saved. The same check was added to allotment and promotion create.",
+  "truncated": false
+ },
+ {
+  "key": "PAPI-88",
+  "summary": "BUG-262: Contract, allotment and promotion lists for a supplier or service type that does not exist answer 200 []",
+  "partly": false,
+  "note": "Fixed on stage (commit 449f17ba). GET .../contracts, .../allotments and .../promotions now answer 404 \"Supplier {id} was not found.\" or \"Service type {id} was not found.\" for an unknown id. A known supplier and service type with no records still answers 200 \\[\\].",
+  "truncated": false
+ },
+ {
+  "key": "PAPI-89",
+  "summary": "BUG-263: Contract flagged \"time based\" can be saved without a start and end time",
+  "partly": false,
+  "note": "Fixed on stage (commit 449f17ba). Contract create and update with \"isTimeBased\": true now answer 400 \"A time based contract needs a start time and an end time.\" when either time is missing, and 400 \"The end time must be after the start time.\" when timeEnd is not after timeStart.",
+  "truncated": false
+ },
+ {
+  "key": "PAPI-96",
+  "summary": "BUG-269: Quote create accepts source 99, a group of -2 or 100000 people, group type 99, and SIC without a name",
+  "partly": true,
+  "note": "Partly fixed, merged to stage (commit 2092a05c). **The empty SIC name part only.**\n\n**Shipped:** a SIC quote with an empty or spaces-only SIC name is refused with HTTP 400 `SIC_NAME_REQUIRED` (\"SIC Name is required\", `field: sicName`), on create and on edit. The screen already asks for it.\n\n**To test (stage):** POST and PUT a quote with `\"isSic\": true` and `\"sicName\": \"\"` or `\"   \"`. Expect 400. With a SIC name it saves.\n\n**Still open in this issue:** source 99, group count -2 or 100000, group t…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-97",
+  "summary": "BUG-270: Traveller: age -1 and 200 and an empty first name are saved; a second lead traveller in one room is accepted; travellers in the create body are silently dropped",
+  "partly": true,
+  "note": "Partly fixed, merged to stage (commit 2092a05c). **The empty first-name part only.**\n\n**Shipped:** a traveller with an empty or spaces-only first name is refused with HTTP 400 `TRAVELLER_NAME_REQUIRED` (\"First name is required\", `field: firstName`), on add and on edit. Spaces around a valid name are trimmed.\n\n**To test (stage):** add a traveller to a reservation room with `\"firstName\": \"\"` or `\"   \"`. Expect 400. Edit an existing traveller the same way. Expect 400.\n\n**Still open in this issue:**…",
+  "truncated": true
+ },
+ {
+  "key": "PAPI-108",
+  "summary": "BUG-280: Exchange type, account group and tax: an EMPTY name is saved (HTTP 201), a 300 character name answers HTTP 500",
+  "partly": true,
+  "note": "Partly fixed, merged to stage (commit 2092a05c). **The empty-name part only.**\n\n**Shipped:** an empty or spaces-only name is refused with HTTP 400 `NAME_REQUIRED` on create and on edit for Exchange Types, Account Groups and Tax.\n\n**To test (stage):** POST and PUT each with `\"name\": \"\"` or `\"   \"`. Expect 400.\n\n**Still open in this issue:** a 300-character name gives HTTP 500. The same commit adds a shared length rule that should now answer 400, so please retest this one. The status stays as it i…",
+  "truncated": true
+ }
+]

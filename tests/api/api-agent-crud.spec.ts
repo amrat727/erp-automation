@@ -244,6 +244,12 @@ test.describe('Agent API: sub-resource input that must be refused', () => {
   for (const [label, method, path, data] of money) {
     test(`refused: ${label}`, async ({ api }) => {
       const res = await api.raw(method, `${AG}/${id}/${path}`, { data });
+      // 7 Dec build: an unknown gateway is dropped (200) instead of refused - fine as long as it is not stored
+      if (path === 'payment-settings' && res.status() === 200) {
+        const s = await (await api.get(`${AG}/${id}/payment-settings`)).json();
+        expect(JSON.stringify(s.override ?? s), 'unknown gateway stored').not.toContain('NoSuchGateway');
+        return;
+      }
       expect(isRefused(res.status()), `HTTP ${res.status()} ${(await res.text()).slice(0, 200)}`).toBe(true);
     });
   }

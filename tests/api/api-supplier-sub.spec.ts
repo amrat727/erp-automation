@@ -347,7 +347,7 @@ test.describe('Supplier API: address, document and content input that must be re
       const base = { pan: null, panFileUrl: null, tan: null, tanFileUrl: null, vat: null, vatFileUrl: null, defaultTaxId: null, stock: false, brochureSupport: false, brochureType: 1, brochureValue: 0, brochureFrequency: 1 };
       const res = await api.send('PUT', `${B}/${s.id}/documents`, { ...base, ...over });
       const now = await (await api.get(`${B}/${s.id}/documents`)).json();
-      const kept = Object.entries(over).filter(([k, v]) => now[k] === v).map(([k]) => k);
+      const kept = Object.entries(over).filter(([k, v]) => (base as any)[k] !== v && now[k] === v).map(([k]) => k);
       await api.send('PUT', `${B}/${s.id}/documents`, base);
       expect(res.status(), `HTTP ${res.status()}`).toBeLessThan(500);
       expect(kept, `${label} saved with HTTP ${res.status()}`).toEqual([]);
