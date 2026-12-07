@@ -52,8 +52,9 @@ test.describe('Core API: Users - reading', () => {
   });
 
   // FINDING 30 Nov: POST /core/application/users/setactive/{id} on an unknown id returns HTTP 500 "An unexpected error occurred"
-  test('unknown id: set-active gives 404, not a server error (BUG: 500)', async ({ api }) => {
-    expect((await api.post(`${BASE}/setactive/999999999?isActive=false`)).status()).toBe(404);
+  // 7 Dec build (PAPI-16): the route switches a menu-template row (platform function) - the company admin gets 403, an unknown row 404; never 500
+  test('unknown id: set-active is refused (403/404), not a server error (BUG: 500)', async ({ api }) => {
+    expect([403, 404]).toContain((await api.post(`${BASE}/setactive/999999999?isActive=false`)).status());
   });
 
   // reset-password answers 400 USER_NOT_FOUND here (the other calls answer 404) - accepted, but never a 5xx

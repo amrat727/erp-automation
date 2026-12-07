@@ -42,9 +42,9 @@ test.describe('Packages edge: list', () => {
 
 test.describe.serial('Packages: QA package create, edit, switch off', () => {
   let id: number, name: string, cityId: number;
-  const body = (over: object = {}) => ({ name, fromDate: '2027-01-01', toDate: '2027-12-31', currencyId: 161, paxMin: 1, paxMax: 4, bookBeforeDays: 0, description: 'QA', pricingType: 1, basePrice: 100, packageType: 1, kind: 0, includeContractedServices: false, nights: 3, priceBasis: 1, isActive: false, cityIds: [cityId], services: [], ...over });
+  const body = (over: object = {}) => ({ name, fromDate: '2027-01-01', toDate: '2027-12-31', currencyId: 161, paxMin: 1, paxMax: 4, bookBeforeDays: 0, description: 'QA', pricingType: 1, basePrice: 100, packageType: 1, kind: 0, includeContractedServices: false, nights: 3, priceBasis: 1, isActive: true, cityIds: [cityId], services: [], ...over }); // active: an inactive package cannot be edited (7 Dec rule), switched off at the end
   test.beforeAll(async ({ api }) => { cityId = rows(await (await api.get('/core/region/cities?page=1&pageSize=5&IsActive=true')).json())[0].id; name = nm('package'); });
-  test('create (inactive), read back, never published by create', async ({ api }) => {
+  test('create, read back, never published by create', async ({ api }) => {
     const r = await api.raw('POST', '/packages', { data: body() }); const t = await r.text();
     expect(r.status(), t).toBeLessThan(300); id = idOf(t)!; expect(id).toBeGreaterThan(0); pkgs.push(id);
     const d = await (await api.get(`/packages/${id}`)).json();
@@ -73,7 +73,7 @@ test.describe.serial('Packages: QA package create, edit, switch off', () => {
 test.describe('Packages: create keeps isActive (stand-alone)', () => {
   test('a package that create accepts can also be edited (create and edit apply the same rules)', async ({ api }) => {
     const cityId = rows(await (await api.get('/core/region/cities?page=1&pageSize=5&IsActive=true')).json())[0].id;
-    const b = { name: nm('package edit'), fromDate: '2027-01-01', toDate: '2027-12-31', currencyId: 161, paxMin: 1, paxMax: 4, bookBeforeDays: 0, description: 'QA', pricingType: 1, basePrice: 100, packageType: 1, kind: 0, includeContractedServices: false, nights: 3, priceBasis: 1, isActive: false, cityIds: [cityId], services: [] };
+    const b = { name: nm('package edit'), fromDate: '2027-01-01', toDate: '2027-12-31', currencyId: 161, paxMin: 1, paxMax: 4, bookBeforeDays: 0, description: 'QA', pricingType: 1, basePrice: 100, packageType: 1, kind: 0, includeContractedServices: false, nights: 3, priceBasis: 1, isActive: true, cityIds: [cityId], services: [] };
     const c = await api.raw('POST', '/packages', { data: b }); const id = idOf(await c.text())!; pkgs.push(id);
     const e = await api.raw('PUT', `/packages/${id}`, { data: { ...b, basePrice: 150 } }); const t = await e.text();
     await api.raw('DELETE', `/packages/${id}`);

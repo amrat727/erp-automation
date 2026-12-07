@@ -30,7 +30,9 @@ for (const kind of ['documents', 'images'] as const) {
     let l: any, id: number;
     const url = (u: string) => `${API_BASE}${u}`;
     /** GET the uploaded file, waiting up to 6 s while it answers 404 (a fresh upload is not readable at once) */
-    const readUrl = async (ctx: any, u: string) => { let r = await ctx.get(url(u)); for (let i = 0; i < 6 && r.status() === 404; i++) { await new Promise(res => setTimeout(res, 1000)); r = await ctx.get(url(u)); } return r; };
+    // 7 Dec build (PAPI-66 fix): documents are no longer served from /uploads; they are read through GET /supplier/suppliers/{id}/documents/file?url=
+    const fileUrl = (u: string) => kind === 'documents' ? `${API_BASE}${SUP}/${id}/documents/file?url=${encodeURIComponent(u)}` : url(u);
+    const readUrl = async (ctx: any, u: string) => { let r = await ctx.get(fileUrl(u)); for (let i = 0; i < 6 && r.status() === 404; i++) { await new Promise(res => setTimeout(res, 1000)); r = await ctx.get(fileUrl(u)); } return r; };
     test.beforeAll(async ({ api }) => { l = await lookups(api); id = (await (await api.post(SUP, supplierBody(l, `${MARK} ${kind}`))).json()).id; });
     test.afterAll(async ({ api }) => { await retireAll(api, l, MARK); });
 
@@ -50,8 +52,11 @@ for (const kind of ['documents', 'images'] as const) {
     test('the uploaded file can be read back with the login and is byte for byte the same', async ({ api }) => {
       const res = await up(api, kind, id, { name: 'roundtrip.png', mimeType: 'image/png', buffer: PNG });
       const u = (await res.json()).url;
+      // 7 Dec build: the documents/file endpoint serves only a file that is saved on the supplier's documents (e.g. the PAN scan)
+      if (kind === 'documents') await api.send('PUT', `${SUP}/${id}/documents`, { pan: null, panFileUrl: u, tan: null, tanFileUrl: null, vat: null, vatFileUrl: null, defaultTaxId: null, stock: false, brochureSupport: false, brochureType: 1, brochureValue: 0, brochureFrequency: 1 });
       const ctx = await request.newContext({ extraHTTPHeaders: { Authorization: `Bearer ${api.token}` } });
       const got = await readUrl(ctx, u);
+      test.info().annotations.push({ type: 'read back', description: `HTTP ${got.status()} ${got.status() === 200 ? '' : (await got.text()).slice(0, 150)}` });
       expect(got.status()).toBe(200);
       expect((await got.body()).equals(PNG), 'the file that comes back is the file that was sent').toBe(true);
       await ctx.dispose();
@@ -66,7 +71,9 @@ for (const kind of ['documents', 'images'] as const) {
       await readUrl(authed, u);
       await authed.dispose();
       const anon = await request.newContext();
-      const got = await anon.get(url(u));
+      const got = await anon.get(fileUrl(u));
+      const direct = await anon.get(url(u)); test.info().annotations.push({ type: 'anonymous direct read', description: `GET ${u} -> HTTP ${direct.status()}` });
+      if (kind === 'documents') expect(direct.status(), 'the stored document is not served directly without a login').toBeGreaterThanOrEqual(400);
       await anon.dispose();
       test.info().annotations.push({ type: 'anonymous read', description: `GET ${u} without a token -> HTTP ${got.status()}` });
       if (kind === 'images') test.skip(true, 'product images are shown on public pages on purpose - recorded only');
@@ -126,7 +133,7 @@ for (const kind of ['documents', 'images'] as const) {
       const text = await res.text();
       expect(res.status(), `HTTP ${res.status()}`).toBeGreaterThanOrEqual(400);
       expect(res.status()).toBeLessThan(500);
-      expect(text, 'the refusal says why').toMatch(/5\s*MB|size|large|too big|limit/i);
+      expect(text, 'the refusal says why').toMatch(/\d\s*MB|size|large|too big|limit/i);
     });
     test('a file of 12 MB is refused cleanly (never a server error, never stored)', async ({ api }) => {
       const res = await up(api, kind, id, { name: 'twelve.pdf', mimeType: 'application/pdf', buffer: big(12 * MB) });

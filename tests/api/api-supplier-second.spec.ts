@@ -166,10 +166,12 @@ test.describe('Supplier API: POST /suppliers (the client sends the Code)', () =>
   test.afterAll(async ({ api }) => { await retireAll(api, l, MARK); });
   const make = (n: string, code: string, over: object = {}) => ({ code, name: `${MARK} ${n}`, legalName: `${MARK} ${n} LLC`, externalCode: '', email: 'qa.api.supplier@example.com', phone: '', status: ONHOLD, approvalStatus: 2, isActive: true, cityId: l.cityId, supplierTypeId: '1', supplierProducts: '1', ...over });
 
-  test('without a Code the create is refused (400 "The Code field is required")', async ({ api }) => {
+  // 7 Dec build (PAPI-63 fix): the Code is no longer required - the system always gives its own code
+  test('without a Code the create is accepted and the system gives the code', async ({ api }) => {
     const res = await api.post('/suppliers', make('nocode', '', { code: undefined }));
-    expect(res.status()).toBe(400);
-    expect(await res.text()).toMatch(/Code/);
+    expect(res.status(), await res.text()).toBeLessThan(300);
+    const row = (await allSuppliers(api)).find((s: any) => s.name === `${MARK} nocode`);
+    expect(row?.code, 'system code').toMatch(/^[A-Z]{3}-\d+$/);
   });
   test('with a new unique Code the supplier is created On hold and shows in the list', async ({ api }) => {
     const code = `QAAPI-${STAMP}`;
@@ -192,13 +194,14 @@ test.describe('Supplier API: POST /suppliers (the client sends the Code)', () =>
     expect(twins.length, `suppliers with code ${existing} after the create (HTTP ${res.status()}, ${after.length - before} added)`).toBe(1);
   });
   // FINDING 1 Dec: the Code is REQUIRED (400 without it) but then IGNORED - the supplier gets the next system code (DXB-nnn), whatever was sent.
-  test('the Code that is sent is used (BUG: required but ignored; the system code is given instead)', async ({ api }) => {
+  test('a Code that is sent is ignored - the system code is used (rule: code is system-generated)', async ({ api }) => {
     const code = `QAAPI2-${STAMP}`;
     await api.post('/suppliers', make('twice a', code));
     await api.post('/suppliers', make('twice b', code));
     const mine = (await allSuppliers(api)).filter((s: any) => String(s.name).startsWith(`${MARK} twice`));
     expect(new Set(mine.map((s: any) => s.code)).size, 'codes are unique').toBe(mine.length);   // unique: passes
-    expect(mine.map((s: any) => s.code), `the sent code ${code} was used`).toContain(code);   // fails: system codes are used
+    expect(mine.map((s: any) => s.code), `the sent code ${code} must not be used`).not.toContain(code);
+    for (const s of mine) expect(s.code).toMatch(/^[A-Z]{3}-\d+$/);
   });
   test('a Code of 200 characters or with symbols is refused cleanly (never a server error)', async ({ api }) => {
     const codes: number[] = [];

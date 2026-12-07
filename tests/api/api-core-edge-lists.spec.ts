@@ -78,7 +78,8 @@ for (const [name, base] of LISTS) {
       test.skip(NO_FILTER.includes(name), 'no name column');
       const res = await api.get(`${base}?page=1&pageSize=50&Filters[${fk}]=${encodeURIComponent("x' OR '1'='1")}`);
       expect(res.status()).toBeLessThan(500);
-      if (res.status() === 200) expect(rows(await res.json())).toHaveLength(0);
+      // 7 Dec build: the filter works, so QA rows whose NAME contains this text are found - every row must contain it literally (no injection)
+      if (res.status() === 200) for (const r of rows(await res.json())) expect(String(r[fk] ?? r.name ?? ''), 'row found by a literal match only').toContain("x' OR '1'='1");
     });
 
     test('"%" and "_" are filtered as plain characters, not as wildcards', async ({ api }) => {
