@@ -1,0 +1,97 @@
+{
+  "_note": "8 Dec 2026: net (cost) contracts in AED for the DMC company. Prices are invented but realistic for the UAE market; no supplier's real rate sheet was copied.",
+  "validFrom": "2026-12-01",
+  "validTo": "2027-11-30",
+  "sellFrom": "2026-11-15",
+  "seasons": [
+    { "name": "Early Winter", "from": "2026-12-01", "to": "2026-12-19", "factor": 1.0, "minNights": 0 },
+    { "name": "Festive Peak", "from": "2026-12-20", "to": "2027-01-05", "factor": 1.6, "minNights": 3 },
+    { "name": "Winter", "from": "2027-01-06", "to": "2027-04-15", "factor": 1.0, "minNights": 0 },
+    { "name": "Shoulder", "from": "2027-04-16", "to": "2027-05-31", "factor": 0.8, "minNights": 0 },
+    { "name": "Summer", "from": "2027-06-01", "to": "2027-09-15", "factor": 0.55, "minNights": 0 },
+    { "name": "Autumn Shoulder", "from": "2027-09-16", "to": "2027-10-31", "factor": 0.85, "minNights": 0 },
+    { "name": "Late Autumn", "from": "2027-11-01", "to": "2027-11-30", "factor": 1.05, "minNights": 0 }
+  ],
+  "hotels": {
+    "w-abu-dhabi": {
+      "name": "W Abu Dhabi - Yas Island 2026-27 Net", "code": "WAUH-2627", "meal": "BB", "tourismFee": 15,
+      "rooms": { "Wonderful Room": 1150, "Spectacular Room": 1350, "Marvelous Suite": 2400, "WOW Suite": 5200 },
+      "hb": [260, 130], "fb": [460, 230], "extraBed": [320, 160],
+      "inclusion": "Daily buffet breakfast at The Kitchen Table, Wi-Fi, access to WET Deck pool and FIT gym, complimentary Yas Mall shuttle.",
+      "child": [[0, 5, true, 1, 0, 0], [6, 11, false, 0, 140, 180]],
+      "remarks": "Formula 1 race weekend (late November / early December) is not covered by this contract and is quoted on request."
+    },
+    "emirates-palace": {
+      "name": "Emirates Palace Abu Dhabi 2026-27 Net", "code": "EPAUH-2627", "meal": "BB", "tourismFee": 15,
+      "rooms": { "Deluxe Room Garden View": 1900, "Deluxe Room Sea View": 2300, "One Bedroom Suite Sea View": 4800 },
+      "hb": [380, 190], "fb": [620, 310], "extraBed": [450, 225],
+      "inclusion": "Daily breakfast at Le Café, Wi-Fi, private beach and pool access, kids club for ages 4-12.",
+      "child": [[0, 5, true, 1, 0, 0], [6, 11, false, 0, 200, 250]],
+      "remarks": "Smart casual dress code in all restaurants after 6 pm."
+    },
+    "jumeirah-saadiyat": {
+      "name": "Jumeirah Saadiyat Island 2026-27 Net", "code": "JSAUH-2627", "meal": "BB", "tourismFee": 15,
+      "rooms": { "Deluxe Room Garden View": 1250, "Deluxe Room Sea View": 1500, "Family Suite": 2900 },
+      "hb": [280, 140], "fb": [480, 240], "extraBed": [300, 150],
+      "inclusion": "Daily breakfast, Wi-Fi, beach and pool access, Sinbad's Kids Club.",
+      "child": [[0, 5, true, 2, 0, 0], [6, 11, false, 0, 120, 150]],
+      "remarks": "Turtle nesting season (April - July): some beach areas may be closed at night."
+    },
+    "atlantis-palm": {
+      "name": "Atlantis The Palm 2026-27 Net", "code": "ATPDXB-2627", "meal": "BB", "tourismFee": 20,
+      "rooms": { "Deluxe Room Palm View": 1450, "Deluxe Room Ocean View": 1750, "Imperial Club King Room Ocean View": 2600 },
+      "hb": [295, 150], "fb": [520, 260], "extraBed": [350, 175],
+      "inclusion": "Daily breakfast at Saffron, unlimited access to Aquaventure Waterpark and The Lost Chambers Aquarium, Wi-Fi, beach access.",
+      "child": [[0, 5, true, 2, 0, 0], [6, 11, false, 0, 150, 190]],
+      "remarks": "Waterpark access is subject to weather; no refund for closed days."
+    },
+    "address-downtown": {
+      "name": "Address Downtown 2026-27 Net", "code": "ADDDXB-2627", "meal": "BB", "tourismFee": 20,
+      "rooms": { "Deluxe Room City View": 1250, "Deluxe Room Burj Khalifa View": 1600, "Fountain View Suite": 3400 },
+      "hb": [270, 135], "fb": [450, 225], "extraBed": [300, 150],
+      "inclusion": "Daily breakfast at The Restaurant, Wi-Fi, infinity pool and fitness centre access, Dubai Mall access via the walkway.",
+      "child": [[0, 5, true, 1, 0, 0], [6, 11, false, 0, 130, 160]],
+      "remarks": "New Year's Eve: the gala dinner is compulsory for stays on 31 December."
+    },
+    "rove-downtown": {
+      "name": "Rove Downtown 2026-27 Net", "code": "ROVDXB-2627", "meal": "RO", "tourismFee": 10,
+      "rooms": { "Rover Room": 420, "Rover Room Burj Khalifa View": 520 },
+      "bb": [65, 35], "hb": [135, 70], "extraBed": [90, 45],
+      "inclusion": "Room only, Wi-Fi, 24-hour gym, self-service laundry, shuttle to Dubai Mall.",
+      "child": [[0, 11, true, 1, 0, 0]],
+      "remarks": "One child under 12 stays free using existing bedding."
+    }
+  },
+  "services": [
+    { "supplier": "desert-falcon", "type": "Private Transfer", "name": "Desert Falcon Private Transfers 2026-27", "code": "DFPT-2627", "basis": 3,
+      "unit": { "DXB Airport to Dubai Hotel - Private Sedan": 180, "DXB Airport to Dubai Hotel - Private Van": 260, "AUH Airport to Abu Dhabi Hotel - Private Sedan": 170 },
+      "inclusion": "Meet and greet in the arrival hall, bottled water, 60 minutes free waiting at the airport, all tolls and parking." },
+    { "supplier": "desert-falcon", "type": "Inter-city Transfer", "name": "Desert Falcon Inter-city Transfers 2026-27", "code": "DFIC-2627", "basis": 3,
+      "unit": { "Dubai Hotel to Abu Dhabi Hotel - Private Sedan": 420 },
+      "inclusion": "Private sedan for up to 3 guests with 3 suitcases, bottled water, Salik tolls." },
+    { "supplier": "desert-falcon", "type": "Shared Transfer", "name": "Desert Falcon Seat in Coach 2026-27", "code": "DFSIC-2627", "basis": 2,
+      "pax": { "DXB Airport to Downtown / Marina Hotels - Seat in Coach": [55, 35, 0] },
+      "inclusion": "Shared coach, one suitcase and one hand bag per guest; departures every 60 minutes from 06:00 to 23:00." },
+    { "supplier": "desert-falcon", "type": "Chauffeur Driven", "name": "Desert Falcon Chauffeur Hire 2026-27", "code": "DFCH-2627", "basis": 3,
+      "unit": { "Full Day Car with Driver (10 hours) - Dubai": 850 },
+      "inclusion": "Sedan with English-speaking chauffeur for 10 hours within Dubai, fuel and tolls; AED 90 per extra hour paid locally." },
+    { "supplier": "arabian-dunes", "type": "Desert Safari", "name": "Arabian Dunes Desert Safaris 2026-27", "code": "ADDS-2627", "basis": 2,
+      "pax": { "Evening Desert Safari with BBQ Dinner": [145, 115, 0], "Morning Desert Safari with Dune Bashing": [120, 95, 0] },
+      "inclusion": "Hotel pick-up and drop-off in Dubai, 4x4 dune drive, camel ride, sandboarding; evening safari adds BBQ buffet and live shows." },
+    { "supplier": "arabian-dunes", "type": "City Tour", "name": "Arabian Dunes City Tours 2026-27", "code": "ADCT-2627", "basis": 2,
+      "pax": { "Dubai City Tour - Half Day": [95, 70, 0], "Abu Dhabi City Tour with Sheikh Zayed Grand Mosque - Full Day": [175, 135, 0] },
+      "inclusion": "English-speaking guide, air-conditioned coach, hotel pick-up; entrance fees not included unless stated." },
+    { "supplier": "arabian-dunes", "type": "Dhow Cruise", "name": "Arabian Dunes Dhow Cruises 2026-27", "code": "ADDC-2627", "basis": 2,
+      "pax": { "Dhow Cruise Dinner - Dubai Marina": [165, 125, 0] },
+      "inclusion": "Two-hour cruise along Dubai Marina, international buffet dinner, soft drinks, Tanoura show." },
+    { "supplier": "capital-leisure", "type": "Theme Park", "name": "Capital Leisure Theme Parks 2026-27", "code": "CLTP-2627", "basis": 2,
+      "pax": { "Ferrari World Abu Dhabi - 1 Day General Admission": [295, 230, 0], "Warner Bros. World Abu Dhabi - 1 Day General Admission": [295, 230, 0] },
+      "inclusion": "One-day general admission e-ticket; children under 3 enter free; children are 3-11 years or below 1.1 m." },
+    { "supplier": "capital-leisure", "type": "Attraction Ticket", "name": "Capital Leisure Attractions 2026-27", "code": "CLAT-2627", "basis": 2,
+      "pax": { "Burj Khalifa At the Top - Levels 124 & 125 (Non-prime hours)": [159, 125, 0], "Louvre Abu Dhabi - General Admission": [63, 0, 0] },
+      "inclusion": "Timed e-ticket; Louvre Abu Dhabi is free for children under 18 and closed on Mondays." },
+    { "supplier": "gulf-gateway-visa", "type": "UAE Tourist Visa", "name": "Gulf Gateway UAE Visas 2026-27", "code": "GGV-2627", "basis": 2,
+      "pax": { "UAE Tourist Visa - 30 Days Single Entry": [325, 325, 325], "UAE Tourist Visa - 30 Days Multiple Entry": [650, 650, 650], "UAE Tourist Visa - 60 Days Single Entry": [575, 575, 575] },
+      "inclusion": "E-visa processing in 3-4 working days; health insurance and urgent processing are extra." }
+  ]
+}

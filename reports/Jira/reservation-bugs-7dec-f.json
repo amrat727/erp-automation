@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-311: Product Search - switching the agent currency to USD on the results keeps showing AED prices (no new search) while the header says USD",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-product-search", "multi-currency", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nSteps:\n1. QA agent (approved, AED default, USD added as a second currency).\n2. Product Search > Hotel: agent, Dubai 05-08 Feb 2027, 2 adults, own contracts > Search Hotels -> Marina Bay Hotel, Deluxe Room Marina View AED 2,203.20 (cost AED 1,927.80).\n3. On the results, open the currency chip next to the agent (AED) and choose USD.\n\nActual: the chip changes to \"USD\" but no new search is sent (no POST /hotel/search) and every price on the page stays in AED (\"AED 2,203.20\", \"Cost AED 1,927.80\", price filter AED 2,203 - 7,920). Only after Modify Search > Search Hotels does the search go out with currency=USD and the prices show in USD ($599.93, cost $524.94 = AED x 0.2723, correct). A user who switches and clicks Book straight away sees AED figures under a USD header.\n\nExpected: switching the currency searches again (or converts the shown offers) at once, so the prices on screen are always in the currency shown in the header.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-02 with BOOK_CUR=USD (full-run/res7dec/usd2.txt).",
+    "shots": ["screenshots/res7dec/currency-switch-still-aed.png"]
+  }
+]

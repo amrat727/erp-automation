@@ -1,0 +1,47 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-314: Reservation documents use their own numbers - the tax invoice PDF says INV-000327 / AINV-000327 while the posted invoice is INV-2026-00016; the credit note is \"against invoice INV-000327\"",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-documents", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company (accounting set up).\n\nSteps (reservation 000327, QA agent E2E):\n1. Book Marina Bay Hotel 5-8 Feb 2027 (AED 2,203.20) from Product Search.\n2. Accounts > Agent Invoices > To Invoice > Raise Invoice > Post Invoice -> INV-2026-00016 (Posted, journal).\n3. Reservation > Documents > Customer invoice / Agent invoice (POST /reservations/{id}/documents/render).\n4. Cancel the reservation (free) > Documents > Credit note.\n\nActual: the Customer invoice PDF is \"Tax invoice No. INV-000327\", the Agent invoice PDF \"No. AINV-000327\", the credit note \"No. CN-000327 ... Against invoice INV-000327\". None of these numbers exists in Accounts; the posted invoice is INV-2026-00016 and accounting has no credit note at all (KAN-222).\n\nExpected: once an agent invoice is posted, the invoice documents carry the posted invoice number (INV-2026-00016) and its date; the credit note document carries the credit note's own accounting number and refers to INV-2026-00016. A tax invoice number must be one sequence that matches the books.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-06f / 08a / 11 (full-run/res7dec/docs1.txt; PDFs saved under test-results .../docs).",
+    "shots": []
+  },
+  {
+    "result": "new",
+    "summary": "BUG-315: \"Amount in words\" on invoices drops the fils and the currency - AED 2,203.20 reads \"Two thousand two hundred three\"",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-documents", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026).\n\nReservation 000327 (AED 2,203.20) > Documents > Customer invoice and Agent invoice (also the credit note: \"Credit amount in words\").\n\nActual: \"Amount in words: Two thousand two hundred three\".\n\nExpected: \"UAE Dirham two thousand two hundred three and fils twenty only\" (or \"Two thousand two hundred three dirhams and twenty fils\") - the decimal part and the currency must be in the words; for USD \"... dollars and ... cents\".\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-06f (full-run/res7dec/docs1.txt).",
+    "shots": []
+  },
+  {
+    "result": "new",
+    "summary": "BUG-316: Payment statement says \"Balance due AED 1,203.20 by .\" - the due date is empty",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-documents", "build-v1.0.2"],
+    "priority": "Low",
+    "description": "Build v1.0.2 (7 Dec 2026).\n\nReservation 000327 (AED 2,203.20, agent invoice INV-2026-00016 posted with due date 7 Dec 2026, receipt AED 1,000) > Documents > Payment statement.\n\nActual: the last line reads \"Balance due AED 1,203.20 by .\" - the date is missing.\n\nExpected: \"Balance due AED 1,203.20 by 07 Dec 2026\" (the invoice / agent payment due date), or the sentence left out when there is no due date.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-06f (full-run/res7dec/docs1.txt).",
+    "shots": []
+  },
+  {
+    "result": "new",
+    "summary": "BUG-317: After a free cancellation the invoice, agent invoice, statement and confirmation PDFs still show \"Balance due AED 1,203.20\" while the credit note credits the whole AED 2,203.20",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-documents", "reservation-money-and-cancellation", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026).\n\nSteps (reservation 000327): book AED 2,203.20, post the agent invoice, agent receipt AED 1,000, supplier payment AED 500, cancel the reservation inside the free-cancellation window (Accounting then shows BILLED 0.00, DUE FROM AGENT -1,000.00). Reservation > Documents.\n\nActual: Customer invoice, Agent invoice, Payment statement and Booking confirmation (\"Your booking 000327 is Cancelled\") all still show Total AED 2,203.20, Paid AED 1,000.00, Balance due AED 1,203.20. At the same time the Credit note says \"Total credited AED 2,203.20\". A customer gets documents that ask for AED 1,203.20 on a booking that was cancelled free and on which they are owed AED 1,000.\n\nExpected: after the cancellation the documents agree with Accounting: nothing billed, the credit note applied, the agent owed AED 1,000 (balance -1,000 / \"in credit\"), and the confirmation shows no balance to pay.\n\nRelated: KAN-222 (no credit note in accounting).\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-08a (full-run/res7dec/docs1.txt).",
+    "shots": []
+  },
+  {
+    "result": "new",
+    "summary": "BUG-318: A service voucher is still issued for a cancelled hotel (\"present this voucher at check-in\") and the itinerary document shows the cancelled stay as normal",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-documents", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026).\n\nSteps: reservation 000327, Marina Bay Hotel 5-8 Feb 2027 - cancel the reservation (hotel line Cancelled). Reservation > Documents.\n\nActual:\n- \"Service voucher\" is still offered and renders VCH-000327-<line> with \"Status Cancelled\" and \"Please present this voucher at check-in / pick-up together with a valid photo ID.\"\n- \"Itinerary\" still lists \"Day 1 - Marina Bay Hotel ... Conf. PH... 3 nights\" with no sign that it is cancelled.\n\nExpected: no voucher for a cancelled service (the document list says why, like it does for Receipt / Quotation), and the itinerary leaves the cancelled service out or marks it Cancelled clearly.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-08a (full-run/res7dec/docs1.txt).",
+    "shots": []
+  }
+]

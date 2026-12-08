@@ -1,0 +1,266 @@
+
+Running 96 tests using 1 worker
+
+[1/96] [api] › tests\api\api-platform.spec.ts:71:3 › Platform security: no token and bad tokens are refused with 401 › no token -> 401 on every platform endpoint
+[2/96] [api] › tests\api\api-platform.spec.ts:76:3 › Platform security: no token and bad tokens are refused with 401 › garbage token, unsigned (alg none) token and a token with a broken signature -> 401
+[3/96] [api] › tests\api\api-platform.spec.ts:89:3 › Chat: reads › contacts: list of people of the own company, no secrets
+[4/96] [api] › tests\api\api-platform.spec.ts:97:3 › Chat: reads › contacts: only users of the own company (no platform / other company user)
+  1) [api] › tests\api\api-platform.spec.ts:97:3 › Chat: reads › contacts: only users of the own company (no platform / other company user) 
+
+    Error: the chat contact list of a company should only list that company's users
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected value: not 1
+    Received array:     [34, 3, 1]
+
+       98 |     const ids = (await (await api.get('/chat/contacts')).json()).map((c: any) => c.id);
+       99 |     // user 1 = "Platform Administrator" of the platform company (not a Sandbox user)
+    > 100 |     expect(ids, 'the chat contact list of a company should only list that company\'s users').not.toContain(1);
+          |                                                                                                  ^
+      101 |   });
+      102 |   test('conversations (with and without archived), search and moderation answer with lists', async ({ api }) => {
+      103 |     for (const p of ['/chat/conversations', '/chat/conversations?includeArchived=true', '/chat/conversations?includeArchived=maybe']) expect((await api.get(p)).status(), p).toBeLessThan(500);
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-platform.spec.ts:100:98
+
+    Error Context: test-results-platform\api-platform-Chat-reads-co-9f8af-latform-other-company-user--api\error-context.md
+
+    Error Context: test-results-platform\api-platform-Chat-reads-co-9f8af-latform-other-company-user--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-platform\api-platform-Chat-reads-co-9f8af-latform-other-company-user--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-platform\api-platform-Chat-reads-co-9f8af-latform-other-company-user--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/96] [api] › tests\api\api-platform.spec.ts:102:3 › Chat: reads › conversations (with and without archived), search and moderation answer with lists
+[6/96] [api] › tests\api\api-platform.spec.ts:107:3 › Chat: reads › search with odd values never gives a 500
+[7/96] [api] › tests\api\api-platform.spec.ts:114:3 › Chat: reads › conversations of other people / other companies cannot be read (ids 1..5 are not ours)
+[8/96] [api] › tests\api\api-platform.spec.ts:125:3 › Chat: reads › unknown and odd ids: 404 / 400, never 200 or 500
+[9/96] [api] › tests\api\api-platform.spec.ts:135:3 › Chat: reads › moderation messages of an unknown conversation -> 404
+  2) [api] › tests\api\api-platform.spec.ts:135:3 › Chat: reads › moderation messages of an unknown conversation -> 404 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 400
+
+      134 |   });
+      135 |   test('moderation messages of an unknown conversation -> 404', async ({ api }) => {
+    > 136 |     expect((await api.get('/chat/moderation/conversations/999999999/messages')).status()).toBe(404);
+          |                                                                                           ^
+      137 |   });
+      138 | });
+      139 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-platform.spec.ts:136:91
+
+    Error Context: test-results-platform\api-platform-Chat-reads-mo-a37de--unknown-conversation---404-api\error-context.md
+
+    Error Context: test-results-platform\api-platform-Chat-reads-mo-a37de--unknown-conversation---404-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-platform\api-platform-Chat-reads-mo-a37de--unknown-conversation---404-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-platform\api-platform-Chat-reads-mo-a37de--unknown-conversation---404-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/96] [api] › tests\api\api-platform.spec.ts:141:3 › Chat: input that must be refused › direct conversation with an unknown user, user 0, -1 or a text id is refused
+[11/96] [api] › tests\api\api-platform.spec.ts:150:3 › Chat: input that must be refused › direct conversation with yourself is refused (or at least not duplicated)
+[12/96] [api] › tests\api\api-platform.spec.ts:157:3 › Chat: input that must be refused › group: empty name, 300-char name, unknown participant, 500 participants are refused
+[13/96] [api] › tests\api\api-platform.spec.ts:170:3 › Chat: QA group with only the logged-in user › create a group with no other participant
+[14/96] [api] › tests\api\api-platform.spec.ts:176:3 › Chat: QA group with only the logged-in user › rename, bad renames, mute, read, attachments (invalid), share (invalid)
+[15/96] [api] › tests\api\api-platform.spec.ts:192:3 › Chat: QA group with only the logged-in user › group shows in the list, archive hides it, leave
+[16/96] [api] › tests\api\api-platform.spec.ts:203:3 › Help: reads › help, manage and options answer with sections / articles / screens
+[17/96] [api] › tests\api\api-platform.spec.ts:209:3 › Help: reads › every article listed in help can be opened by id and matches the list
+[18/96] [api] › tests\api\api-platform.spec.ts:214:3 › Help: reads › unpublished / platform articles: the reader list only shows published ones
+[19/96] [api] › tests\api\api-platform.spec.ts:218:3 › Help: reads › unknown and odd article ids -> 404 / 400, never 500
+[20/96] [api] › tests\api\api-platform.spec.ts:226:3 › Help: reads › reorder with a malformed body never gives a 500
+[21/96] [api] › tests\api\api-platform.spec.ts:233:3 › Help: QA section and article (company admin writes, tests run in order) › company admin may create an own help section (or is refused cleanly)
+[22/96] [api] › tests\api\api-platform.spec.ts:239:3 › Help: QA section and article (company admin writes, tests run in order) › article in the own section: create, read back, edit, unpublished not in the reader list
+[23/96] [api] › tests\api\api-platform.spec.ts:249:3 › Help: QA section and article (company admin writes, tests run in order) › article input that must be refused
+  3) [api] › tests\api\api-platform.spec.ts:249:3 › Help: QA section and article (company admin writes, tests run in order) › article input that must be refused 
+
+    Error: invalid help articles must be refused
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "platform section (not editable) -> 200 {\"id\":20,\"sectionId\":1,\"title\":\"QA Auto API help bad VKKQVK\",\"summary\":\"x\",\"body",
+    +   "1 MB body -> 200 {\"id\":21,\"sectionId\":17,\"title\":\"QA Auto API help bad VKKQVK\",\"summary\":\"x\",\"bod",
+    + ]
+
+      255 |       if (!isRefused(r.status())) bad.push(`${l} -> ${r.status()} ${t.slice(0, 80)}`);
+      256 |     }
+    > 257 |     expect(bad, 'invalid help articles must be refused').toEqual([]);
+          |                                                          ^
+      258 |   });
+      259 |   test('section input that must be refused', async ({ api }) => {
+      260 |     const bad: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-platform.spec.ts:257:58
+
+    Error Context: test-results-platform\api-platform-Help-QA-secti-4e403--input-that-must-be-refused-api\error-context.md
+
+    Error Context: test-results-platform\api-platform-Help-QA-secti-4e403--input-that-must-be-refused-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-platform\api-platform-Help-QA-secti-4e403--input-that-must-be-refused-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-platform\api-platform-Help-QA-secti-4e403--input-that-must-be-refused-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[24/96] [api] › tests\api\api-platform.spec.ts:259:3 › Help: QA section and article (company admin writes, tests run in order) › section input that must be refused
+[25/96] [api] › tests\api\api-platform.spec.ts:264:3 › Help: QA section and article (company admin writes, tests run in order) › delete article and section; deleted article -> 404
+[26/96] [api] › tests\api\api-platform.spec.ts:274:3 › Intelligence: datasets (reads) › datasets list and one dataset: fields with types
+[27/96] [api] › tests\api\api-platform.spec.ts:280:3 › Intelligence: datasets (reads) › datasets do not offer system / security tables of the platform
+[28/96] [api] › tests\api\api-platform.spec.ts:287:3 › Intelligence: datasets (reads) › dataset values only contain the own company's data (agent names = own agent list)
+[29/96] [api] › tests\api\api-platform.spec.ts:293:3 › Intelligence: datasets (reads) › unknown dataset / field and odd values never give a 500
+[30/96] [api] › tests\api\api-platform.spec.ts:301:3 › Intelligence: datasets (reads) › search with SQL text in dataset values finds nothing (no injection)
+[31/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: empty body
+[32/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: unknown dataset
+[33/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: dataset with SQL
+[34/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: unknown field
+[35/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: field with SQL
+[36/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: unknown aggregate
+[37/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: unknown filter operator
+[38/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: join to unknown dataset
+[39/96] [api] › tests\api\api-platform.spec.ts:312:38 › Intelligence query: invalid input (no valid query is run) › query refused: 1000 unknown dimensions
+[40/96] [api] › tests\api\api-platform.spec.ts:318:3 › Intelligence query: invalid input (no valid query is run) › query body that is not JSON never gives a 500
+[41/96] [api] › tests\api\api-platform.spec.ts:325:38 › AI chat and suggest: invalid input (no valid call) › ai chat refused: empty message
+[42/96] [api] › tests\api\api-platform.spec.ts:325:38 › AI chat and suggest: invalid input (no valid call) › ai chat refused: spaces message
+[43/96] [api] › tests\api\api-platform.spec.ts:325:38 › AI chat and suggest: invalid input (no valid call) › ai chat refused: null message
+[44/96] [api] › tests\api\api-platform.spec.ts:325:38 › AI chat and suggest: invalid input (no valid call) › ai chat refused: no message
+[45/96] [api] › tests\api\api-platform.spec.ts:325:38 › AI chat and suggest: invalid input (no valid call) › ai chat refused: message is a number
+[46/96] [api] › tests\api\api-platform.spec.ts:325:38 › AI chat and suggest: invalid input (no valid call) › ai chat refused: history with an unknown role
+[47/96] [api] › tests\api\api-platform.spec.ts:325:38 › AI chat and suggest: invalid input (no valid call) › ai chat refused: history is a text
+[48/96] [api] › tests\api\api-platform.spec.ts:331:3 › AI chat and suggest: invalid input (no valid call) › ai chat refused: 100 KB prompt
+[49/96] [api] › tests\api\api-platform.spec.ts:338:3 › AI chat and suggest: invalid input (no valid call) › ai chat / suggest: a body that is not JSON never gives a 500
+[50/96] [api] › tests\api\api-platform.spec.ts:341:3 › AI chat and suggest: invalid input (no valid call) › suggest refused: empty prompt, unknown dataset
+[51/96] [api] › tests\api\api-platform.spec.ts:407:3 › Data retention: reads and invalid policy changes (nothing saved) › catalog and policies: every module of the catalog has a policy, anchors and fields come from the catalog
+[52/96] [api] › tests\api\api-platform.spec.ts:413:3 › Data retention: reads and invalid policy changes (nothing saved) › log and record reads: odd paging never 500, unknown records -> 404
+[53/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: days -1
+[54/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: days 0
+[55/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: days 2147483647
+[56/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: days text
+[57/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: unknown anchor
+[58/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: unknown mode
+[59/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: unknown field
+  4) [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: unknown field 
+
+    Error: HTTP 200 {"module":"Reservation","moduleLabel":"Reservations","id":1,"isActive":false,"days":365,"anchor":"trip-ended","mode":"Whole","fields":["names","dob","email","ph
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      425 |     const after = (await (await api.get('/system/data-retention/policies')).json()).find((p: any) => p.module === 'Reservation');
+      426 |     if (JSON.stringify(after) !== JSON.stringify(before)) await api.raw('PUT', '/system/data-retention/policies/Reservation', { data: { isActive: false, days: before.days, anchor: before.anchor, mode: before.mode, fields: before.fields, message: before.message } }); // put the values back at once
+    > 427 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      428 |     expect(after, 'policy unchanged').toEqual(before);
+      429 |   });
+      430 |   test('policy PUT / preview on an unknown module is refused; preview of invalid values is refused', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-platform.spec.ts:427:76
+
+    Error Context: test-results-platform\api-platform-Data-retentio-51430-nothing-saved-unknown-field-api\error-context.md
+
+    Error Context: test-results-platform\api-platform-Data-retentio-51430-nothing-saved-unknown-field-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-platform\api-platform-Data-retentio-51430-nothing-saved-unknown-field-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-platform\api-platform-Data-retentio-51430-nothing-saved-unknown-field-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[60/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: empty anchor
+[61/96] [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: message 100000 chars
+[62/96] [api] › tests\api\api-platform.spec.ts:430:3 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT / preview on an unknown module is refused; preview of invalid values is refused
+[63/96] [api] › tests\api\api-platform.spec.ts:438:3 › Data retention: reads and invalid policy changes (nothing saved) › after all invalid calls the policy values are as before (an accepted invalid call is put back)
+[64/96] [api] › tests\api\api-platform.spec.ts:446:3 › System configuration: reads and invalid changes (nothing saved) › definitions and values: every value belongs to a definition and is one of its options
+[65/96] [api] › tests\api\api-platform.spec.ts:456:36 › System configuration: reads and invalid changes (nothing saved) › configuration PUT refused and nothing saved: date format not an option
+[66/96] [api] › tests\api\api-platform.spec.ts:456:36 › System configuration: reads and invalid changes (nothing saved) › configuration PUT refused and nothing saved: time zone that does not exist
+[67/96] [api] › tests\api\api-platform.spec.ts:456:36 › System configuration: reads and invalid changes (nothing saved) › configuration PUT refused and nothing saved: time format not an option
+[68/96] [api] › tests\api\api-platform.spec.ts:456:36 › System configuration: reads and invalid changes (nothing saved) › configuration PUT refused and nothing saved: unknown key
+[69/96] [api] › tests\api\api-platform.spec.ts:456:36 › System configuration: reads and invalid changes (nothing saved) › configuration PUT refused and nothing saved: 100000-char value
+[70/96] [api] › tests\api\api-platform.spec.ts:456:36 › System configuration: reads and invalid changes (nothing saved) › configuration PUT refused and nothing saved: script value
+[71/96] [api] › tests\api\api-platform.spec.ts:456:36 › System configuration: reads and invalid changes (nothing saved) › configuration PUT refused and nothing saved: values is a list
+[72/96] [api] › tests\api\api-platform.spec.ts:463:3 › System configuration: reads and invalid changes (nothing saved) › configuration PUT with a body that is not JSON never gives a 500 and changes nothing
+[73/96] [api] › tests\api\api-platform.spec.ts:468:3 › System configuration: reads and invalid changes (nothing saved) › after all invalid calls the values are exactly as before
+[74/96] [api] › tests\api\api-platform.spec.ts:474:3 › Environment settings (new): no secrets exposed › company admin: refused, or answered without secrets
+[75/96] [api] › tests\api\api-platform.spec.ts:481:3 › Environment settings (new): no secrets exposed › platform admin: answered without secrets (connection strings, keys, passwords, tokens)
+[76/96] [api] › tests\api\api-platform.spec.ts:501:3 › Company e-mail sending (new): own read, other companies refused, invalid changes only › own company: settings readable, the SMTP password is never returned
+[77/96] [api] › tests\api\api-platform.spec.ts:507:3 › Company e-mail sending (new): own read, other companies refused, invalid changes only › other / unknown company ids: GET, PUT, DELETE and test are refused
+[78/96] [api] › tests\api\api-platform.spec.ts:516:3 › Company e-mail sending (new): own read, other companies refused, invalid changes only › own company: PUT with a body that cannot be read is refused and changes nothing
+[79/96] [api] › tests\api\api-platform.spec.ts:528:3 › Notifications: types, unknown id, read-all › types: list of type + count
+[80/96] [api] › tests\api\api-platform.spec.ts:532:3 › Notifications: types, unknown id, read-all › types counts = notifications in the list per type
+[81/96] [api] › tests\api\api-platform.spec.ts:537:3 › Notifications: types, unknown id, read-all › mark read: unknown, odd ids refused; filters with odd values never 500
+[82/96] [api] › tests\api\api-platform.spec.ts:542:3 › Notifications: types, unknown id, read-all › read-all: unread count goes to 0, totals per type unchanged
+[83/96] [api] › tests\api\api-platform.spec.ts:560:146 › Public contact / demo forms: invalid bodies only (rate limited) › /public/contact: invalid bodies are refused with a validation message (400)
+[84/96] [api] › tests\api\api-platform.spec.ts:560:146 › Public contact / demo forms: invalid bodies only (rate limited) › /public/request-demo: invalid bodies are refused with a validation message (400)
+[85/96] [api] › tests\api\api-platform.spec.ts:572:3 › Public contact / demo forms: invalid bodies only (rate limited) › public forms: not JSON, 1 MB body, wrong content type never give a server error (other than the limit)
+[86/96] [api] › tests\api\api-platform.spec.ts:582:3 › Public contact / demo forms: invalid bodies only (rate limited) › public forms: the rate-limit refusal is 429 Too Many Requests (not 503 Service Unavailable)
+  5) [api] › tests\api\api-platform.spec.ts:582:3 › Public contact / demo forms: invalid bodies only (rate limited) › public forms: the rate-limit refusal is 429 Too Many Requests (not 503 Service Unavailable) 
+
+    Error: a rate-limited call should answer 429 (503 tells clients and monitors the service is down)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 503
+
+      583 |     let st = 0; for (let i = 0; i < 8; i++) { st = (await anon.raw('POST', '/public/contact', { data: { name: 'QA Auto API', email: 'not-an-email', message: 'QA' } })).status(); if (st !== 400) break; }
+      584 |     test.info().annotations.push({ type: 'note', description: `limit answer: ${st}; earlier: ${limited.join(', ')}` });
+    > 585 |     expect(st, 'a rate-limited call should answer 429 (503 tells clients and monitors the service is down)').toBe(429);
+          |                                                                                                              ^
+      586 |   });
+      587 | });
+      588 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-platform.spec.ts:585:110
+
+    Error Context: test-results-platform\api-platform-Public-contac-4d311-ot-503-Service-Unavailable--api\error-context.md
+
+    Error Context: test-results-platform\api-platform-Public-contac-4d311-ot-503-Service-Unavailable--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-platform\api-platform-Public-contac-4d311-ot-503-Service-Unavailable--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-platform\api-platform-Public-contac-4d311-ot-503-Service-Unavailable--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[87/96] [api] › tests\api\api-platform.spec.ts:591:3 › Auth extras: only invalid / unknown input › me and userdetails: own user, no secrets
+[88/96] [api] › tests\api\api-platform.spec.ts:595:3 › Auth extras: only invalid / unknown input › forgot-password: unknown company and unknown e-mail give the same answer (no user enumeration), no 500
+[89/96] [api] › tests\api\api-platform.spec.ts:604:3 › Auth extras: only invalid / unknown input › forgot-password: invalid bodies are refused or answered neutrally, never 500
+[90/96] [api] › tests\api\api-platform.spec.ts:612:3 › Auth extras: only invalid / unknown input › reset-password and validate-reset-token: garbage tokens are refused, no 500
+[91/96] [api] › tests\api\api-platform.spec.ts:624:3 › Auth extras: only invalid / unknown input › 2FA verify: garbage challenge / codes are refused, no 500
+[92/96] [api] › tests\api\api-platform.spec.ts:631:3 › Auth extras: only invalid / unknown input › 2FA verify: the access token is not accepted as a 2FA challenge
+[93/96] [api] › tests\api\api-platform.spec.ts:635:3 › Auth extras: only invalid / unknown input › refresh: garbage, empty and an access token (not a refresh token) are refused
+[94/96] [api] › tests\api\api-platform.spec.ts:642:3 › Auth extras: only invalid / unknown input › submenu: unknown and odd parent ids never 500; logout route
+[95/96] [api] › tests\api\api-platform.spec.ts:649:3 › Health and CRM feedback › health: anonymous 200, no internal details
+[96/96] [api] › tests\api\api-platform.spec.ts:653:3 › Health and CRM feedback › crm feedback: summary adds up, odd filters never 500
+  5 failed
+    [api] › tests\api\api-platform.spec.ts:97:3 › Chat: reads › contacts: only users of the own company (no platform / other company user) 
+    [api] › tests\api\api-platform.spec.ts:135:3 › Chat: reads › moderation messages of an unknown conversation -> 404 
+    [api] › tests\api\api-platform.spec.ts:249:3 › Help: QA section and article (company admin writes, tests run in order) › article input that must be refused 
+    [api] › tests\api\api-platform.spec.ts:422:36 › Data retention: reads and invalid policy changes (nothing saved) › policy PUT refused and nothing saved: unknown field 
+    [api] › tests\api\api-platform.spec.ts:582:3 › Public contact / demo forms: invalid bodies only (rate limited) › public forms: the rate-limit refusal is 429 Too Many Requests (not 503 Service Unavailable) 
+  3 skipped
+  88 passed (7.9m)

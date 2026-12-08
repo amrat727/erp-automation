@@ -1,0 +1,615 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Test Account\\Documents\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=api",
+      "tests/api/api-products-external.spec.ts",
+      "--workers=1",
+      "--output=test-results-answers",
+      "-g",
+      "QUESTION (hotel search|activity search|contracted price: child)",
+      "--reporter=json"
+    ],
+    "configFile": "C:\\Users\\Test Account\\Documents\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/0\\d-.*\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\api-products-external.spec.ts",
+      "file": "api/api-products-external.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Products API: hotel search input that must be refused (each is one search)",
+          "file": "api/api-products-external.spec.ts",
+          "line": 117,
+          "column": 6,
+          "specs": [
+            {
+              "title": "QUESTION hotel search: 99 adults in one room -> refused or no hotels (noted), never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "99 adults in one room -> 200 {\"shoppingSessionId\":\"eea743b3-322d-46eb-b26a-17cc1a6032f8\",\"hotels\":[]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4991,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:29:37.893Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "99 adults in one room -> 200 {\"shoppingSessionId\":\"eea743b3-322d-46eb-b26a-17cc1a6032f8\",\"hotels\":[]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-edacc4d9dead35559139",
+              "file": "api/api-products-external.spec.ts",
+              "line": 131,
+              "column": 204
+            },
+            {
+              "title": "QUESTION hotel search: stay of 365 nights -> refused or no hotels (noted), never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "stay of 365 nights -> 200 {\"shoppingSessionId\":\"d56f55d7-b5f8-47cc-98b3-2f525f40cd9a\",\"hotels\":[]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2638,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:30:32.633Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "stay of 365 nights -> 200 {\"shoppingSessionId\":\"d56f55d7-b5f8-47cc-98b3-2f525f40cd9a\",\"hotels\":[]}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-75b062a6d808d457f21a",
+              "file": "api/api-products-external.spec.ts",
+              "line": 131,
+              "column": 204
+            }
+          ]
+        },
+        {
+          "title": "Products API: activity search input that must be refused",
+          "file": "api/api-products-external.spec.ts",
+          "line": 230,
+          "column": 6,
+          "specs": [
+            {
+              "title": "QUESTION activity search: 99 adults is answered with priced excursions (no max group size) - noted, never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "99 adults -> 200 {\"shoppingSessionId\":\"518dc2d8-aa5d-4077-ab6a-00de80acd1fe\",\"excursions\":[{\"activityCode\":\"PX2\",\"provider\":\"Contracted\",\"name\":\"Desert Safari\",\"description\":\"\",\"destinationName\":\"Dubai\",\"countryCode\":\"ARE\",\"latitude\":null,\"longitude\":null,\"durationLabel\":null,\"images\":[],\"currency\":\"AED\",\"fromPrice\""
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4164,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:30:35.290Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "99 adults -> 200 {\"shoppingSessionId\":\"518dc2d8-aa5d-4077-ab6a-00de80acd1fe\",\"excursions\":[{\"activityCode\":\"PX2\",\"provider\":\"Contracted\",\"name\":\"Desert Safari\",\"description\":\"\",\"destinationName\":\"Dubai\",\"countryCode\":\"ARE\",\"latitude\":null,\"longitude\":null,\"durationLabel\":null,\"images\":[],\"currency\":\"AED\",\"fromPrice\""
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-4a1e89790d94909487bb",
+              "file": "api/api-products-external.spec.ts",
+              "line": 241,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Products API: contracted price",
+          "file": "api/api-products-external.spec.ts",
+          "line": 373,
+          "column": 6,
+          "specs": [
+            {
+              "title": "QUESTION contracted price: child age 99 is priced as a Teen, 99 adults on an excursion is priced - noted, never 500",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "child age 99 -> 200 {\"available\":true,\"reason\":null,\"supplierProductId\":2,\"title\":\"Desert Safari\",\"supplierName\":\"Ace Travels\",\"productCode\":\"EX\",\"category\":\"Excursion\",\"kind\":3,\"serviceDate\":\"2027-01-17\",\"serviceEndDate\":null,\"nights\":null,\"cost\":300.00,\"sell\":300.00,\"agentMarkup\":0,\"currency\":\"AED\",\"serviceContractId\":2,\"servicePromotionId\":null,\"notes\":[],\"productTypeId\":2,\"productTypeName\":\"Excursion\",\"cityId\":1,\"cityName\":\"Dubai\",\"supplierId\":1,\"roomPrices\":null,\"paxPrices\":[{\"paxType\":\"Adult\",\"count\":2,\"unitCost\":100.00,\"unitSell\":100.00},{\"paxType\":\"Teen\",\"count\":1,\"unitCost\":100.00,\"unitSell\":100.00}],\"contractName\":\"10/26 - 10/27 Contract\",\"contractCode\":\"CON001\",\"mealPlanCode\":null,\"reasonCode\":null,\""
+                    },
+                    {
+                      "type": "note",
+                      "description": "99 adults -> 200 sell=9900"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5747,
+                      "error": {
+                        "message": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+                        "stack": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON\n    at allAgents (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:19:51)\n    at retireAll (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:46:19)\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:55:3",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts",
+                          "column": 51,
+                          "line": 19
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mapi\\agent-helpers.ts:19\n\n \u001b[90m 17 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mconst\u001b[39m uniq \u001b[33m=\u001b[39m (tag\u001b[33m:\u001b[39m string) \u001b[33m=>\u001b[39m \u001b[32m`${AGENT_MARK} ${RUN} ${tag} ${Math.random().toString(36).slice(2, 6)}`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 19 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mconst\u001b[39m allAgents \u001b[33m=\u001b[39m \u001b[36masync\u001b[39m (api\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m rows(\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(\u001b[32m`${AG}?page=1&pageSize=1000`\u001b[39m))\u001b[33m.\u001b[39mjson())\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 20 |\u001b[39m\n \u001b[90m 21 |\u001b[39m \u001b[90m/** create an agent; returns the response, its id (if it was created) and the body sent */\u001b[39m\n \u001b[90m 22 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m make(api\u001b[33m:\u001b[39m any\u001b[33m,\u001b[39m tag\u001b[33m:\u001b[39m string\u001b[33m,\u001b[39m over\u001b[33m:\u001b[39m object \u001b[33m=\u001b[39m {}\u001b[33m,\u001b[39m made\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m number[]) {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts",
+                            "column": 51,
+                            "line": 19
+                          },
+                          "message": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON\n\n   at api\\agent-helpers.ts:19\n\n  17 | export const uniq = (tag: string) => `${AGENT_MARK} ${RUN} ${tag} ${Math.random().toString(36).slice(2, 6)}`;\n  18 |\n> 19 | export const allAgents = async (api: any) => rows(await (await api.get(`${AG}?page=1&pageSize=1000`)).json());\n     |                                                   ^\n  20 |\n  21 | /** create an agent; returns the response, its id (if it was created) and the body sent */\n  22 | export async function make(api: any, tag: string, over: object = {}, made?: number[]) {\n    at allAgents (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:19:51)\n    at retireAll (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:46:19)\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:55:3"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:30:39.465Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "child age 99 -> 200 {\"available\":true,\"reason\":null,\"supplierProductId\":2,\"title\":\"Desert Safari\",\"supplierName\":\"Ace Travels\",\"productCode\":\"EX\",\"category\":\"Excursion\",\"kind\":3,\"serviceDate\":\"2027-01-17\",\"serviceEndDate\":null,\"nights\":null,\"cost\":300.00,\"sell\":300.00,\"agentMarkup\":0,\"currency\":\"AED\",\"serviceContractId\":2,\"servicePromotionId\":null,\"notes\":[],\"productTypeId\":2,\"productTypeName\":\"Excursion\",\"cityId\":1,\"cityName\":\"Dubai\",\"supplierId\":1,\"roomPrices\":null,\"paxPrices\":[{\"paxType\":\"Adult\",\"count\":2,\"unitCost\":100.00,\"unitSell\":100.00},{\"paxType\":\"Teen\",\"count\":1,\"unitCost\":100.00,\"unitSell\":100.00}],\"contractName\":\"10/26 - 10/27 Contract\",\"contractCode\":\"CON001\",\"mealPlanCode\":null,\"reasonCode\":null,\""
+                        },
+                        {
+                          "type": "note",
+                          "description": "99 adults -> 200 sell=9900"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-9ec4e-is-priced---noted-never-500-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-9ec4e-is-priced---noted-never-500-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts",
+                        "column": 51,
+                        "line": 19
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-3d0fb895e11244a3ef7e",
+              "file": "api/api-products-external.spec.ts",
+              "line": 433,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T15:29:37.402Z",
+    "duration": 170656.545,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

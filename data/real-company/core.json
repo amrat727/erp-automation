@@ -1,0 +1,70 @@
+{
+  "_note": "7 Dec 2026 - real-looking master data for the NEW company (UAE-based DMC, base AED). Seeded by scripts/seed/seed-core.mjs; ids written to data/real-company/registry.json. Exchange rates are indicative (Dec 2026) - finance should replace them with the bank's rates.",
+  "currencies": [
+    { "code": "USD", "name": "US Dollar", "symbol": "$" },
+    { "code": "EUR", "name": "Euro", "symbol": "€" },
+    { "code": "GBP", "name": "British Pound", "symbol": "£" },
+    { "code": "INR", "name": "Indian Rupee", "symbol": "₹" },
+    { "code": "SAR", "name": "Saudi Riyal", "symbol": "SAR" }
+  ],
+  "countries": [
+    { "code": "AE", "name": "United Arab Emirates" },
+    { "code": "IN", "name": "India" },
+    { "code": "GB", "name": "United Kingdom" },
+    { "code": "SA", "name": "Saudi Arabia" },
+    { "code": "OM", "name": "Oman" }
+  ],
+  "states": [
+    { "country": "AE", "name": "Abu Dhabi" },
+    { "country": "AE", "name": "Dubai" },
+    { "country": "AE", "name": "Sharjah" },
+    { "country": "AE", "name": "Ras Al Khaimah" },
+    { "country": "AE", "name": "Fujairah" },
+    { "country": "AE", "name": "Ajman" },
+    { "country": "IN", "name": "Delhi" },
+    { "country": "IN", "name": "Maharashtra" },
+    { "country": "IN", "name": "Karnataka" },
+    { "country": "IN", "name": "Kerala" },
+    { "country": "GB", "name": "England" },
+    { "country": "SA", "name": "Riyadh Province" },
+    { "country": "OM", "name": "Muscat Governorate" }
+  ],
+  "cities": [
+    { "code": "AUH", "name": "Abu Dhabi", "country": "AE", "state": "Abu Dhabi" },
+    { "code": "DXB", "name": "Dubai", "country": "AE", "state": "Dubai" },
+    { "code": "SHJ", "name": "Sharjah", "country": "AE", "state": "Sharjah" },
+    { "code": "RKT", "name": "Ras Al Khaimah", "country": "AE", "state": "Ras Al Khaimah" },
+    { "code": "FJR", "name": "Fujairah", "country": "AE", "state": "Fujairah" },
+    { "code": "DEL", "name": "New Delhi", "country": "IN", "state": "Delhi" },
+    { "code": "BOM", "name": "Mumbai", "country": "IN", "state": "Maharashtra" },
+    { "code": "BLR", "name": "Bengaluru", "country": "IN", "state": "Karnataka" },
+    { "code": "COK", "name": "Kochi", "country": "IN", "state": "Kerala" },
+    { "code": "LON", "name": "London", "country": "GB", "state": "England" },
+    { "code": "MAN", "name": "Manchester", "country": "GB", "state": "England" },
+    { "code": "RUH", "name": "Riyadh", "country": "SA", "state": "Riyadh Province" },
+    { "code": "MCT", "name": "Muscat", "country": "OM", "state": "Muscat Governorate" }
+  ],
+  "markets": [
+    { "name": "GCC", "countries": ["AE", "SA", "OM"] },
+    { "name": "Indian Subcontinent", "countries": ["IN"] },
+    { "name": "UK & Europe", "countries": ["GB"] }
+  ],
+  "branches": [
+    { "name": "Dubai Head Office", "city": "DXB", "address": "Office 1405, Bay Square Building 3, Business Bay, Dubai" },
+    { "name": "Abu Dhabi Branch", "city": "AUH", "address": "Office 902, Al Maqam Tower, Al Maryah Island, Abu Dhabi" },
+    { "name": "New Delhi Sales Office", "city": "DEL", "address": "4th Floor, Statesman House, Barakhamba Road, Connaught Place, New Delhi 110001" }
+  ],
+  "departments": [
+    "Management", "Finance & Accounts", "Reservations", "Product & Contracting", "Sales & Business Development",
+    "Operations", "Customer Support", "Human Resources", "IT & Systems"
+  ],
+  "exchangeType": "Corporate Rate",
+  "exchangeRates": [
+    { "from": "USD", "to": "AED", "rate": 3.6725 },
+    { "from": "EUR", "to": "AED", "rate": 4.2850 },
+    { "from": "GBP", "to": "AED", "rate": 4.9150 },
+    { "from": "INR", "to": "AED", "rate": 0.0433 },
+    { "from": "SAR", "to": "AED", "rate": 0.9793 }
+  ],
+  "ratesFrom": "2026-12-01"
+}

@@ -1,0 +1,15 @@
+{
+  "_note": "7 Dec 2026 - restriction groups by job role. Each entry: module key prefix -> rights (v=view a=add m=modify d=delete). A prefix covers every sub-module under it.",
+  "groups": {
+    "Administrator": { "*": "vamd" },
+    "Finance Manager": { "accounts": "vamd", "reservation": "vm", "amendments": "v", "agent": "vm", "supplier": "v", "contracts": "v", "commercial": "v", "reports": "v", "core.organization": "v", "core.application.currency": "v" },
+    "Accountant": { "accounts.transactions": "vam", "accounts.reports": "v", "accounts.configuration": "v", "reservation": "v", "agent": "v", "supplier": "v", "reports": "v" },
+    "Reservations Manager": { "productsearch": "vamd", "reservation": "vamd", "amendments": "vamd", "quote": "vamd", "enquiries": "vamd", "feedback": "vam", "agent": "v", "supplier": "v", "contracts": "v", "package": "v", "reports": "v", "core.leads": "v" },
+    "Reservations Executive": { "productsearch": "vam", "reservation": "vam", "amendments": "vam", "quote": "vam", "enquiries": "vam", "feedback": "v", "agent": "v", "supplier": "v", "contracts": "v", "package": "v" },
+    "Product & Contracting": { "supplier": "vamd", "contracts": "vamd", "package": "vamd", "suppliercredentials": "vam", "core.product": "vamd", "core.region": "vam", "core.resource": "vam", "portalcms.packages": "vam", "productsearch": "v", "reservation": "v", "reports": "v" },
+    "Sales Manager": { "agent": "vamd", "commercial": "vamd", "core.leads": "vamd", "quote": "vamd", "enquiries": "vamd", "portalcms": "vam", "productsearch": "v", "reservation": "v", "reports": "v", "intelligence": "v" },
+    "Sales Executive": { "agent": "vam", "core.leads": "vam", "quote": "vam", "enquiries": "vam", "productsearch": "v", "reservation": "v" },
+    "Operations": { "reservation": "vm", "amendments": "vm", "supplier": "v", "contracts": "v", "productsearch": "v", "feedback": "v" },
+    "Customer Support": { "reservation": "vm", "amendments": "vam", "feedback": "vamd", "enquiries": "vam", "agent": "v", "productsearch": "v" }
+  }
+}

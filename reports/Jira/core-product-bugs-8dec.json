@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-321: Core > Product - Product Class and Supplement names must be unique across the whole company, so two product types cannot have the same class (e.g. \"5 Star\" for Hotel AND Resort) or the same supplement (\"Extra Bed\" for Hotel AND Resort)",
+    "epic": "KAN-6",
+    "labels": ["automation", "core-product", "business-rule", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (8 Dec 2026), NEW company (real-data set-up). Rule confirmed by the product owner 8 Dec: a class / supplement name must be unique per PRODUCT TYPE, not company-wide.\n\nSteps:\n1. Core > Product > Product Type: Hotel (id 68) and Resort (id 69) both exist (product Accommodation).\n2. Product Class: add \"5 Star\" for Hotel -> saved (id 54).\n3. Product Class: add \"5 Star\" for Resort.\n\nActual: refused - POST /core/product/classes {\"name\":\"5 Star\",\"productTypeId\":69,...} -> 400 {\"detail\":\"A product class named '5 Star' already exists.\",\"errorCode\":\"DUPLICATE_PRODUCTCLASS_NAME\",\"field\":\"name\"}. Same for \"4 Star\" (Resort), \"Shared\" / \"Private\" (Desert Safari, already on City Tour), \"Standard\" (Theme Park, already on Hotel Apartment), \"Sedan\" / \"Van (7 seats)\" (Inter-city Transfer id 80, already on Private Transfer id 78).\nSupplements behave the same: \"Extra Bed\" and \"Gala Dinner - New Year's Eve\" for Resort -> 400 DUPLICATE_SUPPLEMENT_NAME because they exist for Hotel (id 50).\n\nExpected: the duplicate check is per product type - \"5 Star\" can exist once for Hotel and once for Resort; the same name twice on the SAME type is still refused.\n\nImpact: a real company cannot set up its normal star ratings / vehicle classes / supplements for every product type; staff are forced to invent names like \"5 Star Resort\", which then show on contracts, search and the B2B portal.\n\nAutomation: erp-automation scripts/seed/seed-product.mjs (data/real-company/product.json) - output lists every refused name.",
+    "shots": []
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "_note": "8 Dec 2026 - remaining Core sub-modules for the new company (DMC). People and vehicles are fictional. Flex waits for KAN-236 (shared between companies); Desk Location + Excursion Setup wait for suppliers.",
+  "provinces": [
+    { "name": "Abu Dhabi Emirate", "country": "AE", "cities": ["AUH"], "description": "Abu Dhabi city, Yas Island, Saadiyat Island and Al Ain region" },
+    { "name": "Dubai & Northern Emirates", "country": "AE", "cities": ["DXB", "SHJ", "RKT", "FJR"], "description": "Dubai, Sharjah, Ras Al Khaimah and Fujairah" },
+    { "name": "North India", "country": "IN", "cities": ["DEL"], "description": "Delhi NCR" },
+    { "name": "West India", "country": "IN", "cities": ["BOM"], "description": "Mumbai and Maharashtra" },
+    { "name": "South India", "country": "IN", "cities": ["BLR", "COK"], "description": "Karnataka and Kerala" },
+    { "name": "England", "country": "GB", "cities": ["LON", "MAN"], "description": "London and the North West" },
+    { "name": "Central Region", "country": "SA", "cities": ["RUH"], "description": "Riyadh" },
+    { "name": "Muscat Region", "country": "OM", "cities": ["MCT"], "description": "Muscat Governorate" }
+  ],
+  "allotments": [
+    { "name": "Hotel Room Allotment", "basis": 1, "includesChild": false },
+    { "name": "Guaranteed Room Block", "basis": 1, "includesChild": false },
+    { "name": "Group Block (10+ rooms)", "basis": 1, "includesChild": false },
+    { "name": "Excursion Seats", "basis": 2, "includesChild": true },
+    { "name": "Shared Transfer Seats", "basis": 2, "includesChild": true }
+  ],
+  "feedbackGroups": [
+    { "en": "Overall Trip", "ar": "الرحلة بشكل عام" },
+    { "en": "Hotel Stay", "ar": "الإقامة في الفندق" },
+    { "en": "Transfers", "ar": "خدمات النقل" },
+    { "en": "Tours & Activities", "ar": "الجولات والأنشطة" }
+  ],
+  "feedbackQuestions": [
+    { "group": "Overall Trip", "type": 1, "appliesTo": [], "required": true, "en": "How would you rate your trip overall?", "ar": "كيف تقيّم رحلتك بشكل عام؟" },
+    { "group": "Overall Trip", "type": 2, "appliesTo": [], "required": true, "en": "Would you book with us again?", "ar": "هل ستحجز معنا مرة أخرى؟" },
+    { "group": "Overall Trip", "type": 4, "appliesTo": [], "required": false, "en": "How did you hear about us?", "ar": "كيف عرفت عنا؟", "options": ["Travel agent", "Friends or family", "Social media", "Online search", "Repeat customer"] },
+    { "group": "Overall Trip", "type": 3, "appliesTo": [], "required": false, "en": "Anything we could have done better?", "ar": "هل هناك ما كان بإمكاننا تحسينه؟" },
+    { "group": "Hotel Stay", "type": 1, "appliesTo": ["Hotel"], "required": true, "en": "How clean and comfortable was your room?", "ar": "ما مدى نظافة وراحة غرفتك؟" },
+    { "group": "Hotel Stay", "type": 2, "appliesTo": ["Hotel"], "required": false, "en": "Was your room ready at check-in time?", "ar": "هل كانت غرفتك جاهزة عند تسجيل الوصول؟" },
+    { "group": "Hotel Stay", "type": 1, "appliesTo": ["Hotel"], "required": false, "en": "How was breakfast?", "ar": "كيف كان الإفطار؟" },
+    { "group": "Transfers", "type": 2, "appliesTo": ["Transfer"], "required": true, "en": "Was your driver on time?", "ar": "هل وصل السائق في الموعد؟" },
+    { "group": "Transfers", "type": 1, "appliesTo": ["Transfer"], "required": false, "en": "How clean and comfortable was the vehicle?", "ar": "ما مدى نظافة وراحة المركبة؟" },
+    { "group": "Tours & Activities", "type": 1, "appliesTo": ["Activity"], "required": true, "en": "How would you rate your guide?", "ar": "كيف تقيّم المرشد السياحي؟" },
+    { "group": "Tours & Activities", "type": 2, "appliesTo": ["Activity"], "required": false, "en": "Did the tour start on time?", "ar": "هل بدأت الجولة في الموعد؟" }
+  ],
+  "personnel": [
+    { "type": "Driver", "name": "Imran Qureshi", "dob": "1984-03-12", "address": "Al Qusais 2, Dubai, UAE", "licenceType": "COMMERCIAL", "licenceNo": "3021847", "licenceValidity": "2029-05-31", "days": ["MON", "TUE", "WED", "THU", "FRI", "SAT"], "slot": "FULL_DAY", "cities": ["DXB", "SHJ"] },
+    { "type": "Driver", "name": "Suresh Kumar Nair", "dob": "1979-11-02", "address": "Al Karama, Dubai, UAE", "licenceType": "COMMERCIAL", "licenceNo": "2884105", "licenceValidity": "2028-09-30", "days": ["SUN", "MON", "TUE", "WED", "THU"], "slot": "MORNING", "cities": ["DXB", "AUH"] },
+    { "type": "Driver", "name": "Bilal Ahmed Khan", "dob": "1988-07-21", "address": "Mussafah Shabiya 10, Abu Dhabi, UAE", "licenceType": "COMMERCIAL", "licenceNo": "1197732", "licenceValidity": "2030-01-31", "days": ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"], "slot": "FULL_DAY", "cities": ["AUH"] },
+    { "type": "Driver", "name": "Joseph Mwangi", "dob": "1990-02-08", "address": "Deira, Dubai, UAE", "licenceType": "HMV", "licenceNo": "3459016", "licenceValidity": "2029-12-31", "days": ["WED", "THU", "FRI", "SAT", "SUN"], "slot": "AFTERNOON", "cities": ["DXB", "SHJ", "RKT"] },
+    { "type": "Guide", "name": "Hessa Al Ketbi", "dob": "1992-06-17", "address": "Khalifa City A, Abu Dhabi, UAE", "languages": ["English", "Arabic"], "days": ["MON", "TUE", "WED", "THU", "FRI"], "slot": "FULL_DAY", "cities": ["AUH"] },
+    { "type": "Guide", "name": "Elena Petrova", "dob": "1987-09-04", "address": "Jumeirah Lake Towers, Dubai, UAE", "languages": ["English", "Russian"], "days": ["TUE", "WED", "THU", "FRI", "SAT"], "slot": "MORNING", "cities": ["DXB"] },
+    { "type": "Guide", "name": "Rohit Sharma", "dob": "1985-12-23", "address": "Al Barsha 1, Dubai, UAE", "languages": ["English", "Hindi", "Urdu"], "days": ["SAT", "SUN", "MON", "TUE", "WED"], "slot": "FULL_DAY", "cities": ["DXB", "AUH"] },
+    { "type": "Escort", "name": "Amina Yusuf", "dob": "1991-04-30", "address": "Al Nahda 1, Dubai, UAE", "languages": ["English", "Arabic", "French"], "days": ["MON", "TUE", "WED", "THU", "FRI"], "slot": "FULL_DAY", "cities": ["DXB", "AUH"] },
+    { "type": "Caretaker", "name": "Ramesh Thapa", "dob": "1982-08-15", "address": "Al Quoz 3, Dubai, UAE", "languages": ["English", "Hindi"], "days": ["MON", "TUE", "WED", "THU", "FRI", "SAT"], "slot": "FULL_DAY", "cities": ["DXB"] }
+  ],
+  "vehicles": [
+    { "name": "Toyota Camry - Dubai N 48213", "category": "SEDAN", "make": "Toyota", "model": "Camry 2024", "reg": "Dubai N 48213", "regDate": "2024-02-14", "pax": 3, "insurance": "2027-02-13", "permit": "2027-02-13", "cities": ["DXB", "SHJ"], "driver": "Imran Qureshi" },
+    { "name": "Lexus ES 300h - Dubai P 17520", "category": "SEDAN", "make": "Lexus", "model": "ES 300h 2025", "reg": "Dubai P 17520", "regDate": "2025-01-20", "pax": 3, "insurance": "2027-01-19", "permit": "2027-01-19", "cities": ["DXB", "AUH"], "driver": "Suresh Kumar Nair" },
+    { "name": "GMC Yukon - Abu Dhabi 16 39087", "category": "SUV", "make": "GMC", "model": "Yukon Denali 2024", "reg": "Abu Dhabi 16 39087", "regDate": "2024-06-03", "pax": 6, "insurance": "2027-06-02", "permit": "2027-06-02", "cities": ["AUH"], "driver": "Bilal Ahmed Khan" },
+    { "name": "Toyota HiAce - Dubai L 60294", "category": "VAN", "make": "Toyota", "model": "HiAce 2023", "reg": "Dubai L 60294", "regDate": "2023-09-11", "pax": 12, "insurance": "2026-12-31", "permit": "2027-09-10", "cities": ["DXB", "SHJ", "RKT"], "driver": "Joseph Mwangi" },
+    { "name": "Toyota Coaster - Dubai K 21746", "category": "BUS", "make": "Toyota", "model": "Coaster 2022", "reg": "Dubai K 21746", "regDate": "2022-11-28", "pax": 22, "insurance": "2027-11-27", "permit": "2027-11-27", "cities": ["DXB", "AUH"] }
+  ]
+}

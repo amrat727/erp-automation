@@ -1,0 +1,64 @@
+
+Running 60 tests using 1 worker
+
+[1/60] [api] › tests\api\api-accounts.spec.ts:156:5 › Accounts: exchange type create, edit, deactivate › create, read back, listed
+[2/60] [api] › tests\api\api-accounts.spec.ts:162:5 › Accounts: exchange type create, edit, deactivate › edit is saved
+[3/60] [api] › tests\api\api-accounts.spec.ts:166:5 › Accounts: exchange type create, edit, deactivate › the same name twice is refused
+[4/60] [api] › tests\api\api-accounts.spec.ts:170:5 › Accounts: exchange type create, edit, deactivate › deactivate (DELETE) switches it off and it can be switched on again by edit
+[5/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: exchange type input that must be refused › exchange type create refused: empty name
+[6/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: exchange type input that must be refused › exchange type create refused: name of only spaces
+[7/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: exchange type input that must be refused › exchange type create refused: name of 300 characters
+[8/60] [api] › tests\api\api-accounts.spec.ts:183:5 › Accounts: exchange type input that must be refused › exchange type: a body that is not an object never gives a 500
+[9/60] [api] › tests\api\api-accounts.spec.ts:156:5 › Accounts: account group create, edit, deactivate › create, read back, listed
+[10/60] [api] › tests\api\api-accounts.spec.ts:162:5 › Accounts: account group create, edit, deactivate › edit is saved
+[11/60] [api] › tests\api\api-accounts.spec.ts:166:5 › Accounts: account group create, edit, deactivate › the same name twice is refused
+[12/60] [api] › tests\api\api-accounts.spec.ts:170:5 › Accounts: account group create, edit, deactivate › deactivate (DELETE) switches it off and it can be switched on again by edit
+[13/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: account group input that must be refused › account group create refused: empty name
+[14/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: account group input that must be refused › account group create refused: name of only spaces
+[15/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: account group input that must be refused › account group create refused: name of 300 characters
+[16/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: account group input that must be refused › account group create refused: priority text
+[17/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: account group input that must be refused › account group create refused: priority -1
+[18/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: account group input that must be refused › account group create refused: class of 300 characters
+[19/60] [api] › tests\api\api-accounts.spec.ts:183:5 › Accounts: account group input that must be refused › account group: a body that is not an object never gives a 500
+[20/60] [api] › tests\api\api-accounts.spec.ts:156:5 › Accounts: tax create, edit, deactivate › create, read back, listed
+[21/60] [api] › tests\api\api-accounts.spec.ts:162:5 › Accounts: tax create, edit, deactivate › edit is saved
+[22/60] [api] › tests\api\api-accounts.spec.ts:166:5 › Accounts: tax create, edit, deactivate › the same name twice is refused
+[23/60] [api] › tests\api\api-accounts.spec.ts:170:5 › Accounts: tax create, edit, deactivate › deactivate (DELETE) switches it off and it can be switched on again by edit
+[24/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: empty name
+[25/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: name of only spaces
+[26/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: name of 300 characters
+[27/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: factor text
+[28/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: factor -5
+[29/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: factor 500
+[30/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: in-account that does not exist
+[31/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: out-account that does not exist
+[32/60] [api] › tests\api\api-accounts.spec.ts:179:40 › Accounts: tax input that must be refused › tax create refused: applied id that does not exist
+[33/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: rate 0
+[34/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: rate -1
+[35/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: rate 1e15
+[36/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: rate text
+[37/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: same currency both sides
+[38/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: from currency that does not exist
+[39/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: to currency that does not exist
+[40/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: exchange type that does not exist
+[41/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: date not a date
+[42/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: date 2027-13-45
+[43/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: date in year 0001
+[44/60] [api] › tests\api\api-accounts.spec.ts:238:36 › Accounts: exchange rate input that must be refused (own QA exchange type) › rate create refused: date in year 9999
+[45/60] [api] › tests\api\api-accounts.spec.ts:252:3 › Accounts: chart of accounts and tax details on QA parents › chart of accounts: create, read back, edit, duplicate code refused, deactivate
+[46/60] [api] › tests\api\api-accounts.spec.ts:263:3 › Accounts: chart of accounts and tax details on QA parents › tax detail: create, read back, deactivate
+[47/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: tax that does not exist
+[48/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: no tax
+[49/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: value text
+[50/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: value -5
+[51/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: value 500
+[52/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: from date not a date
+[53/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: state that does not exist
+[54/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: service type that does not exist
+[55/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: range to below range from
+[56/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: state missing
+[57/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: service type missing
+[58/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: range missing
+[59/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: from date missing
+[60/60] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: type missing
+  60 passed (34.6s)

@@ -1,0 +1,20 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-306: The dates of a hotel on a reservation cannot be changed - Edit details has no date field and the API refuses (\"Only a contracted service can be changed here\")",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-booking", "business-rule", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nRule (product owner, 7 Dec 2026): the hotel dates on a reservation can be changed.\n\nSteps:\n1. Reservation (Pending, stay 4-8 Feb 2027, 2 adults) > Itinerary > Product Search > Hotel: Dubai 4-7 Feb 2027, own contracts > Marina Bay Hotel, Deluxe Room Marina View > Add to Itinerary (line Pending).\n2. Open the line > Edit details.\n3. Try to change the stay to 5-7 Feb 2027.\n\nActual: Edit details only has Rooms, Check-in time, Note for the hotel, Cost / Sell and Add-ons - no check-in / check-out dates. Through the API, PUT /reservations/{id}/itinerary/{itemId}/contracted {supplierProductId: 11, serviceDate: \"2027-02-05\", nights: 2, pax, mealPlanCode: \"BB\"} -> 400 \"Only a contracted service can be changed here — this one came from a supplier search.\" The only way is to remove the line and book the hotel again.\n\nExpected: the hotel line's check-in / check-out can be changed on the reservation (while not confirmed, or through an amendment once confirmed); the price is worked out again for the new nights (5-7 Feb = AED 1,728.00 from the contract) and the totals follow.\n\nAutomation: tests/e2e/booking-edit.spec.ts EDIT-06.",
+    "shots": ["screenshots/res7dec/row-edit.png"]
+  },
+  {
+    "result": "new",
+    "summary": "BUG-307: Transfers in a reservation's Product Search have no \"Add to Itinerary\" - only \"Book Now\" (hotels and activities have both)",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-product-search", "business-rule", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nRule (product owner, 7 Dec 2026): a transfer must also be addable to the itinerary like hotels and activities - \"Book Now\" only is not intended.\n\nSteps:\n1. Reservation > Itinerary > Product Search > Transfer: Arrival, City Dubai, Pickup DXB Terminal 1, Drop-off Atlantis The Palm, 04 Feb 2027, 2 passengers > Search Transfers.\n2. Look at the DXB Airport Shared Shuttle card.\n\nActual: buttons \"Book Now\" and \"Details\" only. Book Now opens \"Book Transfer\" and books straight away (POST /transfer/book, then POST /reservations/bookings) - the line is On Request. Hotels and activities offer \"Book Now\" + \"Add to Itinerary\".\n\nExpected: an \"Add to Itinerary\" button on transfer results too, adding a Pending line to the reservation without booking it with the supplier yet.\n\nAutomation: tests/e2e/booking-edit.spec.ts EDIT-04; screenshot from reservation 000003 (search only, nothing booked).",
+    "shots": ["screenshots/res7dec/transfer-card-book-now-only.png"]
+  }
+]

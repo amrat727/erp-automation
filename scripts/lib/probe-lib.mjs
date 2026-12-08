@@ -4,7 +4,7 @@ import fs from 'fs';
 
 // `allow`: POSTs that only READ (searches) and may always go through
 export async function open({ allowWrites = false, log = [], allow = /\/(hotel|activity|transfer|flight)s?\/search(\?|$)/ } = {}) {
-  const session = fs.readFileSync('playwright/.auth/session.json', 'utf-8');
+  const session = fs.readFileSync(process.env.SESSION_FILE || 'playwright/.auth/session.json', 'utf-8');
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ baseURL: process.env.BASE_URL || 'https://erp.nexgenpilot.com', viewport: { width: 1500, height: 950 } });
   await ctx.addInitScript(d => { if (!sessionStorage.getItem('token')) for (const [k, v] of Object.entries(JSON.parse(d))) sessionStorage.setItem(k, v); }, session);

@@ -40,6 +40,7 @@ export default defineConfig({
     { name: 'login', testMatch: /0\d-.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
     // 2) Logs in once as sahil and saves the session (every module below starts logged in, see fixtures.ts)
     { name: 'setup', testMatch: /auth\.setup\.ts/ },
+    { name: 'new-setup', testMatch: /new-company.setup.ts/ },   // 7 Dec: login to the NEW real-data company
     // 3) ERP modules
     { name: 'core', testDir: './tests/core', dependencies: ['setup'], use: { ...devices['Desktop Chrome'] } },
     { name: 'system', testDir: './tests/system', dependencies: ['setup'], use: { ...devices['Desktop Chrome'] } },   // Core > System: Users, Restriction Groups, Configurations, Data Retention, Help

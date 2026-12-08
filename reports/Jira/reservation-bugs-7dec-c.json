@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-308: Cancelling an invoiced booking (free cancellation) raises no credit note - the invoice stays Posted and the agent still \"owes\" it",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-money-and-cancellation", "business-rule", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company (accounting set up, posting on).\n\nRule (product owner, 6 Dec 2026): cancelling an INVOICED booking -> the system raises the credit note automatically and the agent credit returns at once.\n\nSteps:\n1. QA agent AG-00554 (approved, AED credit 10,000) - Product Search > Marina Bay Hotel 5-8 Feb 2027 booked -> reservation 000317, AED 2,203.20, free cancellation.\n2. Accounts > Agent Invoices > To Invoice > 000317 > Raise Invoice > Post Invoice -> INV-2026-00008, AED 2,203.20, Posted (journal JV-2026-00025).\n3. Record Receipt: agent receipt AED 1,000 (bank transfer); Pay Supplier AED 500.\n4. Cancel the reservation (Cancel Reservation dialog > Save 1 change) inside the free-cancellation window -> reservation and hotel line Cancelled.\n\nActual:\n- Agent invoice INV-2026-00008 (GET /accounts/agent-invoices, id 8): status Posted, totalAmount 2203.2, creditedAmount 0 - no credit note created.\n- GET /reservations/317/statement: invoiced 2203.2, credited 0, received 1000, dueFromAgent 1203.2.\n- Reservation > Accounting > Receivable shows at the same time \"DUE FROM AGENT -AED 1,000.00 · BILLED AED 0.00 · Overpaid\" and \"Invoices · 1 INV-2026-00008 AED 2,203.20 Posted · Due on invoices AED 1,203.20\" - the two figures contradict each other.\n\nExpected: on the cancellation a credit note for AED 2,203.20 against INV-2026-00008 is raised automatically (creditedAmount 2203.2), the invoice is fully credited, due on invoices = -1,000 (the agent is owed the receipt back), and the credit used by the invoice comes back (see also KAN-215).\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-08 (full-run/res7dec/money14.txt). QA invoice cancelled, transactions voided, booking cancelled, agent blocked after the test.",
+    "shots": []
+  }
+]

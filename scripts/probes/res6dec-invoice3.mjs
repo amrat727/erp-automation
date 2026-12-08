@@ -1,0 +1,21 @@
+// 6 Dec 2026 (READ-ONLY): "Reservations to Invoice" > Raise Invoice on a QA booking row - the pre-filled invoice form (NOT posted; probe-lib blocks writes). Also: are the listed QA bookings 000004-000008 Cancelled?
+import { open } from '../lib/probe-lib.mjs';
+const log = []; const { browser, page } = await open({ log });
+await page.setViewportSize({ width: 1500, height: 950 });
+const clean = s => (s || '').replace(/[\s​]+/g, ' ').trim();
+await page.goto('/agentinvoices'); await page.waitForTimeout(8000);
+await page.locator('main').getByRole('button', { name: /^To Invoice/ }).first().click(); await page.waitForTimeout(3000);
+const lst = page.locator('.MuiDialog-paper:visible, [role=dialog]:visible').last();
+const row = lst.locator('tr, li, [role=row]', { hasText: 'QA Auto Agent E2E' }).last();
+console.log('ROW:', clean(await row.innerText()));
+await row.getByRole('button', { name: 'Raise Invoice' }).click(); await page.waitForTimeout(4000);
+const d = page.locator('.MuiDialog-paper:visible, [role=dialog]:visible').last();
+console.log('FORM:', clean(await d.innerText()).slice(0, 1500));
+console.log('INPUTS:', JSON.stringify(await d.locator('input, textarea').evaluateAll(es => es.map(e => [e.type, e.placeholder, e.value, e.getAttribute('aria-label')].join('|')))));
+console.log('BUTTONS:', JSON.stringify((await d.locator('button:visible').allInnerTexts()).map(clean).filter(Boolean)));
+await page.screenshot({ path: 'screenshots/res6dec/agent-invoice-prefilled.png' });
+await d.getByRole('button', { name: 'Cancel', exact: true }).click().catch(() => page.keyboard.press('Escape'));
+const st = await page.evaluate(async () => { const urls = [...performance.getEntriesByType('resource')].map(e => e.name); const base = new URL(urls.find(u => /apiproxy\./.test(u))).origin + '/pilot'; const tok = (sessionStorage.getItem('token') || '').replace(/^"|"$/g, ''); const o = {}; for (const id of [4, 5, 6, 7, 8, 278]) { const j = await (await fetch(base + '/reservations/' + id, { headers: { Authorization: 'Bearer ' + tok } })).json(); o[j.ref] = j.status?.name; } return o; });
+console.log('STATUS OF LISTED QA BOOKINGS:', JSON.stringify(st));
+console.log('BLOCKED WRITES:', JSON.stringify(log));
+await browser.close();

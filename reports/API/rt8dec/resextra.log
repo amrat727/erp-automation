@@ -1,0 +1,1128 @@
+
+Running 131 tests using 1 worker
+
+[1/131] [api] › tests\api\api-reservation-extras.spec.ts:63:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › a manual line unblocks publishing; the line is listed
+[2/131] [api] › tests\api\api-reservation-extras.spec.ts:71:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › versions: a new quote has none; a version is created with its remarks, number 1 and the line count
+[3/131] [api] › tests\api\api-reservation-extras.spec.ts:79:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › restore: change the line price, restore version 1 (save current first) -> old price back, and the current state is kept as a new version
+[4/131] [api] › tests\api\api-reservation-extras.spec.ts:93:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › restore / versions with ids that do not exist: 404, never 500
+[5/131] [api] › tests\api\api-reservation-extras.spec.ts:100:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › version remarks: 5000 characters and a body that is not JSON never give a 500
+[6/131] [api] › tests\api\api-reservation-extras.spec.ts:105:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › publish: stage becomes Published with a publish time; a second publish is refused
+[7/131] [api] › tests\api\api-reservation-extras.spec.ts:112:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › stage: every stage value is recorded; stage values outside the list are refused
+[8/131] [api] › tests\api\api-reservation-extras.spec.ts:118:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › status: quote statuses Quoted (11) / Accepted (12) / Pending (3) are saved; unknown, inactive and non-quote ids are refused
+[9/131] [api] › tests\api\api-reservation-extras.spec.ts:129:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › status / publish / stage on a quote that does not exist: 404
+[10/131] [api] › tests\api\api-reservation-extras.spec.ts:136:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › no token: versions, publish, stage and status are refused with 401
+[11/131] [api] › tests\api\api-reservation-extras.spec.ts:141:1 › resextra: restore of a quote version with an empty body never gives a 500
+[12/131] [api] › tests\api\api-reservation-extras.spec.ts:150:3 › resextra: quote itinerary manual lines › every manual kind 1..5 can be added, read back and deleted
+[13/131] [api] › tests\api\api-reservation-extras.spec.ts:161:3 › resextra: quote itinerary manual lines › pricing: the saved sell and cost come back; a new line's cost defaults to its amount
+[14/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell amount -50
+[15/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: cost -10
+[16/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell amount 1e15
+  1) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell amount 1e15 
+
+    Error: HTTP 200 {"id":58,"quoteId":121,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-816e5-ng-refused-sell-amount-1e15-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-816e5-ng-refused-sell-amount-1e15-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-816e5-ng-refused-sell-amount-1e15-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-816e5-ng-refused-sell-amount-1e15-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[17/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: cost 1e15
+  2) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: cost 1e15 
+
+    Error: HTTP 200 {"id":59,"quoteId":122,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-3be71-e-pricing-refused-cost-1e15-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-3be71-e-pricing-refused-cost-1e15-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-3be71-e-pricing-refused-cost-1e15-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-3be71-e-pricing-refused-cost-1e15-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[18/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: currency that does not exist
+  3) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: currency that does not exist 
+
+    Error: HTTP 200 {"id":60,"quoteId":123,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-cea1b-urrency-that-does-not-exist-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-cea1b-urrency-that-does-not-exist-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-cea1b-urrency-that-does-not-exist-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-cea1b-urrency-that-does-not-exist-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[19/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount type 9
+  4) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount type 9 
+
+    Error: HTTP 200 {"id":61,"quoteId":124,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-03c1b-ing-refused-discount-type-9-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-03c1b-ing-refused-discount-type-9-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-03c1b-ing-refused-discount-type-9-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-03c1b-ing-refused-discount-type-9-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: markup type 9
+  5) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: markup type 9 
+
+    Error: HTTP 200 {"id":62,"quoteId":125,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-a21ba-icing-refused-markup-type-9-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-a21ba-icing-refused-markup-type-9-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-a21ba-icing-refused-markup-type-9-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-a21ba-icing-refused-markup-type-9-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[21/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: tax scheme 9
+  6) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: tax scheme 9 
+
+    Error: HTTP 200 {"id":63,"quoteId":126,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-0b628-ricing-refused-tax-scheme-9-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-0b628-ricing-refused-tax-scheme-9-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-0b628-ricing-refused-tax-scheme-9-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-0b628-ricing-refused-tax-scheme-9-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[22/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: commission due 9
+  7) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: commission due 9 
+
+    Error: HTTP 200 {"id":64,"quoteId":127,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-2bcf4-ng-refused-commission-due-9-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-2bcf4-ng-refused-commission-due-9-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-2bcf4-ng-refused-commission-due-9-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-2bcf4-ng-refused-commission-due-9-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[23/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: FOC -1
+[24/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount amount bigger than the sell amount
+[25/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount 150 %
+  8) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount 150 % 
+
+    Error: HTTP 200 {"id":65,"quoteId":128,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":1,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-04d72-icing-refused-discount-150--api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-04d72-icing-refused-discount-150--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-04d72-icing-refused-discount-150--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-04d72-icing-refused-discount-150--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[26/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell tax id that does not exist
+  9) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell tax id that does not exist 
+
+    Error: HTTP 500 {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-541a5--tax-id-that-does-not-exist-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-541a5--tax-id-that-does-not-exist-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-541a5--tax-id-that-does-not-exist-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-541a5--tax-id-that-does-not-exist-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[27/131] [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: contract that does not exist
+  10) [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: contract that does not exist 
+
+    Error: HTTP 500 {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      175 |     const r = await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing(over) }); const t = await r.text();
+      176 |     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
+    > 177 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      178 |   });
+      179 |   test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+      180 |     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:177:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ab865-ontract-that-does-not-exist-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ab865-ontract-that-does-not-exist-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-ab865-ontract-that-does-not-exist-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-ab865-ontract-that-does-not-exist-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[28/131] [api] › tests\api\api-reservation-extras.spec.ts:179:3 › resextra: quote itinerary manual lines › quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)
+[29/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 0
+  11) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 0 
+
+    Error: HTTP 201 {"id":70,"quoteId":132,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ea98e-ote-line-add-refused-kind-0-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ea98e-ote-line-add-refused-kind-0-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-ea98e-ote-line-add-refused-kind-0-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-ea98e-ote-line-add-refused-kind-0-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[30/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 6
+  12) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 6 
+
+    Error: HTTP 201 {"id":72,"quoteId":133,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-297db-ote-line-add-refused-kind-6-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-297db-ote-line-add-refused-kind-6-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-297db-ote-line-add-refused-kind-6-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-297db-ote-line-add-refused-kind-6-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[31/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 99
+  13) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 99 
+
+    Error: HTTP 201 {"id":74,"quoteId":134,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-e3551-te-line-add-refused-kind-99-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-e3551-te-line-add-refused-kind-99-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-e3551-te-line-add-refused-kind-99-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-e3551-te-line-add-refused-kind-99-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[32/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: amount -5
+  14) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: amount -5 
+
+    Error: HTTP 201 {"id":76,"quoteId":135,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-73d22--line-add-refused-amount--5-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-73d22--line-add-refused-amount--5-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-73d22--line-add-refused-amount--5-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-73d22--line-add-refused-amount--5-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[33/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: amount 1e15
+  15) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: amount 1e15 
+
+    Error: HTTP 201 {"id":78,"quoteId":136,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-66d90-ine-add-refused-amount-1e15-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-66d90-ine-add-refused-amount-1e15-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-66d90-ine-add-refused-amount-1e15-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-66d90-ine-add-refused-amount-1e15-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[34/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: end before start
+  16) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: end before start 
+
+    Error: HTTP 201 {"id":80,"quoteId":137,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-0d9c7-dd-refused-end-before-start-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-0d9c7-dd-refused-end-before-start-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-0d9c7-dd-refused-end-before-start-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-0d9c7-dd-refused-end-before-start-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[35/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: service date not a date
+[36/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: adults -1
+  17) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: adults -1 
+
+    Error: HTTP 201 {"id":82,"quoteId":138,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-9593b--line-add-refused-adults--1-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-9593b--line-add-refused-adults--1-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-9593b--line-add-refused-adults--1-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-9593b--line-add-refused-adults--1-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[37/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: children -1
+  18) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: children -1 
+
+    Error: HTTP 201 {"id":84,"quoteId":139,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-e80e3-ine-add-refused-children--1-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-e80e3-ine-add-refused-children--1-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-e80e3-ine-add-refused-children--1-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-e80e3-ine-add-refused-children--1-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[38/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: 0 people
+  19) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: 0 people 
+
+    Error: HTTP 201 {"id":86,"quoteId":140,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-d9d03-e-line-add-refused-0-people-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-d9d03-e-line-add-refused-0-people-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-d9d03-e-line-add-refused-0-people-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-d9d03-e-line-add-refused-0-people-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[39/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: currency that does not exist
+  20) [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: currency that does not exist 
+
+    Error: HTTP 201 {"id":88,"quoteId":141,"isConfirmed":false,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"seq":2,"focCount":0,"t
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      193 |     const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item(over) }); const t = await r.text(); const nid = r.status() < 300 ? idOf(t) : undefined;
+      194 |     if (nid) await api.raw('DELETE', `/quotes/${q}/itinerary/${nid}`);
+    > 195 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      196 |   });
+      197 |   test('quote line ids that do not exist: pricing / delete / add on unknown quote are 404', async ({ api }) => {
+      198 |     const q = await mkQuote(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:195:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-6ef7c-urrency-that-does-not-exist-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-6ef7c-urrency-that-does-not-exist-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-6ef7c-urrency-that-does-not-exist-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-6ef7c-urrency-that-does-not-exist-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[40/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: description of 5000 characters
+[41/131] [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: option of a line that does not exist
+[42/131] [api] › tests\api\api-reservation-extras.spec.ts:197:3 › resextra: quote itinerary manual lines › quote line ids that do not exist: pricing / delete / add on unknown quote are 404
+[43/131] [api] › tests\api\api-reservation-extras.spec.ts:204:3 › resextra: quote itinerary manual lines › a line of quote A cannot be priced or deleted through quote B
+[44/131] [api] › tests\api\api-reservation-extras.spec.ts:213:1 › resextra BUG: quote itinerary add without "payload" gives HTTP 500 instead of saving or a 400
+  21) [api] › tests\api\api-reservation-extras.spec.ts:213:1 › resextra BUG: quote itinerary add without "payload" gives HTTP 500 instead of saving or a 400 
+
+    Error: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      214 |   const q = await mkQuote(api); const { payload, ...noPayload } = item() as any;
+      215 |   const r = await api.raw('POST', `/quotes/${q}/itinerary`, { data: noPayload }); const t = await r.text();
+    > 216 |   expect(r.status(), t.slice(0, 200)).toBeLessThan(500);
+          |                                       ^
+      217 | });
+      218 |
+      219 | // ================================================================== ReservationItinerary
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:216:39
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ab278--instead-of-saving-or-a-400-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ab278--instead-of-saving-or-a-400-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-ab278--instead-of-saving-or-a-400-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-ab278--instead-of-saving-or-a-400-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[45/131] [api] › tests\api\api-reservation-extras.spec.ts:221:3 › resextra: reservation itinerary manual lines and totals › totals: two lines (100 + 50) -> payable 150; repricing to 175 -> 225; deleting the 50 line -> 175
+[46/131] [api] › tests\api\api-reservation-extras.spec.ts:236:3 › resextra: reservation itinerary manual lines and totals › every manual kind 1..5 can be added and deleted; new lines are Pending
+[47/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: kind 0
+[48/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: kind 99
+[49/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: amount -5
+[50/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: amount 1e15
+[51/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: end before start
+[52/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: adults -1
+[53/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: currency that does not exist
+[54/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: description of 5000 characters
+[55/131] [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: source quote line that does not exist
+  22) [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: source quote line that does not exist 
+
+    Error: HTTP 500 {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      253 |     const a = await api.raw('POST', `/reservations/${r}/itinerary`, { data: item(over) }); const t = await a.text(); const nid = a.status() < 300 ? idOf(t) : undefined;
+      254 |     if (nid) await api.raw('DELETE', `/reservations/${r}/itinerary/${nid}`);
+    > 255 |     expect(isRefused(a.status()), `HTTP ${a.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      256 |   });
+      257 |   test('rule questions (recorded): quote line in 1990, reservation line with 0 people / 50 people on a 2-person booking', async ({ api }) => {
+      258 |     const { q } = await sharedQuoteLine(api); const { r } = await sharedResLine(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:255:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-096e8-te-line-that-does-not-exist-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-096e8-te-line-that-does-not-exist-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-096e8-te-line-that-does-not-exist-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-096e8-te-line-that-does-not-exist-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[56/131] [api] › tests\api\api-reservation-extras.spec.ts:257:3 › resextra: reservation itinerary manual lines and totals › rule questions (recorded): quote line in 1990, reservation line with 0 people / 50 people on a 2-person booking
+[57/131] [api] › tests\api\api-reservation-extras.spec.ts:265:3 › resextra: reservation itinerary manual lines and totals › reservation line dated outside the stay (before arrival / after departure) is recorded (rule question)
+[58/131] [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: sell -50 (payable unchanged)
+[59/131] [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: cost -10 (payable unchanged)
+[60/131] [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: sell 1e15 (payable unchanged)
+  23) [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: sell 1e15 (payable unchanged) 
+
+    Error: HTTP 200 {"id":180,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"reservationId":417,"seq":1,"status":{"id":3,"name":"Pen
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      276 |     const after = await payable(api, r);
+      277 |     if (p.status() < 300) await api.raw('PUT', `/reservations/${r}/itinerary/${line}/pricing`, { data: pricing() });
+    > 278 |     expect(isRefused(p.status()), `HTTP ${p.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      279 |     expect(after).toBe(100);
+      280 |   });
+      281 |   test('reservation line pricing: sell 0 and cost above sell are recorded (rule question)', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:278:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-2bc0d-ell-1e15-payable-unchanged--api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-2bc0d-ell-1e15-payable-unchanged--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-2bc0d-ell-1e15-payable-unchanged--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-2bc0d-ell-1e15-payable-unchanged--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[61/131] [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: currency ZZZ (payable unchanged)
+[62/131] [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: markup type 9 (payable unchanged)
+  24) [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: markup type 9 (payable unchanged) 
+
+    Error: HTTP 200 {"id":185,"startTime":null,"pickupPoint":null,"dropoffPoint":null,"serviceRemarks":null,"transfer":null,"reservationId":419,"seq":1,"status":{"id":3,"name":"Pen
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      276 |     const after = await payable(api, r);
+      277 |     if (p.status() < 300) await api.raw('PUT', `/reservations/${r}/itinerary/${line}/pricing`, { data: pricing() });
+    > 278 |     expect(isRefused(p.status()), `HTTP ${p.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      279 |     expect(after).toBe(100);
+      280 |   });
+      281 |   test('reservation line pricing: sell 0 and cost above sell are recorded (rule question)', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:278:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-40482-p-type-9-payable-unchanged--api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-40482-p-type-9-payable-unchanged--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-40482-p-type-9-payable-unchanged--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-40482-p-type-9-payable-unchanged--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[63/131] [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: discount bigger than the sell (payable unchanged)
+[64/131] [api] › tests\api\api-reservation-extras.spec.ts:281:3 › resextra: reservation itinerary manual lines and totals › reservation line pricing: sell 0 and cost above sell are recorded (rule question)
+[65/131] [api] › tests\api\api-reservation-extras.spec.ts:288:3 › resextra: reservation itinerary manual lines and totals › reservation line ids that do not exist: 404; a line of reservation A is not reachable through reservation B
+[66/131] [api] › tests\api\api-reservation-extras.spec.ts:300:1 › resextra BUG: reservation itinerary add without "payload" gives HTTP 500 instead of saving or a 400
+  25) [api] › tests\api\api-reservation-extras.spec.ts:300:1 › resextra BUG: reservation itinerary add without "payload" gives HTTP 500 instead of saving or a 400 
+
+    Error: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      302 |   const a = await api.raw('POST', `/reservations/${r}/itinerary`, { data: noPayload }); const t = await a.text();
+      303 |   const it = await (await api.get(`/reservations/${r}/itinerary`)).json(); for (const x of it) await api.raw('DELETE', `/reservations/${r}/itinerary/${x.id}`);
+    > 304 |   expect(a.status(), t.slice(0, 200)).toBeLessThan(500);
+          |                                       ^
+      305 | });
+      306 | test('resextra BUG: reservation itinerary add with only {"kind":1} gives HTTP 500 instead of a 400', async ({ api }) => {
+      307 |   const r = await mkRes(api);
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:304:39
+
+    Error Context: test-results-resextra\api-reservation-extras-res-1118c--instead-of-saving-or-a-400-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-1118c--instead-of-saving-or-a-400-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-1118c--instead-of-saving-or-a-400-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-1118c--instead-of-saving-or-a-400-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[67/131] [api] › tests\api\api-reservation-extras.spec.ts:306:1 › resextra BUG: reservation itinerary add with only {"kind":1} gives HTTP 500 instead of a 400
+  26) [api] › tests\api\api-reservation-extras.spec.ts:306:1 › resextra BUG: reservation itinerary add with only {"kind":1} gives HTTP 500 instead of a 400 
+
+    Error: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      307 |   const r = await mkRes(api);
+      308 |   const a = await api.raw('POST', `/reservations/${r}/itinerary`, { data: { kind: 1 } }); const t = await a.text();
+    > 309 |   expect(a.status(), t.slice(0, 200)).toBeLessThan(500);
+          |                                       ^
+      310 | });
+      311 |
+      312 | // ================================================================== PaxTraveler
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:309:39
+
+    Error Context: test-results-resextra\api-reservation-extras-res-02c7b-s-HTTP-500-instead-of-a-400-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-02c7b-s-HTTP-500-instead-of-a-400-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-02c7b-s-HTTP-500-instead-of-a-400-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-02c7b-s-HTTP-500-instead-of-a-400-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[68/131] [api] › tests\api\api-reservation-extras.spec.ts:314:3 › resextra: travellers on a QA reservation › add lead + guest, edit one, delete one; the list follows
+[69/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: type 2 (not in the type list 1/3/4)
+[70/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: type 0
+[71/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: child (type 3) aged 40
+[72/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: infant (type 4) aged 10
+[73/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: last name empty
+  27) [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: last name empty 
+
+    Error: HTTP 201 {"id":256,"reservationConfigurationId":372,"sortOrder":1,"type":1,"title":"Mr","firstName":"QA","lastName":"","age":30,"isLead":false,"dateOfBirth":null,"email"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      334 |     const a = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'QA', lastName: 'Pax', age: 30, isLead: false, ...over } }); const t = await a.text(); const nid = a.status() < 300 ? idOf(t) : undefined;
+      335 |     if (nid) await api.raw('DELETE', `${base}/${nid}`);
+    > 336 |     expect(isRefused(a.status()), `HTTP ${a.status()} ${t.slice(0, 160)}`).toBe(true);
+          |                                                                            ^
+      337 |   });
+      338 |   test('traveller rule questions (recorded): adult aged 3, first name with html, first name only digits', async ({ api }) => {
+      339 |     const base = await sharedPax(api); const out: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:336:76
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ecf13-ler-refused-last-name-empty-api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-ecf13-ler-refused-last-name-empty-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-ecf13-ler-refused-last-name-empty-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-ecf13-ler-refused-last-name-empty-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[74/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: first name only spaces
+[75/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: e-mail not valid
+[76/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: phone with letters
+[77/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: date of birth not a date
+[78/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: age 2147483647
+[79/131] [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: title of 300 characters
+[80/131] [api] › tests\api\api-reservation-extras.spec.ts:338:3 › resextra: travellers on a QA reservation › traveller rule questions (recorded): adult aged 3, first name with html, first name only digits
+[81/131] [api] › tests\api\api-reservation-extras.spec.ts:347:3 › resextra: travellers on a QA reservation › traveller ids that do not exist: PUT / DELETE 404; a room of another reservation is not reachable
+[82/131] [api] › tests\api\api-reservation-extras.spec.ts:358:3 › resextra: travellers on a QA reservation › no token: travellers list and add are refused with 401
+[83/131] [api] › tests\api\api-reservation-extras.spec.ts:366:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › receipt 1 AED: posted to 1200 Bank / 1100 AR, statement and payable follow; the void reverses the journal and the totals
+[84/131] [api] › tests\api\api-reservation-extras.spec.ts:405:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › statement totals equal the sum of the live (not voided) transactions: 2 receipts of 1 and 2 AED, one voided
+[85/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount 0 (voided at once if accepted)
+[86/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount -1 (voided at once if accepted)
+[87/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount 0.001 (below the smallest coin) (voided at once if accepted)
+[88/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: currency that does not exist (ZZZ) (voided at once if accepted)
+[89/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: currency other than the booking currency (USD, rule: booking currency only) (voided at once if accepted)
+  28) [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: currency other than the booking currency (USD, rule: booking currency only) (voided at once if accepted) 
+
+    Error: HTTP 200 {"id":134,"type":1,"mode":2,"amount":1,"currency":"USD","transactionDate":"2026-12-08","partyName":"QA Auto API Agent KRSRVS resx bdel","serviceKey":null,"servi
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      432 |     const { r } = await sharedResLine(api);
+      433 |     const res = await tryTx(api, r, receipt(over));
+    > 434 |     expect(isRefused(res.status), `HTTP ${res.status} ${res.text.slice(0, 160)}`).toBe(true);
+          |                                                                                   ^
+      435 |   });
+      436 |   test('transaction reference of 5000 characters is recorded (no max length in swagger) and voided', async ({ api }) => {
+      437 |     const { r } = await sharedResLine(api); const res = await tryTx(api, r, receipt({ reference: 'R'.repeat(5000) }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:434:83
+
+    Error Context: test-results-resextra\api-reservation-extras-res-a4afa-voided-at-once-if-accepted--api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-a4afa-voided-at-once-if-accepted--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-a4afa-voided-at-once-if-accepted--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-a4afa-voided-at-once-if-accepted--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[90/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: mode 99 (voided at once if accepted)
+[91/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: mode 0 (voided at once if accepted)
+[92/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: type 99 (voided at once if accepted)
+[93/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: account that does not exist (voided at once if accepted)
+[94/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: account that is not a bank account (1100 AR control) (voided at once if accepted)
+[95/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: date not a date (voided at once if accepted)
+[96/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount as text (voided at once if accepted)
+[97/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: refund (type 2) with nothing received (rule: refund <= received) (voided at once if accepted)
+  29) [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: refund (type 2) with nothing received (rule: refund <= received) (voided at once if accepted) 
+
+    Error: HTTP 200 {"id":135,"type":2,"mode":2,"amount":1,"currency":"AED","transactionDate":"2026-12-08","partyName":"QA Auto API Agent MRRLMV resx dddn","serviceKey":null,"servi
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      432 |     const { r } = await sharedResLine(api);
+      433 |     const res = await tryTx(api, r, receipt(over));
+    > 434 |     expect(isRefused(res.status), `HTTP ${res.status} ${res.text.slice(0, 160)}`).toBe(true);
+          |                                                                                   ^
+      435 |   });
+      436 |   test('transaction reference of 5000 characters is recorded (no max length in swagger) and voided', async ({ api }) => {
+      437 |     const { r } = await sharedResLine(api); const res = await tryTx(api, r, receipt({ reference: 'R'.repeat(5000) }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:434:83
+
+    Error Context: test-results-resextra\api-reservation-extras-res-cc3e6-voided-at-once-if-accepted--api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-cc3e6-voided-at-once-if-accepted--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-cc3e6-voided-at-once-if-accepted--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-cc3e6-voided-at-once-if-accepted--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[98/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: supplier payment (type 3) to a supplier that does not exist (voided at once if accepted)
+[99/131] [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: withheld amount bigger than the amount (voided at once if accepted)
+[100/131] [api] › tests\api\api-reservation-extras.spec.ts:436:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction reference of 5000 characters is recorded (no max length in swagger) and voided
+[101/131] [api] › tests\api\api-reservation-extras.spec.ts:440:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › KAN-214 (known bug): a receipt above the amount due (150 on 100 due) is refused (rule: overpayment not allowed)
+  30) [api] › tests\api\api-reservation-extras.spec.ts:440:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › KAN-214 (known bug): a receipt above the amount due (150 on 100 due) is refused (rule: overpayment not allowed) 
+
+    Error: HTTP 200 {"id":137,"type":1,"mode":2,"amount":150,"currency":"AED","transactionDate":"2026-12-08","partyName":"QA Auto API Agent QNMVTK resx sdnv","serviceKey":null,"ser
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      442 |     const res = await tryTx(api, r, receipt({ amount: 150 }));
+      443 |     note('overpayment 150 on 100 -> ' + res.status + ' (KAN-214)');
+    > 444 |     expect(isRefused(res.status), `HTTP ${res.status} ${res.text.slice(0, 160)}`).toBe(true);
+          |                                                                                   ^
+      445 |   });
+      446 |   test('transactions on a reservation that does not exist: 404; a body that is not JSON never gives a 500', async ({ api }) => {
+      447 |     expect((await api.get(`/reservations/${U}/transactions`)).status()).toBe(404);
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:444:83
+
+    Error Context: test-results-resextra\api-reservation-extras-res-8594d-le-overpayment-not-allowed--api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-8594d-le-overpayment-not-allowed--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-8594d-le-overpayment-not-allowed--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-8594d-le-overpayment-not-allowed--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[102/131] [api] › tests\api\api-reservation-extras.spec.ts:446:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transactions on a reservation that does not exist: 404; a body that is not JSON never gives a 500
+[103/131] [api] › tests\api\api-reservation-extras.spec.ts:453:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › statement of a reservation that does not exist is 404; no token is 401
+[104/131] [api] › tests\api\api-reservation-extras.spec.ts:465:3 › resextra: documents (render / download / e-mail log) - nothing is sent › documents list: every type has key / label / available, and an unavailable type gives its reason
+[105/131] [api] › tests\api\api-reservation-extras.spec.ts:473:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "itinerary": a real PDF, not empty
+[106/131] [api] › tests\api\api-reservation-extras.spec.ts:473:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "confirmation": a real PDF, not empty
+[107/131] [api] › tests\api\api-reservation-extras.spec.ts:473:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "statement": a real PDF, not empty
+[108/131] [api] › tests\api\api-reservation-extras.spec.ts:473:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "invoice-agent": a real PDF, not empty
+[109/131] [api] › tests\api\api-reservation-extras.spec.ts:473:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "invoice-customer": a real PDF, not empty
+[110/131] [api] › tests\api\api-reservation-extras.spec.ts:482:3 › resextra: documents (render / download / e-mail log) - nothing is sent › render: a type that does not exist / an unavailable type (receipt with no payment) / an empty list are refused
+[111/131] [api] › tests\api\api-reservation-extras.spec.ts:491:3 › resextra: documents (render / download / e-mail log) - nothing is sent › render / download / list on a reservation that does not exist: 404
+[112/131] [api] › tests\api\api-reservation-extras.spec.ts:496:3 › resextra: documents (render / download / e-mail log) - nothing is sent › NEW e-mail log: list is an array on the QA reservation (nothing sent) and on a real reservation (read only)
+[113/131] [api] › tests\api\api-reservation-extras.spec.ts:503:3 › resextra: documents (render / download / e-mail log) - nothing is sent › NEW e-mail retry / attachment / attachment pdf with unknown ids: 404 (400 for a malformed id), never 500, nothing sent
+[114/131] [api] › tests\api\api-reservation-extras.spec.ts:515:3 › resextra: documents (render / download / e-mail log) - nothing is sent › documents e-mail / e-mail draft only on an unknown reservation: refused (4xx), nothing sent
+[115/131] [api] › tests\api\api-reservation-extras.spec.ts:522:3 › resextra: documents (render / download / e-mail log) - nothing is sent › no token: documents, render, e-mail log, retry are refused with 401
+[116/131] [api] › tests\api\api-reservation-extras.spec.ts:529:3 › resextra: customer payment link › GET: payable = the reservation lines minus receipts, in the booking currency
+[117/131] [api] › tests\api\api-reservation-extras.spec.ts:534:3 › resextra: customer payment link › POST create link on a QA reservation: recorded (Sandbox has no payment gateway set up -> a clear 400 is expected), never 500
+[118/131] [api] › tests\api\api-reservation-extras.spec.ts:541:3 › resextra: customer payment link › POST create link when nothing is due (no lines, amount 0) is refused
+[119/131] [api] › tests\api\api-reservation-extras.spec.ts:547:3 › resextra: customer payment link › unknown ids: link on unknown reservation 404, e-mail of an unknown link 404 (nothing sent)
+[120/131] [api] › tests\api\api-reservation-extras.spec.ts:554:3 › resextra: customer payment link › no token: payment link GET / POST / email are 401
+[121/131] [api] › tests\api\api-reservation-extras.spec.ts:562:3 › resextra: feedback form (read + invalid input only) › GET on a QA reservation answers (shape or a clear reason), never 500
+[122/131] [api] › tests\api\api-reservation-extras.spec.ts:569:3 › resextra: feedback form (read + invalid input only) › resextra QUESTION: feedback-form GET on a Pending QA reservation returns 200 (a read should not fail with "nothing was sent")
+  31) [api] › tests\api\api-reservation-extras.spec.ts:569:3 › resextra: feedback form (read + invalid input only) › resextra QUESTION: feedback-form GET on a Pending QA reservation returns 200 (a read should not fail with "nothing was sent") 
+
+    Error: {"title":"Invalid request","status":400,"detail":"Pilot.Business isn't answering right now, so nothing was sent. Try again in a few minutes."}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      570 |     const r = await mkRes(api);
+      571 |     const a = await api.get(`/reservations/${r}/feedback-form`); const t = await a.text();
+    > 572 |     expect(a.status(), t.slice(0, 200)).toBe(200);
+          |                                         ^
+      573 |   });
+      574 |   test('unknown ids: GET / send / link on a reservation that does not exist are 404; link for a traveller that does not exist is refused', async ({ api }) => {
+      575 |     expect((await api.get(`/reservations/${U}/feedback-form`)).status()).toBe(404);
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-reservation-extras.spec.ts:572:41
+
+    Error Context: test-results-resextra\api-reservation-extras-res-d6429-fail-with-nothing-was-sent--api\error-context.md
+
+    Error Context: test-results-resextra\api-reservation-extras-res-d6429-fail-with-nothing-was-sent--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-resextra\api-reservation-extras-res-d6429-fail-with-nothing-was-sent--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-resextra\api-reservation-extras-res-d6429-fail-with-nothing-was-sent--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[123/131] [api] › tests\api\api-reservation-extras.spec.ts:574:3 › resextra: feedback form (read + invalid input only) › unknown ids: GET / send / link on a reservation that does not exist are 404; link for a traveller that does not exist is refused
+[124/131] [api] › tests\api\api-reservation-extras.spec.ts:586:3 › resextra: reservation amendments (read + unknown ids) › list: shape, filter by a QA reservation gives none, odd take / status values never 500
+[125/131] [api] › tests\api\api-reservation-extras.spec.ts:595:3 › resextra: reservation amendments (read + unknown ids) › a real amendment can be read (GET only) and its can* flags match its status
+[126/131] [api] › tests\api\api-reservation-extras.spec.ts:601:3 › resextra: reservation amendments (read + unknown ids) › quote / reject / complete / GET on an amendment that does not exist: 404
+[127/131] [api] › tests\api\api-reservation-extras.spec.ts:608:3 › resextra: reservation amendments (read + unknown ids) › no token: amendments list / quote are 401
+[128/131] [api] › tests\api\api-reservation-extras.spec.ts:619:3 › resextra: reservation status transitions on a QA reservation with a manual line › walk Pending -> On Request -> Held -> Confirmed -> Vouchered -> Ticketed -> Failed -> Pending and record each answer
+[129/131] [api] › tests\api\api-reservation-extras.spec.ts:624:3 › resextra: reservation status transitions on a QA reservation with a manual line › quote-only statuses (Quoted 11, Accepted 12) and the inactive QA status 13 are refused on a reservation
+[130/131] [api] › tests\api\api-reservation-extras.spec.ts:629:3 › resextra: reservation status transitions on a QA reservation with a manual line › Cancelled -> Pending / Confirmed is recorded (Cancelled -> Pending is an open owner question)
+[131/131] [api] › tests\api\api-reservation-extras.spec.ts:639:3 › resextra: reservation status transitions on a QA reservation with a manual line › status on a reservation that does not exist is 404; no token is 401
+  31 failed
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell amount 1e15 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: cost 1e15 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: currency that does not exist 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount type 9 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: markup type 9 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: tax scheme 9 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: commission due 9 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount 150 % 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell tax id that does not exist 
+    [api] › tests\api\api-reservation-extras.spec.ts:173:43 › resextra: quote itinerary manual lines › quote line pricing refused: contract that does not exist 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 0 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 6 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: kind 99 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: amount -5 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: amount 1e15 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: end before start 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: adults -1 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: children -1 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: 0 people 
+    [api] › tests\api\api-reservation-extras.spec.ts:191:39 › resextra: quote itinerary manual lines › quote line add refused: currency that does not exist 
+    [api] › tests\api\api-reservation-extras.spec.ts:213:1 › resextra BUG: quote itinerary add without "payload" gives HTTP 500 instead of saving or a 400 
+    [api] › tests\api\api-reservation-extras.spec.ts:251:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: source quote line that does not exist 
+    [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: sell 1e15 (payable unchanged) 
+    [api] › tests\api\api-reservation-extras.spec.ts:273:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: markup type 9 (payable unchanged) 
+    [api] › tests\api\api-reservation-extras.spec.ts:300:1 › resextra BUG: reservation itinerary add without "payload" gives HTTP 500 instead of saving or a 400 
+    [api] › tests\api\api-reservation-extras.spec.ts:306:1 › resextra BUG: reservation itinerary add with only {"kind":1} gives HTTP 500 instead of a 400 
+    [api] › tests\api\api-reservation-extras.spec.ts:332:36 › resextra: travellers on a QA reservation › traveller refused: last name empty 
+    [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: currency other than the booking currency (USD, rule: booking currency only) (voided at once if accepted) 
+    [api] › tests\api\api-reservation-extras.spec.ts:431:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: refund (type 2) with nothing received (rule: refund <= received) (voided at once if accepted) 
+    [api] › tests\api\api-reservation-extras.spec.ts:440:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › KAN-214 (known bug): a receipt above the amount due (150 on 100 due) is refused (rule: overpayment not allowed) 
+    [api] › tests\api\api-reservation-extras.spec.ts:569:3 › resextra: feedback form (read + invalid input only) › resextra QUESTION: feedback-form GET on a Pending QA reservation returns 200 (a read should not fail with "nothing was sent") 
+  100 passed (9.3m)

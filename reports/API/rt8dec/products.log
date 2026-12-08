@@ -1,0 +1,717 @@
+
+Running 139 tests using 1 worker
+
+[1/139] [api] › tests\api\api-products-external.spec.ts:72:3 › Products API: hotel search (valid) and details › hotel search Dubai, 2 nights, 2 adults: offers with price > 0, currency, a session id; no 500
+[2/139] [api] › tests\api\api-products-external.spec.ts:95:3 › Products API: hotel search (valid) and details › hotel details and room detail with the session answer (no 500); a wrong hotel / room id is refused
+[3/139] [api] › tests\api\api-products-external.spec.ts:110:3 › Products API: hotel search (valid) and details › contracted images: unknown hotel / room / product never 500
+[4/139] [api] › tests\api\api-products-external.spec.ts:125:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: check-in in the past
+[5/139] [api] › tests\api\api-products-external.spec.ts:125:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: check-out before check-in
+[6/139] [api] › tests\api\api-products-external.spec.ts:125:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: check-out = check-in (0 nights)
+[7/139] [api] › tests\api\api-products-external.spec.ts:125:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: 0 adults in the room
+[8/139] [api] › tests\api\api-products-external.spec.ts:125:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: -1 adults
+[9/139] [api] › tests\api\api-products-external.spec.ts:131:204 › Products API: hotel search input that must be refused (each is one search) › QUESTION hotel search: 99 adults in one room -> refused or no hotels (noted), never 500
+[10/139] [api] › tests\api\api-products-external.spec.ts:131:204 › Products API: hotel search input that must be refused (each is one search) › QUESTION hotel search: stay of 365 nights -> refused or no hotels (noted), never 500
+[11/139] [api] › tests\api\api-products-external.spec.ts:137:3 › Products API: hotel search input that must be refused (each is one search) › hotel search: unknown city code answers no hotels or 4xx, never 500
+[12/139] [api] › tests\api\api-products-external.spec.ts:143:3 › Products API: hotel search input that must be refused (each is one search) › hotel search: missing required fields / broken bodies are 400 (model validation, no search runs)
+[13/139] [api] › tests\api\api-products-external.spec.ts:158:3 › Products API: transfer search › transfer search Dubai arrival, 2 adults: offers with price > 0, currency, rate key; no 500
+[14/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: date in the past
+[15/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: 0 adults (min 1 in the API definition)
+[16/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: -1 adults
+[17/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: 21 adults (max 20)
+[18/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: 99 adults
+[19/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: infants -1
+[20/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: infants 10 (max 9)
+[21/139] [api] › tests\api\api-products-external.spec.ts:177:38 › Products API: transfer search › transfer search refused: child age 25
+[22/139] [api] › tests\api\api-products-external.spec.ts:183:3 › Products API: transfer search › transfer search: unknown city -> no offers or 4xx, never 500; missing city / 1 MB pickup -> 400
+[23/139] [api] › tests\api\api-products-external.spec.ts:202:3 › Products API: activity search and detail › activity search Dubai, 2 adults: excursions with price > 0, currency, rate keys; no 500
+[24/139] [api] › tests\api\api-products-external.spec.ts:219:3 › Products API: activity search and detail › activity detail with the session answers; unknown session / rate key is refused
+[25/139] [api] › tests\api\api-products-external.spec.ts:235:38 › Products API: activity search input that must be refused › activity search refused: date in the past
+[26/139] [api] › tests\api\api-products-external.spec.ts:235:38 › Products API: activity search input that must be refused › activity search refused: 0 adults and 0 children
+[27/139] [api] › tests\api\api-products-external.spec.ts:235:38 › Products API: activity search input that must be refused › activity search refused: -1 adults
+[28/139] [api] › tests\api\api-products-external.spec.ts:235:38 › Products API: activity search input that must be refused › activity search refused: 1 child but no child age
+[29/139] [api] › tests\api\api-products-external.spec.ts:241:3 › Products API: activity search input that must be refused › QUESTION activity search: 99 adults is answered with priced excursions (no max group size) - noted, never 500
+[30/139] [api] › tests\api\api-products-external.spec.ts:246:3 › Products API: activity search input that must be refused › activity search: unknown city -> none or 4xx; empty body -> 400; never 500
+[31/139] [api] › tests\api\api-products-external.spec.ts:259:1 › BUG: flight search DXB->BOM one way, 1 adult, 40 days ahead gives HTTP 500 (no offers and no clear error)
+  1) [api] › tests\api\api-products-external.spec.ts:259:1 › BUG: flight search DXB->BOM one way, 1 adult, 40 days ahead gives HTTP 500 (no offers and no clear error) 
+
+    Error: valid search must never be a 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      260 |   const r = await api.raw('POST', '/flight/search' + Q, { data: flBody() }); const t = await r.text();
+      261 |   note(`valid flight search -> ${r.status()} ${short(t)}`);
+    > 262 |   expect(r.status(), `valid search must never be a 500: ${short(t)}`).toBeLessThan(500);
+          |                                                                       ^
+      263 |   expect(r.status()).toBe(200);
+      264 | });
+      265 | test.describe('Products API: flight search input that must be refused', () => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:262:71
+
+    Error Context: test-results-products\api-products-external-BUG--a6780--offers-and-no-clear-error--api\error-context.md
+
+    Error Context: test-results-products\api-products-external-BUG--a6780--offers-and-no-clear-error--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-BUG--a6780--offers-and-no-clear-error--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-BUG--a6780--offers-and-no-clear-error--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[32/139] [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: departure in the past
+  2) [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: departure in the past 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      271 |     const r = await api.raw('POST', '/flight/search' + Q, { data: flBody(over) }); const t = await r.text();
+      272 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 273 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      274 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      275 |   });
+      276 |   test('flight search: missing required fields -> 400 naming them', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:273:50
+
+    Error Context: test-results-products\api-products-external-Prod-c7d8c-fused-departure-in-the-past-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-c7d8c-fused-departure-in-the-past-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-c7d8c-fused-departure-in-the-past-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-c7d8c-fused-departure-in-the-past-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[33/139] [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: round trip with return before departure
+  3) [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: round trip with return before departure 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      271 |     const r = await api.raw('POST', '/flight/search' + Q, { data: flBody(over) }); const t = await r.text();
+      272 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 273 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      274 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      275 |   });
+      276 |   test('flight search: missing required fields -> 400 naming them', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:273:50
+
+    Error Context: test-results-products\api-products-external-Prod-caaf1-ith-return-before-departure-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-caaf1-ith-return-before-departure-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-caaf1-ith-return-before-departure-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-caaf1-ith-return-before-departure-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[34/139] [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: 0 adults
+  4) [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: 0 adults 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      271 |     const r = await api.raw('POST', '/flight/search' + Q, { data: flBody(over) }); const t = await r.text();
+      272 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 273 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      274 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      275 |   });
+      276 |   test('flight search: missing required fields -> 400 naming them', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:273:50
+
+    Error Context: test-results-products\api-products-external-Prod-ee052-ght-search-refused-0-adults-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-ee052-ght-search-refused-0-adults-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-ee052-ght-search-refused-0-adults-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-ee052-ght-search-refused-0-adults-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[35/139] [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: 99 adults
+  5) [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: 99 adults 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      271 |     const r = await api.raw('POST', '/flight/search' + Q, { data: flBody(over) }); const t = await r.text();
+      272 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 273 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      274 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      275 |   });
+      276 |   test('flight search: missing required fields -> 400 naming them', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:273:50
+
+    Error Context: test-results-products\api-products-external-Prod-db868-ht-search-refused-99-adults-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-db868-ht-search-refused-99-adults-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-db868-ht-search-refused-99-adults-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-db868-ht-search-refused-99-adults-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[36/139] [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: more infants than adults
+  6) [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: more infants than adults 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      271 |     const r = await api.raw('POST', '/flight/search' + Q, { data: flBody(over) }); const t = await r.text();
+      272 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 273 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      274 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      275 |   });
+      276 |   test('flight search: missing required fields -> 400 naming them', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:273:50
+
+    Error Context: test-results-products\api-products-external-Prod-08896-ed-more-infants-than-adults-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-08896-ed-more-infants-than-adults-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-08896-ed-more-infants-than-adults-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-08896-ed-more-infants-than-adults-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[37/139] [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: origin = destination
+  7) [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: origin = destination 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      271 |     const r = await api.raw('POST', '/flight/search' + Q, { data: flBody(over) }); const t = await r.text();
+      272 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 273 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      274 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      275 |   });
+      276 |   test('flight search: missing required fields -> 400 naming them', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:273:50
+
+    Error Context: test-results-products\api-products-external-Prod-363f1--refused-origin-destination-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-363f1--refused-origin-destination-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-363f1--refused-origin-destination-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-363f1--refused-origin-destination-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[38/139] [api] › tests\api\api-products-external.spec.ts:276:3 › Products API: flight search input that must be refused › flight search: missing required fields -> 400 naming them
+[39/139] [api] › tests\api\api-products-external.spec.ts:281:3 › Products API: flight search input that must be refused › fare rule / SSR with a session and offer that do not exist are refused (4xx, never 500)
+  8) [api] › tests\api\api-products-external.spec.ts:281:3 › Products API: flight search input that must be refused › fare rule / SSR with a session and offer that do not exist are refused (4xx, never 500) 
+
+    Error: must be 4xx
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "/flight/fare-rule QA-NOPE -> 500 {\"title\":\"An unexpected error occurred\",\"status\":500}",
+    +   "/flight/fare-rule 00000000-0000-0000-0000-000000000000 -> 500 {\"title\":\"An unexpected error occurred\",\"status\":500}",
+    +   "/flight/ssr?agentId=1&currency=AED QA-NOPE -> 500 {\"title\":\"An unexpected error occurred\",\"status\":500}",
+    +   "/flight/ssr?agentId=1&currency=AED 00000000-0000-0000-0000-000000000000 -> 500 {\"title\":\"An unexpected error occurred\",\"status\":500}",
+    + ]
+
+      286 |     }
+      287 |     for (const p of ['/flight/fare-rule', '/flight/ssr']) { const r = await api.raw('POST', p, { data: {} }); if (r.status() !== 400) bad.push(`${p} empty -> ${r.status()}`); }
+    > 288 |     expect(bad, 'must be 4xx').toEqual([]);
+          |                                ^
+      289 |   });
+      290 | });
+      291 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:288:32
+
+    Error Context: test-results-products\api-products-external-Prod-eb03b--are-refused-4xx-never-500--api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-eb03b--are-refused-4xx-never-500--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-eb03b--are-refused-4xx-never-500--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-eb03b--are-refused-4xx-never-500--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[40/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: empty body -> 4xx
+[41/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: session / offer that do not exist -> 4xx
+  9) [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: session / offer that do not exist -> 4xx 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      316 |     const r = await api.raw('POST', path, { data: body }); const t = await r.text();
+      317 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 318 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      319 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      320 |   });
+      321 |   test('broken JSON bodies on every book call never give a 500', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:318:50
+
+    Error Context: test-results-products\api-products-external-Prod-1f07a-fer-that-do-not-exist---4xx-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-1f07a-fer-that-do-not-exist---4xx-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-1f07a-fer-that-do-not-exist---4xx-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-1f07a-fer-that-do-not-exist---4xx-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[42/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: no passengers -> 4xx
+[43/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: contact e-mail not valid -> 4xx
+[44/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight ticket: empty body -> 4xx
+[45/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight ticket: booking that does not exist -> 4xx
+  10) [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight ticket: booking that does not exist -> 4xx 
+
+    Error: never 500: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 500
+    Received:   500
+
+      316 |     const r = await api.raw('POST', path, { data: body }); const t = await r.text();
+      317 |     note(`${label} -> ${r.status()} ${short(t)}`);
+    > 318 |     expect(r.status(), `never 500: ${short(t)}`).toBeLessThan(500);
+          |                                                  ^
+      319 |     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
+      320 |   });
+      321 |   test('broken JSON bodies on every book call never give a 500', async ({ api }) => {
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:318:50
+
+    Error Context: test-results-products\api-products-external-Prod-a6a85-g-that-does-not-exist---4xx-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-a6a85-g-that-does-not-exist---4xx-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-a6a85-g-that-does-not-exist---4xx-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-a6a85-g-that-does-not-exist---4xx-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[46/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › hotel book: empty body -> 4xx
+[47/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › hotel book: session / room that do not exist -> 4xx
+[48/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › hotel book: client reference of 101 characters (max 100) -> 4xx
+[49/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: empty body -> 4xx
+[50/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: unknown product, contract, session and rate key -> 4xx
+[51/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: search with 0 adults -> 4xx
+[52/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: luggage 51 (max 50) -> 4xx
+[53/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: notes of 1001 characters (max 1000) -> 4xx
+[54/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › activity book: empty body -> 4xx
+[55/139] [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › activity book: session / rate key that do not exist -> 4xx
+[56/139] [api] › tests\api\api-products-external.spec.ts:321:3 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › broken JSON bodies on every book call never give a 500
+[57/139] [api] › tests\api\api-products-external.spec.ts:330:3 › Products API: no token -> 401 on every search / book / contracted / setup / commercial call › anonymous calls are all 401
+[58/139] [api] › tests\api\api-products-external.spec.ts:348:3 › Products API: contracted product options › hotel room 21: meal plans and room types with names, max adults > 0
+[59/139] [api] › tests\api\api-products-external.spec.ts:356:3 › Products API: contracted product options › excursion 2: no meal plans / room types (not a hotel); no date also answers
+[60/139] [api] › tests\api\api-products-external.spec.ts:360:3 › Products API: contracted product options › unknown product -> 404; bad date -> 400; 0 / -1 / text / huge ids never 500
+[61/139] [api] › tests\api\api-products-external.spec.ts:366:3 › Products API: contracted product options › options for a date with no contract (1990): noted, never 500
+[62/139] [api] › tests\api\api-products-external.spec.ts:374:3 › Products API: contracted price › excursion 2, 2 adults: available, sell = adults x unit sell, cost <= sell, currency, contract id
+[63/139] [api] › tests\api\api-products-external.spec.ts:383:3 › Products API: contracted price › excursion 2: 1 adult costs half of 2 adults (per person rate)
+[64/139] [api] › tests\api\api-products-external.spec.ts:389:3 › Products API: contracted price › hotel room 21, 2 nights BB, 1 adult: available, nights 2, end date = start + 2, price > 0
+[65/139] [api] › tests\api\api-products-external.spec.ts:395:3 › Products API: contracted price › a date with no approved contract (past) answers available=false with a reason, price 0
+[66/139] [api] › tests\api\api-products-external.spec.ts:399:3 › Products API: contracted price › BUG?: a service date in the past that IS inside a contract is priced (should a past date be sellable?)
+[67/139] [api] › tests\api\api-products-external.spec.ts:405:3 › Products API: contracted price › unknown product -> 404
+[68/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: 0 adults and no child
+[69/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: -1 adults
+[70/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: infants -1
+  11) [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: infants -1 
+
+    Error: HTTP 200 {"available":true,"reason":null,"supplierProductId":2,"title":"Desert Safari","supplierName":"Ace Travels","productCode":"EX","category":"Excursion","kind":3,"serviceDate":"2027-01-16","serviceEndDate
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      417 |     // a "not available" 200 answer is an acceptable refusal too
+      418 |     const ok = isRefused(r.status()) || (r.status() === 200 && JSON.parse(t).available === false);
+    > 419 |     expect(ok, `HTTP ${r.status()} ${short(t)}`).toBe(true);
+          |                                                  ^
+      420 |   });
+      421 |   const EXTREME: [string, object][] = [
+      422 |     ['100000 adults', { adults: 100000 }], ['quantity 100000', { quantity: 100000 }], ['hotel 400 nights', { supplierProductId: HOTEL, nights: 400, adults: 1, rooms: 1 }],
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:419:50
+
+    Error Context: test-results-products\api-products-external-Prod-bf134-ed-price-refused-infants--1-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-bf134-ed-price-refused-infants--1-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-bf134-ed-price-refused-infants--1-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-bf134-ed-price-refused-infants--1-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[71/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: child age -1
+[72/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: hotel with 0 nights
+[73/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: hotel with -1 nights
+[74/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: hotel with 0 rooms
+  12) [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: hotel with 0 rooms 
+
+    Error: HTTP 200 {"available":true,"reason":null,"supplierProductId":21,"title":"Superior Room","supplierName":"Corniche Grand Hotel","productCode":"AC","category":"Hotel","kind":2,"serviceDate":"2027-01-16","serviceE
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      417 |     // a "not available" 200 answer is an acceptable refusal too
+      418 |     const ok = isRefused(r.status()) || (r.status() === 200 && JSON.parse(t).available === false);
+    > 419 |     expect(ok, `HTTP ${r.status()} ${short(t)}`).toBe(true);
+          |                                                  ^
+      420 |   });
+      421 |   const EXTREME: [string, object][] = [
+      422 |     ['100000 adults', { adults: 100000 }], ['quantity 100000', { quantity: 100000 }], ['hotel 400 nights', { supplierProductId: HOTEL, nights: 400, adults: 1, rooms: 1 }],
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:419:50
+
+    Error Context: test-results-products\api-products-external-Prod-9af94--refused-hotel-with-0-rooms-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-9af94--refused-hotel-with-0-rooms-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-9af94--refused-hotel-with-0-rooms-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-9af94--refused-hotel-with-0-rooms-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[75/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: quantity 0
+[76/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: quantity -1
+[77/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: service date not a date
+[78/139] [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: product id 0
+[79/139] [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: 100000 adults -> refused or not available, never 500
+[80/139] [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: quantity 100000 -> refused or not available, never 500
+[81/139] [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: hotel 400 nights -> refused or not available, never 500
+[82/139] [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: hotel 99 adults in 1 room -> refused or not available, never 500
+[83/139] [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: meal plan that does not exist -> refused or not available, never 500
+[84/139] [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: contract that does not exist -> refused or not available, never 500
+[85/139] [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: agent that does not exist -> refused or not available, never 500
+  13) [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: agent that does not exist -> refused or not available, never 500 
+
+    Error: priced although invalid: HTTP 200 {"available":true,"reason":null,"supplierProductId":2,"title":"Desert Safari","supplierName":"Ace Travels","productCode":"EX","category":"Excursion","kind":3,"serviceDate":"2027-01-16","serviceEndDate":null,"nights":null,"cost":200.00,"sell":200.00,"agentMarkup":0,"currency":"AED","serviceContractId
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      429 |     expect(r.status(), 'never 500').toBeLessThan(500);
+      430 |     const ok = isRefused(r.status()) || (r.status() === 200 && JSON.parse(t).available === false);
+    > 431 |     expect(ok, `priced although invalid: HTTP ${r.status()} ${short(t, 300)}`).toBe(true);
+          |                                                                                ^
+      432 |   });
+      433 |   test('QUESTION contracted price: child age 99 is priced as a Teen, 99 adults on an excursion is priced - noted, never 500', async ({ api }) => {
+      434 |     const c = await api.raw('POST', '/contracted/price', { data: priceBody({ childAges: [99] }) }); const ct = await c.text();
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:431:80
+
+    Error Context: test-results-products\api-products-external-Prod-6e233--or-not-available-never-500-api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-6e233--or-not-available-never-500-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-6e233--or-not-available-never-500-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-6e233--or-not-available-never-500-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[86/139] [api] › tests\api\api-products-external.spec.ts:433:3 › Products API: contracted price › QUESTION contracted price: child age 99 is priced as a Teen, 99 adults on an excursion is priced - noted, never 500
+[87/139] [api] › tests\api\api-products-external.spec.ts:439:3 › Products API: contracted price › broken bodies never 500; empty object is refused
+[88/139] [api] › tests\api\api-products-external.spec.ts:449:3 › Products API: contracted grid services (read-only search of contracted services) › Dubai excursions 40 days ahead: rows with a price block; available rows have sell > 0 and a currency
+[89/139] [api] › tests\api\api-products-external.spec.ts:456:3 › Products API: contracted grid services (read-only search of contracted services) › odd grid input never 500 (no service date, 0 pax, -1 pax, unknown city/type/supplier, bad date)
+[90/139] [api] › tests\api\api-products-external.spec.ts:471:3 › Products API: contracted rates and reprice on a QA quote › rates on the QA quote: hotel room 21 lists contracts with priced room rates (incl. room 21, same price as /contracted/price); excursion 2 lists its contract
+[91/139] [api] › tests\api\api-products-external.spec.ts:487:3 › Products API: contracted rates and reprice on a QA quote › rates refused: unknown quote 404, unknown product 404, 0 / -1 adults, bad date; never 500
+[92/139] [api] › tests\api\api-products-external.spec.ts:498:3 › Products API: contracted rates and reprice on a QA quote › add excursion 2 to the QA quote, reprice it (same price), then remove it again
+[93/139] [api] › tests\api\api-products-external.spec.ts:526:3 › Products API: reprice of an item that is not on the quote › reprice on quote A of a line id that does not belong to it is refused or ignored (no 500, no change)
+[94/139] [api] › tests\api\api-products-external.spec.ts:537:3 › Products API: contracted rates and reprice on a QA reservation (no service added) › rates for excursion 2 and hotel room 21 on the QA reservation answer with priced rates
+[95/139] [api] › tests\api\api-products-external.spec.ts:548:3 › Products API: contracted rates and reprice on a QA reservation (no service added) › rates / reprice refused: unknown reservation 404, unknown product 404, bad pax, reprice of unknown item; never 500
+[96/139] [api] › tests\api\api-products-external.spec.ts:565:3 › Products API: contracted rates and reprice on a QA reservation (no service added) › rates on a Cancelled QA reservation: noted (should a cancelled booking still be priced?), never 500
+[97/139] [api] › tests\api\api-products-external.spec.ts:581:3 › Products API: excursion setup reads › product list: excursions only, id / name / supplier, counts >= 0; search narrows the list
+[98/139] [api] › tests\api\api-products-external.spec.ts:588:3 › Products API: excursion setup reads › product list odd search never 500
+[99/139] [api] › tests\api\api-products-external.spec.ts:591:3 › Products API: excursion setup reads › timeslot count in the list = number of timeslots of the product
+[100/139] [api] › tests\api\api-products-external.spec.ts:597:3 › Products API: excursion setup reads › availability: one row per active slot per day, seatsLeft = capacity - seatsBooked
+[101/139] [api] › tests\api\api-products-external.spec.ts:604:3 › Products API: excursion setup reads › availability odd ranges: bad date -> 400; 10 years / 1990 noted; never 500
+[102/139] [api] › tests\api\api-products-external.spec.ts:613:3 › Products API: excursion setup reads › BUG: availability with from AFTER to returns rows (should be 400 or empty)
+  14) [api] › tests\api\api-products-external.spec.ts:613:3 › Products API: excursion setup reads › BUG: availability with from AFTER to returns rows (should be 400 or empty) 
+
+    Error: rows for a reversed range
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "2027-01-18",
+    +   "2027-01-18",
+    + ]
+
+      615 |     note(`-> ${r.status()} ${short(t, 300)}`);
+      616 |     expect(r.status()).toBeLessThan(500);
+    > 617 |     if (r.status() === 200) expect(JSON.parse(t).map((x: any) => x.serviceDate), 'rows for a reversed range').toEqual([]);
+          |                                                                                                               ^
+      618 |   });
+      619 |   test('BUG: availability without from / to returns rows dated 0001-01-01 (should be 400 or a default range)', async ({ api }) => {
+      620 |     const r = await api.get(`/excursions/setup/products/${REAL_EXC_WITH_SLOTS}/availability`); const t = await r.text();
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:617:111
+
+    Error Context: test-results-products\api-products-external-Prod-c9e58-ows-should-be-400-or-empty--api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-c9e58-ows-should-be-400-or-empty--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-c9e58-ows-should-be-400-or-empty--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-c9e58-ows-should-be-400-or-empty--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[103/139] [api] › tests\api\api-products-external.spec.ts:619:3 › Products API: excursion setup reads › BUG: availability without from / to returns rows dated 0001-01-01 (should be 400 or a default range)
+  15) [api] › tests\api\api-products-external.spec.ts:619:3 › Products API: excursion setup reads › BUG: availability without from / to returns rows dated 0001-01-01 (should be 400 or a default range) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "0001-01-01",
+    +   "0001-01-01",
+    + ]
+
+      621 |     note(`-> ${r.status()} ${short(t, 300)}`);
+      622 |     expect(r.status()).toBeLessThan(500);
+    > 623 |     if (r.status() === 200) expect(JSON.parse(t).filter((x: any) => x.serviceDate < '2000-01-01').map((x: any) => x.serviceDate)).toEqual([]);
+          |                                                                                                                                   ^
+      624 |   });
+      625 |   test('bookings: list answers, filters by reference / dates never 500', async ({ api }) => {
+      626 |     for (const q of ['', 'reference=QA-NOPE', `from=${D40}&to=${D42}`, 'from=abc', `from=${D42}&to=${D40}`]) { const r = await api.get(`/excursions/setup/products/${REAL_EXC_WITH_SLOTS}/bookings?${q}`); expect(r.status(), q).toBeLessThan(500); }
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:623:131
+
+    Error Context: test-results-products\api-products-external-Prod-71fdc--be-400-or-a-default-range--api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-71fdc--be-400-or-a-default-range--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-71fdc--be-400-or-a-default-range--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-71fdc--be-400-or-a-default-range--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[104/139] [api] › tests\api\api-products-external.spec.ts:625:3 › Products API: excursion setup reads › bookings: list answers, filters by reference / dates never 500
+[105/139] [api] › tests\api\api-products-external.spec.ts:628:3 › Products API: excursion setup reads › unknown product -> 404 on timeslots, availability, bookings; odd ids never 500
+[106/139] [api] › tests\api\api-products-external.spec.ts:634:3 › Products API: excursion setup reads › a hotel room id (21) is not an excursion: timeslots -> 404 or empty, never 500
+[107/139] [api] › tests\api\api-products-external.spec.ts:642:3 › Products API: timeslot writes on the QA product only › create a timeslot on QA product 63: id back, listed, count goes up, availability shows it
+[108/139] [api] › tests\api\api-products-external.spec.ts:651:3 › Products API: timeslot writes on the QA product only › availability outside the slot validity (after validTo) does not show it
+[109/139] [api] › tests\api\api-products-external.spec.ts:655:3 › Products API: timeslot writes on the QA product only › edit: capacity and times are saved
+[110/139] [api] › tests\api\api-products-external.spec.ts:659:3 › Products API: timeslot writes on the QA product only › edit refused: capacity -1, end before start, valid-to before valid-from, time not a time; slot unchanged
+[111/139] [api] › tests\api\api-products-external.spec.ts:669:3 › Products API: timeslot writes on the QA product only › delete: gone from the list; a second delete -> 404
+[112/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: capacity -1
+[113/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: capacity 0
+[114/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: end before start
+[115/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: valid-to before valid-from
+[116/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: start not a time
+[117/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: start 25:00
+[118/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: no day of the week
+[119/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: option (sub service) that does not exist
+[120/139] [api] › tests\api\api-products-external.spec.ts:681:38 › Products API: timeslot create input that must be refused › timeslot create refused on QA product: option of another product (13 = product 23)
+[121/139] [api] › tests\api\api-products-external.spec.ts:688:3 › Products API: timeslot create input that must be refused › the same slot (same start, same days) twice on one product: noted (duplicate?)
+[122/139] [api] › tests\api\api-products-external.spec.ts:695:3 › Products API: timeslot create input that must be refused › timeslot writes on unknown ids: POST unknown product 404, PUT / DELETE unknown timeslot 404
+[123/139] [api] › tests\api\api-products-external.spec.ts:702:3 › Products API: timeslot create input that must be refused › a timeslot on a REAL product with invalid input only (capacity -1) is refused and the product is unchanged
+[124/139] [api] › tests\api\api-products-external.spec.ts:709:3 › Products API: timeslot create input that must be refused › broken bodies on timeslot create never 500
+[125/139] [api] › tests\api\api-products-external.spec.ts:724:3 › Products API: service commercial reads › hotel supplier 12: occupancies / meal plans / room categories / product options have the documented shape
+[126/139] [api] › tests\api\api-products-external.spec.ts:736:3 › Products API: service commercial reads › QA supplier 18 excursion: product options list the same products as the product list
+[127/139] [api] › tests\api\api-products-external.spec.ts:741:3 › Products API: service commercial reads › BUG: unknown supplier -> 404 on every commercial read (meal-plans answers 200 with the company list)
+  16) [api] › tests\api\api-products-external.spec.ts:741:3 › Products API: service commercial reads › BUG: unknown supplier -> 404 on every commercial read (meal-plans answers 200 with the company list) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "meal-plans -> 200",
+    + ]
+
+      742 |     const bad: string[] = [];
+      743 |     for (const k of ['occupancies', 'meal-plans', 'room-categories', 'product-options', 'contracts', 'allotments', 'promotions', 'products']) { const r = await api.get(`/suppliers/999999999/service-types/1/${k}`); if (r.status() !== 404) bad.push(`${k} -> ${r.status()}`); }
+    > 744 |     expect(bad).toEqual([]);
+          |                 ^
+      745 |   });
+      746 |   test('BUG: unknown service type on a real supplier -> 404 (answers an empty 200)', async ({ api }) => {
+      747 |     const res: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:744:17
+
+    Error Context: test-results-products\api-products-external-Prod-8626e--200-with-the-company-list--api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-8626e--200-with-the-company-list--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-8626e--200-with-the-company-list--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-8626e--200-with-the-company-list--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[128/139] [api] › tests\api\api-products-external.spec.ts:746:3 › Products API: service commercial reads › BUG: unknown service type on a real supplier -> 404 (answers an empty 200)
+  17) [api] › tests\api\api-products-external.spec.ts:746:3 › Products API: service commercial reads › BUG: unknown service type on a real supplier -> 404 (answers an empty 200) 
+
+    Error: unknown service type answered
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "occupancies -> 200 []",
+    +   "meal-plans -> 200 []",
+    +   "room-categories -> 200 []",
+    +   "product-options -> 200 []",
+    + ]
+
+      748 |     for (const k of ['occupancies', 'meal-plans', 'room-categories', 'product-options']) { const r = await api.get(`/suppliers/12/service-types/999999999/${k}`); res.push(`${k} -> ${r.status()} ${short(await r.text(), 40)}`); }
+      749 |     note(res.join(' | '));
+    > 750 |     expect(res.filter(x => !/-> 404/.test(x)), 'unknown service type answered').toEqual([]);
+          |                                                                                 ^
+      751 |   });
+      752 |   test('odd ids (0, -1, text, huge) never 500', async ({ api }) => {
+      753 |     const bad: string[] = [];
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-products-external.spec.ts:750:81
+
+    Error Context: test-results-products\api-products-external-Prod-b3514---404-answers-an-empty-200--api\error-context.md
+
+    Error Context: test-results-products\api-products-external-Prod-b3514---404-answers-an-empty-200--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-products\api-products-external-Prod-b3514---404-answers-an-empty-200--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-products\api-products-external-Prod-b3514---404-answers-an-empty-200--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[129/139] [api] › tests\api\api-products-external.spec.ts:752:3 › Products API: service commercial reads › odd ids (0, -1, text, huge) never 500
+[130/139] [api] › tests\api\api-products-external.spec.ts:757:3 › Products API: service commercial reads › rate quote (read-only calculation) for hotel room 21, 2 nights, 1 adult: available, nights listed, total > 0
+[131/139] [api] › tests\api\api-products-external.spec.ts:764:3 › Products API: service commercial reads › rate quote refused: 0 nights, -1 adults, 0 rooms, unknown product, bad date; never 500
+[132/139] [api] › tests\api\api-products-external.spec.ts:774:3 › Products API: service commercial reads › commercial writes with invalid input only (QA supplier 18 / unknown supplier) are refused, nothing created
+[133/139] [api] › tests\api\api-products-external.spec.ts:812:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/bookings: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[134/139] [api] › tests\api\api-products-external.spec.ts:812:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/allotment-holds: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[135/139] [api] › tests\api\api-products-external.spec.ts:812:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/allotment-holds/QA-AUTO-API-NOPE/release: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[136/139] [api] › tests\api\api-products-external.spec.ts:812:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/reservations/999999999/amendments: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[137/139] [api] › tests\api\api-products-external.spec.ts:812:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/agents/999999999/image: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[138/139] [api] › tests\api\api-products-external.spec.ts:812:5 › Products API: internal endpoints are refused for anonymous and for the company admin › DELETE /internal/agents/999999999/image: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[139/139] [api] › tests\api\api-products-external.spec.ts:821:3 › Products API: internal endpoints are refused for anonymous and for the company admin › a made-up internal key header does not open them
+  17 failed
+    [api] › tests\api\api-products-external.spec.ts:259:1 › BUG: flight search DXB->BOM one way, 1 adult, 40 days ahead gives HTTP 500 (no offers and no clear error) 
+    [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: departure in the past 
+    [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: round trip with return before departure 
+    [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: 0 adults 
+    [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: 99 adults 
+    [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: more infants than adults 
+    [api] › tests\api\api-products-external.spec.ts:270:38 › Products API: flight search input that must be refused › flight search refused: origin = destination 
+    [api] › tests\api\api-products-external.spec.ts:281:3 › Products API: flight search input that must be refused › fare rule / SSR with a session and offer that do not exist are refused (4xx, never 500) 
+    [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: session / offer that do not exist -> 4xx 
+    [api] › tests\api\api-products-external.spec.ts:315:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight ticket: booking that does not exist -> 4xx 
+    [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: infants -1 
+    [api] › tests\api\api-products-external.spec.ts:413:39 › Products API: contracted price › contracted price refused: hotel with 0 rooms 
+    [api] › tests\api\api-products-external.spec.ts:426:40 › Products API: contracted price › contracted price extreme input: agent that does not exist -> refused or not available, never 500 
+    [api] › tests\api\api-products-external.spec.ts:613:3 › Products API: excursion setup reads › BUG: availability with from AFTER to returns rows (should be 400 or empty) 
+    [api] › tests\api\api-products-external.spec.ts:619:3 › Products API: excursion setup reads › BUG: availability without from / to returns rows dated 0001-01-01 (should be 400 or a default range) 
+    [api] › tests\api\api-products-external.spec.ts:741:3 › Products API: service commercial reads › BUG: unknown supplier -> 404 on every commercial read (meal-plans answers 200 with the company list) 
+    [api] › tests\api\api-products-external.spec.ts:746:3 › Products API: service commercial reads › BUG: unknown service type on a real supplier -> 404 (answers an empty 200) 
+  122 passed (4.8m)
