@@ -173,14 +173,14 @@ test.describe.serial('Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED,
 
 // ================================================================== 2. dates, closed year, reversal rules (each test posts AND reverses)
 test.describe('Accounts flows: dates, closed year and reversal rules', () => {
-  test('2026 is closed by year-end JV-2026-00159: a journal dated in 2026 is still accepted (QUESTION, recorded) - reversed at once', async ({ api }) => {
+  test('BUG PAPI-152 (rule 8 Dec: closed year blocked): a journal dated in closed 2026 (year-end JV-2026-00159) is refused - reversed at once if accepted', async ({ api }) => {
     const ye = await (await api.get('/accounts/year-end/2026')).json();
     expect(ye.closedByJournalNumber).toBe('JV-2026-00159');
     const p = await postJ(api, jBody('closed year 2026'));
     try {
       const periods = await (await api.get('/accounts/periods?year=2026')).json();
-      test.info().annotations.push({ type: 'QUESTION', description: `POST journal dated ${TODAY} after year-end 2026 (JV-159): HTTP ${p.status} ${p.text.slice(0, 120)}; 2026 periods generalClosed: ${periods.filter((x: any) => x.generalClosed).length}/12` });
-      expect(p.status === 200 || isRefused(p.status), 'never 500').toBe(true);
+      test.info().annotations.push({ type: 'BUG', description: `POST journal dated ${TODAY} after year-end 2026 (JV-159): HTTP ${p.status} ${p.text.slice(0, 120)}; 2026 periods generalClosed: ${periods.filter((x: any) => x.generalClosed).length}/12` });
+      expect(isRefused(p.status), 'posting into a closed year must be refused').toBe(true);
       if (p.id) {
         const after = await (await api.get('/accounts/year-end/2026')).json();
         test.info().annotations.push({ type: 'note', description: `year-end 2026 view after the post: closedBy ${after.closedByJournalNumber}, revenue lines ${JSON.stringify(after.lines)}` });
@@ -338,11 +338,12 @@ test.describe('Accounts flows: journals that must be refused', () => {
     expect(p.status).toBeLessThan(500);
     if (p.status === 200) expect(p.j.lines.map((l: any) => [l.exchangeRate, l.baseDebit, l.baseCredit])).toEqual([[1, 1, 0], [1, 0, 1]]);
   });
-  for (const [label, n] of [['5000 characters', 5000], ['1 MB', 1024 * 1024]] as [string, number][]) test(`narration of ${label}: refused, or kept whole - silent cut recorded (QUESTION), reversed at once if accepted`, async ({ api }) => {
+  for (const [label, n] of [['5000 characters', 5000], ['1 MB', 1024 * 1024]] as [string, number][]) test(`BUG PAPI-154 (rule 8 Dec: limit prompt): narration of ${label} is refused with a limit message, reversed at once if accepted`, async ({ api }) => {
     const nar = 'QA Auto API ' + 'N'.repeat(n);
     const p = await refusedJ(api, jBody('long', { narration: nar }));
     expect(p.status, 'never 500').toBeLessThan(500);
-    if (p.status === 200) test.info().annotations.push({ type: 'QUESTION', description: `narration of ${nar.length} chars accepted and silently cut to ${p.j.header.narration.length} chars (no max-length error)` });
+    if (p.status === 200) test.info().annotations.push({ type: 'BUG', description: `narration of ${nar.length} chars accepted and silently cut to ${p.j.header.narration.length} chars (no max-length error)` });
+    expect(isRefused(p.status), 'over-limit narration must be refused with a message, not silently cut').toBe(true);
   });
   test('same account on both sides (Dr 1200 / Cr 1200): recorded (QUESTION - a no-op journal), reversed at once if accepted', async ({ api }) => {
     const p = await refusedJ(api, jBody('same account', { lines: [line(ACC.bank, 1, 0), line(ACC.bank, 0, 1)] }));
@@ -568,10 +569,11 @@ test.describe('Accounts flows: agent invoice on a QA agent, cancelled in the sam
 });
 
 test.describe('Accounts flows: supplier invoice on a QA supplier, cancelled in the same test', () => {
-  test('1.00 AED supplier invoice for a BLOCKED QA supplier: recorded; if accepted -> journal Dr 5100 / Cr 2100 (party), cancelled at once, reversal checked', async ({ api }) => {
+  test('BUG PAPI-153 (rule 8 Dec): supplier invoice for a BLOCKED QA supplier is refused; if accepted -> journal Dr 5100 / Cr 2100 checked, cancelled at once', async ({ api }) => {
     const body = { supplierId: QA_SUPPLIER, supplierReference: `QA-API-${RUN}`, invoiceDate: TODAY, dueDate: TODAY, currencyId: AED, notes: `QA Auto API supplier invoice ${RUN}`, lines: [{ description: `QA Auto API supplier line ${RUN}`, netAmount: 1, taxAmount: 0, accountId: ACC.cost }] };
     const r = await api.raw('POST', '/accounts/supplier-invoices', { data: body }); const t = await r.text(); const id = r.status() < 300 ? idOf(parse(t)) : undefined;
-    test.info().annotations.push({ type: 'QUESTION', description: `supplier invoice for a Blocked (never approved) supplier: HTTP ${r.status()} ${t.slice(0, 200)}` });
+    test.info().annotations.push({ type: 'BUG', description: `supplier invoice for a Blocked (never approved) supplier: HTTP ${r.status()} ${t.slice(0, 200)}` });
+    expect.soft(isRefused(r.status()), 'invoice for a blocked supplier must be refused').toBe(true);
     expect(r.status()).toBeLessThan(500);
     if (!id) return;
     track('supplierInv', id);
@@ -653,12 +655,13 @@ test.describe('Accounts flows: bank reconciliation, refund payouts, unposted mon
 
 // ================================================================== 9. exchange rates, revaluation preview, periods (read-only)
 test.describe('Accounts flows: exchange rates, revaluation preview, periods (read-only)', () => {
-  test('resolve USD->AED and AED->USD on the default type: both found, reverse is (about) the inverse - recorded for the owner', async ({ api }) => {
+  test('BUG PAPI-157 (rule 8 Dec): AED->USD is the exact inverse of USD->AED (one rate per pair)', async ({ api }) => {
     const a = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=1&from=USD&to=AED&date=${TODAY}`)).json();
     const b = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=1&from=AED&to=USD&date=${TODAY}`)).json();
     test.info().annotations.push({ type: 'QUESTION', description: `USD->AED ${a.rate} (inverted ${a.inverted}), AED->USD ${b.rate} (inverted ${b.inverted}), product ${(a.rate * b.rate).toFixed(6)}, 1/${a.rate} = ${(1 / a.rate).toFixed(6)}` });
     expect(a).toMatchObject({ found: true }); expect(b).toMatchObject({ found: true });
     expect(Math.abs(a.rate * b.rate - 1), 'reverse rate is the inverse within 0.1%').toBeLessThan(0.001);
+    expect(Math.abs(b.rate - 1 / a.rate), 'reverse rate is exactly 1/rate (6 decimals)').toBeLessThan(0.000001);
   });
   test('resolve without exchangeTypeId is refused (400) - QUESTION: should it default to the settings default type?', async ({ api }) => {
     const r = await api.get(`/accounts/exchangerates/resolve?from=USD&to=AED&date=${TODAY}`);

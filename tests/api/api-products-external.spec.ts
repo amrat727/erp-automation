@@ -128,11 +128,11 @@ test.describe('Products API: hotel search input that must be refused (each is on
     expect(r.status(), 'never 500').toBeLessThan(500);
     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
   });
-  for (const [label, over] of [['99 adults in one room', { rooms: [{ adults: 99, children: 0, childrenAges: [] }] }], ['stay of 365 nights', { checkIn: D40, checkOut: day(405) }]] as [string, object][]) test(`QUESTION hotel search: ${label} -> refused or no hotels (noted), never 500`, async ({ api }) => {
+  for (const [label, over] of [['99 adults in one room', { rooms: [{ adults: 99, children: 0, childrenAges: [] }] }], ['stay of 365 nights', { checkIn: D40, checkOut: day(405) }]] as [string, object][]) test(`BUG PAPI-158 (rule 8 Dec): hotel search ${label} -> 400 validation error`, async ({ api }) => {
     const r = await api.raw('POST', '/hotel/search' + Q, { data: hotelBody(over) }); const t = await r.text();
     note(`${label} -> ${r.status()} ${short(t)}`);
     expect(r.status()).toBeLessThan(500);
-    if (r.status() === 200) expect(rows(JSON.parse(t).hotels).length, 'priced although extreme').toBe(0);
+    expect(r.status(), 'owner rule 8 Dec: refused with a validation message, not an empty result').toBe(400);
   });
   test('hotel search: unknown city code answers no hotels or 4xx, never 500', async ({ api }) => {
     const r = await api.raw('POST', '/hotel/search' + Q, { data: hotelBody({ cityCode: 'QQZ' }) }); const t = await r.text();
@@ -238,10 +238,10 @@ test.describe('Products API: activity search input that must be refused', () => 
     expect(r.status(), 'never 500').toBeLessThan(500);
     expect(isRefused(r.status()), `HTTP ${r.status()} ${short(t)}`).toBe(true);
   });
-  test('QUESTION activity search: 99 adults is answered with priced excursions (no max group size) - noted, never 500', async ({ api }) => {
+  test('BUG PAPI-158 (rule 8 Dec): activity search with 99 adults -> 400 (max group size)', async ({ api }) => {
     const r = await api.raw('POST', '/activity/search' + Q, { data: actBody({ travelers: { adults: 99, children: 0, childrenAges: [] } }) }); const t = await r.text();
     note(`99 adults -> ${r.status()} ${short(t, 300)}`);
-    expect(r.status()).toBeLessThan(500);
+    expect(r.status()).toBe(400);
   });
   test('activity search: unknown city -> none or 4xx; empty body -> 400; never 500', async ({ api }) => {
     const u = await api.raw('POST', '/activity/search' + Q, { data: actBody({ cityCode: 'QQZ' }) }); const ut = await u.text();
@@ -430,11 +430,11 @@ test.describe('Products API: contracted price', () => {
     const ok = isRefused(r.status()) || (r.status() === 200 && JSON.parse(t).available === false);
     expect(ok, `priced although invalid: HTTP ${r.status()} ${short(t, 300)}`).toBe(true);
   });
-  test('QUESTION contracted price: child age 99 is priced as a Teen, 99 adults on an excursion is priced - noted, never 500', async ({ api }) => {
+  test('BUG PAPI-158 (rule 8 Dec): contracted price refuses child age 99 and 99 adults (400)', async ({ api }) => {
     const c = await api.raw('POST', '/contracted/price', { data: priceBody({ childAges: [99] }) }); const ct = await c.text();
     const a = await api.raw('POST', '/contracted/price', { data: priceBody({ adults: 99 }) }); const at = await a.text();
     note(`child age 99 -> ${c.status()} ${short(ct, 700)}`); note(`99 adults -> ${a.status()} sell=${JSON.parse(at).sell}`);
-    expect(c.status()).toBeLessThan(500); expect(a.status()).toBeLessThan(500);
+    expect.soft(c.status(), 'child age 99').toBe(400); expect(a.status(), '99 adults').toBe(400);
   });
   test('broken bodies never 500; empty object is refused', async ({ api }) => {
     const bad: string[] = [];
