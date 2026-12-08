@@ -1,0 +1,130 @@
+
+Running 63 tests using 1 worker
+
+[1/63] [api] › tests\api\api-accounts.spec.ts:252:3 › Accounts: chart of accounts and tax details on QA parents › chart of accounts: create, read back, edit, duplicate code refused, deactivate
+[2/63] [api] › tests\api\api-accounts.spec.ts:263:3 › Accounts: chart of accounts and tax details on QA parents › tax detail: create, read back, deactivate
+  1) [api] › tests\api\api-accounts.spec.ts:263:3 › Accounts: chart of accounts and tax details on QA parents › tax detail: create, read back, deactivate 
+
+    Error: {"title":"Validation failed","status":400,"detail":"Type must be one of: Both, Input, Output.","errorCode":"TAXDETAIL_TYPE_INVALID","field":"type"}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   400
+
+      263 |   test('tax detail: create, read back, deactivate', async ({ api }) => {
+      264 |     const r = await api.raw('POST', '/accounts/taxdetail', { data: td() }); const t = await r.text();
+    > 265 |     expect(r.status(), t).toBeLessThan(300); const id = idOf(t)!; cleanup.push(['/accounts/taxdetail', id]);
+          |                           ^
+      266 |     expect(await (await api.get(`/accounts/taxdetail/${id}`)).json()).toMatchObject({ id, taxId });
+      267 |     expect((await api.raw('DELETE', `/accounts/taxdetail/${id}`)).status()).toBe(204);
+      268 |   });
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-accounts.spec.ts:265:27
+
+    Error Context: test-results\api-accounts-Accounts-char-e9ee0-create-read-back-deactivate-api\error-context.md
+
+    Error Context: test-results\api-accounts-Accounts-char-e9ee0-create-read-back-deactivate-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\api-accounts-Accounts-char-e9ee0-create-read-back-deactivate-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\api-accounts-Accounts-char-e9ee0-create-read-back-deactivate-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[3/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: tax that does not exist
+[4/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: no tax
+[5/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: value text
+[6/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: value -5
+[7/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: value 500
+[8/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: from date not a date
+[9/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: state that does not exist
+[10/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: service type that does not exist
+[11/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: range to below range from
+[12/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: state missing
+[13/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: service type missing
+[14/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: range missing
+[15/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: from date missing
+[16/63] [api] › tests\api\api-accounts.spec.ts:270:38 › Accounts: chart of accounts and tax details on QA parents › tax detail create refused: type missing
+[17/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Roles list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[18/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Amenities list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[19/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Themes list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[20/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Languages list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[21/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Currencies list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[22/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Statuses list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[23/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: View Types list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[24/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Room Categories list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[25/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Room Types list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[26/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Product Types list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[27/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Product Classes list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[28/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Supplements list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[29/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Add-ons list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[30/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Departments list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[31/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Branches list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[32/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Countries list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[33/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: States list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[34/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Cities list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[35/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Markets list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[36/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Landmarks list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[37/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Provinces list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[38/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Resource Types list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[39/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Resources list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[40/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Resource Mappings list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[41/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Restriction Groups list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[42/63] [api] › tests\api\api-core-edge-lists.spec.ts:77:5 › Core API edge: Users list › a SQL-style filter ("x' OR '1'='1") returns nothing, not every row
+[43/63] [api] › tests\api\api-core-masters.spec.ts:70:5 › Core API: Role (/core/application/contacttypes) › list answers 200 with the standard fields
+[44/63] [api] › tests\api\api-core-masters.spec.ts:78:5 › Core API: Role (/core/application/contacttypes) › create saves an active record that shows in the list and in search
+[45/63] [api] › tests\api\api-core-masters.spec.ts:89:5 › Core API: Role (/core/application/contacttypes) › get by id returns the same record
+[46/63] [api] › tests\api\api-core-masters.spec.ts:95:5 › Core API: Role (/core/application/contacttypes) › the same name again is refused (4xx) and not saved twice
+[47/63] [api] › tests\api\api-core-masters.spec.ts:102:5 › Core API: Role (/core/application/contacttypes) › the same name in other capitals is refused too
+[48/63] [api] › tests\api\api-core-masters.spec.ts:107:5 › Core API: Role (/core/application/contacttypes) › edit changes the name
+[49/63] [api] › tests\api\api-core-masters.spec.ts:113:5 › Core API: Role (/core/application/contacttypes) › deactivate marks it inactive, the record stays, and the Active filter hides it
+[50/63] [api] › tests\api\api-core-masters.spec.ts:123:5 › Core API: Role (/core/application/contacttypes) › unknown id gives 404 (get, edit, delete) - never a server error
+[51/63] [api] › tests\api\api-core-masters.spec.ts:129:5 › Core API: Role (/core/application/contacttypes) › delete on the record is accepted and leaves it inactive
+[52/63] [api] › tests\api\api-core-masters.spec.ts:146:5 › Core API: Role - names that must be refused › a blank name is refused (BUG if it saves)
+[53/63] [api] › tests\api\api-core-masters.spec.ts:155:5 › Core API: Role - names that must be refused › a name over 150 characters is refused (BUG if it saves)
+[54/63] [api] › tests\api\api-core-setup.spec.ts:333:1 › Flex: a new row records WHO created it (createdBy is the user id, not 0)
+  2) [api] › tests\api\api-core-setup.spec.ts:333:1 › Flex: a new row records WHO created it (createdBy is the user id, not 0) 
+
+    Error: createdBy
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 0
+
+      338 |   await api.send('DELETE', `/core/application/flex/delete/${row.id}`);
+      339 |   const me = await (await api.get('/auth/me')).json();
+    > 340 |   expect(row.createdBy, 'createdBy').toBe(me.userId);
+          |                                      ^
+      341 | });
+      342 |
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-core-setup.spec.ts:340:38
+
+    Error Context: test-results\api-core-setup-Flex-a-new--15418-tedBy-is-the-user-id-not-0--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\api-core-setup-Flex-a-new--15418-tedBy-is-the-user-id-not-0--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\api-core-setup-Flex-a-new--15418-tedBy-is-the-user-id-not-0--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[55/63] [api] › tests\api\api-core-users.spec.ts:56:3 › Core API: Users - reading › unknown id: set-active is refused (403/404), not a server error (BUG: 500)
+[56/63] [api] › tests\api\api-supplier-sub.spec.ts:310:3 › Supplier API: addresses, documents and content › documents: tax numbers and brochure settings round-trip
+[57/63] [api] › tests\api\api-supplier-sub.spec.ts:346:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: a negative brochure value is refused
+[58/63] [api] › tests\api\api-supplier-sub.spec.ts:346:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: a brochure value over 100 percent is refused
+[59/63] [api] › tests\api\api-supplier-sub.spec.ts:346:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: an unknown brochure frequency (9) is refused
+[60/63] [api] › tests\api\api-supplier-uploads.spec.ts:52:5 › Supplier API uploads: documents › the uploaded file can be read back with the login and is byte for byte the same
+[61/63] [api] › tests\api\api-supplier-uploads.spec.ts:66:5 › Supplier API uploads: documents › an uploaded document is NOT readable without a login (BUG if it is)
+[62/63] [api] › tests\api\api-supplier-uploads.spec.ts:52:5 › Supplier API uploads: images › the uploaded file can be read back with the login and is byte for byte the same
+[63/63] [api] › tests\api\api-supplier-uploads.spec.ts:66:5 › Supplier API uploads: images › an uploaded image is NOT readable without a login (BUG if it is)
+  2 failed
+    [api] › tests\api\api-accounts.spec.ts:263:3 › Accounts: chart of accounts and tax details on QA parents › tax detail: create, read back, deactivate 
+    [api] › tests\api\api-core-setup.spec.ts:333:1 › Flex: a new row records WHO created it (createdBy is the user id, not 0) 
+  2 skipped
+  59 passed (1.1m)

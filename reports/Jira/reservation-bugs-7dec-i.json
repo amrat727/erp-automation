@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-319: A hotel booked on the B2B portal reaches the ERP reservation with cost = sell (AED 2,203.20 / 2,203.20, margin 0.00) and no contract link - the contract cost is AED 1,927.80",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-money-and-cancellation", "b2b-portal-booking", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nSteps:\n1. B2B portal (QA agent AG-00035 \"QA Auto B2B Agent\") > Search & Book > Hotels > Dubai 5-8 Feb 2027, 2 adults > Marina Bay Hotel, Deluxe Room Marina View (Contracted, early bird) > Book > pay from the credit line -> AED 2,203.20 (bookings 000330 and 000331, later cancelled).\n2. ERP > Reservation > 000331 > Pricing.\n\nActual: Sell 2,203.20, Cost 2,203.20, Margin 0.00 (0.0%). GET /reservations/331/itinerary: cost 2203.2, amount 2203.2, serviceContractId null, servicePromotionId null.\n\nExpected: the contract cost is kept, the same as for the same room and dates booked from ERP Product Search (reservation 000327, same day): sell AED 2,203.20, cost AED 1,927.80, margin AED 275.40. The line is linked to contract 17 and the early-bird promotion. Otherwise every portal booking shows zero profit, and the supplier side (payable) is overstated by the agent price.\n\nRelated: KAN-216 (cost = sell for \"Add to Itinerary\").\n\nAutomation: b2b-automation scripts/probes/book-modify.mjs (portal booking) + erp-automation scripts/probes/res7dec-portal.mjs 330 331 (ERP side).",
+    "shots": ["screenshots/res7dec/portal-booking-331-cost-equals-sell.png"]
+  }
+]

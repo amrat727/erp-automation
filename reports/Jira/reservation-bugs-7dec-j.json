@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-320: Amendment Requests - \"Send Quote\" and \"Reject\" always fail with \"The change request couldn't be updated right now - try again in a moment\" (POST /reservation-amendments/{id}/quote 400), so no portal change request can be quoted",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-amendments", "b2b-portal-booking", "build-v1.0.2"],
+    "priority": "Highest",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nSteps:\n1. B2B portal (QA agent AG-00035) > Bookings > QA booking 000334 (Marina Bay Hotel 5-8 Feb 2027, confirmed on credit) > Modify Booking > Special Request > \"late check-out 14:00\" > Review > Send Request -> AMD-21 \"To quote\" (POST /business/bookings/334/amendments 200).\n2. ERP > Amendment Requests > AMD-21 > Quote: The agent = Agent pays (charge), Charge to the agent AED 50, Supplier's charge AED 30, note > Send Quote.\n\nActual: the dialog shows \"The change request couldn't be updated right now — try again in a moment.\" and the request stays \"Requested\" (quote null). POST /reservation-amendments/21/quote {\"direction\":\"Charge\",\"amount\":50,\"supplierAmount\":30,\"note\":\"...\",\"expiresAt\":null} -> 400 {\"title\":\"Invalid request\",\"detail\":\"The change request couldn't be updated right now — try again in a moment.\"}. Same answer on every retry over ~10 minutes, without the supplier charge, and with Valid until set (expiresAt 3 days ahead). GET /reservation-amendments/21 says canQuote: true.\n\nExpected: the quote is saved (status \"Quoted\"), the agent sees it on the portal to accept / decline, and staff can then complete it. If something is really missing, the message says what (not \"try again in a moment\").\n\nImpact: every \"to our team\" change from the portal (special request, correct details, remove / add traveller, several changes) is stuck; the open request also locks the service on the portal (\"There's already an open request about this service\") and Cancel Booking is disabled.\n\nAutomation: erp-automation scripts/probes/res7dec-amdquote.mjs 21 quote 50 --write (full output in the session log); portal side b2b-automation scripts/probes/amend-submit.mjs.",
+    "shots": ["screenshots/res7dec/amd-quote-400.png"]
+  }
+]

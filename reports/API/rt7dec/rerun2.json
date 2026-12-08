@@ -1,0 +1,3203 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Test Account\\Documents\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=api",
+      "--workers=1",
+      "--reporter=json",
+      "tests/api/api-core-edge-lists.spec.ts",
+      "tests/api/api-core-masters.spec.ts",
+      "tests/api/api-core-users.spec.ts",
+      "tests/api/api-core-setup.spec.ts",
+      "tests/api/api-accounts.spec.ts",
+      "tests/api/api-supplier-sub.spec.ts",
+      "tests/api/api-supplier-uploads.spec.ts",
+      "--grep",
+      "SQL-style|Core API: Role|set-active|createdBy|chart of accounts and tax details|brochure|read back with the login|NOT readable"
+    ],
+    "configFile": "C:\\Users\\Test Account\\Documents\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/0\\d-.*\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\api-accounts.spec.ts",
+      "file": "api/api-accounts.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Accounts: chart of accounts and tax details on QA parents",
+          "file": "api/api-accounts.spec.ts",
+          "line": 245,
+          "column": 6,
+          "specs": [
+            {
+              "title": "chart of accounts: create, read back, edit, duplicate code refused, deactivate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "valid classification values are not documented in swagger: every value tried (Asset, Liability, Income, Expense, 0-5, ...) was refused - QUESTION for the product owner"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 408,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:11.812Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "valid classification values are not documented in swagger: every value tried (Asset, Liability, Income, Expense, 0-5, ...) was refused - QUESTION for the product owner"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-685174209a44ec380b0a",
+              "file": "api/api-accounts.spec.ts",
+              "line": 252,
+              "column": 3
+            },
+            {
+              "title": "tax detail: create, read back, deactivate",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 389,
+                      "error": {
+                        "message": "Error: {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Type must be one of: Both, Input, Output.\",\"errorCode\":\"TAXDETAIL_TYPE_INVALID\",\"field\":\"type\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m400\u001b[39m",
+                        "stack": "Error: {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Type must be one of: Both, Input, Output.\",\"errorCode\":\"TAXDETAIL_TYPE_INVALID\",\"field\":\"type\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m400\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts.spec.ts:265:27",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts.spec.ts",
+                          "column": 27,
+                          "line": 265
+                        },
+                        "snippet": " \u001b[90m 263 |\u001b[39m   test(\u001b[32m'tax detail: create, read back, deactivate'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 264 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mraw(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/accounts/taxdetail'\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m td() })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 265 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m t)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m id \u001b[33m=\u001b[39m idOf(t)\u001b[33m!\u001b[39m\u001b[33m;\u001b[39m cleanup\u001b[33m.\u001b[39mpush([\u001b[32m'/accounts/taxdetail'\u001b[39m\u001b[33m,\u001b[39m id])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 266 |\u001b[39m     expect(\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(\u001b[32m`/accounts/taxdetail/${id}`\u001b[39m))\u001b[33m.\u001b[39mjson())\u001b[33m.\u001b[39mtoMatchObject({ id\u001b[33m,\u001b[39m taxId })\u001b[33m;\u001b[39m\n \u001b[90m 267 |\u001b[39m     expect((\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mraw(\u001b[32m'DELETE'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/accounts/taxdetail/${id}`\u001b[39m))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m204\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 268 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts.spec.ts",
+                            "column": 27,
+                            "line": 265
+                          },
+                          "message": "Error: {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Type must be one of: Both, Input, Output.\",\"errorCode\":\"TAXDETAIL_TYPE_INVALID\",\"field\":\"type\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m300\u001b[39m\nReceived:   \u001b[31m400\u001b[39m\n\n  263 |   test('tax detail: create, read back, deactivate', async ({ api }) => {\n  264 |     const r = await api.raw('POST', '/accounts/taxdetail', { data: td() }); const t = await r.text();\n> 265 |     expect(r.status(), t).toBeLessThan(300); const id = idOf(t)!; cleanup.push(['/accounts/taxdetail', id]);\n      |                           ^\n  266 |     expect(await (await api.get(`/accounts/taxdetail/${id}`)).json()).toMatchObject({ id, taxId });\n  267 |     expect((await api.raw('DELETE', `/accounts/taxdetail/${id}`)).status()).toBe(204);\n  268 |   });\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts.spec.ts:265:27"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:14.021Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\api-accounts-Accounts-char-e9ee0-create-read-back-deactivate-api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\api-accounts-Accounts-char-e9ee0-create-read-back-deactivate-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\api-accounts-Accounts-char-e9ee0-create-read-back-deactivate-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts.spec.ts",
+                        "column": 27,
+                        "line": 265
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-66e8c1ed50724a0950d5",
+              "file": "api/api-accounts.spec.ts",
+              "line": 263,
+              "column": 3
+            },
+            {
+              "title": "tax detail create refused: tax that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 329,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:15.652Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-e499b55b276f00822ebb",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: no tax",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 447,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:17.526Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-e7290cf99ce805bd944f",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: value text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 311,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:17.988Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-877c7c16f18e25ac7315",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: value -5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 297,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:18.311Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-fff463b450b5bd8dfe40",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: value 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 355,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:18.618Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-0f1088648d99089eab93",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: from date not a date",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 335,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:18.986Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-51b683b7ea009e72a772",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: state that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 304,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:19.331Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-d7af3899112c1b889214",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: service type that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 317,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:19.654Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-b692c1ebd0f3fc247bfa",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: range to below range from",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 317,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:19.979Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-d912300fc2742f79e8a8",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: state missing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 297,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:20.304Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-7560058e57ac576dbc81",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: service type missing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 329,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:20.615Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-9fe510a1593cfd96e970",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: range missing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 345,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:20.952Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-207cc6cf1116e1ffe56b",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: from date missing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 303,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:21.312Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-7ccf7ad25f843b38fa7d",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            },
+            {
+              "title": "tax detail create refused: type missing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:21.623Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b3508228e902e9839ef6-8819a9d4fd1280595634",
+              "file": "api/api-accounts.spec.ts",
+              "line": 270,
+              "column": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\api-core-edge-lists.spec.ts",
+      "file": "api/api-core-edge-lists.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Core API edge: Roles list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 370,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:22.642Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-0a8b89dcfab60e8a267f",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Amenities list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 377,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:23.020Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-536f97b26a732fe8f965",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Themes list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 359,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:23.412Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-173b5439476964025395",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Languages list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 372,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:23.778Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-f75dd42561e537462004",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Currencies list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:24.158Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-c92e9383499f9dba704d",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Statuses list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 413,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:24.533Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-554d121f67d96e11eb4d",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: View Types list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 384,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:24.954Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-a0db2211f233a2fc8e99",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Room Categories list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 366,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:25.346Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-e518da7a9731dbafa8a1",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Room Types list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 396,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:25.720Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-0dbf5c3832a642b13149",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Product Types list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:26.124Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-8c7b687a57d1848b00b2",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Product Classes list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 412,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:26.524Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-92b7c985a644fdf5c63d",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Supplements list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 387,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:26.944Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-0e86eb442ac6b211c212",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Add-ons list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 360,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:27.342Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-f001cf17f923855f8d08",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Departments list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 391,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:27.709Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-857648baccf159c65df5",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Branches list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 385,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:28.111Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-12ebd4b0034f310f4e54",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Countries list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 352,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:28.503Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-b94ebdb14f67eb822c4a",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: States list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 377,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:28.861Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-73c5a004e7c549e73ef7",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Cities list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 358,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:29.246Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-2db444f5d2d2da1a91a0",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Markets list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:29.611Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-cc99e5239e69370d6064",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Landmarks list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 378,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:30.011Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-7827800434a4d11463b7",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Provinces list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 380,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:30.395Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-063b6412af8d3c5f32d7",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Resource Types list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 370,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:30.782Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-768ab8525d5b374318a4",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Resources list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 361,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:31.158Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-18cf14d4d91ec2f7ebdd",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Resource Mappings list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "no name column",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-edge-lists.spec.ts",
+                        "line": 78,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:31.527Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "no name column",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-edge-lists.spec.ts",
+                            "line": 78,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-813cc7d53185e79f70b7",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Restriction Groups list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 363,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:31.536Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-16fb84f577fac7d2b466",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API edge: Users list",
+          "file": "api/api-core-edge-lists.spec.ts",
+          "line": 47,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a SQL-style filter (\"x' OR '1'='1\") returns nothing, not every row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 524,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:31.909Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3e521a84afa64ebda41d-9e3b97af0e8ece778b83",
+              "file": "api/api-core-edge-lists.spec.ts",
+              "line": 77,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\api-core-masters.spec.ts",
+      "file": "api/api-core-masters.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Core API: Role (/core/application/contacttypes)",
+          "file": "api/api-core-masters.spec.ts",
+          "line": 58,
+          "column": 17,
+          "specs": [
+            {
+              "title": "list answers 200 with the standard fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 314,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:32.450Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-10f46064b13f704d4d2b",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 70,
+              "column": 5
+            },
+            {
+              "title": "create saves an active record that shows in the list and in search",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1019,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:33.159Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-5c0ccb271886c6c57614",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 78,
+              "column": 5
+            },
+            {
+              "title": "get by id returns the same record",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 377,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:34.188Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-83147b18aa94a06291ec",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 89,
+              "column": 5
+            },
+            {
+              "title": "the same name again is refused (4xx) and not saved twice",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 614,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:34.572Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-c88a2a6616cc618257a4",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 95,
+              "column": 5
+            },
+            {
+              "title": "the same name in other capitals is refused too",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:35.193Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-07ea72a0d7caf4acab7c",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 102,
+              "column": 5
+            },
+            {
+              "title": "edit changes the name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 706,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:35.504Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-12ebfd485e1488a4eb30",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "deactivate marks it inactive, the record stays, and the Active filter hides it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1620,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:36.218Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-ea7d847c02b6306df935",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 113,
+              "column": 5
+            },
+            {
+              "title": "unknown id gives 404 (get, edit, delete) - never a server error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 922,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:37.850Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-33e6b14738dd16032ce9",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 123,
+              "column": 5
+            },
+            {
+              "title": "delete on the record is accepted and leaves it inactive",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                        "line": 58,
+                        "column": 17
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 691,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:38.789Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-masters.spec.ts",
+                            "line": 58,
+                            "column": 17
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-a242a02ef3f6cb5c7185",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 129,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Core API: Role - names that must be refused",
+          "file": "api/api-core-masters.spec.ts",
+          "line": 142,
+          "column": 8,
+          "specs": [
+            {
+              "title": "a blank name is refused (BUG if it saves)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:39.794Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-f7bb376e4aa31c020f62",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 146,
+              "column": 5
+            },
+            {
+              "title": "a name over 150 characters is refused (BUG if it saves)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 913,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:41.042Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d81602ed0bd5384af5e-4dfb69049ea8c350a8e3",
+              "file": "api/api-core-masters.spec.ts",
+              "line": 155,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\api-core-setup.spec.ts",
+      "file": "api/api-core-setup.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Flex: a new row records WHO created it (createdBy is the user id, not 0)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1494,
+                  "error": {
+                    "message": "Error: createdBy\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m",
+                    "stack": "Error: createdBy\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-setup.spec.ts:340:38",
+                    "location": {
+                      "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-setup.spec.ts",
+                      "column": 38,
+                      "line": 340
+                    },
+                    "snippet": " \u001b[90m 338 |\u001b[39m   \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39msend(\u001b[32m'DELETE'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m`/core/application/flex/delete/${row.id}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 339 |\u001b[39m   \u001b[36mconst\u001b[39m me \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(\u001b[32m'/auth/me'\u001b[39m))\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 340 |\u001b[39m   expect(row\u001b[33m.\u001b[39mcreatedBy\u001b[33m,\u001b[39m \u001b[32m'createdBy'\u001b[39m)\u001b[33m.\u001b[39mtoBe(me\u001b[33m.\u001b[39muserId)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 341 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 342 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-setup.spec.ts",
+                        "column": 38,
+                        "line": 340
+                      },
+                      "message": "Error: createdBy\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m2\u001b[39m\nReceived: \u001b[31m0\u001b[39m\n\n  338 |   await api.send('DELETE', `/core/application/flex/delete/${row.id}`);\n  339 |   const me = await (await api.get('/auth/me')).json();\n> 340 |   expect(row.createdBy, 'createdBy').toBe(me.userId);\n      |                                      ^\n  341 | });\n  342 |\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-setup.spec.ts:340:38"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T18:32:41.977Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\api-core-setup-Flex-a-new--15418-tedBy-is-the-user-id-not-0--api\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results\\api-core-setup-Flex-a-new--15418-tedBy-is-the-user-id-not-0--api\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-core-setup.spec.ts",
+                    "column": 38,
+                    "line": 340
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2c6e3a2c05e7b7ff001a-4e7c167b772e48aaa656",
+          "file": "api/api-core-setup.spec.ts",
+          "line": 333,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "api\\api-core-users.spec.ts",
+      "file": "api/api-core-users.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Core API: Users - reading",
+          "file": "api/api-core-users.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "unknown id: set-active is refused (403/404), not a server error (BUG: 500)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 394,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:43.901Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "50128a725469ab0eb30f-ce3a25132b5fdb833378",
+              "file": "api/api-core-users.spec.ts",
+              "line": 56,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\api-supplier-sub.spec.ts",
+      "file": "api/api-supplier-sub.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier API: addresses, documents and content",
+          "file": "api/api-supplier-sub.spec.ts",
+          "line": 283,
+          "column": 15,
+          "specs": [
+            {
+              "title": "documents: tax numbers and brochure settings round-trip",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-supplier-sub.spec.ts",
+                        "line": 283,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 854,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:44.984Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-supplier-sub.spec.ts",
+                            "line": 283,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6b34a73e13709f75132-0c40fa0390459a0ff3c9",
+              "file": "api/api-supplier-sub.spec.ts",
+              "line": 310,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Supplier API: address, document and content input that must be refused (BUG if it saves)",
+          "file": "api/api-supplier-sub.spec.ts",
+          "line": 331,
+          "column": 6,
+          "specs": [
+            {
+              "title": "documents: a negative brochure value is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 953,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:49.563Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6b34a73e13709f75132-e05b6325ea03f83b521e",
+              "file": "api/api-supplier-sub.spec.ts",
+              "line": 346,
+              "column": 5
+            },
+            {
+              "title": "documents: a brochure value over 100 percent is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1012,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:51.784Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6b34a73e13709f75132-bf17a84f940de6441452",
+              "file": "api/api-supplier-sub.spec.ts",
+              "line": 346,
+              "column": 5
+            },
+            {
+              "title": "documents: an unknown brochure frequency (9) is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1010,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:52.804Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6b34a73e13709f75132-2f8d41fe6a1d0bef6f28",
+              "file": "api/api-supplier-sub.spec.ts",
+              "line": 346,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\api-supplier-uploads.spec.ts",
+      "file": "api/api-supplier-uploads.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier API uploads: documents",
+          "file": "api/api-supplier-uploads.spec.ts",
+          "line": 28,
+          "column": 8,
+          "specs": [
+            {
+              "title": "the uploaded file can be read back with the login and is byte for byte the same",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "read back",
+                      "description": "HTTP 200 "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1890,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:54.907Z",
+                      "annotations": [
+                        {
+                          "type": "read back",
+                          "description": "HTTP 200 "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ddee98da2efd76b5b16-13d205c1edcba5881850",
+              "file": "api/api-supplier-uploads.spec.ts",
+              "line": 52,
+              "column": 5
+            },
+            {
+              "title": "an uploaded document is NOT readable without a login (BUG if it is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "anonymous direct read",
+                      "description": "GET /uploads/suppliers/a799dd078d4c4184a7eef3fb79588a6b.pdf -> HTTP 401"
+                    },
+                    {
+                      "type": "anonymous read",
+                      "description": "GET /uploads/suppliers/a799dd078d4c4184a7eef3fb79588a6b.pdf without a token -> HTTP 401"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10731,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:32:57.761Z",
+                      "annotations": [
+                        {
+                          "type": "anonymous direct read",
+                          "description": "GET /uploads/suppliers/a799dd078d4c4184a7eef3fb79588a6b.pdf -> HTTP 401"
+                        },
+                        {
+                          "type": "anonymous read",
+                          "description": "GET /uploads/suppliers/a799dd078d4c4184a7eef3fb79588a6b.pdf without a token -> HTTP 401"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ddee98da2efd76b5b16-bab6d5aa1a85e8d7ca58",
+              "file": "api/api-supplier-uploads.spec.ts",
+              "line": 66,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Supplier API uploads: images",
+          "file": "api/api-supplier-uploads.spec.ts",
+          "line": 28,
+          "column": 8,
+          "specs": [
+            {
+              "title": "the uploaded file can be read back with the login and is byte for byte the same",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "read back",
+                      "description": "HTTP 200 "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:33:09.902Z",
+                      "annotations": [
+                        {
+                          "type": "read back",
+                          "description": "HTTP 200 "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9ddee98da2efd76b5b16-967d257d583ee4738064",
+              "file": "api/api-supplier-uploads.spec.ts",
+              "line": 52,
+              "column": 5
+            },
+            {
+              "title": "an uploaded image is NOT readable without a login (BUG if it is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "anonymous direct read",
+                      "description": "GET /uploads/supplier-products/0a98e5f9bcc74ed9913593c2a3b22bc6.png -> HTTP 200"
+                    },
+                    {
+                      "type": "anonymous read",
+                      "description": "GET /uploads/supplier-products/0a98e5f9bcc74ed9913593c2a3b22bc6.png without a token -> HTTP 200"
+                    },
+                    {
+                      "type": "skip",
+                      "description": "product images are shown on public pages on purpose - recorded only",
+                      "location": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-supplier-uploads.spec.ts",
+                        "line": 79,
+                        "column": 35
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1392,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T18:33:12.315Z",
+                      "annotations": [
+                        {
+                          "type": "anonymous direct read",
+                          "description": "GET /uploads/supplier-products/0a98e5f9bcc74ed9913593c2a3b22bc6.png -> HTTP 200"
+                        },
+                        {
+                          "type": "anonymous read",
+                          "description": "GET /uploads/supplier-products/0a98e5f9bcc74ed9913593c2a3b22bc6.png without a token -> HTTP 200"
+                        },
+                        {
+                          "type": "skip",
+                          "description": "product images are shown on public pages on purpose - recorded only",
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-supplier-uploads.spec.ts",
+                            "line": 79,
+                            "column": 35
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "9ddee98da2efd76b5b16-72b6341d6e0d86f64057",
+              "file": "api/api-supplier-uploads.spec.ts",
+              "line": 66,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T18:32:10.895Z",
+    "duration": 64215.688,
+    "expected": 59,
+    "skipped": 2,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

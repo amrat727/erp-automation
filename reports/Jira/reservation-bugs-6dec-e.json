@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-301: Posting an agent invoice for an ERP booking does not use the agent credit - INV-2026-00002 (AED 2,203.20) posted, credit still 10,000.00 available of 10,000.00",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-money-and-cancellation", "business-rule", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (6 Dec 2026), Sandbox company (accounting set up 6 Dec: base AED, posting on).\n\nRule (product owner, 6 Dec 2026): when a booking is made in the ERP for an agent and its invoice is generated, the invoice uses the agent's credit. (A fully refundable cancellation gives it back.)\n\nSteps:\n1. QA agent AG-00523 \"QA Auto Agent E2E QKLRPR\": Approved, AED credit line 10,000.00.\n2. Product Search for the agent > book Marina Bay Hotel 4-7 Feb 2027 -> reservation 000283, sell AED 2,203.20.\n3. Accounts > Agent Invoices > To Invoice > 000283 > Raise Invoice > Post Invoice -> 200, INV-2026-00002, AED 2,203.20, status Posted, journal JV-2026-00003; the booking leaves To Invoice; Reservation > Accounting shows the invoice and \"Due on invoices AED 2,203.20\".\n4. Agent > Financials (read again for 30 seconds).\n\nActual: \"Credit: 10,000.00 AED available of 10,000.00 AED\"; GET /agent/agents/523/wallet -> creditLimit 10000, creditOutstanding 0, availableCredit 10000. The invoice does not touch the credit line.\n\nExpected: available credit 7,796.80 (10,000.00 - 2,203.20), creditOutstanding 2,203.20, until the invoice is paid / credited.\n\nSame result on INV-2026-00001 (reservation 000282, agent 521). Both QA invoices were cancelled after the test, the bookings cancelled and the QA agents blocked.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-06b2.",
+    "shots": ["screenshots/res6dec/credit-after-invoice-523.png", "screenshots/res6dec/invoice-283-accounting.png"]
+  }
+]

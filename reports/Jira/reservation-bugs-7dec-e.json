@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-310: Agent refund, supplier payment and supplier refund have no upper limit - each accepted when nothing is open (refund > received, payment > due, refund > paid)",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-money-and-cancellation", "business-rule", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company. Related: KAN-214 (agent receipt above the amount due).\n\nRule (product owner, 6 Dec 2026): the same limit for ALL four money entries - agent receipt <= due from agent, agent refund <= received, supplier payment <= due to supplier, supplier refund <= paid to supplier. Anything above must be refused.\n\nSteps (reservation 000319, QA agent AG-00556):\n1. Book Marina Bay Hotel 5-8 Feb 2027, invoice it, agent receipt AED 1,000, supplier payment AED 500.\n2. Cancel (free cancellation), agent refund AED 1,000, supplier refund AED 500 -> Receivable and Payable both settled (due 0, received = refunded, paid = refunded).\n3. Reservation > Accounting > Record Receipt, AED 1.00 each, Bank transfer, reference QA-LIMIT-<stamp>: Agent refund / Supplier payment (hotel line) / Supplier refund.\n\nActual: every one is saved - POST /reservations/319/transactions -> 200 (transactions 49 agent refund, 50 supplier payment, 51 supplier refund; 48 agent receipt = KAN-214). The Record button stays enabled, no warning.\n\nExpected: refused with a message, e.g. \"Refund is more than the AED 0.00 received\" / \"Payment is more than the AED 0.00 due to the supplier\" / \"Refund is more than the AED 0.00 paid\", and nothing posted.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-10 (full-run/res7dec/money16.txt). The 4 test entries were voided straight after; booking cancelled, agent blocked.",
+    "shots": []
+  }
+]

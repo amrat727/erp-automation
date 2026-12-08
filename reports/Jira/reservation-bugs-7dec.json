@@ -1,0 +1,44 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-302: Hotel added with \"Add to Itinerary\" is saved with cost = sell price - the contract cost is lost and the margin shows 0.00",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-booking", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company, own contracts only.\n\nSteps:\n1. QA agent (approved, AED credit) + reservation 4-8 Feb 2027, 2 adults.\n2. Reservation > Itinerary > Product Search > Hotel: Dubai, 4-7 Feb 2027, own contracts > Marina Bay Hotel, Deluxe Room Marina View. The room shows AED 2,203.20 for 3 nights and \"Cost AED 1,927.80\".\n3. Click \"Add to Itinerary\".\n\nActual: the line is saved with cost 2,203.20 = sell 2,203.20; footer \"Margin 0.00\". The UI sends POST /reservations/{id}/itinerary and then PUT /reservations/{id}/itinerary/{item}/pricing with \"cost\" equal to \"amount\". Same for 5-7 Feb (AED 1,728.00 cost = sell, margin 0.00, reservation 000310 - screenshot). \"Re-price all\" (POST .../itinerary/contracted/reprice 200) does not bring the contract cost back.\n\nExpected: cost = the contract cost shown on the offer (1,927.80 for 4-7 Feb), margin 275.40 (12.5%), like a booking made from Product Search > Book Now (reservation 000237 had cost 1,927.80, margin 275.40).\n\nThe activity line is saved the same way (PUT .../pricing amount 200, cost 200) - please check every product type.\n\nAutomation: tests/e2e/booking-edit.spec.ts EDIT-02 / EDIT-06 / EDIT-11. QA bookings cancelled, QA agents blocked.",
+    "shots": ["screenshots/res7dec/itinerary-310-cost-equals-sell.png"]
+  },
+  {
+    "result": "new",
+    "summary": "BUG-303: Activity card \"From AED 200.00 per person\" shows the total for the whole party - Desert Safari contract is AED 100 per adult",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-product-search", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nSteps:\n1. Reservation > Itinerary > Product Search > Activity: Destination Dubai, Date 05 Feb 2027, 2 participants > Search Activities.\n2. Look at the Desert Safari card (own contract 2: adult cost AED 100 per person).\n\nActual: the card reads \"From AED 200.00 per person\"; the option row reads AED 200.00 and \"Add to Itinerary\" saves a line of AED 200.00 for the 2 participants. So AED 200.00 is the price for the whole party, not per person. The other cards (Dhow Cruise Dinner \"AED 320.00 per person\", Desert Safari with BBQ Dinner \"AED 350.00 per person\", Dubai City Tour \"AED 240.00 per person\") look the same way. The price filter also starts at AED 200.00.\n\nExpected: \"From AED 100.00 per person\" (or show the label \"total for 2 participants\" with AED 200.00).\n\nAutomation: tests/e2e/booking-edit.spec.ts EDIT-03; screenshots from reservation 000003 (search only, nothing booked).",
+    "shots": ["screenshots/res7dec/activity-card-options.png", "screenshots/res7dec/activity-card-per-person.png"]
+  },
+  {
+    "result": "new",
+    "summary": "BUG-304: POST /reservations/{id}/itinerary (manual service line) returns 500 \"An unexpected error occurred\" even for a valid line",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-booking", "api", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company. API: POST /pilot/reservations/{reservationId}/itinerary, body = SaveReservationItineraryItemDto from the swagger.\n\nRequest (reservation 000310, Pending, stay 4-8 Feb 2027, 2 adults):\n{\"kind\":1,\"serviceDate\":\"2027-02-05\",\"serviceEndDate\":\"2027-02-06\",\"description\":\"QA Auto manual line\",\"providerName\":\"QA\",\"adultCount\":2,\"childCount\":0,\"infantCount\":0,\"amount\":10,\"currency\":\"AED\"}\n\nActual: 500 {\"title\":\"An unexpected error occurred\",\"status\":500}. Also 500 for: a line dated in the past (2026-12-05), a line outside the stay (10-11 Mar 2027), currency \"ZZZ\", 0 people. (Other bad inputs - end before start, negative amount - get a proper 400.)\n\nExpected: a valid line is saved (201 + id), and an invalid one gets a 400 with the reason - never a 500. Because of this it cannot be checked whether a service outside the reservation stay or in the past is refused.\n\nAutomation: tests/e2e/booking-edit.spec.ts EDIT-07 / EDIT-08 (full-run/res7dec/edit24.txt).",
+    "shots": []
+  },
+  {
+    "result": "new",
+    "summary": "BUG-305: Hotel search accepts a child aged 30 and offers hotels",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-product-search", "api", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nRequest: POST /pilot/hotel/search?agentId=<QA agent>&currency=AED\n{\"cityCode\":\"DXB\",\"checkIn\":\"2027-02-05\",\"checkOut\":\"2027-02-07\",\"guestNationality\":\"ARE\",\"rooms\":[{\"adults\":2,\"children\":1,\"childrenAges\":[30]}],\"providerCodes\":[\"Contracted\"],\"forQuote\":false}\n\nActual: 200 with 2 hotels offered (child priced as a child at age 30).\n\nExpected: 400 - a child age must be within the child range (0-17, or the contract's child bands). The same search with 0 adults, -1 adults, check-out before check-in, 0 nights, no rooms or a child without an age is refused correctly.\n\nAutomation: tests/e2e/booking-edit.spec.ts EDIT-08 (full-run/res7dec/edit24.txt).",
+    "shots": []
+  },
+  {
+    "key": "KAN-210",
+    "result": "comment",
+    "comment": "Still seen on 7 Dec 2026 (v1.0.2) for stays added from Reservation > Itinerary > Product Search > \"Add to Itinerary\": a 3-night stay (API serviceDate 2027-02-04, serviceEndDate 2027-02-07) shows \"4 Feb - 5 Feb · 1N\"; a 2-night stay (2027-02-05 -> 2027-02-07, AED 1,728.00 = the 2-night contract price) shows \"5 Feb - 6 Feb · 1N\" (reservation 000310). Automation: tests/e2e/booking-edit.spec.ts EDIT-02 / EDIT-06.",
+    "shots": ["screenshots/res7dec/itinerary-310-cost-equals-sell.png"]
+  }
+]

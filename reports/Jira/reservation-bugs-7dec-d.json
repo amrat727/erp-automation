@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-309: Reservation Audit History leaves out the money - receipts, supplier payments, refunds and voids are not shown (they are audited only as separate ReservationTransaction entries)",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-money-and-cancellation", "audit", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nSteps (reservation 000318, QA agent AG-00555):\n1. Book Marina Bay Hotel 5-8 Feb 2027 (AED 2,203.20), raise + post the agent invoice.\n2. Accounting > Record Receipt: agent receipt AED 3,203.20 (then voided), agent receipt AED 1,000; Pay Supplier AED 500.\n3. Cancel the reservation (free cancellation), then agent refund AED 1,000 and supplier refund AED 500.\n4. Open the reservation's Audit History (header icon) / GET /core/audit?entityName=Reservation&entityId=318&includeChildren=true.\n\nActual: 6 entries only - Reservation Created, ReservationConfiguration Created, ReservationItineraryItem Created, Reservation Updated (Ref), Reservation Updated (Cancelled), ReservationItineraryItem Updated (Cancelled). None of the 5 transactions (ids 38-42: receipts, void, supplier payment, refunds) and nothing about the agent invoice. They do exist in the audit log on their own: GET /core/audit?entityName=ReservationTransaction&entityId=42 -> \"ReservationTransaction Created\".\n\nExpected: the reservation's Audit History shows every money entry on the booking (receipt / payment / refund with amount, mode, reference, who and when) and every void, together with the invoice raised - includeChildren should take in ReservationTransaction.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-08c (full-run/res7dec/money15.txt); probe scripts/probes/res7dec-txaudit.mjs. QA data cleaned (booking cancelled, money voided/refunded, agent blocked).",
+    "shots": []
+  }
+]

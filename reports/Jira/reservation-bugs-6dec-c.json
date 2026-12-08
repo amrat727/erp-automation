@@ -1,0 +1,11 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-300: Record Agent Receipt accepts an overpayment - AED 3,203.20 recorded on a booking that owes AED 2,203.20 (no warning, saved 200)",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-money-and-cancellation", "business-rule", "build-v1.0.2"],
+    "priority": "High",
+    "description": "Build v1.0.2 (6 Dec 2026), Sandbox company, QA booking 000279 (agent QA Auto Agent E2E NRSPTS, Marina Bay Hotel 4-7 Feb 2027, sell AED 2,203.20, nothing received).\n\nRule (product owner, 6 Dec 2026): an overpayment must not be allowed - a receipt cannot be more than the amount due.\n\nSteps:\n1. Reservation 000279 > Accounting > Receivable (DUE FROM AGENT AED 2,203.20).\n2. Record Receipt > Agent receipt; the Amount starts at 2,203.20.\n3. Change Amount to 3,203.20 (1,000 more than due), Mode Bank transfer > Record.\n\nActual: no warning, Record stays enabled; POST /reservations/279/transactions -> 200 and the receipt is saved (transaction id 28, type 1, amount 3203.2). The booking then shows more received than billed.\n\nExpected: the receipt is refused - Record disabled or a message such as \"Amount cannot be more than the amount due (AED 2,203.20)\" - and the API also refuses it (4xx), so nothing is posted.\n\nAlso check the same rule for Agent refund (not more than received) and Supplier payment / Supplier refund (not more than due / paid) - to be confirmed with the owner.\n\nThe QA receipt was voided right after the test (void reason \"QA Auto: overpayment check\"); the booking was then cancelled and the QA agent blocked.\n\nAutomation: tests/e2e/booking-flow.spec.ts TC-E2E-06c. Probe (screenshot, nothing recorded): scripts/probes/res6dec-overpay-shot.mjs.",
+    "shots": ["screenshots/res6dec/overpay-dialog.png", "screenshots/res6dec/overpay-279-transactions.png"]
+  }
+]

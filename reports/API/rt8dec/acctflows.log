@@ -1,0 +1,244 @@
+
+Running 113 tests using 1 worker
+
+[1/113] [api] › tests\api\api-accounts-flows.spec.ts:94:3 › Accounts flows: baseline (read-only) › record the journal count and the 1200 / 4100 balances before any posting
+[2/113] [api] › tests\api\api-accounts-flows.spec.ts:101:3 › Accounts flows: baseline (read-only) › no token -> 401 on journal list, post, reverse, reports
+[3/113] [api] › tests\api\api-accounts-flows.spec.ts:112:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › post a balanced journal: number JV-2026-..., lines, base totals, period, source manual, status posted
+[4/113] [api] › tests\api\api-accounts-flows.spec.ts:122:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › read back by id gives the same journal
+[5/113] [api] › tests\api\api-accounts-flows.spec.ts:128:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › it is in the journal list and every filter that matches finds it; filters that do not match leave it out
+[6/113] [api] › tests\api\api-accounts-flows.spec.ts:137:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › ledger of 1200 shows the line; running balance and closing add up; trial balance still balances
+[7/113] [api] › tests\api\api-accounts-flows.spec.ts:146:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › edit or delete of a posted journal is refused (no PUT / DELETE), the journal is unchanged
+[8/113] [api] › tests\api\api-accounts-flows.spec.ts:152:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › reverse: a new journal with opposite lines, linked both ways (reversalOfId / reversedById), original marked reversed
+[9/113] [api] › tests\api\api-accounts-flows.spec.ts:160:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › reverse twice is refused (ALREADY_REVERSED), nothing new created
+[10/113] [api] › tests\api\api-accounts-flows.spec.ts:166:3 › Accounts flows: manual journal Dr 1200 / Cr 4100 1.00 AED, posted and reversed › after the reversal our two journals net to zero on 1200 and 4100
+[11/113] [api] › tests\api\api-accounts-flows.spec.ts:176:3 › Accounts flows: dates, closed year and reversal rules › 2026 is closed by year-end JV-2026-00159: a journal dated in 2026 is still accepted (QUESTION, recorded) - reversed at once
+[12/113] [api] › tests\api\api-accounts-flows.spec.ts:190:3 › Accounts flows: dates, closed year and reversal rules › a journal dated 2027-01-05 (open year, future date) goes to January 2027 with a JV-2027 number - reversed at once
+[13/113] [api] › tests\api\api-accounts-flows.spec.ts:199:3 › Accounts flows: dates, closed year and reversal rules › a reversal dated BEFORE the journal it reverses is refused
+[14/113] [api] › tests\api\api-accounts-flows.spec.ts:208:3 › Accounts flows: dates, closed year and reversal rules › reverse with an empty body: refused (Reason required) or dated sensibly (never 0001-01-01), never 500
+[15/113] [api] › tests\api\api-accounts-flows.spec.ts:218:3 › Accounts flows: dates, closed year and reversal rules › a reversal journal cannot itself be reversed (would re-post the original)
+[16/113] [api] › tests\api\api-accounts-flows.spec.ts:230:3 › Accounts flows: dates, closed year and reversal rules › the same journal reversed twice at the same time: exactly one reversal
+[17/113] [api] › tests\api\api-accounts-flows.spec.ts:240:3 › Accounts flows: dates, closed year and reversal rules › reverseOn before the entry date is refused
+[18/113] [api] › tests\api\api-accounts-flows.spec.ts:248:3 › Accounts flows: foreign currency and rounding › USD journal with rate 3.6725: base = amount x rate rounded to 2 decimals (1.00 USD -> 3.67 AED) - reversed at once
+[19/113] [api] › tests\api\api-accounts-flows.spec.ts:256:3 › Accounts flows: foreign currency and rounding › USD 123.45 x 3.6725 = 453.37 AED (453.370125 rounded) - reversed at once
+[20/113] [api] › tests\api\api-accounts-flows.spec.ts:263:3 › Accounts flows: foreign currency and rounding › USD journal with NO rate takes the default exchange rate of the day (resolve USD->AED) - reversed at once
+[21/113] [api] › tests\api\api-accounts-flows.spec.ts:272:3 › Accounts flows: foreign currency and rounding › mixed line currencies: Dr 1.00 USD @3.6725 / Cr 3.67 AED balance in base - recorded, reversed at once
+[22/113] [api] › tests\api\api-accounts-flows.spec.ts:282:3 › Accounts flows: foreign currency and rounding › amounts with 3 decimals (1.005 / 1.005) are stored with 2 decimals and still balance - recorded, reversed at once
+[23/113] [api] › tests\api\api-accounts-flows.spec.ts:290:3 › Accounts flows: foreign currency and rounding › amounts that round to zero (0.001 / 0.001) are refused
+[24/113] [api] › tests\api\api-accounts-flows.spec.ts:294:3 › Accounts flows: foreign currency and rounding › USD rounding that unbalances in base: 3 x 0.33 USD Dr vs 0.99 USD Cr @3.6725 -> balanced or refused, never posted unbalanced
+[25/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: unbalanced 1.00 / 0.99
+[26/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: one line only
+[27/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: zero amounts on both lines
+[28/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: negative debit / negative credit
+[29/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: a line with debit AND credit
+[30/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: account that does not exist
+[31/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: account id 0
+[32/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: currency that does not exist
+[33/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: line currency that does not exist
+[34/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: exchange rate 0
+  1) [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: exchange rate 0 
+
+    Error: must be refused, got HTTP 200 {"header":{"id":267,"number":"JV-2026-00257","entryDate":"2026-12-08","ledger":1,"source":1,"status":1,"narration":"QA Auto API journal rate 0 TLVPLM","reference":"QA-API-TLVPLM","baseTotal":3.67,"res
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      332 |     const p = await refusedJ(api, body);
+      333 |     expect(p.status, `never 500: ${p.text.slice(0, 160)}`).toBeLessThan(500);
+    > 334 |     expect(isRefused(p.status), `must be refused, got HTTP ${p.status} ${p.text.slice(0, 200)}`).toBe(true);
+          |                                                                                                  ^
+      335 |   });
+      336 |   test('base currency (AED) with rate 5: refused, or saved with rate 1 (base = amount) - reversed at once if accepted', async ({ api }) => {
+      337 |     const p = await refusedJ(api, jBody('AED rate 5', { currencyId: AED, exchangeRate: 5 }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-accounts-flows.spec.ts:334:98
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-47b9e-sed-refused-exchange-rate-0-api\error-context.md
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-47b9e-sed-refused-exchange-rate-0-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-acctflows\api-accounts-flows-Account-47b9e-sed-refused-exchange-rate-0-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-acctflows\api-accounts-flows-Account-47b9e-sed-refused-exchange-rate-0-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[35/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: exchange rate negative
+  2) [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: exchange rate negative 
+
+    Error: must be refused, got HTTP 200 {"header":{"id":269,"number":"JV-2026-00259","entryDate":"2026-12-08","ledger":1,"source":1,"status":1,"narration":"QA Auto API journal rate -3 RQSQKR","reference":"QA-API-RQSQKR","baseTotal":3.67,"re
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      332 |     const p = await refusedJ(api, body);
+      333 |     expect(p.status, `never 500: ${p.text.slice(0, 160)}`).toBeLessThan(500);
+    > 334 |     expect(isRefused(p.status), `must be refused, got HTTP ${p.status} ${p.text.slice(0, 200)}`).toBe(true);
+          |                                                                                                  ^
+      335 |   });
+      336 |   test('base currency (AED) with rate 5: refused, or saved with rate 1 (base = amount) - reversed at once if accepted', async ({ api }) => {
+      337 |     const p = await refusedJ(api, jBody('AED rate 5', { currencyId: AED, exchangeRate: 5 }));
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-accounts-flows.spec.ts:334:98
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-7b952-used-exchange-rate-negative-api\error-context.md
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-7b952-used-exchange-rate-negative-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-acctflows\api-accounts-flows-Account-7b952-used-exchange-rate-negative-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-acctflows\api-accounts-flows-Account-7b952-used-exchange-rate-negative-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[36/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: amount 1e15
+[37/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: amount as text
+[38/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: no entry date
+[39/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: entry date 0001-01-01
+[40/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: entry date 9999-12-31
+[41/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: entry date 2026-02-30
+[42/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: entry date in a year with no periods (2030)
+[43/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: party type 99
+[44/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: agent party that does not exist
+[45/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: branch that does not exist
+[46/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: department that does not exist
+[47/113] [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: 21 lines of 0.05 vs 1 line of 1.00 (unbalanced by 0.05)
+[48/113] [api] › tests\api\api-accounts-flows.spec.ts:336:3 › Accounts flows: journals that must be refused › base currency (AED) with rate 5: refused, or saved with rate 1 (base = amount) - reversed at once if accepted
+[49/113] [api] › tests\api\api-accounts-flows.spec.ts:341:102 › Accounts flows: journals that must be refused › narration of 5000 characters: refused, or kept whole - silent cut recorded (QUESTION), reversed at once if accepted
+[50/113] [api] › tests\api\api-accounts-flows.spec.ts:341:102 › Accounts flows: journals that must be refused › narration of 1 MB: refused, or kept whole - silent cut recorded (QUESTION), reversed at once if accepted
+[51/113] [api] › tests\api\api-accounts-flows.spec.ts:347:3 › Accounts flows: journals that must be refused › same account on both sides (Dr 1200 / Cr 1200): recorded (QUESTION - a no-op journal), reversed at once if accepted
+[52/113] [api] › tests\api\api-accounts-flows.spec.ts:352:3 › Accounts flows: journals that must be refused › receivable control account 1100 with no party: recorded (QUESTION), reversed at once if accepted
+[53/113] [api] › tests\api\api-accounts-flows.spec.ts:357:3 › Accounts flows: journals that must be refused › an inactive account is refused (QA account created, switched off, then posted to)
+[54/113] [api] › tests\api\api-accounts-flows.spec.ts:368:3 › Accounts flows: journals that must be refused › bodies that are not objects / lines null never give a 500 and create nothing
+[55/113] [api] › tests\api\api-accounts-flows.spec.ts:374:3 › Accounts flows: journals that must be refused › reverse: unknown id 404, id 0 / -1 / text refused, bad date refused, never 500
+[56/113] [api] › tests\api\api-accounts-flows.spec.ts:380:3 › Accounts flows: journals that must be refused › the year-end journal JV-2026-00159 is only READ here: still posted, not reversed
+[57/113] [api] › tests\api\api-accounts-flows.spec.ts:388:5 › Accounts flows: report consistency › trial balance 2026: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing
+[58/113] [api] › tests\api\api-accounts-flows.spec.ts:388:5 › Accounts flows: report consistency › trial balance 2026 without year-end: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing
+[59/113] [api] › tests\api\api-accounts-flows.spec.ts:388:5 › Accounts flows: report consistency › trial balance 2027: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing
+[60/113] [api] › tests\api\api-accounts-flows.spec.ts:388:5 › Accounts flows: report consistency › trial balance 2026-2027: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing
+[61/113] [api] › tests\api\api-accounts-flows.spec.ts:388:5 › Accounts flows: report consistency › trial balance December 2026: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing
+[62/113] [api] › tests\api\api-accounts-flows.spec.ts:396:3 › Accounts flows: report consistency › trial balance 2026 includes the year-end close (3100 credited), excludeYearEnd leaves it out
+[63/113] [api] › tests\api\api-accounts-flows.spec.ts:401:50 › Accounts flows: report consistency › ledger of account 2: opening + lines = closing, running balance ends on closing, same closing as the trial balance
+[64/113] [api] › tests\api\api-accounts-flows.spec.ts:401:50 › Accounts flows: report consistency › ledger of account 5: opening + lines = closing, running balance ends on closing, same closing as the trial balance
+[65/113] [api] › tests\api\api-accounts-flows.spec.ts:401:50 › Accounts flows: report consistency › ledger of account 1: opening + lines = closing, running balance ends on closing, same closing as the trial balance
+[66/113] [api] › tests\api\api-accounts-flows.spec.ts:408:3 › Accounts flows: report consistency › party statement of QA agent 571: opening + debit - credit = closing per currency and lines add up; same as party balances and ageing
+[67/113] [api] › tests\api\api-accounts-flows.spec.ts:420:3 › Accounts flows: report consistency › ageing: every row buckets + unapplied = balance; party balances total = receivable 1100 balance in base
+[68/113] [api] › tests\api\api-accounts-flows.spec.ts:429:3 › Accounts flows: report consistency › ageing without asOf: refused with a clear message (no 0001-01-01 report)
+[69/113] [api] › tests\api\api-accounts-flows.spec.ts:432:3 › Accounts flows: report consistency › a manual receivable posting to a QA agent shows on the party statement and nets out after the reversal
+[70/113] [api] › tests\api\api-accounts-flows.spec.ts:444:3 › Accounts flows: report consistency › reservation 332 statement (read-only): documents match the agent invoices, totals add up
+[71/113] [api] › tests\api\api-accounts-flows.spec.ts:456:3 › Accounts flows: report consistency › reservation statement: unknown reservation 404, text id refused
+[72/113] [api] › tests\api\api-accounts-flows.spec.ts:460:3 › Accounts flows: report consistency › year-end 2026 view (read-only) names JV-2026-00159; profit = revenue - expenses
+[73/113] [api] › tests\api\api-accounts-flows.spec.ts:465:3 › Accounts flows: report consistency › profit and loss / balance sheet / general ledger: which report endpoints exist (recorded)
+[74/113] [api] › tests\api\api-accounts-flows.spec.ts:476:3 › Accounts flows: recurring journal (inactive QA template, never run) › create an inactive template, it is listed inactive, no journal is posted
+[75/113] [api] › tests\api\api-accounts-flows.spec.ts:487:3 › Accounts flows: recurring journal (inactive QA template, never run) › edit is saved and it stays inactive
+[76/113] [api] › tests\api\api-accounts-flows.spec.ts:494:3 › Accounts flows: recurring journal (inactive QA template, never run) › delete: recorded (swagger has no DELETE - the template can only be left inactive)
+[77/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: unbalanced lines
+[78/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: no lines
+[79/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: day of month 0
+[80/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: day of month 32
+[81/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: end date before start date
+[82/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: empty name
+[83/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: unknown account
+[84/113] [api] › tests\api\api-accounts-flows.spec.ts:505:33 › Accounts flows: recurring journal input that must be refused › recurring refused: negative amounts
+[85/113] [api] › tests\api\api-accounts-flows.spec.ts:514:3 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › create 1.00 AED invoice for the QA agent -> journal Dr 1100 (party) / Cr 4100; cancel -> reversal journal, statement back; credit note recorded (KAN-222)
+[86/113] [api] › tests\api\api-accounts-flows.spec.ts:544:3 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › cancelled reservations are offered in "uninvoiced" with the full amount to invoice (QUESTION, read-only)
+[87/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: no agent and no reservation
+[88/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: agent that does not exist
+[89/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: reservation that does not exist
+[90/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: no lines
+[91/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: line amount 0
+[92/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: line amount negative
+[93/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: currency that does not exist
+[94/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: due date before invoice date
+[95/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: account that does not exist
+[96/113] [api] › tests\api\api-accounts-flows.spec.ts:563:33 › Accounts flows: agent invoice on a QA agent, cancelled in the same test › agent invoice refused: tax that does not exist
+[97/113] [api] › tests\api\api-accounts-flows.spec.ts:571:3 › Accounts flows: supplier invoice on a QA supplier, cancelled in the same test › 1.00 AED supplier invoice for a BLOCKED QA supplier: recorded; if accepted -> journal Dr 5100 / Cr 2100 (party), cancelled at once, reversal checked
+[98/113] [api] › tests\api\api-accounts-flows.spec.ts:604:33 › Accounts flows: supplier invoice on a QA supplier, cancelled in the same test › supplier invoice refused: supplier that does not exist
+[99/113] [api] › tests\api\api-accounts-flows.spec.ts:604:33 › Accounts flows: supplier invoice on a QA supplier, cancelled in the same test › supplier invoice refused: no lines
+[100/113] [api] › tests\api\api-accounts-flows.spec.ts:604:33 › Accounts flows: supplier invoice on a QA supplier, cancelled in the same test › supplier invoice refused: amount negative
+[101/113] [api] › tests\api\api-accounts-flows.spec.ts:604:33 › Accounts flows: supplier invoice on a QA supplier, cancelled in the same test › supplier invoice refused: amount 0
+[102/113] [api] › tests\api\api-accounts-flows.spec.ts:604:33 › Accounts flows: supplier invoice on a QA supplier, cancelled in the same test › supplier invoice refused: currency that does not exist
+[103/113] [api] › tests\api\api-accounts-flows.spec.ts:604:33 › Accounts flows: supplier invoice on a QA supplier, cancelled in the same test › supplier invoice refused: reservation that does not exist
+[104/113] [api] › tests\api\api-accounts-flows.spec.ts:613:3 › Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input) › bank reconciliation of 1200: shape, book balance = ledger of 1200 in AED, statementDate default is not 0001-01-01
+  3) [api] › tests\api\api-accounts-flows.spec.ts:613:3 › Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input) › bank reconciliation of 1200: shape, book balance = ledger of 1200 in AED, statementDate default is not 0001-01-01 
+
+    Error: default statement date
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "0001-01-01"
+
+      617 |     expect(r2(b.bookBalance), 'book balance = ledger closing').toBe(r2(l.closingBalance));
+      618 |     const d = await (await api.get(`/accounts/bank-reconciliation?accountId=${ACC.bank}`)).json();
+    > 619 |     expect(d.statementDate, 'default statement date').not.toBe('0001-01-01');
+          |                                                           ^
+      620 |   });
+      621 |   test('bank reconciliation of a NON-bank account (4100) is refused', async ({ api }) => {
+      622 |     const r = await api.get(`/accounts/bank-reconciliation?accountId=${ACC.rev}`);
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-accounts-flows.spec.ts:619:59
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-fec57-e-default-is-not-0001-01-01-api\error-context.md
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-fec57-e-default-is-not-0001-01-01-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-acctflows\api-accounts-flows-Account-fec57-e-default-is-not-0001-01-01-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-acctflows\api-accounts-flows-Account-fec57-e-default-is-not-0001-01-01-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[105/113] [api] › tests\api\api-accounts-flows.spec.ts:621:3 › Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input) › bank reconciliation of a NON-bank account (4100) is refused
+[106/113] [api] › tests\api\api-accounts-flows.spec.ts:625:3 › Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input) › reconciliation writes with invalid input are refused, nothing changes
+[107/113] [api] › tests\api\api-accounts-flows.spec.ts:637:3 › Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input) › refund payouts: list shape, status filter, take; settle unknown ids refused
+[108/113] [api] › tests\api\api-accounts-flows.spec.ts:646:3 › Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input) › unposted money: list; post with unknown id / invalid account refused
+[109/113] [api] › tests\api\api-accounts-flows.spec.ts:656:3 › Accounts flows: exchange rates, revaluation preview, periods (read-only) › resolve USD->AED and AED->USD on the default type: both found, reverse is (about) the inverse - recorded for the owner
+[110/113] [api] › tests\api\api-accounts-flows.spec.ts:663:3 › Accounts flows: exchange rates, revaluation preview, periods (read-only) › resolve without exchangeTypeId is refused (400) - QUESTION: should it default to the settings default type?
+[111/113] [api] › tests\api\api-accounts-flows.spec.ts:668:3 › Accounts flows: exchange rates, revaluation preview, periods (read-only) › revaluation PREVIEW (GET only): shape, net difference = sum of items; no asOf does not answer 0001-01-01
+  4) [api] › tests\api\api-accounts-flows.spec.ts:668:3 › Accounts flows: exchange rates, revaluation preview, periods (read-only) › revaluation PREVIEW (GET only): shape, net difference = sum of items; no asOf does not answer 0001-01-01 
+
+    Error: revaluation preview with no date
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "0001-01-01"
+
+      672 |     expect(r2(sum)).toBe(r2(p.netDifference));
+      673 |     const d = await (await api.get('/accounts/revaluation/preview')).json();
+    > 674 |     expect(d.asOf, 'revaluation preview with no date').not.toBe('0001-01-01');
+          |                                                            ^
+      675 |   });
+      676 |   test('periods 2026 + 2027: 24 months, nothing closed (read-only, never closed / reopened / generated here)', async ({ api }) => {
+      677 |     const p = await (await api.get('/accounts/periods')).json();
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-accounts-flows.spec.ts:674:60
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-d70c4--does-not-answer-0001-01-01-api\error-context.md
+
+    Error Context: test-results-acctflows\api-accounts-flows-Account-d70c4--does-not-answer-0001-01-01-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-acctflows\api-accounts-flows-Account-d70c4--does-not-answer-0001-01-01-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-acctflows\api-accounts-flows-Account-d70c4--does-not-answer-0001-01-01-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[112/113] [api] › tests\api\api-accounts-flows.spec.ts:676:3 › Accounts flows: exchange rates, revaluation preview, periods (read-only) › periods 2026 + 2027: 24 months, nothing closed (read-only, never closed / reopened / generated here)
+[113/113] [api] › tests\api\api-accounts-flows.spec.ts:686:3 › Accounts flows: end check › only our own journals were added and they net to zero; 1200 and 4100 balances moved only by others
+  4 failed
+    [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: exchange rate 0 
+    [api] › tests\api\api-accounts-flows.spec.ts:331:36 › Accounts flows: journals that must be refused › refused: exchange rate negative 
+    [api] › tests\api\api-accounts-flows.spec.ts:613:3 › Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input) › bank reconciliation of 1200: shape, book balance = ledger of 1200 in AED, statementDate default is not 0001-01-01 
+    [api] › tests\api\api-accounts-flows.spec.ts:668:3 › Accounts flows: exchange rates, revaluation preview, periods (read-only) › revaluation PREVIEW (GET only): shape, net difference = sum of items; no asOf does not answer 0001-01-01 
+  109 passed (5.8m)

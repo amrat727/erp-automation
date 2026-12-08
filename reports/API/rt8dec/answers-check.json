@@ -1,0 +1,914 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Test Account\\Documents\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=api",
+      "tests/api/api-products-external.spec.ts",
+      "tests/api/api-accounts-flows.spec.ts",
+      "--workers=1",
+      "--output=test-results-answers",
+      "-g",
+      "PAPI-157|PAPI-158",
+      "--reporter=json"
+    ],
+    "configFile": "C:\\Users\\Test Account\\Documents\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/0\\d-.*\\.spec\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Test Account/Documents/erp-automation/test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Test Account/Documents/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\api-accounts-flows.spec.ts",
+      "file": "api/api-accounts-flows.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Accounts flows: exchange rates, revaluation preview, periods (read-only)",
+          "file": "api/api-accounts-flows.spec.ts",
+          "line": 657,
+          "column": 6,
+          "specs": [
+            {
+              "title": "BUG PAPI-157 (rule 8 Dec): AED->USD is the exact inverse of USD->AED (one rate per pair)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "QUESTION",
+                      "description": "USD->AED 3.6725 (inverted false), AED->USD 0.2723 (inverted false), product 1.000022, 1/3.6725 = 0.272294"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5290,
+                      "error": {
+                        "message": "Error: reverse rate is exactly 1/rate (6 decimals)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0.000001\u001b[39m\nReceived:   \u001b[31m0.000005922396187851842\u001b[39m",
+                        "stack": "Error: reverse rate is exactly 1/rate (6 decimals)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0.000001\u001b[39m\nReceived:   \u001b[31m0.000005922396187851842\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts-flows.spec.ts:664:90",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts-flows.spec.ts",
+                          "column": 90,
+                          "line": 664
+                        },
+                        "snippet": " \u001b[90m 662 |\u001b[39m     expect(a)\u001b[33m.\u001b[39mtoMatchObject({ found\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m expect(b)\u001b[33m.\u001b[39mtoMatchObject({ found\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 663 |\u001b[39m     expect(\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(a\u001b[33m.\u001b[39mrate \u001b[33m*\u001b[39m b\u001b[33m.\u001b[39mrate \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m)\u001b[33m,\u001b[39m \u001b[32m'reverse rate is the inverse within 0.1%'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m0.001\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 664 |\u001b[39m     expect(\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mabs(b\u001b[33m.\u001b[39mrate \u001b[33m-\u001b[39m \u001b[35m1\u001b[39m \u001b[33m/\u001b[39m a\u001b[33m.\u001b[39mrate)\u001b[33m,\u001b[39m \u001b[32m'reverse rate is exactly 1/rate (6 decimals)'\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m0.000001\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 665 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 666 |\u001b[39m   test(\u001b[32m'resolve without exchangeTypeId is refused (400) - QUESTION: should it default to the settings default type?'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 667 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(\u001b[32m`/accounts/exchangerates/resolve?from=USD&to=AED&date=${TODAY}`\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts-flows.spec.ts",
+                            "column": 90,
+                            "line": 664
+                          },
+                          "message": "Error: reverse rate is exactly 1/rate (6 decimals)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m0.000001\u001b[39m\nReceived:   \u001b[31m0.000005922396187851842\u001b[39m\n\n  662 |     expect(a).toMatchObject({ found: true }); expect(b).toMatchObject({ found: true });\n  663 |     expect(Math.abs(a.rate * b.rate - 1), 'reverse rate is the inverse within 0.1%').toBeLessThan(0.001);\n> 664 |     expect(Math.abs(b.rate - 1 / a.rate), 'reverse rate is exactly 1/rate (6 decimals)').toBeLessThan(0.000001);\n      |                                                                                          ^\n  665 |   });\n  666 |   test('resolve without exchangeTypeId is refused (400) - QUESTION: should it default to the settings default type?', async ({ api }) => {\n  667 |     const r = await api.get(`/accounts/exchangerates/resolve?from=USD&to=AED&date=${TODAY}`);\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts-flows.spec.ts:664:90"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts-flows.spec.ts",
+                            "column": 6,
+                            "line": 67
+                          },
+                          "message": "\u001b[31m\"afterAll\" hook timeout of 120000ms exceeded.\u001b[39m\n\n  65 |\n  66 | // ------------------------------------------------------------------ safety net, every worker\n> 67 | test.afterAll(async ({ api }) => {\n     |      ^\n  68 |   const s = load();\n  69 |   for (const id of s.agentInv) { const r = await api.get(`/accounts/agent-invoices/${id}`); if (r.status() === 200 && (await r.json()).status !== 2) await api.raw('POST', `/accounts/agent-invoices/${id}/cancel`, { data: { date: TODAY, reason: 'QA Auto API cleanup' } }); }\n  70 |   for (const id of s.supplierInv) { const r = await api.get(`/accounts/supplier-invoices/${id}`); if (r.status() === 200 && (await r.json()).status !== 2) await api.raw('POST', `/accounts/supplier-invoices/${id}/cancel`, { data: { date: TODAY, reason: 'QA Auto API cleanup' } }); }\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts-flows.spec.ts:67:6"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:37:54.786Z",
+                      "annotations": [
+                        {
+                          "type": "QUESTION",
+                          "description": "USD->AED 3.6725 (inverted false), AED->USD 0.2723 (inverted false), product 1.000022, 1/3.6725 = 0.272294"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-accounts-flows-Account-27970-USD--AED-one-rate-per-pair--api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-accounts-flows-Account-27970-USD--AED-one-rate-per-pair--api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-accounts-flows-Account-27970-USD--AED-one-rate-per-pair--api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-accounts-flows.spec.ts",
+                        "column": 90,
+                        "line": 664
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "610c5c2eec46ec9973e7-a0e74089b130190cc5b1",
+              "file": "api/api-accounts-flows.spec.ts",
+              "line": 658,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api\\api-products-external.spec.ts",
+      "file": "api/api-products-external.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Products API: hotel search input that must be refused (each is one search)",
+          "file": "api/api-products-external.spec.ts",
+          "line": 117,
+          "column": 6,
+          "specs": [
+            {
+              "title": "BUG PAPI-158 (rule 8 Dec): hotel search 99 adults in one room -> 400 validation error",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "99 adults in one room -> 200 {\"shoppingSessionId\":\"ad110f1b-932f-4cc4-bce3-75c92a543bb1\",\"hotels\":[]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3640,
+                      "error": {
+                        "message": "Error: owner rule 8 Dec: refused with a validation message, not an empty result\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                        "stack": "Error: owner rule 8 Dec: refused with a validation message, not an empty result\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:135:100",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                          "column": 100,
+                          "line": 135
+                        },
+                        "snippet": " \u001b[90m 133 |\u001b[39m     note(\u001b[32m`${label} -> ${r.status()} ${short(t)}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 134 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 135 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'owner rule 8 Dec: refused with a validation message, not an empty result'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 136 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 137 |\u001b[39m   test(\u001b[32m'hotel search: unknown city code answers no hotels or 4xx, never 500'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 138 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mraw(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/hotel/search'\u001b[39m \u001b[33m+\u001b[39m \u001b[33mQ\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m hotelBody({ cityCode\u001b[33m:\u001b[39m \u001b[32m'QQZ'\u001b[39m }) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 100,
+                            "line": 135
+                          },
+                          "message": "Error: owner rule 8 Dec: refused with a validation message, not an empty result\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  133 |     note(`${label} -> ${r.status()} ${short(t)}`);\n  134 |     expect(r.status()).toBeLessThan(500);\n> 135 |     expect(r.status(), 'owner rule 8 Dec: refused with a validation message, not an empty result').toBe(400);\n      |                                                                                                    ^\n  136 |   });\n  137 |   test('hotel search: unknown city code answers no hotels or 4xx, never 500', async ({ api }) => {\n  138 |     const r = await api.raw('POST', '/hotel/search' + Q, { data: hotelBody({ cityCode: 'QQZ' }) }); const t = await r.text();\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:135:100"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 6,
+                            "line": 40
+                          },
+                          "message": "\u001b[31m\"afterAll\" hook timeout of 120000ms exceeded.\u001b[39m\n\n  38 |   await api.raw('PUT', `${AG}/${agentId}`, { data: { ...m.body, status: APPROVED } });\n  39 | });\n> 40 | test.afterAll(async ({ api }) => {\n     |      ^\n  41 |   for (const id of slotIds) await api.raw('DELETE', `/excursions/setup/timeslots/${id}`);\n  42 |   // any QA slot left on the QA product (e.g. created by a check that should have been refused)\n  43 |   const left = await api.raw('GET', `/excursions/setup/products/${QA_PRODUCT}/timeslots`);\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:40:6"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-fixtures.ts",
+                            "column": 31,
+                            "line": 41
+                          },
+                          "message": "Error: apiRequestContext.get: Request context disposed.\nCall log:\n\u001b[2m  - → GET https://apiproxy.sahilprojects6856.workers.dev/pilot/agent/agents?page=1&pageSize=1000\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.1 (x64; windows 10.0) node/26.13\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwidXNlck5hbWUiOiJzYWhpbCIsImRpc3BsYXlOYW1lIjoiU2FoaWwgQ2hhdWhhbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNvbXBhbnlBZG1pbiIsImNvbXBhbnlJZCI6IjIiLCJzZWN1cml0eVN0YW1wIjoiOGIxMjZhMzEtMjVjZS00MWMwLWE3ZTEtYjk1ZmE0MTU1ZmE4IiwiZXhwIjoxNzk2NzUxNjAyLCJpc3MiOiJQaWxvdEFQSSIsImF1ZCI6IlBpbG90Q2xpZW50In0.qNYDARZc_Ze31Akm7YXSRJnN5BhQx6bbkDnI_K_WBSQ\u001b[22m\n\n\n   at api\\api-fixtures.ts:41\n\n  39 |     if (res.status() !== 200 || !body.token) throw new Error(`API login failed: HTTP ${res.status()}`);\n  40 |     const ctx = await newContext(body.token);\n> 41 |     await use({ get: p => ctx.get(rel(p)), post: (p, d) => ctx.post(rel(p), { data: d }), send: (m, p, d: any) => ctx.fetch(rel(p), d?.multipart ? { method: m, multipart: d.multipart } : { method: m, data: d }), raw: (m, p, o) => ctx.fetch(rel(p), { method: m, ...(o || {}), failOnStatusCode: false }), token: body.token });\n     |                               ^\n  42 |     await ctx.dispose();\n  43 |   }, { scope: 'worker' }],\n  44 |   anon: async ({}, use) => {\n    at Object.get (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-fixtures.ts:41:31)\n    at allAgents (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:19:68)\n    at retireAll (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:46:25)\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:55:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:40:03.347Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "99 adults in one room -> 200 {\"shoppingSessionId\":\"ad110f1b-932f-4cc4-bce3-75c92a543bb1\",\"hotels\":[]}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-f628c-room---400-validation-error-api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-f628c-room---400-validation-error-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-f628c-room---400-validation-error-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                        "column": 100,
+                        "line": 135
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-86a41b14049ddf8d6243",
+              "file": "api/api-products-external.spec.ts",
+              "line": 131,
+              "column": 204
+            },
+            {
+              "title": "BUG PAPI-158 (rule 8 Dec): hotel search stay of 365 nights -> 400 validation error",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "stay of 365 nights -> 200 {\"shoppingSessionId\":\"b4e88dfe-2f1c-4d87-bb44-c175f431e8f4\",\"hotels\":[]}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3559,
+                      "error": {
+                        "message": "Error: owner rule 8 Dec: refused with a validation message, not an empty result\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                        "stack": "Error: owner rule 8 Dec: refused with a validation message, not an empty result\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:135:100",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                          "column": 100,
+                          "line": 135
+                        },
+                        "snippet": " \u001b[90m 133 |\u001b[39m     note(\u001b[32m`${label} -> ${r.status()} ${short(t)}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 134 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 135 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'owner rule 8 Dec: refused with a validation message, not an empty result'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 136 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 137 |\u001b[39m   test(\u001b[32m'hotel search: unknown city code answers no hotels or 4xx, never 500'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 138 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mraw(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/hotel/search'\u001b[39m \u001b[33m+\u001b[39m \u001b[33mQ\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m hotelBody({ cityCode\u001b[33m:\u001b[39m \u001b[32m'QQZ'\u001b[39m }) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 100,
+                            "line": 135
+                          },
+                          "message": "Error: owner rule 8 Dec: refused with a validation message, not an empty result\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  133 |     note(`${label} -> ${r.status()} ${short(t)}`);\n  134 |     expect(r.status()).toBeLessThan(500);\n> 135 |     expect(r.status(), 'owner rule 8 Dec: refused with a validation message, not an empty result').toBe(400);\n      |                                                                                                    ^\n  136 |   });\n  137 |   test('hotel search: unknown city code answers no hotels or 4xx, never 500', async ({ api }) => {\n  138 |     const r = await api.raw('POST', '/hotel/search' + Q, { data: hotelBody({ cityCode: 'QQZ' }) }); const t = await r.text();\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:135:100"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 6,
+                            "line": 40
+                          },
+                          "message": "\u001b[31m\"afterAll\" hook timeout of 120000ms exceeded.\u001b[39m\n\n  38 |   await api.raw('PUT', `${AG}/${agentId}`, { data: { ...m.body, status: APPROVED } });\n  39 | });\n> 40 | test.afterAll(async ({ api }) => {\n     |      ^\n  41 |   for (const id of slotIds) await api.raw('DELETE', `/excursions/setup/timeslots/${id}`);\n  42 |   // any QA slot left on the QA product (e.g. created by a check that should have been refused)\n  43 |   const left = await api.raw('GET', `/excursions/setup/products/${QA_PRODUCT}/timeslots`);\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:40:6"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-fixtures.ts",
+                            "column": 31,
+                            "line": 41
+                          },
+                          "message": "Error: apiRequestContext.get: Request context disposed.\nCall log:\n\u001b[2m  - → GET https://apiproxy.sahilprojects6856.workers.dev/pilot/agent/agents?page=1&pageSize=1000\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.1 (x64; windows 10.0) node/26.13\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwidXNlck5hbWUiOiJzYWhpbCIsImRpc3BsYXlOYW1lIjoiU2FoaWwgQ2hhdWhhbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNvbXBhbnlBZG1pbiIsImNvbXBhbnlJZCI6IjIiLCJzZWN1cml0eVN0YW1wIjoiOGIxMjZhMzEtMjVjZS00MWMwLWE3ZTEtYjk1ZmE0MTU1ZmE4IiwiZXhwIjoxNzk2NzUxNzU0LCJpc3MiOiJQaWxvdEFQSSIsImF1ZCI6IlBpbG90Q2xpZW50In0.4k7GmyM01vihrUhum9Ca8V-dqykGNI_aOHemfyirseE\u001b[22m\n\n\n   at api\\api-fixtures.ts:41\n\n  39 |     if (res.status() !== 200 || !body.token) throw new Error(`API login failed: HTTP ${res.status()}`);\n  40 |     const ctx = await newContext(body.token);\n> 41 |     await use({ get: p => ctx.get(rel(p)), post: (p, d) => ctx.post(rel(p), { data: d }), send: (m, p, d: any) => ctx.fetch(rel(p), d?.multipart ? { method: m, multipart: d.multipart } : { method: m, data: d }), raw: (m, p, o) => ctx.fetch(rel(p), { method: m, ...(o || {}), failOnStatusCode: false }), token: body.token });\n     |                               ^\n  42 |     await ctx.dispose();\n  43 |   }, { scope: 'worker' }],\n  44 |   anon: async ({}, use) => {\n    at Object.get (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-fixtures.ts:41:31)\n    at allAgents (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:19:68)\n    at retireAll (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:46:25)\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:55:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:42:35.712Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "stay of 365 nights -> 200 {\"shoppingSessionId\":\"b4e88dfe-2f1c-4d87-bb44-c175f431e8f4\",\"hotels\":[]}"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-65034-ghts---400-validation-error-api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-65034-ghts---400-validation-error-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-65034-ghts---400-validation-error-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                        "column": 100,
+                        "line": 135
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-2a657a55a741aa3bd7ea",
+              "file": "api/api-products-external.spec.ts",
+              "line": 131,
+              "column": 204
+            }
+          ]
+        },
+        {
+          "title": "Products API: activity search input that must be refused",
+          "file": "api/api-products-external.spec.ts",
+          "line": 230,
+          "column": 6,
+          "specs": [
+            {
+              "title": "BUG PAPI-158 (rule 8 Dec): activity search with 99 adults -> 400 (max group size)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "99 adults -> 200 {\"shoppingSessionId\":\"04226a81-60fa-46c2-9721-3ae763c0994c\",\"excursions\":[{\"activityCode\":\"PX2\",\"provider\":\"Contracted\",\"name\":\"Desert Safari\",\"description\":\"\",\"destinationName\":\"Dubai\",\"countryCode\":\"ARE\",\"latitude\":null,\"longitude\":null,\"durationLabel\":null,\"images\":[],\"currency\":\"AED\",\"fromPrice\""
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4384,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:244:24",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                          "column": 24,
+                          "line": 244
+                        },
+                        "snippet": " \u001b[90m 242 |\u001b[39m     \u001b[36mconst\u001b[39m r \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mraw(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/activity/search'\u001b[39m \u001b[33m+\u001b[39m \u001b[33mQ\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m actBody({ travelers\u001b[33m:\u001b[39m { adults\u001b[33m:\u001b[39m \u001b[35m99\u001b[39m\u001b[33m,\u001b[39m children\u001b[33m:\u001b[39m \u001b[35m0\u001b[39m\u001b[33m,\u001b[39m childrenAges\u001b[33m:\u001b[39m [] } }) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m t \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m r\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m\n \u001b[90m 243 |\u001b[39m     note(\u001b[32m`99 adults -> ${r.status()} ${short(t, 300)}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 244 |\u001b[39m     expect(r\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 245 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 246 |\u001b[39m   test(\u001b[32m'activity search: unknown city -> none or 4xx; empty body -> 400; never 500'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 247 |\u001b[39m     \u001b[36mconst\u001b[39m u \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mraw(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/activity/search'\u001b[39m \u001b[33m+\u001b[39m \u001b[33mQ\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m actBody({ cityCode\u001b[33m:\u001b[39m \u001b[32m'QQZ'\u001b[39m }) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m ut \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m u\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 24,
+                            "line": 244
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  242 |     const r = await api.raw('POST', '/activity/search' + Q, { data: actBody({ travelers: { adults: 99, children: 0, childrenAges: [] } }) }); const t = await r.text();\n  243 |     note(`99 adults -> ${r.status()} ${short(t, 300)}`);\n> 244 |     expect(r.status()).toBe(400);\n      |                        ^\n  245 |   });\n  246 |   test('activity search: unknown city -> none or 4xx; empty body -> 400; never 500', async ({ api }) => {\n  247 |     const u = await api.raw('POST', '/activity/search' + Q, { data: actBody({ cityCode: 'QQZ' }) }); const ut = await u.text();\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:244:24"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 6,
+                            "line": 40
+                          },
+                          "message": "\u001b[31m\"afterAll\" hook timeout of 120000ms exceeded.\u001b[39m\n\n  38 |   await api.raw('PUT', `${AG}/${agentId}`, { data: { ...m.body, status: APPROVED } });\n  39 | });\n> 40 | test.afterAll(async ({ api }) => {\n     |      ^\n  41 |   for (const id of slotIds) await api.raw('DELETE', `/excursions/setup/timeslots/${id}`);\n  42 |   // any QA slot left on the QA product (e.g. created by a check that should have been refused)\n  43 |   const left = await api.raw('GET', `/excursions/setup/products/${QA_PRODUCT}/timeslots`);\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:40:6"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-fixtures.ts",
+                            "column": 31,
+                            "line": 41
+                          },
+                          "message": "Error: apiRequestContext.get: Request context disposed.\nCall log:\n\u001b[2m  - → GET https://apiproxy.sahilprojects6856.workers.dev/pilot/agent/agents?page=1&pageSize=1000\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.1 (x64; windows 10.0) node/26.13\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\u001b[2m    - Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwidXNlck5hbWUiOiJzYWhpbCIsImRpc3BsYXlOYW1lIjoiU2FoaWwgQ2hhdWhhbiIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNvbXBhbnlBZG1pbiIsImNvbXBhbnlJZCI6IjIiLCJzZWN1cml0eVN0YW1wIjoiOGIxMjZhMzEtMjVjZS00MWMwLWE3ZTEtYjk1ZmE0MTU1ZmE4IiwiZXhwIjoxNzk2NzUxOTA2LCJpc3MiOiJQaWxvdEFQSSIsImF1ZCI6IlBpbG90Q2xpZW50In0.T8Ea7MRASkJF8ZZpaaA66aRYNoeR1A3zf3UZo0i2Lq0\u001b[22m\n\n\n   at api\\api-fixtures.ts:41\n\n  39 |     if (res.status() !== 200 || !body.token) throw new Error(`API login failed: HTTP ${res.status()}`);\n  40 |     const ctx = await newContext(body.token);\n> 41 |     await use({ get: p => ctx.get(rel(p)), post: (p, d) => ctx.post(rel(p), { data: d }), send: (m, p, d: any) => ctx.fetch(rel(p), d?.multipart ? { method: m, multipart: d.multipart } : { method: m, data: d }), raw: (m, p, o) => ctx.fetch(rel(p), { method: m, ...(o || {}), failOnStatusCode: false }), token: body.token });\n     |                               ^\n  42 |     await ctx.dispose();\n  43 |   }, { scope: 'worker' }],\n  44 |   anon: async ({}, use) => {\n    at Object.get (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-fixtures.ts:41:31)\n    at allAgents (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:19:68)\n    at retireAll (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:46:25)\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:55:9"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:45:07.413Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "99 adults -> 200 {\"shoppingSessionId\":\"04226a81-60fa-46c2-9721-3ae763c0994c\",\"excursions\":[{\"activityCode\":\"PX2\",\"provider\":\"Contracted\",\"name\":\"Desert Safari\",\"description\":\"\",\"destinationName\":\"Dubai\",\"countryCode\":\"ARE\",\"latitude\":null,\"longitude\":null,\"durationLabel\":null,\"images\":[],\"currency\":\"AED\",\"fromPrice\""
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-425ee-dults---400-max-group-size--api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-425ee-dults---400-max-group-size--api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-425ee-dults---400-max-group-size--api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                        "column": 24,
+                        "line": 244
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-f3192a633dc06392f90c",
+              "file": "api/api-products-external.spec.ts",
+              "line": 241,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Products API: contracted price",
+          "file": "api/api-products-external.spec.ts",
+          "line": 373,
+          "column": 6,
+          "specs": [
+            {
+              "title": "BUG PAPI-158 (rule 8 Dec): contracted price refuses child age 99 and 99 adults (400)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "child age 99 -> 200 {\"available\":true,\"reason\":null,\"supplierProductId\":2,\"title\":\"Desert Safari\",\"supplierName\":\"Ace Travels\",\"productCode\":\"EX\",\"category\":\"Excursion\",\"kind\":3,\"serviceDate\":\"2027-01-17\",\"serviceEndDate\":null,\"nights\":null,\"cost\":300.00,\"sell\":300.00,\"agentMarkup\":0,\"currency\":\"AED\",\"serviceContractId\":2,\"servicePromotionId\":null,\"notes\":[],\"productTypeId\":2,\"productTypeName\":\"Excursion\",\"cityId\":1,\"cityName\":\"Dubai\",\"supplierId\":1,\"roomPrices\":null,\"paxPrices\":[{\"paxType\":\"Adult\",\"count\":2,\"unitCost\":100.00,\"unitSell\":100.00},{\"paxType\":\"Teen\",\"count\":1,\"unitCost\":100.00,\"unitSell\":100.00}],\"contractName\":\"10/26 - 10/27 Contract\",\"contractCode\":\"CON001\",\"mealPlanCode\":null,\"reasonCode\":null,\""
+                    },
+                    {
+                      "type": "note",
+                      "description": "99 adults -> 200 sell=9900"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6157,
+                      "error": {
+                        "message": "Error: child age 99\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                        "stack": "Error: child age 99\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:437:45",
+                        "location": {
+                          "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                          "column": 45,
+                          "line": 437
+                        },
+                        "snippet": " \u001b[90m 435 |\u001b[39m     \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mraw(\u001b[32m'POST'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/contracted/price'\u001b[39m\u001b[33m,\u001b[39m { data\u001b[33m:\u001b[39m priceBody({ adults\u001b[33m:\u001b[39m \u001b[35m99\u001b[39m }) })\u001b[33m;\u001b[39m \u001b[36mconst\u001b[39m at \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m a\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m\n \u001b[90m 436 |\u001b[39m     note(\u001b[32m`child age 99 -> ${c.status()} ${short(ct, 700)}`\u001b[39m)\u001b[33m;\u001b[39m note(\u001b[32m`99 adults -> ${a.status()} sell=${JSON.parse(at).sell}`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 437 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'child age 99'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m expect(a\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m \u001b[32m'99 adults'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 438 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 439 |\u001b[39m   test(\u001b[32m'broken bodies never 500; empty object is refused'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 440 |\u001b[39m     \u001b[36mconst\u001b[39m bad\u001b[33m:\u001b[39m string[] \u001b[33m=\u001b[39m []\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 45,
+                            "line": 437
+                          },
+                          "message": "Error: child age 99\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  435 |     const a = await api.raw('POST', '/contracted/price', { data: priceBody({ adults: 99 }) }); const at = await a.text();\n  436 |     note(`child age 99 -> ${c.status()} ${short(ct, 700)}`); note(`99 adults -> ${a.status()} sell=${JSON.parse(at).sell}`);\n> 437 |     expect.soft(c.status(), 'child age 99').toBe(400); expect(a.status(), '99 adults').toBe(400);\n      |                                             ^\n  438 |   });\n  439 |   test('broken bodies never 500; empty object is refused', async ({ api }) => {\n  440 |     const bad: string[] = [];\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:437:45"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                            "column": 88,
+                            "line": 437
+                          },
+                          "message": "Error: 99 adults\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  435 |     const a = await api.raw('POST', '/contracted/price', { data: priceBody({ adults: 99 }) }); const at = await a.text();\n  436 |     note(`child age 99 -> ${c.status()} ${short(ct, 700)}`); note(`99 adults -> ${a.status()} sell=${JSON.parse(at).sell}`);\n> 437 |     expect.soft(c.status(), 'child age 99').toBe(400); expect(a.status(), '99 adults').toBe(400);\n      |                                                                                        ^\n  438 |   });\n  439 |   test('broken bodies never 500; empty object is refused', async ({ api }) => {\n  440 |     const bad: string[] = [];\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:437:88"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts",
+                            "column": 51,
+                            "line": 19
+                          },
+                          "message": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON\n\n   at api\\agent-helpers.ts:19\n\n  17 | export const uniq = (tag: string) => `${AGENT_MARK} ${RUN} ${tag} ${Math.random().toString(36).slice(2, 6)}`;\n  18 |\n> 19 | export const allAgents = async (api: any) => rows(await (await api.get(`${AG}?page=1&pageSize=1000`)).json());\n     |                                                   ^\n  20 |\n  21 | /** create an agent; returns the response, its id (if it was created) and the body sent */\n  22 | export async function make(api: any, tag: string, over: object = {}, made?: number[]) {\n    at allAgents (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:19:51)\n    at retireAll (C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\agent-helpers.ts:46:19)\n    at C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts:55:3"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-08T15:47:39.279Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "child age 99 -> 200 {\"available\":true,\"reason\":null,\"supplierProductId\":2,\"title\":\"Desert Safari\",\"supplierName\":\"Ace Travels\",\"productCode\":\"EX\",\"category\":\"Excursion\",\"kind\":3,\"serviceDate\":\"2027-01-17\",\"serviceEndDate\":null,\"nights\":null,\"cost\":300.00,\"sell\":300.00,\"agentMarkup\":0,\"currency\":\"AED\",\"serviceContractId\":2,\"servicePromotionId\":null,\"notes\":[],\"productTypeId\":2,\"productTypeName\":\"Excursion\",\"cityId\":1,\"cityName\":\"Dubai\",\"supplierId\":1,\"roomPrices\":null,\"paxPrices\":[{\"paxType\":\"Adult\",\"count\":2,\"unitCost\":100.00,\"unitSell\":100.00},{\"paxType\":\"Teen\",\"count\":1,\"unitCost\":100.00,\"unitSell\":100.00}],\"contractName\":\"10/26 - 10/27 Contract\",\"contractCode\":\"CON001\",\"mealPlanCode\":null,\"reasonCode\":null,\""
+                        },
+                        {
+                          "type": "note",
+                          "description": "99 adults -> 200 sell=9900"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-f1d7d-d-age-99-and-99-adults-400--api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-f1d7d-d-age-99-and-99-adults-400--api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Test Account\\Documents\\erp-automation\\test-results-answers\\api-products-external-Prod-f1d7d-d-age-99-and-99-adults-400--api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Test Account\\Documents\\erp-automation\\tests\\api\\api-products-external.spec.ts",
+                        "column": 45,
+                        "line": 437
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0fff069e63820715ac02-1fc607dbbc35b8bc8747",
+              "file": "api/api-products-external.spec.ts",
+              "line": 433,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T15:37:54.309Z",
+    "duration": 737205.364,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

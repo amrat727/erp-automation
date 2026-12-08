@@ -1,0 +1,82 @@
+
+Running 46 tests using 1 worker
+
+[1/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › page 0 -> no server error, valid JSON
+[2/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › negative page -> no server error, valid JSON
+[3/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › text page -> no server error, valid JSON
+[4/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › huge page -> no server error, valid JSON
+[5/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › page size 0 -> no server error, valid JSON
+[6/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › negative page size -> no server error, valid JSON
+[7/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › page size 100000 -> no server error, valid JSON
+[8/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › no paging -> no server error, valid JSON
+[9/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › unknown sort -> no server error, valid JSON
+[10/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › sort by sql text -> no server error, valid JSON
+[11/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › sort descending text -> no server error, valid JSON
+[12/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › IsActive text -> no server error, valid JSON
+[13/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › Filters garbage -> no server error, valid JSON
+[14/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › Filters unknown key -> no server error, valid JSON
+[15/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › name filter 5000 chars -> no server error, valid JSON
+[16/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › name filter sql -> no server error, valid JSON
+[17/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › name filter percent -> no server error, valid JSON
+[18/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › name filter underscore -> no server error, valid JSON
+[19/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › name filter null byte -> no server error, valid JSON
+[20/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › name filter unicode -> no server error, valid JSON
+[21/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › name filter html -> no server error, valid JSON
+[22/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › code filter -> no server error, valid JSON
+[23/46] [api] › tests\api\api-supplier-edge.spec.ts:25:5 › Supplier API edge: the supplier list › status filter text -> no server error, valid JSON
+[24/46] [api] › tests\api\api-supplier-edge.spec.ts:31:3 › Supplier API edge: the supplier list › a name filter that matches nothing returns nothing, a SQL-style filter does not dump the table
+[25/46] [api] › tests\api\api-supplier-edge.spec.ts:38:3 › Supplier API edge: the supplier list › "%" and "_" in the name filter are plain characters (no wildcard)
+[26/46] [api] › tests\api\api-supplier-edge.spec.ts:44:3 › Supplier API edge: the supplier list › upper and lower case filters find the same suppliers
+[27/46] [api] › tests\api\api-supplier-edge.spec.ts:51:3 › Supplier API edge: the supplier list › the documented Search parameter filters the supplier list (BUG: ignored)
+[28/46] [api] › tests\api\api-supplier-edge.spec.ts:54:3 › Supplier API edge: the supplier list › a full page of 1000 suppliers answers in under 8 seconds
+[29/46] [api] › tests\api\api-supplier-edge.spec.ts:59:3 › Supplier API edge: the supplier list › the supplier lookup (/suppliers) handles odd values (take, search, activeOnly)
+[30/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /supplier/suppliers/{id}
+[31/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}
+[32/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /supplier/suppliers/{id}/addresses
+[33/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /supplier/suppliers/{id}/contacts
+[34/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}/contacts
+[35/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /supplier/suppliers/{id}/currencies
+[36/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /supplier/suppliers/{id}/documents
+[37/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}/content
+[38/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}/products
+[39/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}/service-categories
+[40/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}/change-requests
+[41/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}/invoice-submissions
+[42/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/{id}/redemptions
+[43/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /supplier/suppliers/contacts/{id}
+[44/46] [api] › tests\api\api-supplier-edge.spec.ts:75:5 › Supplier API edge: bad ids on every single-supplier GET give 4xx, never 5xx › GET /suppliers/products/{id}
+[45/46] [api] › tests\api\api-supplier-edge.spec.ts:139:3 › Supplier API edge: names and codes › a name that differs only by a double space inside is the same name (BUG on Core lists: saved twice)
+  1) [api] › tests\api\api-supplier-edge.spec.ts:139:3 › Supplier API edge: names and codes › a name that differs only by a double space inside is the same name (BUG on Core lists: saved twice) 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 2
+    Received array:  [{"approvalStatus": 2, "cityName": "Dubai", "code": "DXB-334", "companyCode": null, "email": "qa.api.supplier@example.com", "externalCode": "", "id": 381, "isActive": true, "legalName": "QA Auto API Supplier PSVMRM Edge  Twin LLC", "name": "QA Auto API Supplier PSVMRM Edge Twin", "phone": "", "products": [], "serviceTypes": [{"id": 1, "name": "Hotel"}], "status": 2, "statusName": "OnHold", "supplierProducts": "1"}, {"approvalStatus": 2, "cityName": "Dubai", "code": "DXB-333", "companyCode": null, "email": "qa.api.supplier@example.com", "externalCode": "", "id": 380, "isActive": true, "legalName": "QA Auto API Supplier PSVMRM Edge Twin LLC", "name": "QA Auto API Supplier PSVMRM Edge Twin", "phone": "", "products": [], "serviceTypes": [{"id": 1, "name": "Hotel"}], "status": 2, "statusName": "OnHold", "supplierProducts": "1"}]
+
+      141 |     await api.post(SUP, supplierBody(l, n));
+      142 |     await api.post(SUP, supplierBody(l, n.replace(' Twin', '  Twin')));
+    > 143 |     expect((await byPrefix(api, `${MARK}`)).filter((s: any) => String(s.name).replace(/\s+/g, ' ') === n)).toHaveLength(1);
+          |                                                                                                            ^
+      144 |   });
+      145 |   test('a create that sends the id of an existing supplier does not overwrite it', async ({ api }) => {
+      146 |     const a = `${MARK} Owner A`;
+        at C:\Users\Test Account\Documents\erp-automation\tests\api\api-supplier-edge.spec.ts:143:108
+
+    Error Context: test-results\api-supplier-edge-Supplier-f7486--on-Core-lists-saved-twice--api\error-context.md
+
+    Error Context: test-results\api-supplier-edge-Supplier-f7486--on-Core-lists-saved-twice--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\api-supplier-edge-Supplier-f7486--on-Core-lists-saved-twice--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\api-supplier-edge-Supplier-f7486--on-Core-lists-saved-twice--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[46/46] [api] › tests\api\api-supplier-edge.spec.ts:161:3 › Supplier API edge: names and codes › 1 MB name is refused quickly (BUG on Core lists: HTTP 500)
+  1 failed
+    [api] › tests\api\api-supplier-edge.spec.ts:139:3 › Supplier API edge: names and codes › a name that differs only by a double space inside is the same name (BUG on Core lists: saved twice) 
+  45 passed (1.1m)

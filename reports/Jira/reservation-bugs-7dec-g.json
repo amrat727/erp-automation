@@ -1,0 +1,20 @@
+[
+  {
+    "result": "new",
+    "summary": "BUG-312: Cancelling a booking inside the contract's charge window records no cancellation charge - no charge field, charge null, booking cancelled for free (25% = AED 648 expected)",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-money-and-cancellation", "business-rule", "build-v1.0.2"],
+    "priority": "Highest",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nRule (product owner, 6 Dec 2026): the back-office cancellation charge must come AUTOMATICALLY from the contract cancellation policy (staff may change it); empty / 0 is a bug. A partly refundable cancellation: only the refundable part of the credit comes back, the charge stays owed.\n\nSteps (reservation 000326, QA agent AG-00567, AED):\n1. Product Search > Marina Bay Hotel, Deluxe Room Marina View, 19-22 Dec 2026 (12 days ahead), 2 adults -> card says \"Partially refundable\", AED 2,592.00, cost AED 2,268.00 -> Book.\n2. Line > product detail: \"Cancelling now costs 25% of the price\"; table 05-11 Dec 25%, 12-16 Dec 50%, 17-18 Dec 100%, 19 Dec 100%.\n3. Raise + post the agent invoice (AED 2,592.00); agent receipt AED 1,000; Pay Supplier AED 500.\n4. Header status > Cancelled -> \"Cancel Reservation\" dialog > Save 1 change.\n\nActual:\n- The dialog has no cancellation charge at all (screenshot) - only status and Reason / note.\n- GET /reservations/326/itinerary/107/cancellation (before cancelling): {\"charge\":null,\"basis\":\"Staff\",\"chargeRequired\":false,\"refund\":null,\"terms\":[],\"note\":\"Back-office reservation — the charge is recorded on the reservation; there's no refund flow.\"} - the contract terms are not used.\n- PUT /reservations/326/itinerary/status sends {\"cancellationCharge\":null,\"supplierCharge\":null}.\n- After the cancel: Accounting BILLED AED 0.00, COST AED 0.00, due from agent -1,000 (all money owed back), invoice still Posted and not credited (statement invoiced 2592, credited 0, dueFromAgent 1592), agent credit 10,000 of 10,000.\n\nExpected: the charge is pre-filled from the policy - 25% of AED 2,592.00 = AED 648.00 billed to the agent (supplier charge 25% of cost = AED 567.00), editable by staff; after saving: billed 648, credit note for AED 1,944.00 (the refundable part), due from agent 648 - 1,000 = -352, AED 648 stays used on the credit line.\n\nAutomation: tests/e2e/booking-flow.spec.ts with CANCEL_DAYS=12 CANCEL_PCT=25 (TC-E2E-07 / 08, full-run/res7dec/charge2.txt). QA invoice cancelled, money voided, booking cancelled, agent blocked.",
+    "shots": ["screenshots/res7dec/charged-cancel-dialog-no-charge.png"]
+  },
+  {
+    "result": "new",
+    "summary": "BUG-313: The same booking is \"Partially refundable\" in Product Search but \"Refundable: No / Non-refundable\" on the itinerary line",
+    "epic": "KAN-14",
+    "labels": ["automation", "reservation-booking", "build-v1.0.2"],
+    "priority": "Medium",
+    "description": "Build v1.0.2 (7 Dec 2026), Sandbox company.\n\nSteps: Product Search > Marina Bay Hotel, Deluxe Room Marina View, 19-22 Dec 2026 (inside the contract's 25% window) -> the room reads \"Partially refundable\". Book it (reservation 000326) > Itinerary > open product detail.\n\nActual: the line says \"Non-refundable\" under the hotel and \"Cancellation - Refundable: No\", while the table under it says \"Cancelling now costs 25% of the price\" (25% / 50% / 100% bands).\n\nExpected: the line keeps the offer's wording - \"Partially refundable\" (75% refundable today) - and only shows \"Non-refundable\" when cancelling costs 100%.\n\nAutomation: tests/e2e/booking-flow.spec.ts with CANCEL_DAYS=12 CANCEL_PCT=25, TC-E2E-02 / 06 log (full-run/res7dec/charge2.txt).",
+    "shots": []
+  }
+]
