@@ -1,0 +1,20 @@
+// Re-check the products agent findings (8 Dec) with raw calls.
+import 'dotenv/config';
+const B = (process.env.API_BASE || 'https://apiproxy.sahilprojects6856.workers.dev/pilot').replace(/\/$/, '');
+const l = await fetch(`${B}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ companyCode: process.env.ERP_COMPANY_CODE, userName: process.env.ERP_USERNAME, password: process.env.ERP_PASSWORD }) });
+const { token } = await l.json(); const H = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+const d = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const c = async (label, m, p, b) => { const r = await fetch(B + p, { method: m, headers: H, body: b ? JSON.stringify(b) : undefined }); console.log(label.padEnd(34), r.status, (await r.text()).slice(0, 150).replace(/\s+/g, ' ')); };
+const fs = { origin: 'DXB', destination: 'BOM', departureDate: d(40), tripType: 'OneWay', cabin: 'Economy', passengers: { adults: 1, children: 0, infants: 0 } };
+await c('F1 flight search valid', 'POST', '/flight/search?agentId=1&currency=AED', fs);
+await c('F2 flight search past date', 'POST', '/flight/search?agentId=1&currency=AED', { ...fs, departureDate: '2020-01-01' });
+await c('F3 fare-rule unknown', 'POST', '/flight/fare-rule', { shoppingSessionId: 'QA-NOPE', offerId: 'QA-NOPE' });
+await c('F3 ticket unknown', 'POST', '/flight/ticket', { bookingId: 'QA-NOPE-999999999' });
+await c('F4 price infants -1', 'POST', '/contracted/price', { supplierProductId: 2, serviceDate: d(40), adults: 2, childAges: [], infants: -1 });
+await c('F5 price rooms 0', 'POST', '/contracted/price', { supplierProductId: 21, serviceDate: d(40), nights: 2, adults: 1, childAges: [], rooms: 0 });
+await c('F6 price unknown agent', 'POST', '/contracted/price', { supplierProductId: 2, serviceDate: d(40), adults: 2, childAges: [], agentId: 999999999 });
+await c('F7 availability from>to', 'GET', `/excursions/setup/products/23/availability?from=${d(42)}&to=${d(40)}`);
+await c('F8 availability no dates', 'GET', '/excursions/setup/products/23/availability');
+await c('F9 meal plans unknown supplier', 'GET', '/suppliers/999999999/service-types/1/meal-plans');
+await c('F9 sibling occupancies', 'GET', '/suppliers/999999999/service-types/1/occupancies');
+await c('F10 unknown service type', 'GET', '/suppliers/12/service-types/999999999/occupancies');

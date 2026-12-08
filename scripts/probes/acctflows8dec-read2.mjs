@@ -1,0 +1,27 @@
+// 8 Dec 2026 READ-ONLY probe (GET only): compact views for the acctflows spec.
+import 'dotenv/config';
+const BASE = (process.env.API_BASE || 'https://apiproxy.sahilprojects6856.workers.dev/pilot').replace(/\/$/, '');
+const l = await fetch(BASE + '/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ companyCode: process.env.ERP_COMPANY_CODE, userName: process.env.ERP_USERNAME, password: process.env.ERP_PASSWORD }) });
+const tok = (await l.json()).token;
+const g = async p => { const r = await fetch(BASE + p, { headers: { Authorization: 'Bearer ' + tok } }); const t = await r.text(); try { return { s: r.status, j: JSON.parse(t) }; } catch { return { s: r.status, t: t.slice(0, 300) }; } };
+const coa = await g('/accounts/chartofaccounts?Page=1&PageSize=200');
+console.log('COA', coa.j.items.map(a => `${a.id}:${a.code}:${a.name}:${a.classification}:${a.isActive}:ctl${a.isControlAccount}:bank${a.isBankAccount}:cur[${a.currencies.map(c=>c.code)}]`).join('\n'));
+const show = async (p, n = 1200) => { const r = await g(p); console.log('\n==', p, r.s, JSON.stringify(r.j ?? r.t).slice(0, n)); };
+await show('/accounts/year-end/2026', 2000);
+await show('/accounts/year-end/2027', 600);
+await show('/accounts/reports/trial-balance?from=2026-01-01&to=2026-12-31', 2500);
+await show('/accounts/reports/trial-balance?from=2026-01-01&to=2026-12-31&excludeYearEnd=true', 2500);
+await show('/accounts/reports/ledger?accountId=2&from=2026-12-01&to=2026-12-31', 1500);
+await show('/accounts/recurring-journals', 1500);
+await show('/accounts/exchangerates/resolve?from=USD&to=AED&date=2026-12-08', 500);
+await show('/accounts/exchangerates/resolve?from=AED&to=USD&date=2026-12-08', 500);
+await show('/accounts/exchangerates/resolve?exchangeTypeId=1&from=USD&to=AED&date=2026-12-08', 500);
+await show('/accounts/revaluation/preview', 1200);
+await show('/accounts/journals/unposted-money', 800);
+await show('/accounts/refund-payouts', 800);
+await show('/accounts/bank-reconciliation?accountId=2', 800);
+await show('/accounts/reports/party-balances?partyType=1', 1200);
+await show('/accounts/reports/ageing?partyType=1', 1200);
+await show('/accounts/agent-invoices?page=1&pageSize=2', 1500);
+await show('/accounts/supplier-invoices?page=1&pageSize=2', 1200);
+await show('/accounts/exchangerates?Page=1&PageSize=50', 1500);
