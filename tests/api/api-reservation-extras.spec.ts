@@ -176,12 +176,12 @@ test.describe('resextra: quote itinerary manual lines', () => {
     if (r.status() < 300) await api.raw('PUT', `/quotes/${q}/itinerary/${line}/pricing`, { data: pricing() });
     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
   });
-  test('quote line pricing: sell 0 and cost above sell (a loss) are recorded (rule question)', async ({ api }) => {
+  test('BUG PAPI-155 (rule 8 Dec: cost never above sell): quote line pricing sell 50 / cost 90 refused; sell 0 recorded', async ({ api }) => {
     const q = await mkQuote(api); const j = await json(await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() }));
     const z = await api.raw('PUT', `/quotes/${q}/itinerary/${j.id}/pricing`, { data: pricing({ amount: 0, cost: 0 }) });
     const loss = await api.raw('PUT', `/quotes/${q}/itinerary/${j.id}/pricing`, { data: pricing({ amount: 50, cost: 90 }) });
     note(`sell 0 / cost 0 -> ${z.status()}; sell 50 / cost 90 -> ${loss.status()}`);
-    expect(z.status()).toBeLessThan(500); expect(loss.status()).toBeLessThan(500);
+    expect(z.status()).toBeLessThan(500); expect(isRefused(loss.status()), 'cost above sell must be refused').toBe(true);
   });
   const addBad: [string, object][] = [
     ['kind 0', { kind: 0 }], ['kind 6', { kind: 6 }], ['kind 99', { kind: 99 }], ['amount -5', { amount: -5 }], ['amount 1e15', { amount: 1e15 }], ['end before start', { serviceDate: '2027-03-05', serviceEndDate: '2027-03-01' }],
@@ -278,12 +278,12 @@ test.describe('resextra: reservation itinerary manual lines and totals', () => {
     expect(isRefused(p.status()), `HTTP ${p.status()} ${t.slice(0, 160)}`).toBe(true);
     expect(after).toBe(100);
   });
-  test('reservation line pricing: sell 0 and cost above sell are recorded (rule question)', async ({ api }) => {
+  test('BUG PAPI-155 (rule 8 Dec: cost never above sell): reservation line pricing sell 50 / cost 90 refused; sell 0 recorded', async ({ api }) => {
     const r = await mkRes(api); const j = await json(await api.raw('POST', `/reservations/${r}/itinerary`, { data: item() }));
     const z = await api.raw('PUT', `/reservations/${r}/itinerary/${j.id}/pricing`, { data: pricing({ amount: 0, cost: 0 }) });
     const loss = await api.raw('PUT', `/reservations/${r}/itinerary/${j.id}/pricing`, { data: pricing({ amount: 50, cost: 90 }) });
     note(`reservation sell 0 -> ${z.status()}; sell 50 / cost 90 -> ${loss.status()}`);
-    expect(z.status()).toBeLessThan(500); expect(loss.status()).toBeLessThan(500);
+    expect(z.status()).toBeLessThan(500); expect(isRefused(loss.status()), 'cost above sell must be refused').toBe(true);
   });
   test('reservation line ids that do not exist: 404; a line of reservation A is not reachable through reservation B', async ({ api }) => {
     const a = await mkRes(api), b = await mkRes(api); const j = await json(await api.raw('POST', `/reservations/${a}/itinerary`, { data: item() })); const out: string[] = [];
@@ -335,12 +335,13 @@ test.describe('resextra: travellers on a QA reservation', () => {
     if (nid) await api.raw('DELETE', `${base}/${nid}`);
     expect(isRefused(a.status()), `HTTP ${a.status()} ${t.slice(0, 160)}`).toBe(true);
   });
-  test('traveller rule questions (recorded): adult aged 3, first name with html, first name only digits', async ({ api }) => {
+  test('traveller: adult aged 3 refused (BUG PAPI-156, rule 8 Dec: adult 18+); html / digits first name recorded', async ({ api }) => {
     const base = await sharedPax(api); const out: string[] = [];
     for (const [l, over] of [['adult aged 3', { age: 3 }], ['html first name', { firstName: '<script>alert(1)</script>' }], ['digits first name', { firstName: '12345' }]] as [string, any][]) {
       const a = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'QA', lastName: 'Pax', age: 30, isLead: false, ...over } }); const t = await a.text(); out.push(`${l} -> ${a.status()}`);
       const nid = a.status() < 300 ? idOf(t) : undefined; if (nid) await api.raw('DELETE', `${base}/${nid}`);
       expect(a.status(), l).toBeLessThan(500);
+      if (l === 'adult aged 3') expect.soft(isRefused(a.status()), 'adult under 18 must be refused').toBe(true);
     }
     note(out.join(' | '));
   });
