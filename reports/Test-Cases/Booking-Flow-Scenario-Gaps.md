@@ -70,7 +70,14 @@ so those are listed as gaps too.
   before new scenarios are added on top of them.
 - On DMC only realistic data may be created, and every booking must be approved first.
 
-## 4. Suggested order
+## 4. Status
+
+| Gap | Status (10 Dec 2026) |
+|---|---|
+| G1 + G3 | Written: `b2b-automation/tests/booking/penalty-and-erp.spec.ts` (PEN-01..11). Rove Downtown, 1 night 8 days ahead, 50 % band. Only PEN-01 (read only) has run so far. |
+| G2 | Written (NR-01..03) but **skipped**: no hotel contract on DMC has a non-refundable rate. Needs one, then set `B2B_NR_HOTEL`. |
+
+## 5. Suggested order
 
 1. G1 + G2 + G3: penalty cancel, non-refundable, B2B → ERP check (one new spec).
 2. G4 + G5 + G6: turn the manual 10 Dec price checks into automated tests.
