@@ -957,7 +957,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     console.log('transactions at the end: ' + t.slice(t.indexOf('Cash position'), t.indexOf('Cash position') + 700));
     expect(await signedAfter('Cash position'), 'in 1,000 - out 1,000 - out 500 + in 500').toBe(0);
-    expect(t, 'refund listed with its mode and reference').toContain('Bank transfer · QA-RFND-' + STAMP);
+    expect(t, 'refund listed with its mode and reference').toContain('Bank transfer · ' + REF + '-RFND-' + STAMP);
     const credit = await agentCredit();
     console.log('agent credit at the end: ' + JSON.stringify(credit));
     expect(credit.available, 'a cancelled, settled booking holds no credit').toBe(fullCredit(credit));
