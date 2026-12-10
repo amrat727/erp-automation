@@ -1,0 +1,78 @@
+# Booking flow (ERP → B2B): scenario gaps
+
+_10 Dec 2026. Based on the test titles in these specs:_
+`tests/e2e/booking-flow`, `tests/e2e/booking-edit`, `tests/reservation/*`, `tests/quotes/*`,
+`tests/api/api-reservation-*`, `b2b-automation/tests/booking/*`, `b2b-automation/tests/search/*`.
+
+## 1. What is already covered
+
+| Area | Covered by | What it checks |
+|---|---|---|
+| ERP booking, start to end | booking-flow TC-E2E-01..11 | new agent, access, product search, hotel booked, money (sell/cost/margin), invoice, part receipt, part supplier payment, documents, **free** cancel, credit note, refunds, audit, allotment returned |
+| ERP itinerary edit | booking-edit EDIT-00..12 | add hotel / activity / transfer, remove a line, change hotel dates, back dates, extreme inputs, re-price, a confirmed line is locked |
+| B2B hotel booking | hotel-booking TC-BOOK-01..11 | book on credit line, credit goes down, **free** cancel, credit back, invoice and voucher |
+| B2B amendment | amendment TC-AMD-01..09 | one extra night (instant change), special request, withdraw, free cancel |
+| B2B search | search TC-SRCH-01..08 | one hotel price incl. early bird, activities / transfers / flights return results, required fields |
+| Reservation API | api-reservation-* | status walk, traveller rules, transactions, overpayment, quote versions, 404 / 401 / never 500 |
+| Reservation / Quote screens | reservation-ui, quotes-ui | lists, filters, forms, tabs, totals on **existing** records (read only) |
+
+**Pattern:** the "happy path" (one hotel, AED, credit line, free cancel) is tested well.
+Almost everything else is either not tested or was checked only **manually** on 10 Dec
+(B2B deep validation, bookings 000466 / 000468 / 000469). Manual checks do not repeat,
+so those are listed as gaps too.
+
+## 2. Gaps, most risky first
+
+### P1: money can go wrong
+
+| # | Missing scenario | Why it matters |
+|---|---|---|
+| G1 | **Cancel inside a penalty window** (25 % / 100 % band): charge, partial credit note, supplier cost, agent credit | Every test cancels for free. The real money case is not tested in ERP or B2B. |
+| G2 | **Non-refundable rate**: book, then cancel → full charge, nothing refunded | Not tested at all |
+| G3 | **B2B booking checked in the ERP**: same reservation, agent, guests, sell / cost, supplier, cancellation table, invoice | B2B tests check only the B2B screens |
+| G4 | **Agent markup** (%, fixed, per service type, different per agent) → B2B sell price | Checked manually only (10 Dec) |
+| G5 | **Child pricing by product age bands** (infant 0–2 on one hotel, 0–4 on another), extra bed, child supplement + family rate | Checked manually only |
+| G6 | **Contract priority**: two contracts on the same dates → the higher number wins | Checked manually only |
+| G7 | **Credit limit edges**: price above available credit is refused; price exactly equal is allowed | Not tested |
+| G8 | **Amendment with money**: shorter stay (refund the difference), date shift, change with a penalty, team request quoted → agent accepts → pays | Only "one night longer" and "withdraw" are tested |
+
+### P2: booking can go to the wrong state
+
+| # | Missing scenario | Why it matters |
+|---|---|---|
+| G9 | **Allotment**: stop sale hides the room; release period; "on request" booking → On Request → ERP confirms or rejects | Only "rooms go back after cancel" is tested |
+| G10 | **Last room**: two agents book the last room at the same time; double click on Book → one booking only | Duplicate bookings / overbooking |
+| G11 | **Price changed between search and book** (contract edited, promotion ended) → agent sees the new price before paying | Not tested |
+| G12 | **Promotions**: stay-pay (4 = 3), min-stay, combinable vs not combinable | Only early bird is tested |
+| G13 | **Activity and transfer booked from B2B** (and cancelled) | Done manually (000468 / 000469), not automated |
+| G14 | **Cart with several services** (hotel + activity + transfer) in one booking; multi-room booking | Not tested |
+| G15 | **Quote → booking**: create a quote, publish, agent accepts, convert to a reservation; B2B "Add to quote" | Only reads of an existing quote |
+
+### P3: rules, roles and edges
+
+| # | Missing scenario | Why it matters |
+|---|---|---|
+| G16 | **Occupancy**: 5–6 adult room shows in B2B; too many people → "no result found"; guests 2+ count toward capacity | Owner rules (10 Dec), manual only |
+| G17 | **Dates**: same-day check-in, year boundary (31 Dec – 3 Jan), weekday vs weekend rate, long stay (30 nights) | Not tested |
+| G18 | **Another currency** (USD agent), exchange rate applied, VAT from company details | booking-flow can do it only with BOOK_CUR set; normally skipped |
+| G19 | **B2B users with fewer rights** (search only, no book); Blocked / On hold agent trying to book in B2B | Only checked through the ERP API |
+| G20 | **Checkout negatives**: missing guest names, guest ages not matching the search, terms not accepted | Not tested |
+| G21 | **Status flow in the UI**: On Request → Confirmed → Vouchered, supplier confirmation number entered | API walk only |
+| G22 | **E-mails**: confirmation / cancellation e-mail content (guest, dates, price), without sending to real people | Only the time zone of "Emails sent" is checked |
+| G23 | **Agent must not see** supplier e-mail / phone; supplier and contract check-in/out times match | Owner rules (10 Dec), manual only |
+
+## 3. Also worth knowing
+
+- Several B2B tests expect fixed amounts (for example AED 2,203.20). If the contract
+  changes, they fail even when the app is right. Better: work out the expected price
+  from the ERP contract in the test.
+- Sandbox was deleted on 9 Dec. Tests built on Sandbox data must be re-checked on DMC
+  before new scenarios are added on top of them.
+- On DMC only realistic data may be created, and every booking must be approved first.
+
+## 4. Suggested order
+
+1. G1 + G2 + G3: penalty cancel, non-refundable, B2B → ERP check (one new spec).
+2. G4 + G5 + G6: turn the manual 10 Dec price checks into automated tests.
+3. G8 + G9 + G13: amendments with money, allotment / on request, activity and transfer.
+4. The rest, in P2 → P3 order.
