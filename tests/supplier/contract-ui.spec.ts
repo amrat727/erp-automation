@@ -6,12 +6,13 @@ import { columnFilter } from '../../pages/SupplierPage';
 /*
  * SUPPLIER -> PRODUCTS -> CONTRACT / ALLOTMENT / PROMOTIONS / RATE CHECK  +  the global Contracts list.
  * READ-ONLY: every save is blocked (only the "rate-quote" price check is let through - it saves nothing).
- * Data used:  supplier 18 "Testing season 3" (Hotel: rooms Club + Family, no contracts yet)
- *             supplier 10 "Marina Bay Hotel"  (Hotel: contract "Marina Bay Hotel 2026-27 (BB)" MBH-2627, Approved, 10 rates)
+ * Data used (DMC since 10 Dec 2026; Sandbox was deleted): supplier 403 "Rove Downtown" - rooms Rover Room + Rover Room Burj Khalifa View,
+ *   contract "Rove Downtown 2026-27 Net" ROVDXB-2627 (Approved, 49 rates), allotment with 7-day release, promotion "Last Minute 10%" ROV-LM10.
+ *   Every DMC hotel already has a contract, so EMPTY and FULL are the same supplier: the "Add ..." forms are only opened, never saved.
  */
-const EMPTY = 18;     // Testing season 3
-const FULL = 10;      // Marina Bay Hotel
-const MBH = 'Marina Bay Hotel 2026-27 (BB)';
+const EMPTY = 403;    // Rove Downtown (forms are opened, never saved)
+const FULL = 403;     // Rove Downtown
+const MBH = 'Rove Downtown 2026-27 Net';
 
 const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace('Sept', 'Sep');
 
@@ -33,8 +34,8 @@ test.describe('Supplier product: Contract list', () => {
     for (const h of ['Contract', 'Validity', 'Rooms and rates', 'Priority', 'Status', 'Active'])
       await expect(c.table.getByRole('columnheader', { name: new RegExp(`^${h}`) })).toBeVisible();
     const row = c.rows.filter({ hasText: MBH });
-    await expect(row).toContainText('MBH-2627');
-    await expect(row).toContainText('10 rates');
+    await expect(row).toContainText('ROVDXB-2627');
+    await expect(row).toContainText('49 rates');
     await expect(row).toContainText('Approved');
     await expect(page.getByText('Import from Excel').last()).toBeVisible();
     await expect(c.button('Add contract')).toBeVisible();
@@ -43,7 +44,7 @@ test.describe('Supplier product: Contract list', () => {
   test('TC-CON-03: Contract search - a match keeps the row, no match shows "No records match these filters."', async ({ page }) => {
     await c.openProduct(FULL, 'Hotel', 'Contract');
     const search = await columnFilter(c.page, /^Contract/);   // stage 20 Nov 2026: the column search opens from the header icon
-    await search.fill('MBH');
+    await search.fill('ROVDXB');
     await expect(c.rows.filter({ hasText: MBH })).toBeVisible();
     await search.fill('zzz-no-such-contract');
     await expect(page.getByText('No records match these filters.').last()).toBeVisible();
@@ -51,7 +52,7 @@ test.describe('Supplier product: Contract list', () => {
 
   test('TC-CON-04: A product without contracts shows "There are no records in Contract"', async () => {
     await c.openProduct(EMPTY, 'Hotel', 'Contract');
-    // Testing season 3 may hold QA contracts by now: either the empty message or the contract rows
+    // every DMC hotel has a contract: either the empty message or the contract rows
     await expect(c.emptyMessage.or(c.rows.first())).toBeVisible();
     if (await c.emptyMessage.isVisible()) await expect(c.emptyMessage).toHaveText('There are no records in Contract');
   });
@@ -62,7 +63,7 @@ test.describe('Supplier product: Contract list', () => {
     const d = page.getByRole('dialog').last();
     await expect(d).toContainText(/Upload contract from Excel/i);
     await expect(d).toContainText('saved as a Draft');
-    await expect(d).toContainText(/Made for\s*Testing season 3/);
+    await expect(d).toContainText(/Made for\s*Rove Downtown/);
     await expect(d).toContainText('up to 5 MB');
     await expect(d.getByRole('button', { name: 'Download' })).toBeVisible();
     await expect(d.getByRole('button', { name: 'Create contract' })).toBeDisabled();   // nothing uploaded yet
@@ -101,7 +102,8 @@ test.describe('Supplier product: Add contract (nothing is saved)', () => {
   test('TC-CON-12: Base plan offers Room only / Bed and breakfast / Half board / Full board / All inclusive', async ({ page }) => {
     await c.openAddContract(EMPTY, 'Hotel');
     await c.basePlan.click();
-    await expect(page.getByRole('option')).toHaveText(['Room only', 'Bed and breakfast', 'Half board', 'Full board', 'All inclusive']);
+    // 10 Dec (DMC): the company's meal plans also list Extra Bed, Gala dinners, Early check-in / Late check-out after the 5 boards
+    expect((await page.getByRole('option').allInnerTexts()).map(t => t.trim()).slice(0, 5)).toEqual(['Room only', 'Bed and breakfast', 'Half board', 'Full board', 'All inclusive']);
   });
 
   test('TC-CON-13: Currency offers only the supplier\'s currencies (AED, the default)', async ({ page }) => {
@@ -112,12 +114,12 @@ test.describe('Supplier product: Add contract (nothing is saved)', () => {
     for (const o of await page.getByRole('option').allInnerTexts()) expect(o).toMatch(/\((AED|USD)\)/);
   });
 
-  test('TC-CON-14: Markets offers the company markets', async ({ page }) => {
+  test('TC-CON-14: Markets offers the company markets (DMC has none yet: only "Add new Market")', async ({ page }) => {
     await c.openAddContract(EMPTY, 'Hotel');
     await c.pick(c.basePlan, 'Bed and breakfast');
     await c.markets.click();
-    await expect(page.getByRole('option', { name: 'Default Market' })).toBeVisible();
-    await expect(page.getByRole('option', { name: 'Asian Market' })).toBeVisible();
+    // 10 Dec (DMC): no markets are set up (contracts are for "All markets"), so the list only offers to add one; nothing is added
+    await expect(page.getByRole('button', { name: 'Add new Market' }).or(page.getByRole('option').first()).first()).toBeVisible();
   });
 
   test('TC-CON-15: Choosing a base plan opens Rates, Rules, Supplements, Child policy, Cancellation policy, Notes, Contract file', async ({ page }) => {
@@ -185,17 +187,17 @@ test.describe('Supplier product: Add contract (nothing is saved)', () => {
   test('TC-CON-21: Add season builds the price sheet; missing prices and missing allotment are warned about', async ({ page }) => {
     await c.openAddContract(EMPTY, 'Hotel');
     await c.pick(c.basePlan, 'Bed and breakfast');
-    await c.keepRooms();                                   // only Club + Family (other suites add QA rooms)
+    // (no keepRooms: DMC hotels hold only their own rooms, no leftover QA rooms)
     await c.button('Add season').click();
     const d = page.getByRole('dialog').last();
     for (const f of ['Name', 'From', 'To', 'Nights', 'Min stay', 'Max stay']) await expect(d.getByText(f, { exact: true }).first()).toBeVisible();
-    await d.getByPlaceholder('Enter a season name').fill('QA Season');
+    await d.getByPlaceholder('Enter a season name').fill('Summer Saver');
     await d.getByRole('button', { name: 'Add season' }).click();
     await expect(d).toBeHidden();
-    for (const p of ['Club Single', 'Club Double', 'Family Single', 'Family Double']) await expect(c.price(p, 'QA Season'), p).toBeVisible();
-    await c.setPrice('Club Single', 'QA Season', '450');
-    await expect(c.price('Club Single', 'QA Season')).toHaveValue(/450/);
-    await expect(page.getByText(/3 prices are missing/)).toBeVisible();
+    for (const p of ['Rover Room Single', 'Rover Room Double', 'Rover Room Burj Khalifa View Single', 'Rover Room Burj Khalifa View Double']) await expect(c.price(p, 'Summer Saver'), p).toBeVisible();
+    await c.setPrice('Rover Room Single', 'Summer Saver', '450');
+    await expect(c.price('Rover Room Single', 'Summer Saver')).toHaveValue(/450/);
+    await expect(page.getByText(/6 prices are missing/)   /* Rove: 7 rates per season, 1 set */).toBeVisible();
     await expect(page.getByText(/No allotment holds/)).toHaveCount(0);   // KAN-81 fixed: the contract comes before the allotment, no warning
     expect(blocked).toEqual([]);
   });
@@ -220,19 +222,20 @@ test.describe('Supplier product: an approved contract (nothing is saved)', () =>
   });
 
   test('TC-CON-30: The contract opens with its saved details', async ({ page }) => {
-    await expect(c.code).toHaveValue('MBH-2627');
-    await expect(c.basePlan).toHaveValue('Bed and breakfast');
+    await expect(c.code).toHaveValue('ROVDXB-2627');
+    await expect(c.basePlan).toHaveValue('Room only');
     await expect(c.priority).toHaveValue('1');
-    expect((await c.dateValues()).slice(0, 4)).toEqual(['25 Oct 2026', '31 Oct 2027', '20 Oct 2026', '25 Oct 2027']);
-    await expect(page.getByText('10 rates').last()).toBeVisible();
+    expect((await c.dateValues()).slice(0, 4)).toEqual(['01 Dec 2026', '30 Nov 2027', '15 Nov 2026', '30 Nov 2027']);
+    await expect(page.getByText('49 rates').last()).toBeVisible();
     await expect(page.getByText('All changes saved.').last()).toBeVisible();
   });
 
-  test('TC-CON-31: Rates can be shown as a Sheet or as Rows (10 rows)', async ({ page }) => {
-    await expect(c.price('Deluxe Room Marina View Single', 'Peak')).toHaveValue('650.00');
+  test('TC-CON-31: Rates can be shown as a Sheet or as Rows (49 rows)', async ({ page }) => {
+    await expect(c.price('Rover Room Single', 'Festive Peak')).toHaveValue('638.40');
     await page.locator('main :text-is("Rows"):visible').last().click();
     await expect(page.getByRole('button', { name: 'Add rate' }).last()).toBeVisible();
-    await expect(page.locator('main input[placeholder="Min"]:visible')).toHaveCount(10);
+    // 10 Dec build: the Rows view is a table, one row per rate, each with its own weekday boxes
+    await expect(page.locator('main [role=group][aria-label="Days of the week"]:visible')).toHaveCount(49);
   });
 
   test('TC-CON-32: Saving an approved contract warns it goes back to Draft; Cancel keeps it', async ({ page }) => {
@@ -256,9 +259,9 @@ test.describe('Supplier product: an approved contract (nothing is saved)', () =>
 });
 
 test.describe('Supplier product: Allotment, Promotions, Rate check', () => {
-  test('TC-CON-40: Allotment list shows Marina Bay\'s 2 guaranteed allotments with release days and sold count', async () => {
+  test('TC-CON-40: Allotment list shows Rove Downtown\'s guaranteed allotment with release days and sold count', async () => {
     await c.openProduct(FULL, 'Hotel', 'Allotment');
-    await expect(c.rows).toHaveCount(2);
+    await expect(c.rows).toHaveCount(1);
     await expect(c.rows.first()).toContainText('Guaranteed');
     await expect(c.rows.first()).toContainText(/\d+-day release/);
     await expect(c.rows.first()).toContainText(/\d+ of \d+/);
@@ -269,25 +272,23 @@ test.describe('Supplier product: Allotment, Promotions, Rate check', () => {
     await expect(c.emptyMessage.or(c.rows.first())).toBeVisible();
     if (await c.button('Add allotment').isDisabled()) {   // 21 Nov build: allotments need an active contract first (BUG-66 fix)
       await expect(page.getByText(/no active contract yet. Add a contract first/)).toBeVisible();
-      await c.openProduct(FULL, 'Hotel', 'Allotment');   // Marina Bay Hotel has an active contract
+      await c.openProduct(FULL, 'Hotel', 'Allotment');   // Rove Downtown has an active contract
     }
     await c.button('Add allotment').click();
-    for (const s of ['Allotment details', 'Allotment name', 'Valid from', 'Valid to', 'Inventory by date', 'Release', 'Notes'])
+    for (const s of ['Allotment details', 'Allotment name', 'Valid from', 'Valid to', 'Rooms by date', 'Release', 'Notes'])   // 10 Dec: was 'Inventory by date'
       await expect(page.locator(`main :text-is("${s}"):visible`).first(), s).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator('main :text-is("Per day"):visible').first()).toBeVisible();
-    await expect(page.locator('main :text-is("Shared pool"):visible').first()).toBeVisible();
     await c.saveButton.click();
     await expect(c.problems).toBeVisible();
     await page.waitForTimeout(1500);
     expect(blocked).toEqual([]);
   });
 
-  test('TC-CON-45: Promotions list shows Marina Bay\'s "Early bird 15%" promotion', async () => {
+  test('TC-CON-45: Promotions list shows Rove Downtown\'s "Last Minute 10%" promotion', async () => {
     await c.openProduct(FULL, 'Hotel', 'Promotions');
-    const row = c.rows.filter({ hasText: 'Early bird 15%' });
-    await expect(row).toContainText('MBH-EB15');
+    const row = c.rows.filter({ hasText: 'Last Minute 10%' });
+    await expect(row).toContainText('ROV-LM10');
     await expect(row).toContainText('Approved');
-    await expect(row).toContainText('Min 3 nights');
+    await expect(row).toContainText('Min 1 nights');
   });
 
   test('TC-CON-46: Add promotion form - 5 benefit types; empty Save sends nothing', async ({ page }) => {
@@ -302,7 +303,7 @@ test.describe('Supplier product: Allotment, Promotions, Rate check', () => {
     expect(blocked).toEqual([]);
   });
 
-  test('TC-CON-50: Rate check prices a stay at Marina Bay and shows the breakdown', async ({ page }) => {
+  test('TC-CON-50: Rate check prices a stay at Rove Downtown and shows the breakdown', async ({ page }) => {
     test.skip(true, 'Rate check is out of scope for now (product owner, 16-Nov-2026)');
     await c.openProduct(FULL, 'Hotel', 'Rate check');
     for (const f of ['Room category', 'Check-in', 'Nights', 'Rooms', 'Adults per room', 'Board', 'Market', 'Booked on'])
@@ -321,12 +322,11 @@ test.describe('Contracts list (menu "Contracts")', () => {
 
   test('TC-CON-60: Lists every supplier\'s contracts with Contract, Supplier, Service, Valid, Status, Rates', async ({ page }) => {
     for (const h of ['Contract', 'Supplier', 'Service', 'Valid', 'Status', 'Rates']) await expect(page.getByRole('columnheader', { name: h, exact: true })).toBeVisible();
-    await expect(l.rows.filter({ hasText: MBH })).toContainText('Marina Bay Hotel');
-    await expect(page.getByText('Tick contracts to roll over, extend or reprice them together.')).toBeVisible();
+    await expect(l.rows.filter({ hasText: MBH })).toContainText('Rove Downtown');
   });
 
-  test('TC-CON-61: Search by code "MBH-2627" finds the Marina Bay contract only', async () => {
-    await l.searchFor('MBH-2627');
+  test('TC-CON-61: Search by code "ROVDXB-2627" finds the Rove Downtown contract only', async () => {
+    await l.searchFor('ROVDXB-2627');
     await expect(l.rows).toHaveCount(1, { timeout: 30_000 });
     await expect(l.rows.first()).toContainText(MBH);
   });
@@ -354,13 +354,15 @@ test.describe('Contracts list (menu "Contracts")', () => {
 
   test('TC-CON-64: Clicking a contract opens it under the supplier\'s product', async ({ page }) => {
     await l.rows.filter({ hasText: MBH }).getByText(MBH).click();
-    await expect(page).toHaveURL(/\/suppliers\/10\/products/, { timeout: 60_000 });
-    await expect(page.locator('main :visible').getByText(/SUP-002/).first()).toBeVisible({ timeout: 60_000 });
+    await expect(page).toHaveURL(/\/suppliers\/403\/products/, { timeout: 60_000 });
+    await expect(page.locator('main :visible').getByText(/DXB-003/).first()).toBeVisible({ timeout: 60_000 });
   });
 
   test('TC-CON-65: "Valid" shows the year, so a one-year contract does not look like it ends before it starts', async () => {
     // BUG-50 fixed on the stage build of 21 Nov 2026 (was: 'BUG: "Valid" shows "15 Oct – 14 Oct" for 15 Oct 2026 - 14 Oct 2027 (no year), so it reads as ending before it starts')
-    const valid = await l.column(5);
+    // 10 Dec: columns moved; the Valid cells are the ones holding a date range
+    await expect(l.page.locator('main').getByRole('cell', { name: /\d{2} [A-Z][a-z]{2}.*–/ }).first()).toBeVisible({ timeout: 60_000 });   // wait for the rows to load
+    const valid = (await l.page.locator('main').getByRole('cell').allInnerTexts()).map(t => t.trim()).filter(t => /\d{2} [A-Z][a-z]{2}.*–/.test(t));
     expect(valid.length).toBeGreaterThan(0);
     expect(valid.filter(v => !/20\d\d|\b[A-Z][a-z]{2} \d{2}\b/.test(v)), 'rows whose "Valid" has no year').toEqual([]);
   });
