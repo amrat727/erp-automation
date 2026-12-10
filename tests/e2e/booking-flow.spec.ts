@@ -997,7 +997,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     const shown = (await panel.innerText()).replace(/\s+/g, ' ');
     console.log('audit history panel: ' + shown.slice(0, 1500));
     await page.screenshot({ path: test.info().outputPath('audit-history.png'), fullPage: true });
-    if (moneyInHistory) expect(shown, 'receipt shown in the history panel').toMatch(new RegExp(amtRx(RCPT)));
+    if (moneyInHistory) expect(shown, 'receipt shown in the history panel (v1.0.2 writes it unformatted: "Amount 1000")').toMatch(new RegExp(amtRx(RCPT) + '|Amount ' + RCPT + '\\b'));
     expect(shown).not.toMatch(/"itemId"|-9223372036854\d+/);
     await page.keyboard.press('Escape');
   });
