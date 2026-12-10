@@ -1,0 +1,202 @@
+[
+ {
+  "key": "KAN-122",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nPackage > Add Package: \"AI Generated\" shows a \"Coming soon\" chip and nothing happens when it is clicked. \"Manual\" opens the package form (/packages/new).",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-122-add-new.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-122-manual.png"
+  ]
+ },
+ {
+  "key": "KAN-139",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nAccounts > Financial Periods: for 2028 and 2029 (\"No periods for 2028 yet\") the Close Year button is disabled. For 2026 (with periods) it stays enabled.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-139-2028.png"
+  ]
+ },
+ {
+  "key": "KAN-149",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nBrowser clock set to 02:00 Dubai time (22:00 UTC the day before): Supplier > Products > Contract > Add contract shows Valid from / Sell from = 11 Dec 2026, the UAE date.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-149-add-contract-dates.png"
+  ]
+ },
+ {
+  "key": "KAN-179",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nThe Add forms of Agent, Supplier, Enquiry, Restrictions and Reservation now end with Cancel + Save. Journal \"Post Journal\" and Documents \"Save Draft / Save and Publish\" kept on purpose, as agreed.",
+  "shots": []
+ },
+ {
+  "key": "KAN-184",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nColumn search (\"Search <column>\") is there on Feedback (\"Search booking\"), Feedback Questions (\"Search group\"), Financial Periods (\"Search period\"), Recurring Journals (\"Search name\") and Data Retention (\"Search record\"). Small note: CMS Documents only says \"Search\". Tax Detail stays a dropdown, as agreed (separate ticket).",
+  "shots": []
+ },
+ {
+  "key": "KAN-186",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nThe standard All / Active / Inactive filter is on Users, Companies, Recurring Journals and Agents; Contracts now lists All / Active / Inactive in that order. Lists without an Active field left out, as explained.",
+  "shots": []
+ },
+ {
+  "key": "KAN-189",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nExchange Rates > switch a rate off: \"Deactivate Exchange Rate? This will mark the exchange rate as inactive.\" with Yes, Deactivate / Cancel. Package \"Unpublish\" kept on purpose.",
+  "shots": []
+ },
+ {
+  "key": "KAN-190",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nMostly fixed: 600 px dialogs on Chart of Accounts, Tax, Tax Detail, Departments, Restrictions, Landmarks, Resource Types; Flex Add 37 px; Resource Mapping / Resource Types rows 43 px; Exchange Rates rows 43 / header 46; Contracts header 46.\nStill different: Contracts list rows are 51 px (standard 43). \"Save Draft\" 33 px moved to its own ticket by the developer.\nLeft in Ready for Testing for the Contracts row height.",
+  "shots": []
+ },
+ {
+  "key": "KAN-199",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nDashboard > Look-to-book now loads (18 searches, 13 with results, 0 bookings), so the portal error from 4 Dec is gone. The ratio itself cannot be checked yet: DMC has no portal booking. Will check after the next portal booking.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-199-look-to-book.png"
+  ]
+ },
+ {
+  "key": "KAN-205",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nAgent > Access: Portal menus has no \"Book\" group. Products: Flight + Accommodation and Multi-center are shown hidden while the agent has no Flight product (agent Sahil Chauhan). B2B portal for that agent offers Hotels, Activities, Transfers, Visa and Cruise (his grants) and no Multicentre / Flight + Hotel.\nNot checked yet: Company > Mapping > Base products (needs a Platform Admin login).",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-205-agent-access.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/b2b-home.png"
+  ]
+ },
+ {
+  "key": "KAN-206",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nPortal CMS > Documents: Edit opens the document as its own screen with a breadcrumb, not a popup; the breadcrumb follows a rename; \"Close All\" shows with 2 open; x with unsaved changes asks \"Discard unsaved changes?\" (Discard / Cancel). Nothing saved.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-206-renamed.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-206-discard.png"
+  ]
+ },
+ {
+  "key": "KAN-210",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nReservation Itinerary shows the right nights: 000451 \"12 Jan - 15 Jan · 3N\", 000455 \"20 Jan - 24 Jan · 4N\", 000457 \"10 Feb - 14 Feb · 4N\".",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-210-itinerary-451.png"
+  ]
+ },
+ {
+  "key": "KAN-212",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nReservation > Documents offers 10 types including \"LPO (purchase order)\" (checked on 000451, 000455, 000457).",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-212-document-types.png"
+  ]
+ },
+ {
+  "key": "KAN-213",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nClosed - not a bug: the Country and Branch columns were removed by mutual agreement.",
+  "shots": []
+ },
+ {
+  "key": "KAN-215",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nAgent credit used now equals the open agent invoices: Corniche 6,877.92 (5,344.39 + 1,533.53), Desert Pearl 10,538.65 (15,055.22 - 4,516.57 received), Thames & Dunes 844.53, Monsoon 186,131.40, Sahil Chauhan 0 (invoice fully paid).",
+  "shots": []
+ },
+ {
+  "key": "KAN-217",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nActivity card on reservation Product Search (2 participants): \"AED 199.50 - Total for 2 participants - AED 99.75 per person\". The API gives 99.75 for 1 adult and 199.50 for 2.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-217-activity-cards.png"
+  ]
+ },
+ {
+  "key": "KAN-219",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nPOST /hotel/search with a child aged 30 or 18 -> 400 \"Room 1: a child's age must be 0 to 17 - anyone older travels as an adult.\" (INVALID_CHILD_AGE). Ages 17 and 5 search normally.",
+  "shots": []
+ },
+ {
+  "key": "KAN-221",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nCould not be checked yet: in DMC the transfer search answers \"0 transfers available - No contracted transfer can be sold in Dubai on this date\" (DXB Airport to Palm Jumeirah / Dubai Marina, 20 Mar 2027). Needs a Transfer product with an approved contract first.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-221-transfer-cards.png"
+  ]
+ },
+ {
+  "key": "KAN-223",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nPartly seen: Audit History of 000452 now shows the money - \"Amrat created transaction ... Account Emirates NBD - AED Current Account, Amount 304.5\" (4 receipts), the agent invoice and its lines. Refunds and voids not seen yet: no DMC booking has one. Will check after a refund.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-223-audit-history.png"
+  ]
+ },
+ {
+  "key": "KAN-225",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nProduct Search, agent Sahil Chauhan (AED + USD), Dubai 20-23 Mar 2027: switching the currency chip to USD sends a new search at once (/hotel/search?agentId=761&currency=USD) and the prices change to $ (AED 1,323.00 -> $360.00).",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-225-before.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/KAN-225-after-usd.png"
+  ]
+ },
+ {
+  "key": "KAN-227",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nCould not be checked yet: no DMC booking line has contract cancellation bands (all show staff-entered terms). Needs a booking inside a contract's partial-refund window.",
+  "shots": []
+ },
+ {
+  "key": "KAN-228",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nPartly seen: once an invoice is posted, both the Customer invoice and the Agent invoice PDFs carry the posted number (000452 INV-2026-00001, 000454 INV-2026-00003, 000457 INV-2026-00005). Not posted yet = \"Pro-forma invoice INV-000456\". The credit-note number still needs a cancelled, invoiced booking.",
+  "shots": []
+ },
+ {
+  "key": "KAN-229",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nAmount in words now has the currency and the decimals: \"Two thousand eight hundred sixty-nine UAE dirhams and eighty-six fils only\" (000452), \"One thousand six hundred eleven US dollars and forty-nine cents only\" (000454 USD), \"... rupees and forty paise only\" (000457 INR).",
+  "shots": []
+ },
+ {
+  "key": "KAN-230",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nPayment statement 000457: \"Balance due INR 186,131.40 by 23 Dec 2026.\" Fully paid bookings say \"Nothing is due on this booking.\"",
+  "shots": []
+ },
+ {
+  "key": "KAN-231",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nPartly seen: cancelled 000456 (nothing paid) - invoice, agent invoice, statement and confirmation all show Balance due AED 0.00 and \"Cancelled - credited below\"; the confirmation says \"Your booking 000456 is Cancelled.\" The original case (cancelled after a part payment) still needs such a booking.",
+  "shots": []
+ },
+ {
+  "key": "KAN-232",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nItinerary PDF of cancelled booking 000456: \"Hotel - CANCELLED ... 2 nights ... Cancelled\".",
+  "shots": []
+ },
+ {
+  "key": "PB2B-21",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nCould not be checked yet in DMC: Bookings shows \"Booked 8 Dec\" (same as the ERP) but the Wallet has no transactions. Needs a booking paid from the wallet.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/b2b-bookings.png"
+  ]
+ },
+ {
+  "key": "PB2B-23",
+  "result": "keep",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC (look only - nothing saved).\nMostly fixed: menu \"Search & Book\", \"Wallet & Credit\", \"Markup Earnings\", \"Sub-Agents\"; \"Open Your Dashboard\", \"All Bookings\"; Add User dialog title = button \"Add User\".\nStill not Title Case: Quotations toggle buttons \"My drafts\" and \"From our team\", the sidebar button \"Keep open\", and the page titles \"Wallet & credit\" (Finance) and \"Quotations from our team\".",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/b2b-wallet.png"
+  ]
+ }
+]

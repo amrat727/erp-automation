@@ -10,7 +10,9 @@ let base, auth; page.on('request', r => { const h = r.headers()['authorization']
 page.on('response', async r => { const q = r.request(); if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(q.method()) && r.url().includes('/pilot/')) console.log('CALL', r.status(), q.method(), r.url().split('/pilot')[1], (q.postData() || '').slice(0, 500), '=>', (await r.text().catch(() => '')).slice(0, 600)); });
 await page.goto('/amendments'); await page.waitForTimeout(8000);
 const amd = JSON.parse(await (await page.request.fetch(base + `/reservation-amendments/${ID}`, { headers: { authorization: auth } })).text());
-if (!/^QA Lead Auto /.test(amd.reservationName) || amd.agentName !== 'QA Auto B2B Agent') { console.log('NOT a QA amendment, stop', amd.reservationName, amd.agentName); process.exit(1); }
+// GUARD_RES / GUARD_AGENT (10 Dec, DMC): the approved realistic booking instead of the QA one
+const GR = process.env.GUARD_RES ? new RegExp(process.env.GUARD_RES) : /^QA Lead Auto /, GA = process.env.GUARD_AGENT || 'QA Auto B2B Agent';
+if (!GR.test(amd.reservationName) || amd.agentName !== GA) { console.log('NOT a QA amendment, stop', amd.reservationName, amd.agentName); process.exit(1); }
 console.log('BEFORE', amd.status, 'canQuote', amd.canQuote, 'canComplete', amd.canComplete, 'canReject', amd.canReject, JSON.stringify(amd.quote));
 const card = page.locator('main div').filter({ hasText: `AMD-${ID}` }).filter({ has: page.getByRole('button') }).last();
 await page.getByText(`AMD-${ID}`, { exact: true }).first().scrollIntoViewIfNeeded().catch(() => {});
@@ -29,8 +31,8 @@ await page.screenshot({ path: `screenshots/res7dec/amd-${ID}-${ACTION}-dialog.pn
 if (ACTION === 'quote') {
   const amt = dlg.locator('input[type=number], input[inputmode=decimal], input[name*=mount i]').first();
   const nums = dlg.locator('input[type=number]'); await nums.nth(0).fill(AMOUNT); if (await nums.count() > 1) await nums.nth(1).fill(String(Math.round(Number(AMOUNT) * 0.6)));
-  const note = dlg.locator('textarea').first(); if (await note.isVisible().catch(() => false)) await note.fill(`QA Auto quote AED ${AMOUNT} (automation test)`);
-} else if (ACTION !== 'quote') { const note = dlg.locator('textarea, input[type=text]').first(); if (await note.isVisible().catch(() => false)) await note.fill(`QA Auto ${ACTION} (automation test)`); }
+  const note = dlg.locator('textarea').first(); if (await note.isVisible().catch(() => false)) await note.fill(process.env.NOTE || `QA Auto quote AED ${AMOUNT} (automation test)`);
+} else if (ACTION !== 'quote') { const note = dlg.locator('textarea, input[type=text]').first(); if (await note.isVisible().catch(() => false)) await note.fill(process.env.NOTE || `QA Auto ${ACTION} (automation test)`); }
 console.log('FILLED', (await dlg.innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 1200));
 await page.screenshot({ path: `screenshots/res7dec/amd-${ID}-${ACTION}-filled.png` });
 const submit = dlg.getByRole('button', { name: /^(Send|Save|Quote|Send Quote|Submit|Complete|Reject|Confirm)/ }).last();

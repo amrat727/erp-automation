@@ -18,14 +18,29 @@ const STAMP = process.env.RUN_STAMP!;
 // E2E_AGENT = an existing APPROVED agent to book for (then the agent is neither created nor blocked by this run)
 const USE_AGENT = process.env.E2E_AGENT || '';
 const AGENT = USE_AGENT || `QA Auto Agent E2E ${STAMP}`;
-const EMAIL = `qa.auto.e2e.${STAMP.toLowerCase()}@example.com`;
-const HOTEL = 'Marina Bay Hotel';
+const EMAIL = process.env.E2E_EMAIL || `qa.auto.e2e.${STAMP.toLowerCase()}@example.com`;
+const HOTEL = process.env.E2E_HOTEL || 'Marina Bay Hotel';
+/** text of the hotel's row on the Itinerary grid (v1.0.2 on DMC shows the ROOM there, e.g. "Rover Room", not the hotel) */
+const LINE_TEXT = process.env.E2E_LINE_TEXT || HOTEL;
+// DMC (10 Dec 2026, real data): realistic guests / references with an existing agent, e.g.
+//   E2E_GUESTS="Mr|Khalid|Al Mansoori;Mrs|Noura|Al Mansoori" E2E_REF=CCT E2E_AGENT_ID=762
+const GUESTS = (process.env.E2E_GUESTS || `Mr|QA Auto|Lead ${STAMP};Mrs|QA Auto|Second ${STAMP}`).split(';').map(g => g.split('|'));
+const LEAD_FULL = GUESTS[0][1] + ' ' + GUESTS[0][2], SECOND_FULL = GUESTS[1][1] + ' ' + GUESTS[1][2];
+const REF = process.env.E2E_REF || 'QA';
+const WHY = USE_AGENT ? '' : 'QA Auto: ';
+/** E2E_PAUSE_FILE: after TC-E2E-06 the run waits until this file holds "go" (other checks run on the booking meanwhile) */
+const PAUSE_FILE = process.env.E2E_PAUSE_FILE || '';
+/** E2E_RES_ID: go on with a booking already made by an earlier run (no new booking); E2E_HOLDS_BEFORE="active,used" read before it */
+const RES_ID = process.env.E2E_RES_ID || '';
 const NIGHTS = 3;
 // check-in 60 days ahead (inside the hotel contract, outside release / early-bird windows of 21 days)
 // CANCEL_DAYS=12 CANCEL_PCT=25: check-in 12 days ahead = inside the contract's 25% cancellation window (policy: free until 15 days
 // before, 25% from 14, 50% from 7, 100% from 2) -> the cancellation steps check the charge instead of a free cancellation (owner rules 6 Dec)
 const CANCEL_DAYS = Number(process.env.CANCEL_DAYS || 0);
 const CANCEL_PCT = Number(process.env.CANCEL_PCT || 0);
+// CANCEL_NIGHTS=1: the policy band charges N nights instead of a % (DMC Rove Downtown: 14-21 days before arrival = one night)
+const CANCEL_NIGHTS = Number(process.env.CANCEL_NIGHTS || 0);
+const chargeOf = (amount: number) => r2(CANCEL_NIGHTS ? amount / NIGHTS * CANCEL_NIGHTS : amount * CANCEL_PCT / 100);
 const CHARGED = CANCEL_DAYS > 0;
 const CHECK_IN = new Date(Date.now() + (CHARGED ? CANCEL_DAYS : 60) * 864e5);
 const CHECK_OUT = new Date(CHECK_IN.getTime() + NIGHTS * 864e5);
@@ -47,7 +62,9 @@ test.describe.configure({ mode: 'serial' });
 test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   let page: Page;
   let a: AgentPage;
-  let agentUrl = '';
+  let agentUrl = process.env.E2E_AGENT_ID ? '/agents/' + process.env.E2E_AGENT_ID : '';
+  let creditBase = NaN;   // existing agent: available credit before this booking
+  const fullCredit = (c: { limit: number }) => (USE_AGENT ? creditBase : c.limit);
   let reservationUrl = '';
   const offer = { room: '', price: 0, cost: 0, margin: 0, was: 0, save: 0 };
   let confirmation = '';
@@ -244,8 +261,8 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
       if (reservationUrl) {
         const tx = (await transactions()) || [];
         const open = tx.filter(t => !t.isVoided);
-        if (moneyRecorded && !moneySettled && invoiceId) console.log('cleanup: cancel invoice ' + invoiceId + ' -> ' + (await apiCall('POST', `/accounts/agent-invoices/${invoiceId}/cancel`, { reason: 'QA Auto cleanup (failed run)' })).status);
-        if (moneyRecorded && !moneySettled) for (const t of open) console.log('cleanup: void transaction ' + t.id + ' -> ' + (await apiCall('PUT', `/reservations/${resId()}/transactions/${t.id}/void`, { reason: 'QA Auto cleanup (failed run)' })).status);
+        if (moneyRecorded && !moneySettled && invoiceId) console.log('cleanup: cancel invoice ' + invoiceId + ' -> ' + (await apiCall('POST', `/accounts/agent-invoices/${invoiceId}/cancel`, { reason: WHY + 'cleanup (failed run)' })).status);
+        if (moneyRecorded && !moneySettled) for (const t of open) console.log('cleanup: void transaction ' + t.id + ' -> ' + (await apiCall('PUT', `/reservations/${resId()}/transactions/${t.id}/void`, { reason: WHY + 'cleanup (failed run)' })).status);
       }
     } catch (e) { console.log('money cleanup failed: ' + e); }
     // ALWAYS: every QA booking ("QA Auto Lead ...") that is not Cancelled -> Cancelled
@@ -273,7 +290,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     } catch (e) { console.log('booking cleanup failed: ' + e); }
     // this run's agent first, by its own page (does not depend on the list search)
     try {
-      if (agentUrl) { await setStatus('Blocked'); console.log(`cleanup: ${agentUrl} -> Blocked`); }
+      if (agentUrl && !USE_AGENT) { await setStatus('Blocked'); console.log(`cleanup: ${agentUrl} -> Blocked`); }
     } catch (e) { console.log('agent cleanup failed: ' + e); }
     // then any other E2E agent left open by an earlier run
     try {
@@ -384,6 +401,15 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
 
   test('TC-E2E-02: Product Search - the approved agent finds own-contract hotels in Dubai; price = was - save and margin = price - cost', async () => {
     test.setTimeout(240_000);
+    if (USE_AGENT) { creditBase = (await agentCredit()).available; console.log('existing agent: available credit before booking ' + creditBase); }
+    if (RES_ID) {
+      const it = ((await apiCall('GET', `/reservations/${RES_ID}/itinerary`)).json as any[])[0];
+      Object.assign(offer, { room: it.description, price: Number(it.amount), cost: Number(it.cost), margin: r2(Number(it.amount) - Number(it.cost)) });
+      confirmation = it.confirmationCode; reservationUrl = '/reservations/' + RES_ID;
+      const [h1, h2] = (process.env.E2E_HOLDS_BEFORE || '0,0').split(',').map(Number); holdsBefore = { activeHolds: h1, used: h2 };
+      console.log(`existing booking ${RES_ID}: ${JSON.stringify(offer)} confirmation ${confirmation}`);
+      return;
+    }
     await page.goto('/product-search');
     await expect(page.getByRole('heading', { name: 'Select an agent to continue' })).toBeVisible({ timeout: 90_000 });
     await page.locator('main').getByRole('combobox').first().click();
@@ -470,6 +496,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   });
 
   test('TC-E2E-03: Book the room for the agent as a NEW reservation (2 QA guests) -> reservation created', async () => {
+    test.skip(!!RES_ID, 'existing booking E2E_RES_ID');
     test.setTimeout(240_000);
     holdsBefore = await holds().catch(() => null);
     console.log('allotment before booking: ' + JSON.stringify(holdsBefore));
@@ -483,7 +510,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     else await expect(d).toContainText(`${CUR} ${shownPrice}`);
     await d.locator('input[aria-label="Email"]').fill(EMAIL);
     await d.locator('input[aria-label="Mobile"]').fill('+971500000000');
-    const guests = [['Mr', 'QA Auto', `Lead ${STAMP}`], ['Mrs', 'QA Auto', `Second ${STAMP}`]];
+    const guests = GUESTS;
     for (let i = 0; i < guests.length; i++) {
       // build of 27 Nov 2026: the guest fields lost their aria-labels - find each by its visible label inside 'Guest N · Adult'
       const card = d.getByText(new RegExp(`^Guest ${i + 1} · `)).first().locator('xpath=ancestor::*[.//input][1]');
@@ -510,8 +537,9 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   });
 
   test('TC-E2E-04: The reservation is listed for the agent with the travel dates', async () => {
-    await listByName('Lead ' + STAMP);
-    const row = page.locator('main tbody tr', { hasText: 'Lead ' + STAMP });
+    test.skip(!!RES_ID, 'existing booking E2E_RES_ID');
+    await listByName(LEAD_FULL);
+    const row = page.locator('main tbody tr', { hasText: LEAD_FULL });
     await expect(row).toHaveCount(1, { timeout: 30_000 });
     console.log('row: ' + (await row.innerText()).replace(/\s+/g, ' '));
     await expect(row).toContainText('Confirmed');
@@ -554,14 +582,16 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     expect(await amountAfter('DUE TO SUPPLIERS'), 'supplier is owed the cost').toBe(offer.cost);
     expect(await amountAfter('PAID')).toBe(0);
     const trav = await openTab(/^Travellers/);
-    expect(trav).toContain('QA Auto Lead ' + STAMP);
-    expect(trav).toContain('QA Auto Second ' + STAMP);
+    expect(trav).toContain(LEAD_FULL);
+    expect(trav).toContain(SECOND_FULL);
   });
 
   test('TC-E2E-06: The booked hotel line shows the supplier confirmation, cost / sell, nights and a cancellation table that only goes up to 100%', async () => {
     await openTab(/^Itinerary/);
-    const line = page.locator('main table:visible', { hasText: 'VOUCHER' }).last().locator('tbody tr', { hasText: HOTEL }).first();
+    const line = page.locator('main table:visible', { hasText: 'VOUCHER' }).last().locator('tbody tr', { hasText: LINE_TEXT }).first();
     await expect(line).toBeVisible({ timeout: 30_000 });
+    // existing agent (real data): a mismatch here is logged as a FINDING and the journey goes on (the money steps must still run)
+    try {
     await line.locator('[aria-label="Open product detail"]').click();
     const d = page.locator('.MuiDialog-paper:visible, [role=dialog]:visible').last();
     await expect(d).toContainText('Booked with the supplier', { timeout: 30_000 });
@@ -578,14 +608,23 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     expect(table[table.length - 1]).toBe(100);
     await d.getByRole('button', { name: 'Close', exact: true }).last().click().catch(() => page.keyboard.press('Escape'));
     await expect(d).toBeHidden();
+    } catch (e) { if (!USE_AGENT) throw e; console.log('FINDING TC-E2E-06: ' + String(e).split(/\r?\n/).slice(0, 6).join(' | ')); test.info().annotations.push({ type: 'finding', description: String(e).slice(0, 300) }); await page.keyboard.press('Escape').catch(() => {}); }
+  });
+
+  test('TC-E2E-06-pause: (only with E2E_PAUSE_FILE) wait while other checks run on this booking', async () => {
+    test.skip(!PAUSE_FILE, 'no pause asked');
+    test.setTimeout(3_600_000);
+    fs.writeFileSync(PAUSE_FILE, 'reservation ' + resId() + ' ' + reservationUrl);
+    console.log('PAUSED on reservation ' + resId() + ' - write "go" into ' + PAUSE_FILE + ' to continue');
+    await expect.poll(() => fs.readFileSync(PAUSE_FILE, 'utf8').trim(), { timeout: 3_500_000, intervals: [10_000] }).toBe('go');
   });
 
   test('TC-E2E-06b: An ERP booking alone does not use the agent credit (rule: the credit is used when the invoice is raised) - available = limit', async () => {
     creditBefore = await agentCredit();
     const w = (await apiCall('GET', `/agent/agents/${agentUrl.match(/agents\/(\d+)/)![1]}/wallet/ledger`)).json;
     console.log('agent credit after booking: ' + JSON.stringify(creditBefore) + ' | wallet ledger entries: ' + (w?.totalCount ?? '?'));
-    expect(creditBefore.limit, 'credit limit given in TC-E2E-01').toBe(10_000);
-    expect(creditBefore.available, 'no invoice yet -> credit untouched').toBe(creditBefore.limit);
+    if (!USE_AGENT) expect(creditBefore.limit, 'credit limit given in TC-E2E-01').toBe(10_000);
+    expect(creditBefore.available, 'no invoice yet -> credit untouched').toBe(fullCredit(creditBefore));
   });
 
   test('TC-E2E-06b2: Raise the agent invoice from Accounts > Agent Invoices > To Invoice -> invoice posted for the sell price, the booking leaves the To Invoice list, the agent credit drops by the invoice (user rule 6 Dec)', async () => {
@@ -632,7 +671,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
       useAed = r2(offer.price * rate.rate);
       console.log(`invoice ${aed(offer.price)} = AED ${useAed} at ${rate.rate}`);
     }
-    const want = r2(10_000 - useAed);
+    const want = r2((USE_AGENT ? creditBase : 10_000) - useAed);
     // give the system up to 30 s (no delay is expected, but rule it out before calling it a bug)
     let credit = await agentCredit();
     for (let i = 0; i < 6 && Math.abs(credit.available - want) > 0.05; i++) { await page.waitForTimeout(5000); credit = await agentCredit(); }
@@ -674,13 +713,13 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     const accepted = !!over.reply?.ok();
     console.log('overpayment ' + amount + ': enabled ' + over.enabled + ' reply ' + over.reply?.status());
     // void it at once so the next steps start clean
-    for (const x of (await transactions()).filter(x => !x.isVoided && Math.abs(x.amount - amount) < 0.001)) await apiCall('PUT', `/reservations/${resId()}/transactions/${x.id}/void`, { reason: 'QA Auto: overpayment check (KAN-214)' });
+    for (const x of (await transactions()).filter(x => !x.isVoided && Math.abs(x.amount - amount) < 0.001)) await apiCall('PUT', `/reservations/${resId()}/transactions/${x.id}/void`, { reason: WHY + 'overpayment check (KAN-214)' });
     test.fail(accepted, 'KAN-214 (BUG-300): Record Agent Receipt accepts an overpayment');
     expect(accepted, 'a receipt above the amount due must be refused').toBe(false);
   });
 
   test('TC-E2E-06d: A part receipt from the agent (AED 1,000 by bank transfer) -> Received 1,000, Due = sell - 1,000, Part paid, listed in Transactions', async () => {
-    const ref = 'QA-RCPT-' + STAMP;
+    const ref = REF + '-RCPT-' + STAMP;
     const r = await recordTx('Agent receipt', RCPT, { mode: 'Bank transfer', ref });
     expect(r.reply, 'receipt posted').not.toBeNull();
     expect(r.reply!.ok(), 'receipt ' + r.reply!.status() + ' ' + (await r.reply!.text()).slice(0, 200)).toBe(true);
@@ -703,7 +742,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   });
 
   test('TC-E2E-06e: A part payment to the supplier (AED 500 on the hotel line) -> Paid 500, Due to suppliers = cost - 500, line Part paid', async () => {
-    const ref = 'QA-PAY-' + STAMP;
+    const ref = REF + '-PAY-' + STAMP;
     await openTab(/^Accounting/);
     await page.locator('main').getByRole('tab', { name: /^Payable/ }).click();
     await page.locator('main').getByRole('button', { name: 'Pay Supplier' }).first().click();
@@ -766,7 +805,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     for (const [k, t] of Object.entries(out)) {
       console.log(`----- ${k}\n${t.split('\n').filter(Boolean).join(' | ').slice(0, 1200)}`);
       if (!t.includes(ref)) f(`${k}: booking ${ref} not on it`);
-      if (k !== 'receipt' && !t.includes('QA Auto Lead ' + STAMP)) f(`${k}: lead traveller missing`);
+      if (k !== 'receipt' && !t.includes(LEAD_FULL)) f(`${k}: lead traveller missing`);
     }
     for (const k of ['invoice-customer', 'invoice-agent']) {
       const t = out[k]; if (!t) continue;
@@ -780,7 +819,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     }
     if (out.receipt && !new RegExp(amtRx(RCPT)).test(out.receipt)) f(`receipt: the AED ${RCPT} received is not on it`);
     if (out.voucher) {
-      for (const s of [confirmation, HOTEL, 'QA Auto Second ' + STAMP]) if (!out.voucher.includes(s)) f(`voucher: "${s}" missing`);
+      for (const s of [confirmation, HOTEL, SECOND_FULL]) if (!out.voucher.includes(s)) f(`voucher: "${s}" missing`);
       if (!/Confirmed/.test(out.voucher)) f('voucher: status is not Confirmed');
     }
     if (out.confirmation && docMoney(out.confirmation, 'Total') !== offer.price) f(`confirmation: Total ${docMoney(out.confirmation, 'Total')}`);
@@ -803,7 +842,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     console.log('cancel asked Are you sure: ' + asked + ' | reply ' + reply?.status() + ' ' + reply?.url() + ' | body ' + (reply?.request().postData() || '').slice(0, 300) + ' | charge field ' + chargeShown + ' | dialog: ' + dialogText.slice(0, 900));
     if (CHARGED) {
       // owner rule 6 Dec: the back-office cancellation charge comes AUTOMATICALLY from the contract policy (staff may change it); empty / 0 = bug
-      const expected = r2(offer.price * CANCEL_PCT / 100);
+      const expected = chargeOf(offer.price);
       cancelCharge = expected;
       test.info().annotations.push({ type: 'cancellation', description: `${CANCEL_PCT}% of ${offer.price} = ${expected}; dialog charge field "${chargeShown}"` });
       const shown = chargeShown === null ? NaN : money(chargeShown || '0');
@@ -819,8 +858,8 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     await page.reload();
     await page.getByRole('tab', { name: /^Summary/ }).first().waitFor({ timeout: 90_000 });
     await expect(page.locator('main [aria-label="Change reservation status"] button').first()).toContainText('Cancelled', { timeout: 30_000 });
-    await listByName('Lead ' + STAMP);
-    await expect(page.locator('main tbody tr', { hasText: 'Lead ' + STAMP })).toContainText('Cancelled', { timeout: 30_000 });
+    await listByName(LEAD_FULL);
+    await expect(page.locator('main tbody tr', { hasText: LEAD_FULL })).toContainText('Cancelled', { timeout: 30_000 });
     if (!asked) test.info().annotations.push({ type: 'known bug', description: 'BUG-130 (SAH-214): a confirmed reservation is cancelled with one click - no "Are you sure?" and no cancellation charge shown' });
   });
 
@@ -840,7 +879,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     if (CHARGED) {
       // owner rules 6 Dec: the charge (contract policy %) stays billed to the agent; the supplier keeps the same % of the cost;
       // the invoice is credited for the refundable part only; only the refundable part of the credit comes back
-      const supCharge = r2(offer.cost * CANCEL_PCT / 100);
+      const supCharge = chargeOf(offer.cost);
       const st = (await apiCall('GET', `/reservations/${resId()}/statement`)).json;
       const inv = invoiceId ? (await apiCall('GET', `/accounts/agent-invoices/${invoiceId}`)).json : null;
       const credit = await agentCredit();
@@ -852,7 +891,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
       expect(received).toBe(RCPT);
       expect(paid).toBe(PAY);
       if (invoiceId) expect.soft(st?.totals?.[0]?.credited, 'credit note for the refundable part (sell - charge)').toBe(r2(offer.price - cancelCharge));
-      expect.soft(credit.available, 'partly refundable: the charge stays used on the credit line (owner rule 6 Dec; see KAN-215)').toBe(r2(credit.limit - cancelCharge));
+      expect.soft(credit.available, 'partly refundable: the charge stays used on the credit line (owner rule 6 Dec; see KAN-215)').toBe(r2(fullCredit(credit) - cancelCharge));
       return;
     }
     expect(billed, 'free cancellation: nothing billed to the agent').toBe(0);
@@ -874,7 +913,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     } else if (invoiceId) console.log('credit note raised - KAN-222 looks fixed');
     const credit = await agentCredit();
     console.log('agent credit after the free cancellation: ' + JSON.stringify(credit));
-    expect(credit.available, 'fully refundable cancellation gives the credit back (user rule 6 Dec)').toBe(credit.limit);
+    expect(credit.available, 'fully refundable cancellation gives the credit back (user rule 6 Dec)').toBe(fullCredit(credit));
   });
 
   test('TC-E2E-08a: Documents after the free cancellation - confirmation says Cancelled, a credit note for the whole invoice, nothing left due on the invoice / statement, no voucher for a cancelled service', async () => {
@@ -903,10 +942,10 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
 
   test('TC-E2E-08b: Refund the agent 1,000 and get 500 back from the supplier, by the same method (bank transfer) -> nobody owes anything, cash position 0, the agent credit is whole again', async () => {
     test.skip(CHARGED, 'CANCEL_DAYS mode: the settlement steps assume a free cancellation');
-    const a1 = await recordTx('Agent refund', RCPT, { mode: 'Bank transfer', ref: 'QA-RFND-' + STAMP });
+    const a1 = await recordTx('Agent refund', RCPT, { mode: 'Bank transfer', ref: REF + '-RFND-' + STAMP });
     console.log('agent refund: prefilled ' + a1.prefilled + ' reply ' + a1.reply?.status() + ' ' + a1.dialogText.slice(0, 200));
     expect(a1.reply?.ok(), 'agent refund ' + a1.reply?.status()).toBe(true);
-    const s1 = await recordTx('Supplier refund', PAY, { mode: 'Bank transfer', ref: 'QA-SRFND-' + STAMP });
+    const s1 = await recordTx('Supplier refund', PAY, { mode: 'Bank transfer', ref: REF + '-SRFND-' + STAMP });
     console.log('supplier refund: prefilled ' + s1.prefilled + ' reply ' + s1.reply?.status() + ' ' + s1.dialogText.slice(0, 200));
     expect(s1.reply?.ok(), 'supplier refund ' + s1.reply?.status()).toBe(true);
     moneySettled = true;
@@ -921,7 +960,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     expect(t, 'refund listed with its mode and reference').toContain('Bank transfer · QA-RFND-' + STAMP);
     const credit = await agentCredit();
     console.log('agent credit at the end: ' + JSON.stringify(credit));
-    expect(credit.available, 'a cancelled, settled booking holds no credit').toBe(credit.limit);
+    expect(credit.available, 'a cancelled, settled booking holds no credit').toBe(fullCredit(credit));
     expect(credit.available, 'credit not changed by receipts / refunds of an ERP booking').toBeGreaterThanOrEqual(creditBefore.available);
   });
 
@@ -974,12 +1013,12 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     test.setTimeout(300_000);
     const accepted: string[] = [];
     for (const kind of ['Agent receipt', 'Agent refund', 'Supplier payment', 'Supplier refund'] as TxKind[]) {
-      const r = await recordTx(kind, 1, { ref: 'QA-LIMIT-' + STAMP });
+      const r = await recordTx(kind, 1, { ref: REF + '-LIMIT-' + STAMP });
       console.log(`limit: ${kind} AED 1.00 when nothing is open -> enabled ${r.enabled} reply ${r.reply?.status()} ${r.reply ? (await r.reply.text()).slice(0, 160) : ''}`);
       if (r.reply?.ok()) accepted.push(kind);
     }
     // void whatever got through, so the booking ends settled
-    for (const x of (await transactions()).filter(x => !x.isVoided && x.reference === 'QA-LIMIT-' + STAMP)) await apiCall('PUT', `/reservations/${resId()}/transactions/${x.id}/void`, { reason: 'QA Auto: limit check' });
+    for (const x of (await transactions()).filter(x => !x.isVoided && x.reference === REF + '-LIMIT-' + STAMP)) await apiCall('PUT', `/reservations/${resId()}/transactions/${x.id}/void`, { reason: WHY + 'limit check' });
     if (accepted.includes('Agent receipt')) test.info().annotations.push({ type: 'known bug', description: 'KAN-214 (BUG-300): receipt overpayment accepted' });
     if (accepted.some(k => k !== 'Agent receipt')) test.info().annotations.push({ type: 'known bug', description: 'KAN-224 (BUG-310): refund / supplier payment / supplier refund above the open amount accepted' });
     test.fail(accepted.length > 0, 'KAN-214 / KAN-224: money entries above the open amount are accepted');
