@@ -6,7 +6,7 @@ import { blockWrites } from '../../pages/MasterListPage';
  * SUPPLIER - documents, audit history and contact roles (product owner's answers Q-04, Q-10, Q-38).
  * READ-ONLY: every save is blocked. Test files are generated in memory (no file is downloaded from anywhere).
  */
-const SUP = 18;   // Testing season 3
+const SUP = 407;   // Gulf Gateway Visa Services (DMC since 10 Dec 2026; Sandbox supplier 18 was deleted)
 let blocked: string[];
 test.beforeEach(async ({ page }) => { blocked = await blockWrites(page); });
 
@@ -64,7 +64,7 @@ test.describe('Audit history (every change with old and new value)', () => {
     await page.goto('/suppliers');
     await page.locator('main button:visible', { hasText: /^Audit history$/i }).click();
     const d = page.getByRole('dialog').last();
-    for (const f of ['All', 'Created', 'Updated', 'Inactive']) await expect(d.getByText(f, { exact: true }).first(), f).toBeVisible({ timeout: 30_000 });   // 'Deactivated' renamed 'Inactive' on the 25 Nov build
+    for (const f of ['All', 'Created', 'Updated', 'Inactivated']) await expect(d.getByText(f, { exact: true }).first(), f).toBeVisible({ timeout: 30_000 });   // 'Deactivated' renamed 'Inactive' on the 25 Nov build
     await expect(d.getByText(/\d+ changes/).first()).toBeVisible();
   });
 
@@ -75,24 +75,24 @@ test.describe('Audit history (every change with old and new value)', () => {
     await d.getByText('Updated', { exact: true }).first().click();
     await expect(d.getByText(/ updated /).first()).toBeVisible({ timeout: 30_000 });
     const text = (await d.innerText()).replace(/\s+/g, ' ');
-    // e.g. "Room name QA Auto Room X QA Auto Room X edited" / "Age policy · Infant to 2 5"
-    expect(/Room name QA Auto Room \w+ QA Auto Room \w+ edited|Age policy · Infant to \d+ \d+|Approval status \w+ \w+/.test(text), text.slice(0, 400)).toBe(true);
+    // 10 Dec (DMC): real entries, e.g. "Amrat updated product ... Chauffeur Turned off ...": each 'updated' line is followed by the field and its values
+    expect(/ updated \w+ \d{2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2} [AP]M [A-Z][\w ]+ \S/.test(text), text.slice(0, 400)).toBe(true);
   });
 
   test('TC-REST-12: The supplier\'s own History shows who created it and the first values (City, Code, Country)', async ({ page }) => {
     await page.goto(`/suppliers/${SUP}/overview`);
     await page.locator('main button[aria-label*="istory" i]:visible, main button[title*="istory" i]:visible').first().click();
     const d = page.getByRole('dialog').last();
-    await expect(d).toContainText(/created Testing season 3/, { timeout: 30_000 });
+    await expect(d).toContainText(/created Gulf Gateway Visa Services/, { timeout: 30_000 });
     for (const f of ['City', 'Code', 'Country']) await expect(d.getByText(f, { exact: true }).first(), f).toBeVisible();
   });
 });
 
 test.describe('Contact roles come from Core', () => {
   test('TC-REST-20: The roles offered on a supplier contact are the Contact Types set up in Core', async ({ page }) => {
-    await page.goto('/contacttype');
-    await expect(page.locator('main tbody tr:visible').first()).toBeVisible({ timeout: 90_000 });
-    const types = (await page.locator('main tbody tr:visible td:first-child').allInnerTexts()).map(s => s.trim()).filter(Boolean);
+    await page.goto('/roles');   // 10 Dec build: Core "Contact Type" is now "Roles" (/contacttype redirects here)
+    await expect(page.locator('main tbody tr:visible').first()).toContainText(/[A-Za-z]/, { timeout: 90_000 });   // wait for real rows, not loading placeholders
+    const types = (await page.locator('main tbody tr:visible').allInnerTexts()).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);   // 10 Dec: whole row text (columns moved)
     console.log('Core contact types: ' + types.join(' | '));
     await page.goto(`/suppliers/${SUP}/contacts`);
     await page.getByRole('button', { name: /Add contact$/i }).last().click();
@@ -101,6 +101,6 @@ test.describe('Contact roles come from Core', () => {
     await expect(page.getByRole('option').first()).toBeVisible();
     const roles = (await page.getByRole('option').allInnerTexts()).map(s => s.trim());
     console.log('Roles offered: ' + roles.join(' | '));
-    for (const r of roles) expect(types, `role "${r}" is not a Core contact type`).toContain(r);
+    for (const r of roles) expect(types.some(t => t.includes(r)), `role "${r}" is not a Core contact type`).toBe(true);
   });
 });
