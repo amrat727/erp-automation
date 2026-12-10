@@ -1,0 +1,129 @@
+[
+ {
+  "key": "KAN-214",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nInvoice INV-2026-00009 (AED 2,116.80) posted. Record Agent Receipt with AED 3,116.80 (AED 1,000 more than due): the form says \"Amount cannot be more than the AED 2,116.80 due from the agent.\" and Record stays disabled - nothing is posted. A part receipt of AED 1,000 is accepted.",
+  "shots": []
+ },
+ {
+  "key": "KAN-227",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nItinerary line > Service detail: \"Refundable: Yes - Cancelling now costs AED 705.60\" with the contract bands (10-17 Dec AED 705.60 = one night, 18-24 Dec 50%, 25-30 Dec 100%, 31 Dec 100%). It matches the \"Refundable\" offer in Product Search and contract 182.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/A-service-detail.png"
+  ]
+ },
+ {
+  "key": "KAN-226",
+  "result": "reopen",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nSTILL BROKEN. Cancelled the booking on 10 Dec, inside the contract band \"From 10 Dec 2026: AED 705.60\" (GET /reservations/465/itinerary/231/cancellation says charge 0, basis \"Free\", although its own terms list \"Free until 9 Dec 2026. From 10 Dec 2026: AED 705.60\").\nThe cancel step asks \"Are you sure\" but has no charge field; PUT /reservations/465/itinerary/status is sent with cancellationCharge null, supplierCharge null.\nResult: booking Cancelled for free and credit note CN-2026-00001 credits the whole AED 2,116.80. Expected: a charge of AED 705.60 (one night) kept on the booking.",
+  "shots": []
+ },
+ {
+  "key": "KAN-222",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nAfter the cancellation, credit note CN-2026-00001 (kind 2, AED 2,116.80, \"original invoice INV-2026-00009\") was raised automatically and the invoice shows credited AED 2,116.80. (The amount is the whole invoice because no cancellation charge was taken - see KAN-226.)",
+  "shots": []
+ },
+ {
+  "key": "KAN-218",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nPOST /reservations/465/itinerary with a manual line \"Meet & greet at DXB arrivals\" AED 150 -> 201, line 232 saved as Pending. The line was removed again afterwards (DELETE 204).",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/A-itinerary-grid.png"
+  ]
+ },
+ {
+  "key": "KAN-220",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nPUT /reservations/465/itinerary/231/contracted (same dates) -> 400 \"This service is Confirmed with the supplier - cancel it and add another instead of changing it.\"\nThe message is now clear. Please confirm this is the intended rule (dates of a confirmed hotel cannot be changed; cancel and re-add). If yes, this can be closed.",
+  "shots": []
+ },
+ {
+  "key": "KAN-208",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nItinerary grid columns: DATE, VOUCHER, TYPE, PARTNER, PRODUCT / ROOM, MEAL · RATE, COST · AED, SELL · AED, STATUS. Service Detail shows 1 room photo.\nObservation: on the hotel line both PARTNER and PRODUCT / ROOM show \"Rover Room\"; PARTNER should probably be the hotel \"Rove Downtown\". Please check against the design spec.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/A-itinerary-grid.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/A-service-detail.png"
+  ]
+ },
+ {
+  "key": "KAN-216",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nNot checked yet: the \"Activity\" option the check uses in Product Search > Add to Itinerary is no longer there on this build, so no service could be added that way. Will re-check.",
+  "shots": []
+ },
+ {
+  "key": "KAN-223",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nReceipt (AED 1,000) and supplier payment (AED 500) were recorded; the refunds were not reached in this run, so the Audit History check for refunds and voids is still open.",
+  "shots": []
+ },
+ {
+  "key": "KAN-224",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nThe over-limit checks for agent refund / supplier payment / supplier refund were not reached in this run (the run stopped after the cancellation). Still to check.",
+  "shots": []
+ },
+ {
+  "key": "KAN-231",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nDocuments while the booking was live (invoice, agent invoice, receipt, voucher, LPO, confirmation, statement) were all correct. The documents after the cancellation were not reached in this run. Still to check.",
+  "shots": []
+ },
+ {
+  "key": "KAN-228",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: reservation 000465, agent Corniche Corporate Travel LLC, Mr Khalid / Mrs Noura Al Mansoori, Rove Downtown 31 Dec 2026 - 3 Jan 2027, AED 2,116.80 (Product Search, back office).\nPosted invoice INV-2026-00009 and credit note CN-2026-00001 (\"original invoice INV-2026-00009\") use the accounting numbers. The live documents were checked without findings; the credit-note PDF after cancellation was not reached in this run.",
+  "shots": []
+ },
+ {
+  "key": "KAN-233",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: B2B portal #000467, agent Sahil Chauhan, Mr Daniel / Mrs Maria Fernandes, Atlantis The Palm Deluxe Room Palm View 5-8 Feb 2027, AED 4,567.50 on the credit line.\nIn the ERP the line now has the contract link (serviceContractId 180, Atlantis The Palm 2026-27 Net) and confirmation PH261209-TEXBG2. Cost = sell = AED 4,567.50: contract 180 has no commission and DMC has no markup set, and back-office Product Search also shows margin 0 on DMC - so cost = sell is expected here. To close it fully we need a booking where a markup applies.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/B-04-detail.png"
+  ]
+ },
+ {
+  "key": "KAN-234",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: B2B portal #000467, agent Sahil Chauhan, Mr Daniel / Mrs Maria Fernandes, Atlantis The Palm Deluxe Room Palm View 5-8 Feb 2027, AED 4,567.50 on the credit line.\nAMD-34 \"Upgrade to Ocean View\": Send Quote AED 945 -> 200, status Quoted; the portal shows the charge, note, \"Valid until\" and Accept & Pay / Decline. The agent declined it - nothing on the booking changed.\nAMD-35 \"Late check-out on 8 Feb\": Reject with a reason -> 200, status Rejected; the portal shows \"Not possible\" with the reason.",
+  "shots": [
+   "C:/Users/Dell/erp-automation/erp-automation/screenshots/res7dec/amd-34-quote-after.png",
+   "C:/Users/Dell/erp-automation/erp-automation/screenshots/res7dec/amd-35-reject-after.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/B-decline-34.png"
+  ]
+ },
+ {
+  "key": "KAN-73",
+  "result": "fixed",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nNew supplier \"Al Bahar Yacht Charters LLC\" (DXB-008, Approved, AED + USD), product \"Sunset Yacht Cruise - Dubai Marina (2 hours)\", contract \"Al Bahar Sunset Cruises 2026-27 USD\" (id 195) approved.\nFinancials > Remove USD: popup \"USD is used by contracts - 1 active contract is priced in USD. It goes back to Draft and must be approved again\" > Remove anyway (DELETE 204).\nThe contract moved from Approved to Draft, so it cannot be booked. (The bug asked for Provisional; the app now uses Draft and says so.)",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/D-remove-popup.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/D-after-remove.png"
+  ]
+ },
+ {
+  "key": "KAN-199",
+  "result": "comment",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nLook-to-book now reads 109 searches / 1 booking = 109 : 1 (GET /dashboard/ops/look-to-book, 10 Nov - 9 Dec). A whole number, so the rounding cannot be checked yet.\nObservation: it counts 1 booking although the portal made several bookings in that period (#000456, #000460, #000466, #000467). Please check which bookings count.",
+  "shots": []
+ },
+ {
+  "key": "PB2B-21",
+  "result": "done",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nBooking: B2B portal #000467, agent Sahil Chauhan, Mr Daniel / Mrs Maria Fernandes, Atlantis The Palm Deluxe Room Palm View 5-8 Feb 2027, AED 4,567.50 on the credit line.\nBooked after midnight local time (10 Dec 02:02, = 9 Dec 20:02 UTC). Bookings (\"Booked 9 Dec\"), booking detail (\"Booked 9 Dec 2026\") and Accounts > Transactions (\"9 Dec\") now all show the same date, so the two screens agree.\nNote: all of them use the UTC date; the confirmation email shows 10 Dec 2026 2:02 AM. If local dates are wanted, that is a separate change.",
+  "shots": [
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/B-04-bookings.png",
+   "C:/Users/Dell/AppData/Local/Temp/claude/99b09289f6adb434/a01addc1-3577-4d7f-92dc-4ed0caf0fb85/scratchpad/shots/B-05-finance.png"
+  ]
+ },
+ {
+  "key": "PB2B-31",
+  "result": "keep",
+  "comment": "Validated on 10 Dec 2026, stage build v1.0.2, company DMC, with realistic data (Phase 2).\nSTILL BROKEN (same as 4 Dec). Markup > My customers > All products: -10 % and 1001 % are refused, but 0 % is still sent, and 1000 % (the agreed maximum, rule Q-01: above 0 and at most 1000 %) is refused with \"A percentage markup can be at most 100%\". Nothing was saved (the check blocks every save).",
+  "shots": []
+ }
+]
