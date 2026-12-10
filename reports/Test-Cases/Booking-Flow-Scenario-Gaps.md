@@ -75,7 +75,8 @@ so those are listed as gaps too.
 | Gap | Status (10 Dec 2026) |
 |---|---|
 | G1 + G3 | **Passed** (10 Dec): `b2b-automation/tests/booking/penalty-and-erp.spec.ts` PEN-01..11. Booking #000471 (Omar Petrov, Rove Downtown 18-19 Dec, AED 441) cancelled 8 days before arrival → charge AED 220.50 (50 % band) in B2B and as an ERP "Cancellation charge" line; allotment back. First run timed out after booking (test bug, fixed); finished with `B2B_PEN_RESUME`, so only one booking and one charge. |
-| G2 | Written (NR-01..03), **not run yet**. DMC data made for it (10 Dec, approved): Creekside Heritage Hotel → room "Heritage Classic Room" (116), contract 196 "Creekside Heritage 2027 Non-refundable Saver" (priority 3, 100 % from booking, 6 Jan–30 Apr 2027), allotment 48 (5 rooms a night). B2B shows it as "Non-refundable", Breakfast AED 420 for 1 night. A run charges the full price to the agent credit. |
+| G2 | **Passed** (10 Dec, 3rd try; the first two stopped at checkout before paying = test bugs, no charge): booking #000473 (Vikram Farouk, Heritage Classic Room 8–9 Feb 2027) sold at **AED 460** (cost 420 + a markup someone had set by then), cancelled → charge 460, refund 0, ERP "Cancellation charge" line 460, allotment back. Open question: the charge line's cost is 460 = sell; the hotel's charge should be 420. |
+| G2 data |  DMC data made for it (10 Dec, approved): Creekside Heritage Hotel → room "Heritage Classic Room" (116), contract 196 "Creekside Heritage 2027 Non-refundable Saver" (priority 3, 100 % from booking, 6 Jan–30 Apr 2027), allotment 48 (5 rooms a night). B2B shows it as "Non-refundable", Breakfast AED 420 for 1 night. A run charges the full price to the agent credit. |
 
 ## 5. Suggested order
 
