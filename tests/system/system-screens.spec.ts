@@ -19,7 +19,7 @@ test.describe('Configurations', () => {
     await page.goto('/dashboard');
     for (const b of ['Core', 'System', 'Configurations']) await page.getByRole('button', { name: b, exact: true }).click({ timeout: 60_000 });
     await expect(page).toHaveURL(/\/system\/configurations$/);
-    await expect(page.getByText('Date & Time')).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole('heading', { name: /^Date & Time/ })).toBeVisible({ timeout: 60_000 });   // 10 Dec: the text is also inside the heading's sub-label
     await expect(page.getByText('Date format')).toBeVisible();
   });
 
@@ -164,7 +164,7 @@ test.describe('Users', () => {
     await expect(page).toHaveURL(/\/users$/);
     for (const col of ['Username', 'Name', 'Email', 'Role', 'Designation', 'Active'])
       await expect(page.getByRole('columnheader', { name: new RegExp(`^${col}`) })).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByRole('cell', { name: 'sahil', exact: true })).toBeVisible();
+    await expect(page.getByRole('cell', { name: /^sahil$/i }).first()).toBeVisible();   // 10 Dec (DMC): shown as "Sahil"
   });
 
   test('TC-USR-02: Add User form has all fields; required ones marked *', async ({ page }) => {

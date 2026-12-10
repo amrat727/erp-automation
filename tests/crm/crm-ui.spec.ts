@@ -23,8 +23,9 @@ test.describe('Enquiries', () => {
     await page.goto('/dashboard');
     await page.locator('nav, aside').first().getByRole('button', { name: 'Enquiries', exact: true }).click({ timeout: 90_000 });
     await expect(page).toHaveURL(/\/enquiries$/);
-    for (const b of ['New enquiry', 'Source', 'Assigned to', 'Follow-up', 'Audit history', 'Columns']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
-    await expect(page.getByPlaceholder('Search name, email, phone, ref, subject')).toBeVisible();
+    // 10 Dec: "New enquiry" is now "Add Enquiry"; the search box and the Source / Assigned to / Follow-up filters were replaced by one "Agent" filter
+    for (const b of ['Add Enquiry', 'Audit History', 'Columns']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+    await expect(page.locator('main').getByRole('combobox', { name: 'Agent' })).toBeVisible();
   });
 
   test('TC-ENQ-02: Status tabs Open / New / In progress / Quoted / Won / Lost / Closed / All with counts; columns', async ({ page }) => {

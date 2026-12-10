@@ -20,7 +20,7 @@ test.describe('Dashboard', () => {
     const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' }).replace(',', ',').replace('Sept', 'Sep');
     await expect(page.locator('main').getByText(/licences free/)).toBeVisible();
     console.log('date shown: ' + (await page.locator('main').getByText(/licences free/).innerText()) + ' | expected like ' + today);
-    for (const b of ['Search products', 'New reservation', 'New quote']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+    for (const b of ['Search products', 'New reservation', 'New quote']) await expect(visible(page.getByRole('button', { name: new RegExp(`^${b}$`, 'i') })), b).toBeVisible();   // 10 Dec: now "Search Products" etc.
   });
 
   test('TC-DSH-02: Tabs Overview / Sales / Partners / Contracts / Allotments / Look-to-book / Quotations / Enquiries / Feedback each open', async ({ page }) => {
