@@ -1,17 +1,19 @@
 import { test, expect } from '../../fixtures';
 import { blockWrites } from '../../pages/MasterListPage';
 import { SupplierPage } from '../../pages/SupplierPage';
+import { pickProductType } from '../../pages/productType';
 
 /*
  * SUPPLIER - gap coverage (READ-ONLY: every save is blocked, real suppliers are never changed).
  * Run:  npx playwright test --project=supplier supplier-gaps
- * Real data used: "Testing season 3" (ABD-001, On hold) - services Hotel (2 products), Excursion (1), Private transfer.
+ * Real data used (DMC since 10 Dec 2026; Sandbox was deleted): "Desert Falcon Chauffeur Services" (DXB-004, Approved) -
+ *   Chauffeur Driven (1 product), Private Transfer (3), Shared Transfer, Inter-city Transfer.
  */
 let blocked: string[];
 let s: SupplierPage;
 test.beforeEach(async ({ page }) => { blocked = await blockWrites(page); s = new SupplierPage(page); });
 
-const SUPPLIER = 'Testing season 3';
+const SUPPLIER = 'Desert Falcon Chauffeur Services';
 const visible = (page: import('@playwright/test').Page, t: string | RegExp) =>
   typeof t === 'string' ? page.locator(`main :text-is("${t}"):visible`).first() : page.locator('main :visible').getByText(t).first();
 
@@ -44,24 +46,30 @@ test.describe('List: Columns button', () => {
 test.describe('Existing supplier: Products, addresses, documents, content', () => {
   test.beforeEach(async () => { await s.open(); await s.openSupplier(SUPPLIER); });
 
-  test('TC-SUP-62: Products tab lists every offered service and has "Edit products offered"', async ({ page }) => {
-    await s.tab('Products').click();
-    await expect(page.getByRole('button', { name: 'Edit products offered' })).toBeVisible({ timeout: 30_000 });
-    for (const p of ['Hotel', 'Excursion', 'Private transfer']) await expect(visible(page, p)).toBeVisible();
+  // 10 Dec build: services moved to the Overview ("Products offered", one tick box per service type); the chips with counts
+  // and the Products-tab "Edit products offered" button are gone. Desert Falcon offers 4 types, all with products.
+  const TYPES = ['Chauffeur Driven', 'Inter-city Transfer', 'Private Transfer', 'Shared Transfer'];
+
+  test('TC-SUP-62: Overview - "Products offered" shows how many service types are selected (4)', async ({ page }) => {
+    await expect(visible(page, 'Products offered')).toBeVisible({ timeout: 30_000 });
+    await expect(visible(page, '4 selected')).toBeVisible();
   });
 
-  test('TC-SUP-63: Edit mode - a service that already has products cannot be removed (hint explains why)', async ({ page }) => {
+  test('TC-SUP-63: Edit mode - a service that already has products is ticked and cannot be removed (locked)', async ({ page }) => {
     await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
-    await expect(page.locator('main [aria-label*="Delete or deactivate them on the Products tab"]:visible').first()).toBeAttached({ timeout: 30_000 });
-    for (const svc of ['Hotel', 'Excursion']) {
-      await expect(page.locator(`main [aria-label*="before removing ${svc}"]`).first()).toBeAttached();
+    for (const t of TYPES) {
+      const box = page.locator('main').getByRole('checkbox', { name: t, exact: true });
+      await expect(box, t).toBeChecked({ timeout: 30_000 });
+      await expect(box, t).toBeDisabled();
     }
     expect(blocked).toEqual([]);
   });
 
-  test('TC-SUP-64: Overview - Services offered shows the service chips with product counts', async ({ page }) => {
-    await expect(visible(page, /Hotel\s*·\s*\d+/)).toBeVisible({ timeout: 30_000 });
-    await expect(visible(page, /Excursion\s*·\s*\d+/)).toBeVisible();
+  test('TC-SUP-64: Products tab - choosing "Private Transfer" lists its 3 products', async ({ page }) => {
+    await s.tab('Products').click();
+    await pickProductType(page, 'Private Transfer');
+    await expect(visible(page, 'DXB Airport to Dubai Hotel - Private Sedan')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('main button:visible', { hasText: /^All\s*3$/ }).first()).toBeVisible();
   });
 
   test('TC-SUP-65: Contacts tab - Primary and Correspondence address sections, read-only until Edit', async ({ page }) => {
