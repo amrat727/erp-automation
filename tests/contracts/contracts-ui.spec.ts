@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures';
 import { Page, Locator } from '@playwright/test';
 import { blockWrites } from '../../pages/MasterListPage';
 import { openDialog } from '../../pages/FormHelpers';
-import { API_HOST } from '../../env';
+import { API_URL_RE } from '../../env';
 
 /*
  * CONTRACTS MODULE (menu "Contracts" -> /contracts): every supplier's contracts in one list,
@@ -188,7 +188,7 @@ test.describe('Contracts module - bulk actions (nothing is saved)', () => {
 
   test('TC-CTM-23: Roll over - a price change outside -50..200 % is refused with "must be between -50% and 200%"', async ({ page }) => {
     // let ONLY the preview through (it calculates, never saves); the server checks the range
-    await page.route(`**/${API_HOST}/**/contracts/bulk`, route => /"preview":true/.test(route.request().postData() || '') ? route.continue() : route.abort());
+    await page.route(u => API_URL_RE.test(u.href) && /\/contracts\/bulk$/.test(u.pathname), route => /"preview":true/.test(route.request().postData() || '') ? route.continue() : route.abort());
     await c.bulk('Roll over').click();
     const d = openDialog(page);
     await d.locator('input[type=number], input[inputmode=decimal], input[inputmode=numeric]').first().fill('250');

@@ -2,6 +2,7 @@ import { test, expect } from '../../fixtures';
 import { Page } from '@playwright/test';
 import { blockWrites } from '../../pages/MasterListPage';
 import { openPage, dialogTitled } from '../../pages/FormHelpers';
+import { ERP_USER, ERP_USER_DISPLAY_NAME } from '../../env';
 
 /*
  * SYSTEM (menu Core > System) - Configurations, Help Center, Data Retention, Users. READ-ONLY tests (agreed: users, settings and retention rules must never change).
@@ -200,11 +201,11 @@ test.describe('Users', () => {
 
   test('TC-USR-06: Clicking the admin row opens the user record with the user data (read-only until Edit)', async ({ page }) => {
     await openPage(page, '/users', 'Users');
-    await page.getByRole('cell', { name: 'sahil', exact: true }).click();
+    await page.getByRole('cell', { name: new RegExp(`^${ERP_USER}$`, 'i') }).first().click();
     // v1.0.2: a full-page user record (tabs Overview / Security / History, read-only until "Edit")
-    await expect(page.getByRole('heading', { name: 'Sahil Chauhan' }).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('heading', { name: ERP_USER_DISPLAY_NAME }).first()).toBeVisible({ timeout: 30_000 });
     for (const tab of ['Overview', 'Security', 'History']) await expect(page.getByRole('tab', { name: tab })).toBeVisible();
-    await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue('Sahil Chauhan');
+    await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(ERP_USER_DISPLAY_NAME);
     await expect(page.getByRole('textbox', { name: 'Name' })).toBeDisabled();
     await expect(page.getByRole('button', { name: 'Edit' })).toBeVisible();
     expect(blocked).toEqual([]);

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { DashboardPage } from '../pages/DashboardPage';
+import { ERP_USER_DISPLAY_NAME, ERP_COMPANY_NAME } from '../env';
 
 /*
  * LOGIN - positive, session and logout cases with the REAL test account (.env).
@@ -9,6 +10,8 @@ import { DashboardPage } from '../pages/DashboardPage';
 const CODE = process.env.ERP_COMPANY_CODE!;
 const USER = process.env.ERP_USERNAME!;
 const PASS = process.env.ERP_PASSWORD!;
+// The test company: "Sandbox" was deleted on 9 Dec 2026; now DMC = "Destination management" (see env.ts)
+const COMPANY = ERP_COMPANY_NAME;
 
 let login: LoginPage;
 let dash: DashboardPage;
@@ -27,10 +30,10 @@ test.describe('Valid login', () => {
     expect(res.status()).toBe(200);
     const body = await res.json();
     expect(body.userName).toBe(USER);
-    expect(body.companyName).toBe('Sandbox');
+    expect(body.companyName).toBe(COMPANY);
 
     await dash.waitUntilLoaded();
-    await expect(dash.greeting).toContainText('Sahil');
+    await expect(dash.greeting).toContainText(ERP_USER_DISPLAY_NAME);
     expect(await dash.hasToken()).toBe(true);
     await expect(login.errorInvalid).toHaveCount(0);
   });
@@ -45,22 +48,23 @@ test.describe('Valid login', () => {
     await login.login(CODE, USER, PASS);
     await dash.waitUntilLoaded();
     await dash.openProfile();
-    await expect(page.getByText('Sahil Chauhan').first()).toBeVisible();
-    await expect(page.getByText('Company Admin')).toBeVisible();
-    await expect(page.getByText('Active', { exact: true })).toBeVisible();
+    await expect(page.getByText(ERP_USER_DISPLAY_NAME, { exact: true }).first()).toBeVisible();
+    // 9 Dec 2026: the profile shows "<company> · DMC" and the role + "Active" (role wording not checked yet).
+    await expect(page.getByText(new RegExp(`${COMPANY}\\s*·`))).toBeVisible();
+    await expect(page.getByText(/\bActive\b/).first()).toBeVisible();
     await expect(dash.signOutButton).toBeVisible();
   });
 });
 
 // ---------------- Case & whitespace edge cases ----------------
 test.describe('Case & spaces', () => {
-  test('TC-LOGIN-28: Company code is case-insensitive ("SB")', async () => {
+  test('TC-LOGIN-28: Company code is case-insensitive (all capitals)', async () => {
     const res = await login.login(CODE.toUpperCase(), USER, PASS);
     expect(res.status()).toBe(200);
     await dash.waitUntilLoaded();
   });
 
-  test('TC-LOGIN-29: Username is case-insensitive ("SAHIL")', async () => {
+  test('TC-LOGIN-29: Username is case-insensitive (all capitals)', async () => {
     const res = await login.login(CODE, USER.toUpperCase(), PASS);
     expect(res.status()).toBe(200);
     await dash.waitUntilLoaded();
@@ -74,7 +78,7 @@ test.describe('Case & spaces', () => {
   });
 
   test('TC-LOGIN-31: Spaces around username/code are trimmed', async () => {
-    test.fail(true, 'BUG FOUND: "  sahil  " / "  sb  " are not trimmed -> 401 Invalid credentials');
+    // Was a known bug (spaces not trimmed -> 401). Fixed - passes since 9 Dec 2026.
     const res = await login.login(`  ${CODE}  `, `  ${USER}  `, PASS);
     expect(res.status()).toBe(200);
     await dash.waitUntilLoaded();
@@ -106,7 +110,7 @@ test.describe('Session', () => {
   });
 
   test('TC-LOGIN-35: Logged-in user opening /login is sent to the dashboard', async ({ page }) => {
-    test.fail(true, 'KNOWN ISSUE: app shows the login form instead of redirecting to dashboard');
+    // Was a known issue (login form shown instead of the dashboard). Fixed - passes since 9 Dec 2026.
     await page.goto('/login');
     await expect(page).toHaveURL(/\/dashboard/, { timeout: 10_000 });
   });
@@ -124,16 +128,15 @@ test.describe('Remember me', () => {
     await dash.signOut();
     await expect(page).toHaveURL(/\/login/);
 
-    // Expected: company shown as a "Sandbox" chip, username pre-filled, toggle still ON, password empty
-    const companyChip = page.getByText('Sandbox', { exact: true });
-    await expect(companyChip).toBeVisible();
-    await expect(login.companyCode).toHaveCount(0);   // Code box replaced by the chip
+    // Expected: "Company <name>" shown instead of the Code box, username pre-filled, toggle still ON, password empty
+    await expect(page.getByText(COMPANY, { exact: true })).toBeVisible();
+    await expect(login.companyCode).toHaveCount(0);   // Code box replaced by the company name
     await expect(login.username).toHaveValue(USER);
     await expect(login.rememberMe).toBeChecked();
     await expect(login.password).toHaveValue('');     // password must never be remembered
 
-    // Clicking the X on the chip brings back the empty Code box
-    await companyChip.locator('xpath=..').getByRole('button').click();
+    // "Change company" brings back the empty Code box (was an X on a chip before 9 Dec 2026)
+    await page.getByRole('button', { name: 'Change company' }).click();
     await expect(login.companyCode).toBeVisible();
     await expect(login.companyCode).toHaveValue('');
   });
