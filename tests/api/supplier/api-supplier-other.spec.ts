@@ -1,6 +1,6 @@
-import { test, expect, rows } from './api-fixtures';
-import { pool, timed, walk } from './api-helpers';
-import { SUP, STAMP, lookups, supplierBody, allSuppliers, retireAll } from './supplier-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { pool, timed, walk } from '../_helpers/api-helpers';
+import { SUP, STAMP, lookups, supplierBody, allSuppliers, retireAll } from '../_helpers/supplier-helpers';
 
 /*
  * Supplier API - the remaining areas: change requests, invoice submissions (supplier portal), supplier invoices (Accounts), supplier connections, redemptions.

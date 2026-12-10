@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Core module - API checks for the simple master lists (same rules the Core UI tests use):

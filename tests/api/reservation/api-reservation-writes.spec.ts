@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { AG, agentBody, make, retire, retireAll, APPROVED, BLOCKED, RUN } from './agent-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { AG, agentBody, make, retire, retireAll, APPROVED, BLOCKED, RUN } from '../_helpers/agent-helpers';
 
 /*
  * Reservation API - WRITES on QA data only: enquiries, quotes, reservations of a QA agent "QA Auto API Agent <run> ...".

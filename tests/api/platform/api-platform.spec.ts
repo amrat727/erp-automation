@@ -1,4 +1,4 @@
-import { test, expect, rows, login } from './api-fixtures';
+import { test, expect, rows, login } from '../_helpers/api-fixtures';
 
 /*
  * Platform area (8 Dec): Chat, Help, Intelligence + AI, Data retention, System configuration, Environment settings,
@@ -482,7 +482,7 @@ test.describe('Environment settings (new): no secrets exposed', () => {
     const c = process.env.ERP_PLATFORM_COMPANY_CODE, u = process.env.ERP_PLATFORM_USERNAME, p = process.env.ERP_PLATFORM_PASSWORD;
     test.skip(!u || !p, 'no platform admin in .env'); // the platform company code may be empty
     const { res, body } = await login(c ?? '', u!, p!); test.skip(res.status() !== 200 || !body.token, 'platform login not possible (2FA?)');
-    const { request } = await import('@playwright/test'); const { API_BASE } = await import('../../env');
+    const { request } = await import('@playwright/test'); const { API_BASE } = await import('../../../env');
     const ctx = await request.newContext({ baseURL: API_BASE + '/', extraHTTPHeaders: { Authorization: `Bearer ${body.token}` }, ignoreHTTPSErrors: true });
     const r = await ctx.get('core/environment-settings'); const t = await r.text(); await ctx.dispose();
     let keys: string[] = []; try { const walk = (o: any, pre = ''): string[] => o && typeof o === 'object' ? Object.keys(o).flatMap(k => typeof o[k] === 'object' && o[k] ? walk(o[k], pre + k + '.') : [pre + k]) : []; keys = walk(JSON.parse(t)); } catch { }

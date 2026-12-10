@@ -1,6 +1,6 @@
-import { test, expect, rows } from './api-fixtures';
-import { NASTY, pool } from './api-helpers';
-import { AG, BLOCKED, ONHOLD, agentBody, uniq, make, retire, retireAll, allAgents, isRefused, RUN } from './agent-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { NASTY, pool } from '../_helpers/api-helpers';
+import { AG, BLOCKED, ONHOLD, agentBody, uniq, make, retire, retireAll, allAgents, isRefused, RUN } from '../_helpers/agent-helpers';
 
 /*
  * Agent API - EDGE CASES. Part 1 is READ-ONLY (odd paging / filter / id values on the agent list, bad ids on every single-agent GET).

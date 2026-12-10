@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { AG, make, retireAll, APPROVED, RUN } from './agent-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { AG, make, retireAll, APPROVED, RUN } from '../_helpers/agent-helpers';
 
 /*
  * Reservation API EXTRAS (8 Dec build) - quote workflow, quote + reservation itinerary (manual lines), travellers, money transactions,

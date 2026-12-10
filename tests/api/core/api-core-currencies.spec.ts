@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Core > Application > Currency - API checks. Like countries, a currency is picked from a fixed reference list

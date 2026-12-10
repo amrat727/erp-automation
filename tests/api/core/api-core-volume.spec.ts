@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { BULK, pool, timed, walk } from './api-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { BULK, pool, timed, walk } from '../_helpers/api-helpers';
 
 /*
  * Core API - VOLUME. Creates BULK rows (default 60, set API_BULK=200 for heavier) in two masters, then checks the lists under load:

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Accounts POSTING flows (8 Dec 2026). Accounting IS set up on the Sandbox company (base AED; 1100 receivable, 1200 bank, 2100 payable, 4100 revenue, 5100 cost).

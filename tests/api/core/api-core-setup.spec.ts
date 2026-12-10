@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Core - write checks for the setup lists that are not plain Name masters:

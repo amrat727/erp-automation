@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { pool, walk } from './api-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { pool, walk } from '../_helpers/api-helpers';
 
 /*
  * Supplier API - READ-ONLY checks: list / detail / summary / lookup consistency, status rules on existing data, and a sweep of every

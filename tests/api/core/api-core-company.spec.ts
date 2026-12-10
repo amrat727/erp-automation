@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { test, expect } from './api-fixtures';
+import { test, expect } from '../_helpers/api-fixtures';
 
 /*
  * Core > Company - API checks for the logged-in company (Sandbox) as COMPANY ADMIN.
@@ -10,7 +10,7 @@ import { test, expect } from './api-fixtures';
  * written, and the original values are PUT back in afterAll even when a check fails. Creating / listing companies is
  * a Platform-admin job (not covered here: no Platform login in the suite yet).
  */
-const spec = JSON.parse(fs.readFileSync(path.join(__dirname, 'swagger.json'), 'utf-8'));
+const spec = JSON.parse(fs.readFileSync(path.join(__dirname, '../_helpers/swagger.json'), 'utf-8'));
 const UPDATE_KEYS = Object.keys(spec.components.schemas.UpdateCompanyDto.properties);
 const BASE = '/core/Companies';
 

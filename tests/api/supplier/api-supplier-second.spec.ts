@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { SUP, BLOCKED, ONHOLD, STAMP, lookups, supplierBody, allSuppliers, retire, retireAll } from './supplier-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { SUP, BLOCKED, ONHOLD, STAMP, lookups, supplierBody, allSuppliers, retire, retireAll } from '../_helpers/supplier-helpers';
 
 /*
  * Supplier API - the APPROVAL flow and the SECOND endpoint set (/suppliers/{id}: detail PUT, contacts, POST /suppliers with a client-sent Code).

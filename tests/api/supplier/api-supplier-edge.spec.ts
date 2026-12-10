@@ -1,6 +1,6 @@
-import { test, expect, rows } from './api-fixtures';
-import { NASTY, pool, timed } from './api-helpers';
-import { SUP, BLOCKED, STAMP, lookups, supplierBody, allSuppliers, retire, retireAll } from './supplier-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { NASTY, pool, timed } from '../_helpers/api-helpers';
+import { SUP, BLOCKED, STAMP, lookups, supplierBody, allSuppliers, retire, retireAll } from '../_helpers/supplier-helpers';
 
 /*
  * Supplier API - EDGE CASES. Part 1 is READ-ONLY (odd paging / filter / id values on the supplier lists and on every single-supplier GET).

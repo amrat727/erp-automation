@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Accounts API. This company has accounting NOT set up (postingEnabled false, no chart of accounts, no journals, no tax), so:

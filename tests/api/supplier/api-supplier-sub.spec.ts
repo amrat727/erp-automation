@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Supplier API - sub-resources of ONE QA supplier per section: contacts, currencies (default / payment terms), bank details, addresses,

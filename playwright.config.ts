@@ -37,7 +37,7 @@ export default defineConfig({
   },
   projects: [
     // 1) Login tests - they log in themselves
-    { name: 'login', testMatch: /0\d-.*\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'login', testDir: './tests/login', use: { ...devices['Desktop Chrome'] } },
     // 2) Logs in once as sahil and saves the session (every module below starts logged in, see fixtures.ts)
     { name: 'setup', testMatch: /auth\.setup\.ts/ },
     { name: 'new-setup', testMatch: /new-company.setup.ts/ },   // 7 Dec: login to the NEW real-data company

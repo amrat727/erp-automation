@@ -1,6 +1,6 @@
-import { test, expect, rows } from './api-fixtures';
-import { pool, timed, walk } from './api-helpers';
-import { SUP, BLOCKED, ONHOLD, STAMP, SUP_BULK, lookups, supplierBody, allSuppliers, retire, retireAll } from './supplier-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { pool, timed, walk } from '../_helpers/api-helpers';
+import { SUP, BLOCKED, ONHOLD, STAMP, SUP_BULK, lookups, supplierBody, allSuppliers, retire, retireAll } from '../_helpers/supplier-helpers';
 
 /*
  * Supplier API - SMALL VOLUME (default 20 suppliers, API_SUPPLIER_BULK to change). Suppliers can never be removed, so the count is kept small.

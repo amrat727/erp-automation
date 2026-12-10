@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { NASTY, pool } from './api-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { NASTY, pool } from '../_helpers/api-helpers';
 
 /*
  * Core API - EDGE CASES on WRITES: Amenity, Department and Language (three plain Name masters).

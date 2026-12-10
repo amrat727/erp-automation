@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { LIST_ENDPOINTS, OBJECT_ENDPOINTS } from './endpoints';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { LIST_ENDPOINTS, OBJECT_ENDPOINTS } from '../_helpers/endpoints';
 
 // Read-only: every list / object endpoint answers 200 with JSON and the fields the screens need.
 

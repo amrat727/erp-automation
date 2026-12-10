@@ -1,4 +1,4 @@
-import { crudSuite } from './master-crud';
+import { crudSuite } from './_helpers/master-crud';
 
 /*
  * CORE > APPLICATION / RESOURCE / ORGANIZATION / ACCOUNTS - end-to-end data flow

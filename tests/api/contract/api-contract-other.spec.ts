@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { contractBody, CONTRACTS, SUPPLIER, STYPE, RUN, base, makeContract, retire, retireAll, allContracts, isRefused } from './contract-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { contractBody, CONTRACTS, SUPPLIER, STYPE, RUN, base, makeContract, retire, retireAll, allContracts, isRefused } from '../_helpers/contract-helpers';
 
 /*
  * Contract API - reads / odd input (read-only), allotments, promotions, rate quote, bulk preview, Excel template.
