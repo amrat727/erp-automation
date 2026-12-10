@@ -5,7 +5,8 @@ import { SupplierPage, columnFilter } from '../../pages/SupplierPage';
 /*
  * SUPPLIER - screen checks (READ-ONLY: every save is blocked, real suppliers are never changed).
  * Run:  npx playwright test --project=supplier supplier-ui
- * Real data used: "Marina Bay Hotel" (SUP-002, Approved), "Testing season 3" (ABD-001, On hold).
+ * Real data used (DMC company since 10 Dec 2026; Sandbox was deleted): "Atlantis The Palm" (DXB-001, Approved),
+ *   "Gulf Gateway Visa Services" (DXB-006, On hold), "Desert Falcon Chauffeur Services" (DXB-004, 4 service types).
  */
 let blocked: string[];
 let s: SupplierPage;
@@ -49,18 +50,18 @@ test.describe('Supplier list', () => {
     });
   }
 
-  test('TC-SUP-06: Search by name finds "Marina Bay Hotel" (case-insensitive, part of the name)', async () => {
+  test('TC-SUP-06: Search by name finds "Atlantis The Palm" (case-insensitive, part of the name)', async () => {
     await s.open();
-    await s.search('marina bay');
+    await s.search('atlantis the');
     await expect(s.rows).toHaveCount(1);
-    await expect(s.rows.first()).toContainText('Marina Bay Hotel');
+    await expect(s.rows.first()).toContainText('Atlantis The Palm');
   });
 
-  test('TC-SUP-07: Search by code "SUP-002" finds Marina Bay Hotel', async ({ page }) => {
+  test('TC-SUP-07: Search by code "DXB-001" finds Atlantis The Palm', async ({ page }) => {
     await s.open();
-    await (await columnFilter(page, /^Code/)).fill('SUP-002');
+    await (await columnFilter(page, /^Code/)).fill('DXB-001');
     await expect(s.rows).toHaveCount(1, { timeout: 30_000 });
-    await expect(s.rows.first()).toContainText('Marina Bay Hotel');
+    await expect(s.rows.first()).toContainText('Atlantis The Palm');
   });
 
   test('TC-SUP-08: Search with no match shows "There are no records in Supplier"', async ({ page }) => {
@@ -70,10 +71,10 @@ test.describe('Supplier list', () => {
   });
 
   test('TC-SUP-09: Search ignores spaces before/after the text', async ({ page }) => {
-    // BUG-47 fixed on the stage build of 21 Nov 2026 (was: 'BUG: searching "  Marina Bay Hotel  " (spaces around) finds nothing - the search does not trim')
+    // BUG-47 fixed on the stage build of 21 Nov 2026 (was: 'BUG: searching "  Atlantis The Palm  " (spaces around) finds nothing - the search does not trim')
     await s.open();
-    await (await columnFilter(page, /^Name/)).fill('  Marina Bay Hotel  ');
-    await expect(s.rows.filter({ hasText: 'Marina Bay Hotel' })).toHaveCount(1, { timeout: 30_000 });
+    await (await columnFilter(page, /^Name/)).fill('  Atlantis The Palm  ');
+    await expect(s.rows.filter({ hasText: 'Atlantis The Palm' })).toHaveCount(1, { timeout: 30_000 });
   });
 
   test('TC-SUP-10: Paging - 10 rows per page, the range text matches, Next shows the rest', async ({ page }) => {
@@ -137,7 +138,7 @@ test.describe('Supplier list', () => {
   });
 
   test('TC-SUP-14: Supplier names are saved without spaces before / after the name', async ({ page }) => {
-    test.fail(true, 'BUG-80: old QA suppliers are still listed with spaces around the name (" QA Auto Supplier TKTLSP edited ")');
+    // BUG-80 (old QA suppliers listed with spaces around the name): none on DMC (10 Dec 2026), so no longer marked as a known failure
     await s.open();
     // every page, biggest page size first (the untrimmed names are not always on page 1)
     const perPage = page.locator('main').getByRole('combobox').filter({ hasText: /^d+$/ }).last();
@@ -163,9 +164,9 @@ test.describe('Supplier list', () => {
 
 // ======================= ADD FORM (nothing is saved) =======================
 test.describe('Add supplier form', () => {
-  test('TC-SUP-20: Form has Basic details, Financial and Services offered sections', async ({ page }) => {
+  test('TC-SUP-20: Form has Basic details, Financial and Products offered sections', async ({ page }) => {
     await s.openAdd();
-    for (const h of ['Basic details', 'Financial', 'Services offered']) await expect(page.getByRole('button', { name: new RegExp('^' + h) }).first()).toBeVisible();
+    for (const h of ['Basic details', 'Financial', 'Products offered'])   /* 10 Dec: was "Services offered" */ await expect(page.getByRole('button', { name: new RegExp('^' + h) }).first()).toBeVisible();
     for (const f of [s.name, s.city, s.currency, s.branch, s.department, s.days]) await expect(f).toBeVisible();   // 'Find a service' box removed on the 25 Nov build (all 8 chips shown)
     await expect(s.createButton).toBeVisible();
   });
@@ -236,9 +237,12 @@ test.describe('Add supplier form', () => {
     expect(blocked, 'payment due of -5 days was sent to the server').toEqual([]);
   });
 
-  test('TC-SUP-29: Services offered shows all 8 service chips (the Find a service box was removed on the 25 Nov build)', async () => {
+  test('TC-SUP-29: Products offered has a tick box for every service type the DMC suppliers use (the Find a service box was removed on the 25 Nov build)', async ({ page }) => {
+    // 10 Dec build: the 8 service chips became one checkbox per company service type (22 on DMC)
     await s.openAdd();
-    for (const sv of ['Hotel', 'Villa', 'Excursion', 'Flight', 'Packages', 'Private transfer', 'Shared transfer', 'Transfer']) await expect(s.service(sv)).toBeVisible();
+    for (const sv of ['Hotel', 'Resort', 'Chauffeur Driven', 'Private Transfer', 'Inter-city Transfer', 'Shared Transfer', 'City Tour', 'Desert Safari',
+      'Cultural Experience', 'Theme Park', 'Attraction Ticket', 'UAE Tourist Visa', 'Yacht Charter', 'Dhow Cruise'])
+      await expect(page.locator('main').getByRole('checkbox', { name: sv, exact: true }), sv).toHaveCount(1);
     await expect(s.serviceSearch).toHaveCount(0);
   });
 
@@ -269,42 +273,42 @@ test.describe('Add supplier form', () => {
 test.describe('Existing supplier', () => {
   test('TC-SUP-40: Opening a supplier shows 5 tabs and a header with code, services and city', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Marina Bay Hotel');
+    await s.openSupplier('Atlantis The Palm');
     for (const t of ['Overview', 'Contacts', 'Products', 'Financials', 'Content'] as const) await expect(s.tab(t)).toBeVisible();
-    await expect(page.locator('main :text("SUP-002"):visible').first()).toBeVisible();
+    await expect(page.locator('main :text("DXB-001"):visible').first()).toBeVisible();
     await expect(page).toHaveURL(/\/suppliers\/\d+\/overview$/);
   });
 
   test('TC-SUP-41: Overview is read-only until Edit; Code stays locked even in edit mode', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Marina Bay Hotel');
+    await s.openSupplier('Atlantis The Palm');
     const nameBox = page.locator('main input[placeholder="Supplier name"]:visible');
     const code = page.locator('main input[placeholder="Assigned when saved"]:visible');
     await expect(nameBox).toBeDisabled();
     await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
     await expect(nameBox).toBeEnabled();
     await expect(code).toBeDisabled();
-    await expect(code).toHaveValue('SUP-002');
+    await expect(code).toHaveValue('DXB-001');
   });
 
   test('TC-SUP-42: In edit mode "Save" stays disabled until something changes; Cancel restores', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Marina Bay Hotel');
+    await s.openSupplier('Atlantis The Palm');
     await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
     const save = page.getByRole('button', { name: 'Save', exact: true });
     await expect(save).toBeDisabled();
     const nameBox = page.locator('main input[placeholder="Supplier name"]:visible');
-    await nameBox.fill('Marina Bay Hotel CHANGED');
+    await nameBox.fill('Atlantis The Palm CHANGED');
     await expect(save).toBeEnabled();
     await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();
-    await expect(nameBox).toHaveValue('Marina Bay Hotel');
+    await expect(nameBox).toHaveValue('Atlantis The Palm');
     expect(blocked).toEqual([]);
   });
 
   test('TC-SUP-43: Edit mode of an On hold supplier offers Approved / On hold / Blocked status', async ({ page }) => {
     // an APPROVED supplier offers only Approved / Blocked in edit mode - intended (user, 26 Nov 2026)
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
     for (const b of ['Approved', 'On hold', 'Blocked'] as const) await expect(s.statusButton(b)).toBeVisible();   // "On Hold" before BUG-45 was fixed
   });
@@ -312,35 +316,38 @@ test.describe('Existing supplier', () => {
   test('TC-SUP-44: Status is spelled the same in the list and on the supplier ("On hold")', async ({ page }) => {
     // BUG-45 fixed on the stage build of 21 Nov 2026
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
     await expect(s.statusButton('On hold')).toBeVisible({ timeout: 5_000 });
   });
 
   test('TC-SUP-45: Header services match the Products tab', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
-    await expect(page.locator('main :text("ABD-001 · Excursion, Hotel, Private transfer"):visible').first()).toBeVisible();
+    // 10 Dec (DMC): Desert Falcon offers 4 service types; the Products tab lists them in its "Product type" switcher
+    const types = ['Chauffeur Driven', 'Inter-city Transfer', 'Private Transfer', 'Shared Transfer'];
+    await s.openSupplier('Desert Falcon Chauffeur Services');
+    await expect(page.locator(`main :text("DXB-004 · ${types.join(', ')}"):visible`).first()).toBeVisible();
     await s.tab('Products').click();
-    await expect(page.locator('main :text("3 products offered"):visible').first()).toBeVisible({ timeout: 30_000 });
-    for (const p of ['Hotel', 'Excursion', 'Private transfer']) await expect(page.locator(`main :text-is("${p}"):visible`).first()).toBeVisible();
+    const menu = page.getByRole('button', { name: /^Product type: .+\. Change$/ }).first();
+    await menu.click({ timeout: 30_000 });
+    for (const t of types) await expect(page.locator('[role=menuitem]:visible, [role=option]:visible').filter({ hasText: new RegExp(`^${t}( · \\d+)?$`) }), t).toHaveCount(1);
+    await page.keyboard.press('Escape');
   });
 
-  test('TC-SUP-46: Every supplier has a primary contact ("Testing season 3" has none)', async ({ page }) => {
+  test('TC-SUP-46: Every supplier has a primary contact ("Gulf Gateway Visa Services")', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Contacts').click();
     await expect(page.locator('main :text("There are no records in Contacts"):visible'), 'the form itself says "A supplier must have a primary contact"').toHaveCount(0, { timeout: 30_000 });
   });
 
-  test('TC-SUP-47: Add contact - Name and Role are required; first contact is Primary (locked)', async ({ page }) => {
+  test('TC-SUP-47: Add contact - Name and Role are required', async ({ page }) => {
+    // 10 Dec (DMC): every supplier already has a primary contact, so the 'first contact is Primary (locked)' check no longer applies here
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Contacts').click();
     await page.getByRole('button', { name: /Add contact$/i }).last().click();
     const d = s.dialog('Add contact');
-    await expect(d.getByText('A supplier must have a primary contact.', { exact: false })).toBeVisible();
-    await expect(d.getByRole('switch').or(d.locator('input[type=checkbox]')).first()).toBeDisabled();
     await d.getByRole('button', { name: 'Save' }).click();
     await expect(d.getByText('Name is required')).toBeVisible();
     await expect(d.getByText('Role is required')).toBeVisible();
@@ -349,7 +356,7 @@ test.describe('Existing supplier', () => {
 
   test('TC-SUP-48: Add contact - invalid email "abc" is rejected', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Contacts').click();
     await page.getByRole('button', { name: /Add contact$/i }).last().click();
     const d = s.dialog('Add contact');
@@ -365,16 +372,16 @@ test.describe('Existing supplier', () => {
 
   test('TC-SUP-49: Financials - currency table shows currency, payment due, advance, branch, bank accounts', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Financials').click();
     for (const c of ['Currency', 'Payment due', 'Advance', 'Branch / department', 'Bank accounts'])
       await expect(page.getByRole('columnheader', { name: c })).toBeVisible({ timeout: 30_000 });
-    await expect(page.locator('main tbody tr:visible').filter({ hasText: 'AED' })).toContainText('30 days after invoice');
+    await expect(page.locator('main tbody tr:visible').filter({ hasText: 'AED' })).toContainText(/\d+ days after invoice/);
   });
 
   test('TC-SUP-50: Financials - Add currency: Currency is required', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Financials').click();
     await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = s.dialog('Add currency');
@@ -385,7 +392,7 @@ test.describe('Existing supplier', () => {
 
   test('TC-SUP-51: Financials - Add currency does not offer a currency the supplier already has (AED)', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Financials').click();
     await page.getByRole('button', { name: /Add currency$/i }).last().click();
     const d = s.dialog('Add currency');
@@ -396,38 +403,44 @@ test.describe('Existing supplier', () => {
 
   test('TC-SUP-52: Bank account - Account holder and Bank required, and an account number or IBAN', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();   // header and empty-state button
+    // 10 Dec build: bank accounts open per currency ("AED bank accounts"); a new account is added below the existing ones
+    await page.getByRole('button', { name: 'AED bank accounts' }).first().click();
     const d = page.getByRole('dialog').last();
+    await d.getByRole('button', { name: 'Add Another Account' }).click();
     await d.getByRole('button', { name: 'Save' }).click();
-    for (const m of ['Account holder is required', 'Bank is required', 'Enter an account number or IBAN']) await expect(d.getByText(m)).toBeVisible();
+    for (const m of ['Account holder is required', 'Bank is required', 'Enter an account number or IBAN']) await expect(d.getByText(m).first(), m).toBeVisible();
     expect(blocked).toEqual([]);
   });
 
   test('TC-SUP-53: Bank account - field limits (holder/bank 200, account/IBAN 50, SWIFT 11)', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();   // header and empty-state button
+    // 10 Dec build: bank accounts open per currency ("AED bank accounts"); a new account is added below the existing ones
+    await page.getByRole('button', { name: 'AED bank accounts' }).first().click();
     const d = page.getByRole('dialog').last();
-    await expect(d.getByPlaceholder('Name on the account')).toHaveAttribute('maxlength', '200');
-    await expect(d.getByPlaceholder('Bank name')).toHaveAttribute('maxlength', '200');
-    await expect(d.getByPlaceholder('IBAN, or IFSC for an Indian bank')).toHaveAttribute('maxlength', '50');
-    await expect(d.getByPlaceholder('8 or 11 characters')).toHaveAttribute('maxlength', '11')   // was 30 before the 25 Nov build;
+    await d.getByRole('button', { name: 'Add Another Account' }).click();
+    await expect(d.getByPlaceholder('Name on the account').last()).toHaveAttribute('maxlength', '200');
+    await expect(d.getByPlaceholder('Bank name').last()).toHaveAttribute('maxlength', '200');
+    await expect(d.getByPlaceholder('IBAN, or IFSC for an Indian bank').last()).toHaveAttribute('maxlength', '50');
+    await expect(d.getByPlaceholder('8 or 11 characters').last()).toHaveAttribute('maxlength', '11')   // was 30 before the 25 Nov build;
   });
 
   test('TC-SUP-54: Bank account - SWIFT code must be 8 or 11 characters ("ABC" rejected)', async ({ page }) => {
     // fixed on the 25 Nov build (a 3-character SWIFT code used to be sent)
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Financials').click();
-    await page.getByRole('button', { name: /^Add bank account$/i }).first().click();   // header and empty-state button
+    // 10 Dec build: bank accounts open per currency ("AED bank accounts"); a new account is added below the existing ones
+    await page.getByRole('button', { name: 'AED bank accounts' }).first().click();
     const d = page.getByRole('dialog').last();
-    await d.getByPlaceholder('Name on the account').fill('QA Auto Holder');
-    await d.getByPlaceholder('Bank name').fill('QA Auto Bank');
-    await d.getByPlaceholder('IBAN, or IFSC for an Indian bank').fill('AE070331234567890123456');
-    await d.getByPlaceholder('8 or 11 characters').fill('ABC');
+    await d.getByRole('button', { name: 'Add Another Account' }).click();
+    await d.getByPlaceholder('Name on the account').last().fill('Gulf Gateway Visa Services LLC');
+    await d.getByPlaceholder('Bank name').last().fill('Mashreq Bank');
+    await d.getByPlaceholder('IBAN, or IFSC for an Indian bank').last().fill('AE070331234567890123456');
+    await d.getByPlaceholder('8 or 11 characters').last().fill('ABC');
     await d.getByRole('button', { name: 'Save' }).click();
     await page.waitForTimeout(2000);
     expect(blocked, 'a SWIFT code of 3 characters was sent').toEqual([]);
@@ -436,7 +449,7 @@ test.describe('Existing supplier', () => {
 
   test('TC-SUP-55: Tax fields limits: PAN 20, TAN 20, VAT 30', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Financials').click();
     await expect(page.locator('main input[placeholder="PAN number"]:visible')).toHaveAttribute('maxlength', '20', { timeout: 30_000 });
     await expect(page.locator('main input[placeholder="TAN number"]:visible')).toHaveAttribute('maxlength', '20');
@@ -445,7 +458,7 @@ test.describe('Existing supplier', () => {
 
   test('TC-SUP-56: Content tab - sections and "All changes saved" with Discard / Save changes', async ({ page }) => {
     await s.open();
-    await s.openSupplier('Testing season 3');
+    await s.openSupplier('Gulf Gateway Visa Services');
     await s.tab('Content').click();
     await expect(page.locator('main :text("All changes saved"):visible').first()).toBeVisible({ timeout: 30_000 });
     for (const b of ['Discard', 'Save changes']) await expect(page.getByRole('button', { name: b })).toBeVisible();

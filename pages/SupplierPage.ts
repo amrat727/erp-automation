@@ -77,7 +77,7 @@ export class SupplierPage {
     this.advance = page.locator('main input[type=number]:visible').nth(1);
     this.advanceDue = page.locator('main input[type=number][placeholder="Optional"]:visible');
     this.serviceSearch = page.locator('main input[placeholder="Find a service"]:visible');
-    this.createButton = page.getByRole('button', { name: /^Create supplier$/i });
+    this.createButton = page.locator('main').getByRole('button', { name: /^(Create supplier|Save)$/i }).first();   // 10 Dec build: the button is just "Save"
     this.cancelButton = page.getByRole('button', { name: 'Cancel', exact: true });
     this.fixFieldsToast = page.getByText('Please fix the highlighted fields.');
   }
