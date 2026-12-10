@@ -1,5 +1,5 @@
 import { test as base, request, APIRequestContext, APIResponse } from '@playwright/test';
-import { API_BASE } from '../../env';
+import { API_BASE } from '../../../env';
 
 /*
  * API tests talk to the ERP API directly (no browser).

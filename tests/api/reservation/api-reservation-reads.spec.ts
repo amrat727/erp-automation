@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Reservation API - READ-ONLY. Lists (reservations, quotes, enquiries, amendments): odd paging / filter values, paging consistency;

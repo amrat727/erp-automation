@@ -1,6 +1,6 @@
 import { test as setup, expect } from '@playwright/test';
 import fs from 'fs';
-import { LoginPage } from '../pages/LoginPage';
+import { LoginPage } from '../../pages/LoginPage';
 
 /*
  * Runs ONCE before the Core tests: logs in as sahil and saves the login

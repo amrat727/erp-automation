@@ -8,7 +8,7 @@ Playwright is a tool that controls a real browser (Chrome) from code.
 
 Code is written in **TypeScript** (JavaScript with types). Files ending in `.spec.ts` are tests.
 
-## The code (`tests/01-smoke.spec.ts`)
+## The code (`tests/login/01-smoke.spec.ts`)
 
 ```ts
 import { test, expect } from '@playwright/test';
@@ -60,13 +60,13 @@ Save a picture of the page.
 Open a terminal in this folder and run:
 
 ```bash
-npx playwright test tests/01-smoke.spec.ts --project=login
+npx playwright test tests/login/01-smoke.spec.ts --project=login
 ```
 
 Watch the browser do it (headed):
 
 ```bash
-npx playwright test tests/01-smoke.spec.ts --project=login --headed
+npx playwright test tests/login/01-smoke.spec.ts --project=login --headed
 ```
 
 Best for learning: **UI mode** - click a test, see every step with a picture:

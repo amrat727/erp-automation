@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { DashboardPage } from '../pages/DashboardPage';
-import { ERP_USER_DISPLAY_NAME, ERP_COMPANY_NAME } from '../env';
+import { LoginPage } from '../../pages/LoginPage';
+import { DashboardPage } from '../../pages/DashboardPage';
+import { ERP_USER_DISPLAY_NAME, ERP_COMPANY_NAME } from '../../env';
 
 /*
  * LOGIN - positive, session and logout cases with the REAL test account (.env).

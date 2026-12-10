@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 // REAL saves through the API on "QA Auto" departments. DELETE only DEACTIVATES (204, record stays, isActive=false),
 // so every record this run makes ends inactive - the same way the UI tests leave theirs.

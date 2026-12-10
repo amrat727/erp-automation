@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { AG, ONHOLD, APPROVED, BLOCKED, agentBody, uniq, make, retire, retireAll, allAgents, isRefused } from './agent-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { AG, ONHOLD, APPROVED, BLOCKED, agentBody, uniq, make, retire, retireAll, allAgents, isRefused } from '../_helpers/agent-helpers';
 
 /*
  * Agent API - create / edit / status flow / sub-resources / deactivate, on "QA Auto API Agent <run> ..." agents only.

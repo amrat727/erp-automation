@@ -1,4 +1,4 @@
-import { crudSuite, STAMP } from './master-crud';
+import { crudSuite, STAMP } from './_helpers/master-crud';
 
 /* CORE > REGION - end-to-end data flow (the shared scenarios live in master-crud.ts) */
 // City Code is unique and (v1.0.2) at most 5 characters: "Q" + 4 random letters

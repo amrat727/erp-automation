@@ -1,4 +1,4 @@
-import { test, expect, login } from './api-fixtures';
+import { test, expect, login } from '../_helpers/api-fixtures';
 
 // Login and "who am I" through the API (no browser). Read-only: logging in saves nothing.
 

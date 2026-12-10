@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { Page, Locator, request as pwRequest, APIRequestContext } from '@playwright/test';
-import { agentBody, AG, APPROVED, BLOCKED } from '../api/agent-helpers';
+import { agentBody, AG, APPROVED, BLOCKED } from '../api/_helpers/agent-helpers';
 
 /*
  * END-TO-END BOOKING EDITS (REAL saves on STAGE on QA data only - owner: "QA bookings may be created and cancelled").

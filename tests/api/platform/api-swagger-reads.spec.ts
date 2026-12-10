@@ -1,5 +1,5 @@
-import { test, expect } from './api-fixtures';
-import { ALL_OPS, withBase } from './swagger-spec';
+import { test, expect } from '../_helpers/api-fixtures';
+import { ALL_OPS, withBase } from '../_helpers/swagger-spec';
 
 // Generated from the Swagger file: every GET that needs no id and no required filter must answer
 // without a server error (never 5xx) and, when 200, with valid JSON. Read-only.

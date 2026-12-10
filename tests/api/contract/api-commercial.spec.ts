@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { AG, make, retireAll } from './agent-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { AG, make, retireAll } from '../_helpers/agent-helpers';
 
 /*
  * Commercial API - coupons, discount offers, pricing rules (QA records scoped to ONE QA agent, so no real agent ever sees them; switched off at the end),

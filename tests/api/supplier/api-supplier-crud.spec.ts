@@ -1,4 +1,4 @@
-import { test, expect, rows } from './api-fixtures';
+import { test, expect, rows } from '../_helpers/api-fixtures';
 
 /*
  * Supplier API - create / edit / status flow / deactivate, on "QA Auto API Supplier <stamp>" suppliers only.

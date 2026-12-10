@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { CONTRACTS, SUPPLIER, STYPE, base, contractBody, uniq, makeContract, retire, retireAll, allContracts, isRefused } from './contract-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { CONTRACTS, SUPPLIER, STYPE, base, contractBody, uniq, makeContract, retire, retireAll, allContracts, isRefused } from '../_helpers/contract-helpers';
 
 /*
  * Contract API - create / edit / status / copy / activate / deactivate on "QA Auto API Contract <run>" records (supplier 18 "Testing season 3", Excursion).

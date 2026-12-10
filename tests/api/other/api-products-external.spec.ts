@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { AG, make, retireAll, APPROVED, RUN } from './agent-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { AG, make, retireAll, APPROVED, RUN } from '../_helpers/agent-helpers';
 
 /*
  * Products API (8 Dec build): external search (Flight / Hotel / Transfer / Activity), ContractedItinerary (options, price, rates, reprice),

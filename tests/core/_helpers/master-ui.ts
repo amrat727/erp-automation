@@ -1,5 +1,5 @@
-import { test, expect } from '../../fixtures';
-import { MasterListPage, blockWrites } from '../../pages/MasterListPage';
+import { test, expect } from '../../../fixtures';
+import { MasterListPage, blockWrites } from '../../../pages/MasterListPage';
 import { Screen } from './screen.types';
 import { withV102 } from './v102.known';
 

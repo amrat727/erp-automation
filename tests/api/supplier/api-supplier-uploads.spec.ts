@@ -1,7 +1,7 @@
 import { request } from '@playwright/test';
-import { test, expect } from './api-fixtures';
-import { API_BASE } from '../../env';
-import { SUP, STAMP, lookups, supplierBody, retireAll, BLOCKED } from './supplier-helpers';
+import { test, expect } from '../_helpers/api-fixtures';
+import { API_BASE } from '../../../env';
+import { SUP, STAMP, lookups, supplierBody, retireAll, BLOCKED } from '../_helpers/supplier-helpers';
 
 /*
  * Supplier API - FILE UPLOADS: POST /supplier/suppliers/{id}/documents/upload and /images/upload (multipart, field "file").

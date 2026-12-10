@@ -1,6 +1,6 @@
 import { test as setup, expect } from '@playwright/test';
 import fs from 'fs';
-import { LoginPage } from '../pages/LoginPage';
+import { LoginPage } from '../../pages/LoginPage';
 
 /*
  * 7 Dec 2026: logs in to the NEW real-data company (NEW_COMPANY_CODE / NEW_USERNAME / NEW_PASSWORD in .env)

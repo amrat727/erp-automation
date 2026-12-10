@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { AG, agentBody, uniq, make, retireAll, isRefused, RUN } from './agent-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { AG, agentBody, uniq, make, retireAll, isRefused, RUN } from '../_helpers/agent-helpers';
 
 /*
  * Agent API - the remaining areas: on-behalf, supplier access, bank accounts, agent tiers, image upload, invoices (bad input only),

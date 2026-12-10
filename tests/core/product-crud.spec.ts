@@ -1,4 +1,4 @@
-import { crudSuite, Flow } from './master-crud';
+import { crudSuite, Flow } from './_helpers/master-crud';
 
 // bugs found on the 5 screens whose Name field strips characters (Product Type, Product Class, Supplement, Allotment, Addon)
 const STRIPPING: Flow['known'] = {

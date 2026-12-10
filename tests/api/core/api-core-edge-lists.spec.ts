@@ -1,5 +1,5 @@
-import { test, expect, rows } from './api-fixtures';
-import { timed } from './api-helpers';
+import { test, expect, rows } from '../_helpers/api-fixtures';
+import { timed } from '../_helpers/api-helpers';
 
 /*
  * Core API - EDGE CASES on every paged list (READ-ONLY, nothing is saved).

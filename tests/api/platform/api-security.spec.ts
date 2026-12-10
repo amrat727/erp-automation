@@ -1,5 +1,5 @@
-import { test, expect } from './api-fixtures';
-import { LIST_ENDPOINTS } from './endpoints';
+import { test, expect } from '../_helpers/api-fixtures';
+import { LIST_ENDPOINTS } from '../_helpers/endpoints';
 
 // Every data endpoint must refuse a caller with no token or a bad token. Read-only (GET only).
 
@@ -13,7 +13,7 @@ for (const ep of LIST_ENDPOINTS) {
 
 test('a made-up token is refused', async () => {
   const { request } = await import('@playwright/test');
-  const { API_BASE } = await import('../../env');
+  const { API_BASE } = await import('../../../env');
   const ctx = await request.newContext({ baseURL: API_BASE + '/', extraHTTPHeaders: { Authorization: 'Bearer not.a.real.token' } });
   for (const p of ['supplier/suppliers?page=1&pageSize=1', 'agent/agents?page=1&pageSize=1', 'reservations?page=1&pageSize=1']) {
     expect((await ctx.get(p)).status(), p).toBe(401);
@@ -23,7 +23,7 @@ test('a made-up token is refused', async () => {
 
 test('a token with its signature cut off is refused', async ({ api }) => {
   const { request } = await import('@playwright/test');
-  const { API_BASE } = await import('../../env');
+  const { API_BASE } = await import('../../../env');
   const [h, p] = api.token.split('.');
   const ctx = await request.newContext({ baseURL: API_BASE + '/', extraHTTPHeaders: { Authorization: `Bearer ${h}.${p}.` } });
   expect((await ctx.get('supplier/suppliers?page=1&pageSize=1')).status()).toBe(401);
