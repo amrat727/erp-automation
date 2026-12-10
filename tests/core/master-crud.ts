@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures';
 import { Locator, Page, Response } from '@playwright/test';
 import { MasterListPage, deactivateTestRecords } from '../../pages/MasterListPage';
-import { API_HOST } from '../../env';
+import { API_HOST, ERP_USER_DISPLAY_NAME as WHO } from '../../env';
 import { V102_FLOW } from './v102.known';
 
 /*
@@ -250,13 +250,13 @@ export function crudSuite(flows: Flow[]) {
         await expect(p.toggle(edited)).not.toBeChecked();
       });
 
-      test(`${step(14)}: Audit history records created / updated / deactivated by Sahil Chauhan`, async ({ page }) => {
+      test(`${step(14)}: Audit history records created / updated / deactivated by the logged-in user`, async ({ page }) => {
         knownBug(14);
         await p.auditButton.click();
         const audit = page.getByRole('dialog').filter({ hasText: 'Audit history' });
-        await expect(audit.getByText(`Sahil Chauhan created ${name}`).first()).toBeVisible();
-        await expect(audit.getByText(new RegExp(`Sahil Chauhan updated (${edited}|${name})`)).first()).toBeVisible();
-        await expect(audit.getByText(`Sahil Chauhan deactivated ${edited}`).first()).toBeVisible();
+        await expect(audit.getByText(`${WHO} created ${name}`).first()).toBeVisible();
+        await expect(audit.getByText(new RegExp(`${WHO} updated (${edited}|${name})`)).first()).toBeVisible();
+        await expect(audit.getByText(`${WHO} deactivated ${edited}`).first()).toBeVisible();
       });
 
       // ---------------- leave no active test data ----------------

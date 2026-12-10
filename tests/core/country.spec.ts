@@ -1,5 +1,6 @@
-import { test, expect } from '../../fixtures'; // <- already logged in as sahil
+import { test, expect } from '../../fixtures'; // <- already logged in as the .env user
 import { CountryPage } from '../../pages/CountryPage';
+import { ERP_USER_DISPLAY_NAME as WHO } from '../../env';
 
 /*
  * CORE > REGION > COUNTRY
@@ -242,8 +243,8 @@ test.describe.serial('Add & deactivate a country (E2E)', () => {
     await country.open();
     await country.auditButton.click();
     const audit = page.getByRole('dialog').filter({ hasText: 'Audit history' });
-    // newest entry: "Sahil Chauhan created <country>" with Code + Name details
-    await expect(audit.getByText(`Sahil Chauhan created ${newCountry}`, { exact: false }).first()).toBeVisible();
+    // newest entry: "<user> created <country>" with Code + Name details
+    await expect(audit.getByText(`${WHO} created ${newCountry}`, { exact: false }).first()).toBeVisible();
     await expect(audit.getByText('Today').first()).toBeVisible();
   });
 
@@ -314,6 +315,6 @@ test.describe.serial('Add & deactivate a country (E2E)', () => {
     await country.auditButton.click();
     const audit = page.getByRole('dialog').filter({ hasText: 'Audit history' });
     await audit.getByText('Deactivated', { exact: true }).first().click();
-    await expect(audit.getByText(`Sahil Chauhan deactivated ${newCountry}`).first()).toBeVisible();
+    await expect(audit.getByText(`${WHO} deactivated ${newCountry}`).first()).toBeVisible();
   });
 });
