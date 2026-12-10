@@ -52,7 +52,7 @@ test.describe('Contracts module - list, filters, search', () => {
     await page.locator('nav, aside').first().getByRole('button', { name: 'Contracts', exact: true }).click({ timeout: 90_000 });
     await expect(page).toHaveURL(/\/contracts$/);
     await expect(c.heading).toBeVisible();
-    await expect(page.getByText("Every supplier's contracts.")).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Add Contract', exact: true })).toBeVisible();   // 10 Dec: the "Every supplier's contracts." line was removed
   });
 
   test('TC-CTM-02: Columns Contract, Supplier, Service, Valid, Status, Rates', async ({ page }) => {

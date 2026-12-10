@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
 
 test.describe('Supplier product: Contract list', () => {
   test('TC-CON-01: A product has the sub-tabs Products / Contract / Allotment / Promotions / Rate check @smoke', async () => {
-    await c.openProduct(EMPTY, 'Hotel');
+    await c.openProduct(408, 'Hotel');   // 10 Dec: DMC "Creekside Heritage Hotel" (supplier 18 was Sandbox data)
     for (const t of ['Products', 'Contract', 'Allotment', 'Promotions', 'Rate check'] as const) await expect(c.subTab(t)).toBeVisible();
   });
 

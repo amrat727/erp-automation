@@ -13,9 +13,10 @@ test.beforeEach(async ({ page }) => { blocked = await blockWrites(page); p = new
 
 test.describe('Hotel rooms', () => {
   test('TC-PRD-01: Hotel lists its rooms (Club, Family) with All / Active / Inactive counts and Cards / Table view @smoke', async ({ page }) => {
-    await p.open(SUP, 'Hotel');
-    await expect(p.item('Club')).toBeVisible();
-    await expect(p.item('Family')).toBeVisible();
+    // 10 Dec: runs on DMC "Creekside Heritage Hotel" (408) - supplier 18 with rooms Club / Family was Sandbox data
+    await p.open(408, 'Hotel');
+    await expect(p.item('Heritage Deluxe Room')).toBeVisible();
+    await expect(p.item('Heritage Classic Room')).toBeVisible();
     expect(await p.count('All')).toBe(await p.count('Active') + await p.count('Inactive'));
     await expect(p.iconButton('Cards view')).toBeVisible();
     await expect(p.iconButton('Table view')).toBeVisible();

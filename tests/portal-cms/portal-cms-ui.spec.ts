@@ -2,6 +2,7 @@ import { test, expect } from '../../fixtures';
 import { Page } from '@playwright/test';
 import { blockWrites } from '../../pages/MasterListPage';
 import { visible } from '../../pages/FormHelpers';
+import { ERP_COMPANY_NAME } from '../../env';
 
 /*
  * PORTAL CMS (what agents see in B2B): Overview, Sponsored offers, Deal cards, Login slider, Listing layout,
@@ -155,7 +156,7 @@ test.describe('Company and Product Search', () => {
 
   test('TC-CMP-01: Company list shows the one company "Sandbox" with its e-mail and Active switch @smoke', async ({ page }) => {
     await go(page, '/companies', /^Companies/);
-    const row = page.locator('main tbody tr', { hasText: 'Sandbox' });
+    const row = page.locator('main tbody tr', { hasText: ERP_COMPANY_NAME });   // 10 Dec: Sandbox was deleted, the company is now the DMC one
     await expect(row).toBeVisible();
     await expect(row.locator('input[type=checkbox]')).toBeChecked();
   });
