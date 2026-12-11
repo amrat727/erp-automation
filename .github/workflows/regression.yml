@@ -57,6 +57,13 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: List secret and variable names (no values)
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+          ALL_VARS: ${{ toJSON(vars) }}
+        run: |
+          echo "Secret names: $(echo "$ALL_SECRETS" | jq -r 'keys | join(", ")')"
+          echo "Variable names: $(echo "$ALL_VARS" | jq -r 'keys | join(", ")')"
       - name: Check the login secrets exist
         run: |
           missing=0
