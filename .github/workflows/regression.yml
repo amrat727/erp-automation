@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 340
     env:
       CI: 'true'
-      ERP_COMPANY_CODE: ${{ secrets.ERP_COMPANY_CODE }}
+      ERP_COMPANY_CODE: ${{ secrets.ERP_COMPANY_CODE || secrets.COMPANY_DETAIL || 'DMC' }}
       ERP_USERNAME: ${{ secrets.ERP_USERNAME }}
       ERP_PASSWORD: ${{ secrets.ERP_PASSWORD }}
       BASE_URL: ${{ secrets.BASE_URL }}
@@ -59,9 +59,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Check the login secrets exist
         run: |
+          missing=0
           for v in ERP_COMPANY_CODE ERP_USERNAME ERP_PASSWORD; do
-            if [ -z "${!v}" ]; then echo "::error::Repository secret $v is missing"; exit 1; fi
+            if [ -z "${!v}" ]; then echo "::error::Repository secret $v is missing"; missing=1; else echo "$v is set"; fi
           done
+          exit $missing
       - name: Run tests
         run: |
           SUITE="${{ github.event.inputs.suite || 'readonly' }}"
