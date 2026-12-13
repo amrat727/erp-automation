@@ -1,0 +1,47 @@
+# API validation on DMC - night of 14 Dec 2026
+
+All modules, one file at a time, with ALLOW_DMC_WRITES=1, realistic data, and the owner's OK for all modules including Accounts.
+
+## Results
+
+| Module | Files | Passed | Failed | Notes |
+|---|---|---|---|---|
+| Core validation (15 master screens) | 1 | 720 | 0 | 1 bug: PAPI-161 |
+| Core / System | 11 | 393 | 14 | see below |
+| Supplier | 6 | 311 | 9 | PAPI-163 new, PAPI-42 still open |
+| Agent | 3 | 186 | 6 | mostly plan limits (403) and setup |
+| Contracts | 2 | 116 | 1 | 1 local trace-file glitch (re-run, after the supplier fix) |
+| Commercial / Products | 2 | 175 | 13 | plan limits, flight search 503, PAPI-158 |
+| Reservations / CRM | 3 | 273 | 7 | status 11 not active on DMC |
+| Accounts | 2 | 310 | 2 | most posting tests SKIPPED: income account lookup failed |
+
+## New bugs raised in Jira
+- **PAPI-161** View Types and Room Categories save an EMPTY name (records 48 / 298, now inactive)
+- **PAPI-162** Countries save a country that is not in the reference list (XAT Atlantis id 287, now inactive) - regression
+- **PAPI-163** Supplier image upload: .jpg / .jpeg answers 500
+
+## Incident: DMC e-mail sending settings were reset
+The platform test still listed company id **3** as "another company" (that was right on Sandbox, but DMC IS company 3).
+It sent `PUT` (a fake smtp.example.invalid account) and then `DELETE` to `/core/companies/3/email-sending`. Both succeeded.
+DMC's e-mail sending account is now **empty** (`account: null`). We have no record of whether an account was set before.
+- If DMC had a mailbox connected (Company > E-mail sending), it has to be connected again by the owner (it needs the mailbox password).
+- Fixed in the test: real company ids are only READ now; PUT / DELETE go only to ids that cannot exist.
+
+## Not bugs (test or setup)
+- Plan limits: "Your plan doesn't include Unified travel wallet / Agent tiers / Discount offers" (403) - DMC plan, not a bug.
+- No payment gateway tagged on DMC, Pilot.Business not answering (schedules, feedback form), flight search 503.
+- Cloudinary URLs instead of /uploads/... - the tests expect the old storage.
+- Supplier capitals / 6 identical creates saved - allowed by the owner's rule (16 Nov: same supplier name is allowed).
+- 151-character master names "saved" - the test name ended in a space, the server trimmed it to 150. Test fixed.
+- Status 11 (Quoted) is not active on DMC; countries use 2-letter codes (AE).
+
+## Questions for the owner
+- "Pilot Support" (user 1) appears in DMC's chat contacts - intended?
+- A service can be added to a Cancelled reservation (HTTP 200) - allowed?
+- Contracted price with 99 adults still answers 200 (PAPI-158).
+
+## Data left on DMC (realistic, inactive unless noted)
+- Shared own records: agent Blue Lagoon Travels Pvt Ltd (Approved), supplier Sahara Nights Desert Camp LLC (On hold), supplier Al Khayma Desert Camp LLC (Blocked by the supplier test - can't go back to On hold), agent Gulf Horizon Tours LLC (Approved).
+- Core screens: 3 realistic records each (e.g. Private Beach, Kids Club, Prayer Room, Creek View, Signature, Dubai Frame), active.
+- Test suppliers and agents created by the runs: Blocked + inactive. Contracts: Draft + inactive. Reservations: Cancelled.
+- Accounts: every receipt posted (Gulf Horizon Tours, 000526-000528) is reversed (JV-2026-00048..00055).

@@ -14,7 +14,7 @@ skipUnlessWritesAllowed();
  * (currencies, bank, addresses, documents, content, products - each section leaves it as it found it). All 3 end Blocked + inactive (file afterAll).
  * Contact roles are existing DMC roles (none is created). Failing-on-purpose checks (bug evidence) sit OUTSIDE the serial chains.
  */
-const NAMES = { contacts: 'Liwa Oasis Tours LLC', contactsNeg: 'Desert Rose Tours LLC', shared: REAL_NAMES.supplier[0] } as const;
+const NAMES = { contacts: 'Liwa Oasis Tours LLC', contactsNeg: 'Desert Rose Tours LLC', shared: 'Fujairah Coast Diving Centre LLC' } as const;
 const cache: Partial<Record<keyof typeof NAMES, { id: number; name: string }>> = {};
 /** the supplier for one purpose, created once per run */
 async function sup(api: any, l: any, key: keyof typeof NAMES) {

@@ -8,8 +8,8 @@ skipUnlessWritesAllowed();
 
 /*
  * Contract API (company DMC) - reads / odd input (read-only), allotments, promotions, rate quote, bulk preview, Excel template.
- * Records only on the test's OWN supplier "Al Khayma Desert Camp LLC" (On hold, Excursion) and its product "Overnight Desert Camp with BBQ Dinner":
- * allotment "Al Khayma Desert Camp Winter 2027 Allotment", promotion "Early Bird 15%". Allotments and promotions are switched off at the end
+ * Records only on the test's OWN supplier "Sahara Nights Desert Camp LLC" (On hold, Excursion) and its product "Overnight Desert Camp with BBQ Dinner":
+ * allotment "Sahara Nights Desert Camp Winter 2027 Allotment", promotion "Early Bird 15%". Allotments and promotions are switched off at the end
  * (Draft, never Approved); contracts end Draft + inactive. Real DMC contracts, allotments and promotions are only read.
  * SAFETY: bulk actions are only called with preview=true; no real contract is touched.
  */
@@ -28,7 +28,7 @@ test.afterAll(async ({ api }) => {
   for (const id of allots) await api.raw('POST', `${ALLOT}/${id}/deactivate`);
   for (const id of promos) await api.raw('POST', `${PROMO}/${id}/deactivate`);
 });
-const NAMES: Record<string, string> = { Allotment: 'Al Khayma Desert Camp Winter 2027 Allotment', AllotBad: 'Al Khayma Desert Camp Winter 2027 Allotment', Promotion: 'Early Bird 15%', PromoSt: 'Early Bird 15%', PromoBad: 'Early Bird 15%' };
+const NAMES: Record<string, string> = { Allotment: 'Sahara Nights Desert Camp Winter 2027 Allotment', AllotBad: 'Sahara Nights Desert Camp Winter 2027 Allotment', Promotion: 'Early Bird 15%', PromoSt: 'Early Bird 15%', PromoBad: 'Early Bird 15%' };
 const nm = (tag: string) => `${NAMES[tag] ?? tag} ${ref()}`;
 const digits = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
 const idOf = (t: string) => { try { const j = JSON.parse(t); return typeof j === 'number' ? j : j?.id; } catch { return undefined; } };

@@ -3,14 +3,14 @@ import { DMC, REAL_NAMES } from './dmc-data';
 
 /*
  * Shared helpers for the Contract / Allotment / Promotion API specs (and the products spec), company DMC (REAL data).
- * Every record these specs write sits under the test's OWN supplier "Al Khayma Desert Camp LLC" (found by exact name, created On hold
+ * Every record these specs write sits under the test's OWN supplier "Sahara Nights Desert Camp LLC" (found by exact name, created On hold
  * only when missing) and its own product "Overnight Desert Camp with BBQ Dinner". Real DMC suppliers / products / contracts are never written to.
  * The supplier must stay On hold, so a contract / promotion can never be Approved; test contracts end Draft + inactive.
  * Call `await ensureOwnSupplier(api)` in a beforeAll before using C / base() / contractBody().
  */
-export const OWN_SUPPLIER = REAL_NAMES.supplier[0];                     // 'Al Khayma Desert Camp LLC'
+export const OWN_SUPPLIER = 'Sahara Nights Desert Camp LLC';          // On hold, owned by the tests (Al Khayma Desert Camp LLC was Blocked by a 14 Dec run and cannot return to On hold)
 export const OWN_PRODUCT = 'Overnight Desert Camp with BBQ Dinner';
-export const OWN_CONTRACT = 'Al Khayma Desert Camp 2027 Contract';
+export const OWN_CONTRACT = 'Sahara Nights Desert Camp 2027 Contract';
 export const ONHOLD = 2;
 /** filled at run time by ensureOwnSupplier: own supplier id, its excursion service type / category, own product id */
 export const C = { supplier: 0, stype: 0, category: 0, product: 0 };

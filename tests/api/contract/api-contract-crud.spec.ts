@@ -7,8 +7,8 @@ import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 skipUnlessWritesAllowed();
 
 /*
- * Contract API (company DMC) - create / edit / status / copy / activate / deactivate on "Al Khayma Desert Camp 2027 Contract - ..." records of the test's
- * OWN supplier "Al Khayma Desert Camp LLC" (On hold, Excursion) and its own product "Overnight Desert Camp with BBQ Dinner". Real DMC contracts are never written.
+ * Contract API (company DMC) - create / edit / status / copy / activate / deactivate on "Sahara Nights Desert Camp 2027 Contract - ..." records of the test's
+ * OWN supplier "Sahara Nights Desert Camp LLC" (On hold, Excursion) and its own product "Overnight Desert Camp with BBQ Dinner". Real DMC contracts are never written.
  * Rules (product owner): Sell from MAY be earlier than Valid from (not a bug); the own supplier is On hold so contracts cannot be Approved;
  * records end Draft + inactive. Bug-evidence checks (input that must be refused) are outside the serial chain and clean up strays.
  */
