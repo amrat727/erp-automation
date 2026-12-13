@@ -1,11 +1,12 @@
 import fs from 'fs';
 import path from 'path';
 import { test, expect } from '../_helpers/api-fixtures';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 /*
- * Core > Company - API checks for the logged-in company (Sandbox) as COMPANY ADMIN.
+ * Core > Company - API checks for the logged-in company as COMPANY ADMIN. SAVES data: off unless ALLOW_DMC_WRITES=1 (read-only checks: api-core-company-reads.spec.ts).
 
- * INCIDENT 30 Nov: a check that sent isActive=false for the OWN company DEACTIVATED the whole Sandbox tenant (HTTP 200) and only a Platform admin can undo it.
+ * INCIDENT 30 Nov: a check that sent isActive=false for the OWN company DEACTIVATED the whole (old Sandbox) tenant (HTTP 200) and only a Platform admin can undo it.
  * Never send isActive=false for the own company again. SAFETY: only the admin's OWN company record is touched - it is never deactivated or deleted, no other company is
  * written, and the original values are PUT back in afterAll even when a check fails. Creating / listing companies is
  * a Platform-admin job (not covered here: no Platform login in the suite yet).
@@ -13,6 +14,7 @@ import { test, expect } from '../_helpers/api-fixtures';
 const spec = JSON.parse(fs.readFileSync(path.join(__dirname, '../_helpers/swagger.json'), 'utf-8'));
 const UPDATE_KEYS = Object.keys(spec.components.schemas.UpdateCompanyDto.properties);
 const BASE = '/core/Companies';
+skipUnlessWritesAllowed();
 
 test.describe.serial('Core API: Company (own company)', () => {
   let mine: any;
@@ -67,7 +69,7 @@ test.describe.serial('Core API: Company (own company)', () => {
       const g = await api.get(`${BASE}/${id}`);
       expect([403, 404], `GET company ${id}`).toContain(g.status());
       expect(await g.text()).not.toMatch(/"code"|"email"/);
-      const p = await api.send('PUT', `${BASE}/${id}`, { ...original, description: 'QA Auto API should not save' });
+      const p = await api.send('PUT', `${BASE}/${id}`, { ...original, description: 'Inbound tours, hotels and transfers across the UAE' });
       expect(p.status(), `PUT company ${id} must not succeed`).toBeGreaterThanOrEqual(400);
       expect(p.status()).toBeLessThan(500);
       expect([403, 404], `GET payment-settings ${id}`).toContain((await api.get(`${BASE}/${id}/payment-settings`)).status());
@@ -76,7 +78,7 @@ test.describe.serial('Core API: Company (own company)', () => {
 
   test('the company admin cannot list, create or delete companies', async ({ api }) => {
     expect((await api.get(`${BASE}?page=1&pageSize=5`)).status(), 'list').toBe(403);
-    const created = await api.post(BASE, { code: 'QAAPI', name: 'QA Auto API Co' });      // incomplete on purpose: nothing real can be made
+    const created = await api.post(BASE, { code: 'GHT', name: 'Gulf Horizon Tourism LLC' });      // incomplete on purpose: nothing real can be made
     expect(created.status(), 'create').toBeGreaterThanOrEqual(400);
     expect([403, 404]).toContain((await api.send('DELETE', `${BASE}/999999999`)).status());
   });
@@ -90,7 +92,7 @@ test.describe.serial('Core API: Company (own company)', () => {
   });
 
   test('edit: the description changes and is restored afterwards', async ({ api }) => {
-    const marker = `QA Auto API ${process.env.RUN_STAMP ?? 'x'}`;
+    const marker = 'Inbound DMC for the UAE - hotels, transfers, desert safaris and city tours';
     expect((await api.send('PUT', `${BASE}/${mine.id}`, body({ description: marker }))).status()).toBeLessThan(300);
     expect((await (await api.get(`${BASE}/mine`)).json()).description).toBe(marker);
     expect((await api.send('PUT', `${BASE}/${mine.id}`, body())).status()).toBeLessThan(300);
@@ -105,7 +107,7 @@ test.describe('Core API: Company - values that must be refused (BUG if it saves)
     ['an empty company name', () => ({ name: '' })],
     ['fewer licenses than are in use', m => ({ noOfLicense: Math.max(0, m.licenseConsumed - 1) })],
     ['a negative number of licenses', () => ({ noOfLicense: -5 })],
-    ['a company name over 150 characters', () => ({ name: 'QA Auto API ' + 'x'.repeat(200) })],
+    ['a company name over 150 characters', () => ({ name: 'Destination Management Services '.repeat(6) })],
   ];
   for (const [label, over] of cases) {
     test(`${label} is refused`, async ({ api }) => {

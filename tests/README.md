@@ -28,6 +28,8 @@ One folder per ERP module. Each folder is a Playwright "project", so `npm run te
 | `api/reservation/` | `api-reservation-*` |
 | `api/accounts/` | `api-accounts`, `api-accounts-flows` |
 | `api/platform/` | auth, security, lists, platform area, Swagger-generated checks |
+
+**Files that save data are off by default** (the company in `.env` is DMC, a real company): `api-core-company`, `api-core-resources`, `api-platform` and `api-reservation-extras` skip unless `ALLOW_DMC_WRITES=1` is set (see `api/_helpers/dmc-writes.ts`). Turn it on for one approved run only. Their read-only copies (`*-reads.spec.ts`) always run.
 | `api/other/` | `api-products-external`, `api-remaining` (packages, tasks, disruptions...) |
 
 Run one area only: `npx playwright test tests/api/supplier`
