@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 340
     env:
       CI: 'true'
-      ERP_COMPANY_CODE: ${{ secrets.ERP_COMPANY_CODE }}
+      ERP_COMPANY_CODE: ${{ secrets.ERP_COMPANY_CODE || secrets.COMPANY_DETAIL || 'DMC' }}
       ERP_USERNAME: ${{ secrets.ERP_USERNAME }}
       ERP_PASSWORD: ${{ secrets.ERP_PASSWORD }}
       BASE_URL: ${{ secrets.BASE_URL }}
@@ -57,11 +57,20 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: List secret and variable names (no values)
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+          ALL_VARS: ${{ toJSON(vars) }}
+        run: |
+          echo "Secret names: $(echo "$ALL_SECRETS" | jq -r 'keys | join(", ")')"
+          echo "Variable names: $(echo "$ALL_VARS" | jq -r 'keys | join(", ")')"
       - name: Check the login secrets exist
         run: |
+          missing=0
           for v in ERP_COMPANY_CODE ERP_USERNAME ERP_PASSWORD; do
-            if [ -z "${!v}" ]; then echo "::error::Repository secret $v is missing"; exit 1; fi
+            if [ -z "${!v}" ]; then echo "::error::Repository secret $v is missing"; missing=1; else echo "$v is set"; fi
           done
+          exit $missing
       - name: Run tests
         run: |
           SUITE="${{ github.event.inputs.suite || 'readonly' }}"
