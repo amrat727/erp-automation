@@ -174,7 +174,7 @@ for (const m of MASTERS) {
 
     test('a name over 150 characters is refused (BUG if it saves)', async ({ api }) => {
       test.skip(!!m.readOnly, m.readOnly);
-      const long = `${NAME} `.repeat(40).slice(0, 151);
+      const long = `${NAME} `.repeat(40).slice(0, 150).trimEnd().padEnd(151, "s");   // must not end in a space: the server trims it, and 150 is allowed
       const b = await ids(api);
       const res = await api.post(m.base, body(long));
       const saved = (await list(api)).filter((x: any) => !b.has(x.id) && String(x.name ?? '').startsWith(long.slice(0, 60)));   // only the long-name record this check saved

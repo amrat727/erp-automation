@@ -515,7 +515,9 @@ test.describe('Company e-mail sending (new): own read, other companies refused, 
   });
   test('other / unknown company ids: GET, PUT, DELETE and test are refused', async ({ api }) => {
     const before = await own(api); const bad: string[] = [];
-    for (const cid of [1, 3, 999999999, 0, -1]) for (const [m, p, d] of [['GET', `/core/companies/${cid}/email-sending`], ['PUT', `/core/companies/${cid}/email-sending`, { provider: 'custom', fromEmail: 'priya.nair@example.invalid', host: 'smtp.example.invalid', port: 587, security: 'StartTls', userName: 'priya.nair@example.invalid', password: 'QA-not-a-password' }], ['DELETE', `/core/companies/${cid}/email-sending`], ['POST', `/core/companies/${cid}/email-sending/test`, { to: 'priya.nair@example.invalid' }]] as [string, string, any?][]) {
+    // 14 Dec incident: id 3 was "another company" on Sandbox but IS DMC - the PUT/DELETE reset DMC's own e-mail sending.
+    // Real company ids are only READ here; PUT / DELETE / test-send go to ids that cannot exist.
+    for (const cid of [1, 2, 4, 999999999, 0, -1].filter(c => c !== me.companyId)) for (const [m, p, d] of [['GET', `/core/companies/${cid}/email-sending`], ['PUT', `/core/companies/${cid}/email-sending`, { provider: 'custom', fromEmail: 'priya.nair@example.invalid', host: 'smtp.example.invalid', port: 587, security: 'StartTls', userName: 'priya.nair@example.invalid', password: 'QA-not-a-password' }], ['DELETE', `/core/companies/${cid}/email-sending`], ['POST', `/core/companies/${cid}/email-sending/test`, { to: 'priya.nair@example.invalid' }]].filter(([m]) => m === 'GET' || cid > 900 || cid <= 0) as [string, string, any?][]) {
       const s = (await api.raw(m, p, d ? { data: d } : {})).status(); if (s !== 403 && s !== 404 && s !== 400) bad.push(`${m} ${p} -> ${s}`);
     }
     for (const b of ['abc', '99999999999999999999']) { const s = (await api.get(`/core/companies/${b}/email-sending`)).status(); if (s >= 500 || s === 200) bad.push(`GET company ${b} -> ${s}`); }
