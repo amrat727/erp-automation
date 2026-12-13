@@ -1,23 +1,55 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+import { DMC, day } from '../_helpers/dmc-data';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
 skipUnlessWritesAllowed();
 
 /*
- * Accounts API. This company has accounting NOT set up (postingEnabled false, no chart of accounts, no journals, no tax), so:
+ * Accounts API on DMC (LIVE accounting - converted from Sandbox 14 Dec 2026):
  *  - READS and odd input on every list / report / lookup are tested fully;
- *  - WRITES are done only on master data with QA names (exchange types, account groups, tax, tax details, chart of accounts, exchange rates) and switched off at the end;
- *  - posting endpoints (journals, recurring journals, invoices, periods, revaluation, year-end, reconciliation, refund payouts, settings) are called only with INVALID input or unknown ids,
- *    and every check asserts that nothing was created. Valid posting calls are never made. PUT /accounts/settings is never called.
+ *  - WRITES only create NEW master rows with realistic names (exchange types, account groups, taxes, tax details, chart-of-accounts rows, exchange rates
+ *    on our own exchange type) and switch them off at the end. Existing rows (Corporate Rate, real taxes, real accounts / rates) are never edited.
+ *    Names come from realistic pools; a name already used on DMC (also by an inactive row of an earlier run) is never reused. Pool used up -> skip.
+ *  - posting endpoints (journals, recurring journals, invoices, periods, revaluation, year-end, reconciliation, refund payouts, settings) are called only with
+ *    INVALID input or unknown ids that cannot succeed, and every check asserts that nothing was created. PUT /accounts/settings is never called.
+ *    Bodies that could default to a real year / date (year-end, revaluation, period generate with an empty or null body) are NOT sent on DMC.
  */
 const isRefused = (s: number) => s >= 400 && s < 500;
-const RUN = Array.from({ length: 6 }, () => 'KLMNPQRSTV'[Math.floor(Math.random() * 10)]).join('');
-const nm = (t: string) => `QA Auto API ${t} ${RUN} ${Math.random().toString(36).slice(2, 6)}`;
+const AED = DMC.currency.AED, USD = DMC.currency.USD, EXT = DMC.exchangeTypeId;
 const idOf = (t: string) => { try { const j = JSON.parse(t); return typeof j === 'number' ? j : j?.id; } catch { return undefined; } };
 
 const cleanup: [string, number][] = [];
 test.afterAll(async ({ api }) => { for (const [p, id] of cleanup.reverse()) await api.raw('DELETE', `${p}/${id}`); });
+
+// ------------------------------------------------------------------ realistic names, never reused
+const cross = (a: string[], b: string[]) => a.flatMap(x => b.map(y => x + y));
+const POOL: Record<string, { names: string[]; edit: (n: string) => string }> = {
+  '/accounts/exchangetypes': { names: cross(['Supplier Contract Rate', 'Agent Selling Rate', 'Bank Buying Rate', 'Bank Selling Rate', 'Month-End Rate', 'Hotel Contract Rate', 'Ticketing Rate', 'Visa Processing Rate'], ['', ' - Hotels', ' - Tours', ' - Transfers']), edit: n => `${n} (Revised)` },
+  '/accounts/accountgroup': { names: cross(['Prepaid Expenses', 'Staff Advances', 'Security Deposits', 'Supplier Advances', 'Accrued Income', 'Guarantee Deposits', 'Visa Deposits', 'Petty Cash Funds'], ['', ' - Dubai', ' - Abu Dhabi', ' - Sharjah']), edit: n => `${n} (UAE)` },
+  '/accounts/tax': { names: cross(['VAT 5% - Hotel Services', 'VAT 5% - Tours', 'VAT 5% - Transfers', 'VAT 5% - Visa Services', 'VAT 5% - Desert Safari', 'Tourism Dirham Fee', 'Municipality Fee', 'Service Charge 10%'], ['', ' - Dubai', ' - Abu Dhabi', ' - Ras Al Khaimah']), edit: n => `${n} (Standard)` },
+};
+const taken = new Set<string>();   // names handed out in this worker
+async function usedNames(api: any, path: string) {
+  const out = new Set<string>();
+  for (const q of ['', '&IsActive=true', '&IsActive=false']) for (const r of rows(await (await api.get(`${path}?Page=1&PageSize=1000${q}`)).json().catch(() => []))) out.add(String(r.name ?? '').trim().toLowerCase());
+  return out;
+}
+/** a realistic name not used on DMC yet (its edited form free too); skips the test when the pool is used up */
+async function fresh(api: any, path: string): Promise<string> {
+  const p = POOL[path]; const used = await usedNames(api, path);
+  const n = p.names.find(x => !taken.has(x) && !used.has(x.toLowerCase()) && !used.has(p.edit(x).toLowerCase()));
+  test.skip(!n, `every realistic name for ${path} is already used on DMC - add names to POOL`);
+  taken.add(n!); return n!;
+}
+/** chart of accounts, flat (tree: walk .children) + the inactive rows */
+async function coaFlat(api: any) {
+  const flat: any[] = []; const seen = new Set<number>();
+  const walk = (l: any[]) => { for (const a of l || []) { if (a?.id && !seen.has(a.id)) { seen.add(a.id); flat.push(a); } if (Array.isArray(a?.children)) walk(a.children); } };
+  const tree = await (await api.get('/accounts/chartofaccounts')).json().catch(() => []); walk(rows(tree).length ? rows(tree) : (Array.isArray(tree) ? tree : []));
+  walk(rows(await (await api.get('/accounts/chartofaccounts?Page=1&PageSize=1000&IsActive=false')).json().catch(() => [])));
+  return flat;
+}
 
 // ============================================================ part 1: read-only
 const ODD: [string, string][] = [
@@ -46,7 +78,7 @@ for (const list of MASTERS) {
       expect((await api.get(`${list}/999999999`)).status()).toBe(404);
       for (const bad of ['0', '-1', 'abc', '99999999999999999999']) { const r = await api.get(`${list}/${bad}`); expect(isRefused(r.status()), `id ${bad}: ${r.status()}`).toBe(true); }
       expect((await api.raw('DELETE', `${list}/999999999`)).status(), 'DELETE').toBe(404);
-      expect((await api.raw('PUT', `${list}/999999999`, { data: { name: 'x', isActive: true } })).status(), 'PUT').toBe(404);
+      expect((await api.raw('PUT', `${list}/999999999`, { data: { name: 'Corporate Rate', isActive: true } })).status(), 'PUT').toBe(404);
     });
   });
 }
@@ -61,8 +93,8 @@ test.describe('Accounts edge: reports, periods, rates (read-only, odd input)', (
     ['party statement unknown party', '/accounts/reports/party-statement?partyType=1&partyId=999999999'], ['party statement no params', '/accounts/reports/party-statement'], ['party statement party text', '/accounts/reports/party-statement?partyType=1&partyId=abc'],
     ['periods year 0', '/accounts/periods?year=0'], ['periods year 99999', '/accounts/periods?year=99999'], ['periods year text', '/accounts/periods?year=abc'], ['periods year -1', '/accounts/periods?year=-1'],
     ['year end 0', '/accounts/year-end/0'], ['year end 99999', '/accounts/year-end/99999'], ['year end text', '/accounts/year-end/abc'],
-    ['resolve no params', '/accounts/exchangerates/resolve'], ['resolve unknown type', '/accounts/exchangerates/resolve?exchangeTypeId=999999999&from=161&to=159&date=2026-12-01'], ['resolve same currency', '/accounts/exchangerates/resolve?exchangeTypeId=1&from=161&to=161&date=2026-12-01'],
-    ['resolve bad date', '/accounts/exchangerates/resolve?exchangeTypeId=1&from=161&to=159&date=abc'], ['resolve text ids', '/accounts/exchangerates/resolve?exchangeTypeId=a&from=b&to=c&date=2026-12-01'],
+    ['resolve no params', '/accounts/exchangerates/resolve'], ['resolve unknown type', `/accounts/exchangerates/resolve?exchangeTypeId=999999999&from=${USD}&to=${AED}&date=2026-12-01`], ['resolve same currency', `/accounts/exchangerates/resolve?exchangeTypeId=${EXT}&from=${AED}&to=${AED}&date=2026-12-01`],
+    ['resolve bad date', `/accounts/exchangerates/resolve?exchangeTypeId=${EXT}&from=${USD}&to=${AED}&date=abc`], ['resolve text ids', '/accounts/exchangerates/resolve?exchangeTypeId=a&from=b&to=c&date=2026-12-01'],
     ['journals filters', '/accounts/journals?from=abc&to=abc&page=0'], ['journals huge page size', '/accounts/journals?pageSize=100000'], ['journals reservation text', '/accounts/journals?reservationId=abc'], ['journals search sql', '/accounts/journals?search=' + encodeURIComponent("' OR 1=1 --")],
     ['journals negative paging', '/accounts/journals?page=-1&pageSize=-5'], ['journal that does not exist', '/accounts/journals/999999999'],
     ['agent invoices odd filters', '/accounts/agent-invoices?from=abc&page=0&kind=99'], ['supplier invoices odd filters', '/accounts/supplier-invoices?from=abc&page=0&status=99'], ['supplier invoice unknown id', '/accounts/supplier-invoices/999999999'],
@@ -89,7 +121,7 @@ test.describe('Accounts edge: reports, periods, rates (read-only, odd input)', (
     const t = await (await api.get('/accounts/reports/ageing?partyType=1')).json();
     expect(t.asOf, 'ageing "asOf" must default to today').not.toBe('0001-01-01');
   });
-  test('periods: twelve months for 2026, none overlap, none closed on an unconfigured company', async ({ api }) => {
+  test('periods: twelve months for 2026, none overlap, none closed (DMC has not closed a period)', async ({ api }) => {
     const p = await (await api.get('/accounts/periods?year=2026')).json();
     expect(p.length).toBe(12);
     for (let i = 1; i < p.length; i++) expect(p[i].startDate > p[i - 1].endDate, `period ${p[i].name} starts after ${p[i - 1].name} ends`).toBe(true);
@@ -110,23 +142,26 @@ test.describe('Accounts safety: posting endpoints refuse invalid input and creat
     a: (await (await api.get('/accounts/agent-invoices?page=1&pageSize=1')).json()).totalCount,
     p: (await (await api.get('/accounts/periods')).json()).length,
   });
+  const NAR = 'Bank charges - Emirates NBD December';
   const CALLS: [string, string, string, any][] = [
-    ['journal with no lines', 'POST', '/accounts/journals', { entryDate: '2026-12-01', narration: 'QA', lines: [] }], ['journal empty body', 'POST', '/accounts/journals', {}], ['journal bad date', 'POST', '/accounts/journals', { entryDate: 'abc', lines: [] }],
-    ['journal unbalanced, unknown account', 'POST', '/accounts/journals', { entryDate: '2026-12-01', narration: 'QA', lines: [{ accountId: 999999999, debit: 10, credit: 0 }, { accountId: 999999998, debit: 0, credit: 5 }] }],
+    ['journal with no lines', 'POST', '/accounts/journals', { entryDate: day(0), narration: NAR, lines: [] }], ['journal empty body', 'POST', '/accounts/journals', {}], ['journal bad date', 'POST', '/accounts/journals', { entryDate: 'abc', lines: [] }],
+    ['journal unbalanced, unknown account', 'POST', '/accounts/journals', { entryDate: day(0), narration: NAR, lines: [{ accountId: 999999999, debit: 10, credit: 0 }, { accountId: 999999998, debit: 0, credit: 5 }] }],
     ['journal reverse unknown id', 'POST', '/accounts/journals/999999999/reverse', {}], ['unposted money unknown id', 'POST', '/accounts/journals/unposted-money/999999999/post', {}],
-    ['recurring journal empty', 'POST', '/accounts/recurring-journals', {}], ['recurring journal day 99', 'POST', '/accounts/recurring-journals', { name: 'QA', dayOfMonth: 99, startDate: '2026-12-01', isActive: false, lines: [] }],
-    ['recurring journal unknown id', 'PUT', '/accounts/recurring-journals/999999999', { name: 'QA', dayOfMonth: 1, startDate: '2026-12-01', isActive: false, lines: [] }],
-    ['supplier invoice empty', 'POST', '/accounts/supplier-invoices', {}], ['supplier invoice unknown supplier', 'POST', '/accounts/supplier-invoices', { supplierId: 999999999, invoiceDate: '2026-12-01', currencyId: 161, lines: [{ description: 'x', netAmount: 1, taxAmount: 0 }] }],
-    ['supplier invoice cancel unknown', 'POST', '/accounts/supplier-invoices/999999999/cancel', { reason: 'x' }], ['supplier debit note unknown', 'POST', '/accounts/supplier-invoices/999999999/debit-notes', { creditDate: '2026-12-01', lines: [] }],
-    ['agent invoice empty', 'POST', '/accounts/agent-invoices', {}], ['agent invoice cancel unknown', 'POST', '/accounts/agent-invoices/999999999/cancel', { reason: 'x' }],
-    ['periods generate year 0', 'POST', '/accounts/periods/generate', { year: 0 }], ['periods generate year -5', 'POST', '/accounts/periods/generate', { year: -5 }], ['periods generate year 99999', 'POST', '/accounts/periods/generate', { year: 99999 }], ['periods generate text', 'POST', '/accounts/periods/generate', { year: 'x' }],
+    ['recurring journal empty', 'POST', '/accounts/recurring-journals', {}], ['recurring journal day 99', 'POST', '/accounts/recurring-journals', { name: 'Office rent - Business Bay', dayOfMonth: 99, startDate: '2026-12-01', isActive: false, lines: [] }],
+    ['recurring journal unknown id', 'PUT', '/accounts/recurring-journals/999999999', { name: 'Office rent - Business Bay', dayOfMonth: 1, startDate: '2026-12-01', isActive: false, lines: [] }],
+    ['supplier invoice empty', 'POST', '/accounts/supplier-invoices', {}], ['supplier invoice unknown supplier', 'POST', '/accounts/supplier-invoices', { supplierId: 999999999, invoiceDate: '2026-12-01', currencyId: AED, lines: [{ description: 'Desert camp dinner - 2 adults', netAmount: 1, taxAmount: 0 }] }],
+    ['supplier invoice cancel unknown', 'POST', '/accounts/supplier-invoices/999999999/cancel', { reason: 'Booked in error' }], ['supplier debit note unknown', 'POST', '/accounts/supplier-invoices/999999999/debit-notes', { creditDate: '2026-12-01', lines: [] }],
+    ['agent invoice empty', 'POST', '/accounts/agent-invoices', {}], ['agent invoice cancel unknown', 'POST', '/accounts/agent-invoices/999999999/cancel', { reason: 'Raised in error' }],
+    ['periods generate year 0', 'POST', '/accounts/periods/generate', { year: 0 }], ['periods generate year -5', 'POST', '/accounts/periods/generate', { year: -5 }], ['periods generate text', 'POST', '/accounts/periods/generate', { year: 'x' }],
     ['period close unknown', 'PUT', '/accounts/periods/999999999/close', {}], ['period reopen unknown', 'PUT', '/accounts/periods/999999999/reopen', {}],
-    // NEVER send a VALID year-end / revaluation: accounting is set up since 6 Dec 2026 and { year: 2026 } really closed the year (JV-2026-00159, 7 Dec run).
+    // NEVER send a VALID year-end / revaluation (8 Dec incident: { year: 2026 } really closed the year on Sandbox). Only input that cannot succeed:
     ['revaluation bad date', 'POST', '/accounts/revaluation', { asOf: 'abc' }], ['year end year 0', 'POST', '/accounts/year-end', { year: 0 }], ['year end year text', 'POST', '/accounts/year-end', { year: 'x' }],
     ['reconciliation finish unknown account', 'POST', '/accounts/bank-reconciliation/finish', { accountId: 999999999 }], ['reconciliation cleared unknown account', 'PUT', '/accounts/bank-reconciliation/999999999/cleared', { lineIds: [], cleared: true }],
-    ['refund payout complete unknown id', 'POST', '/accounts/refund-payouts/00000000-0000-0000-0000-000000000000/complete', {}], ['refund payout fail unknown id', 'POST', '/accounts/refund-payouts/00000000-0000-0000-0000-000000000000/fail', { reason: 'x' }],
+    ['refund payout complete unknown id', 'POST', '/accounts/refund-payouts/00000000-0000-0000-0000-000000000000/complete', {}], ['refund payout fail unknown id', 'POST', '/accounts/refund-payouts/00000000-0000-0000-0000-000000000000/fail', { reason: 'Duplicate payout request' }],
     ['refund payout id not a guid', 'POST', '/accounts/refund-payouts/abc/complete', {}],
   ];
+  // not run on DMC: a wrong success would create real data
+  test.skip('periods generate year 99999: refused (4xx), never 500', () => { /* NOT run on DMC: if wrongly accepted, 12 junk periods would be generated in the live company */ });
   for (const [label, m, p, d] of CALLS) test(`${label}: refused (4xx), never 500`, async ({ api }) => {
     const r = await api.raw(m, p, { data: d });
     expect(r.status(), `HTTP ${r.status()} ${(await r.text()).slice(0, 160)}`).toBeLessThan(500);
@@ -138,9 +173,11 @@ test.describe('Accounts safety: posting endpoints refuse invalid input and creat
     expect(await counts(api)).toEqual(before);
   });
   test('bodies that are not JSON objects never give a 500 on the posting endpoints', async ({ api }) => {
-    for (const p of ['/accounts/journals', '/accounts/recurring-journals', '/accounts/supplier-invoices', '/accounts/agent-invoices', '/accounts/periods/generate', '/accounts/year-end', '/accounts/revaluation'])
+    // year-end / revaluation / periods-generate are left out on DMC (see the skipped test below)
+    for (const p of ['/accounts/journals', '/accounts/recurring-journals', '/accounts/supplier-invoices', '/accounts/agent-invoices'])
       for (const raw of ['', '{', '[]', 'null', '"x"']) expect((await api.raw('POST', p, { data: raw, headers: { 'content-type': 'application/json' } })).status(), `${p} body ${raw}`).toBeLessThan(500);
   });
+  test.skip('bodies that are not JSON objects on year-end / revaluation / periods generate never give a 500', () => { /* NOT run on DMC: an empty / null body could default to the current year or today and really close a year, revalue or generate periods */ });
   test('the invalid posting calls leave the accounting settings unchanged', async ({ api }) => {
     const before = await (await api.get('/accounts/settings')).json();
     for (const [, m, p, d] of CALLS) await api.raw(m, p, { data: d });
@@ -148,7 +185,7 @@ test.describe('Accounts safety: posting endpoints refuse invalid input and creat
   });
 });
 
-// ============================================================ part 3: master data writes on QA records
+// ============================================================ part 3: master data writes on own realistic records
 const MASTER_CASES: { name: string; path: string; body: (n: string, over?: object) => any; bad: [string, object][] }[] = [
   { name: 'exchange type', path: '/accounts/exchangetypes', body: (n, o = {}) => ({ name: n, isActive: true, ...o }), bad: [['empty name', { name: '' }], ['name of only spaces', { name: '   ' }], ['name of 300 characters', { name: 'N'.repeat(300) }]] },
   { name: 'account group', path: '/accounts/accountgroup', body: (n, o = {}) => ({ name: n, groupClass: 'Assets', groupPriority: '1', isActive: true, ...o }), bad: [['empty name', { name: '' }], ['name of only spaces', { name: '   ' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['priority text', { groupPriority: 'abc' }], ['priority -1', { groupPriority: '-1' }], ['class of 300 characters', { groupClass: 'C'.repeat(300) }]] },
@@ -158,14 +195,15 @@ for (const m of MASTER_CASES) {
   test.describe.serial(`Accounts: ${m.name} create, edit, deactivate`, () => {
     let id: number, name: string;
     test('create, read back, listed', async ({ api }) => {
-      name = nm(m.name); const r = await api.raw('POST', m.path, { data: m.body(name) }); const t = await r.text();
+      name = await fresh(api, m.path); const r = await api.raw('POST', m.path, { data: m.body(name) }); const t = await r.text();
       expect(r.status(), t).toBeLessThan(300); id = idOf(t)!; expect(id).toBeGreaterThan(0); cleanup.push([m.path, id]);
       expect(await (await api.get(`${m.path}/${id}`)).json()).toMatchObject({ id, name, isActive: true });
       expect(rows(await (await api.get(`${m.path}?Page=1&PageSize=1000`)).json()).some((x: any) => x.id === id)).toBe(true);
     });
     test('edit is saved', async ({ api }) => {
-      const r = await api.raw('PUT', `${m.path}/${id}`, { data: m.body(name + ' edited') }); expect(r.status(), await r.text()).toBeLessThan(300);
-      expect((await (await api.get(`${m.path}/${id}`)).json()).name).toBe(name + ' edited'); name += ' edited';
+      const edited = POOL[m.path].edit(name);
+      const r = await api.raw('PUT', `${m.path}/${id}`, { data: m.body(edited) }); expect(r.status(), await r.text()).toBeLessThan(300);
+      expect((await (await api.get(`${m.path}/${id}`)).json()).name).toBe(edited); name = edited;
     });
     test('the same name twice is refused', async ({ api }) => {
       const r = await api.raw('POST', m.path, { data: m.body(name) }); const t = await r.text(); const dup = idOf(t); if (dup) cleanup.push([m.path, dup]);
@@ -181,7 +219,7 @@ for (const m of MASTER_CASES) {
   });
   test.describe(`Accounts: ${m.name} input that must be refused`, () => {
     for (const [label, over] of m.bad) test(`${m.name} create refused: ${label}`, async ({ api }) => {
-      const r = await api.raw('POST', m.path, { data: m.body(nm(m.name + ' bad'), over) }); const t = await r.text(); const sid = idOf(t); if (sid) cleanup.push([m.path, sid]);
+      const r = await api.raw('POST', m.path, { data: m.body(await fresh(api, m.path), over) }); const t = await r.text(); const sid = idOf(t); if (sid) cleanup.push([m.path, sid]);
       expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
     });
     test(`${m.name}: a body that is not an object never gives a 500`, async ({ api }) => {
@@ -190,27 +228,27 @@ for (const m of MASTER_CASES) {
   });
 }
 
-test.describe.serial('Accounts: exchange rates (on a QA exchange type, real rates are never touched)', () => {
+test.describe.serial('Accounts: exchange rates (on an own exchange type, the real Corporate Rate is never touched)', () => {
   let typeId: number, rateId: number;
-  test.beforeAll(async ({ api }) => { const r = await api.raw('POST', '/accounts/exchangetypes', { data: { name: nm('rate type'), isActive: true } }); typeId = idOf(await r.text())!; cleanup.push(['/accounts/exchangetypes', typeId]); });
-  const body = (over: object = {}) => ({ exchangeTypeId: typeId, fromCurrencyId: 160, toCurrencyId: 159, effectiveDate: '2027-01-01', rate: 83.5, isActive: true, ...over });
+  test.beforeAll(async ({ api }) => { const r = await api.raw('POST', '/accounts/exchangetypes', { data: { name: await fresh(api, '/accounts/exchangetypes'), isActive: true } }); typeId = idOf(await r.text())!; cleanup.push(['/accounts/exchangetypes', typeId]); });
+  const body = (over: object = {}) => ({ exchangeTypeId: typeId, fromCurrencyId: USD, toCurrencyId: AED, effectiveDate: '2027-01-01', rate: 3.6725, isActive: true, ...over });
   test('create, read back, resolve finds it for a later date and not for an earlier one', async ({ api }) => {
     const r = await api.raw('POST', '/accounts/exchangerates', { data: body() }); const t = await r.text();
     expect(r.status(), t).toBeLessThan(300); rateId = idOf(t)!; cleanup.push(['/accounts/exchangerates', rateId]);
-    expect(await (await api.get(`/accounts/exchangerates/${rateId}`)).json()).toMatchObject({ rate: 83.5, fromCurrencyId: 160, toCurrencyId: 159, effectiveDate: '2027-01-01' });
-    const hit = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=INR&date=2027-06-01`)).json();
-    expect(hit).toMatchObject({ found: true, rate: 83.5 });
-    const miss = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=INR&date=2026-06-01`)).json();
+    expect(await (await api.get(`/accounts/exchangerates/${rateId}`)).json()).toMatchObject({ rate: 3.6725, fromCurrencyId: USD, toCurrencyId: AED, effectiveDate: '2027-01-01' });
+    const hit = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=AED&date=2027-06-01`)).json();
+    expect(hit).toMatchObject({ found: true, rate: 3.6725 });
+    const miss = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=AED&date=2026-06-01`)).json();
     expect(miss.found, 'no rate before its effective date').toBe(false);
   });
   test('the reverse direction: noted only (does the ERP invert a stored rate?)', async ({ api }) => {
-    const inv = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=INR&to=USD&date=2027-06-01`)).json();
+    const inv = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=AED&to=USD&date=2027-06-01`)).json();
     test.info().annotations.push({ type: 'note', description: JSON.stringify(inv) });
     expect(inv.found === false || typeof inv.rate === 'number').toBe(true);
   });
   test('edit is saved', async ({ api }) => {
-    const r = await api.raw('PUT', `/accounts/exchangerates/${rateId}`, { data: body({ rate: 84 }) }); expect(r.status(), await r.text()).toBeLessThan(300);
-    expect((await (await api.get(`/accounts/exchangerates/${rateId}`)).json()).rate).toBe(84);
+    const r = await api.raw('PUT', `/accounts/exchangerates/${rateId}`, { data: body({ rate: 3.6735 }) }); expect(r.status(), await r.text()).toBeLessThan(300);
+    expect((await (await api.get(`/accounts/exchangerates/${rateId}`)).json()).rate).toBe(3.6735);
   });
   test('the same type + pair + date twice is refused', async ({ api }) => {
     const r = await api.raw('POST', '/accounts/exchangerates', { data: body() }); const t = await r.text(); const d = idOf(t); if (d) cleanup.push(['/accounts/exchangerates', d]);
@@ -219,23 +257,23 @@ test.describe.serial('Accounts: exchange rates (on a QA exchange type, real rate
   test('deactivate switches the rate off and resolve no longer uses it', async ({ api }) => {
     expect((await api.raw('DELETE', `/accounts/exchangerates/${rateId}`)).status()).toBe(204);
     expect((await (await api.get(`/accounts/exchangerates/${rateId}`)).json()).isActive).toBe(false);
-    const hit = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=INR&date=2027-06-01`)).json();
+    const hit = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=AED&date=2027-06-01`)).json();
     expect(hit.found, 'an inactive rate must not be used').toBe(false);
   });
   test('many rates for one pair: the latest effective date before the booking date wins', async ({ api }) => {
-    for (const [d, r] of [['2028-01-01', 10], ['2028-02-01', 20], ['2028-03-01', 30]] as [string, number][]) { const x = await api.raw('POST', '/accounts/exchangerates', { data: body({ effectiveDate: d, rate: r }) }); const id = idOf(await x.text()); if (id) cleanup.push(['/accounts/exchangerates', id]); }
-    for (const [d, r] of [['2028-01-15', 10], ['2028-02-01', 20], ['2028-02-28', 20], ['2028-12-31', 30]] as [string, number][]) {
-      const h = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=INR&date=${d}`)).json(); expect(h.rate, 'on ' + d).toBe(r);
+    for (const [d, r] of [['2028-01-01', 3.671], ['2028-02-01', 3.672], ['2028-03-01', 3.673]] as [string, number][]) { const x = await api.raw('POST', '/accounts/exchangerates', { data: body({ effectiveDate: d, rate: r }) }); const id = idOf(await x.text()); if (id) cleanup.push(['/accounts/exchangerates', id]); }
+    for (const [d, r] of [['2028-01-15', 3.671], ['2028-02-01', 3.672], ['2028-02-28', 3.672], ['2028-12-31', 3.673]] as [string, number][]) {
+      const h = await (await api.get(`/accounts/exchangerates/resolve?exchangeTypeId=${typeId}&from=USD&to=AED&date=${d}`)).json(); expect(h.rate, 'on ' + d).toBe(r);
     }
   });
 });
 
-test.describe('Accounts: exchange rate input that must be refused (own QA exchange type)', () => {
+test.describe('Accounts: exchange rate input that must be refused (own exchange type)', () => {
   let typeId: number;
-  test.beforeAll(async ({ api }) => { const r = await api.raw('POST', '/accounts/exchangetypes', { data: { name: nm('rate bad type'), isActive: true } }); typeId = idOf(await r.text())!; cleanup.push(['/accounts/exchangetypes', typeId]); });
-  const body = (over: object = {}) => ({ exchangeTypeId: typeId, fromCurrencyId: 160, toCurrencyId: 159, effectiveDate: '2027-01-01', rate: 83.5, isActive: true, ...over });
+  test.beforeAll(async ({ api }) => { const r = await api.raw('POST', '/accounts/exchangetypes', { data: { name: await fresh(api, '/accounts/exchangetypes'), isActive: true } }); typeId = idOf(await r.text())!; cleanup.push(['/accounts/exchangetypes', typeId]); });
+  const body = (over: object = {}) => ({ exchangeTypeId: typeId, fromCurrencyId: USD, toCurrencyId: AED, effectiveDate: '2027-01-01', rate: 3.6725, isActive: true, ...over });
   const bad: [string, object][] = [
-    ['rate 0', { rate: 0 }], ['rate -1', { rate: -1 }], ['rate 1e15', { rate: 1e15 }], ['rate text', { rate: 'abc' }], ['same currency both sides', { fromCurrencyId: 160, toCurrencyId: 160 }],
+    ['rate 0', { rate: 0 }], ['rate -1', { rate: -1 }], ['rate 1e15', { rate: 1e15 }], ['rate text', { rate: 'abc' }], ['same currency both sides', { fromCurrencyId: USD, toCurrencyId: USD }],
     ['from currency that does not exist', { fromCurrencyId: 999999999 }], ['to currency that does not exist', { toCurrencyId: 999999999 }], ['exchange type that does not exist', { exchangeTypeId: 999999999 }],
     ['date not a date', { effectiveDate: 'abc' }], ['date 2027-13-45', { effectiveDate: '2027-13-45' }], ['date in year 0001', { effectiveDate: '0001-01-01' }], ['date in year 9999', { effectiveDate: '9999-12-31' }],
   ];
@@ -245,26 +283,41 @@ test.describe('Accounts: exchange rate input that must be refused (own QA exchan
   });
 });
 
-// ============================================================ part 4: chart of accounts and tax details (QA group / QA tax)
-test.describe('Accounts: chart of accounts and tax details on QA parents', () => {
-  let groupId: number, taxId: number, accId: number;
+// ============================================================ part 4: chart of accounts and tax details (own new group / own new tax)
+/** realistic new accounts: [code, name] (edited name = "<name> (Main)"); 5-digit codes so the 4-digit codes the owner uses stay free */
+const COA_POOL: [string, string][] = [
+  ['11801', 'Petty Cash - Deira Office'], ['11802', 'Petty Cash - Bur Dubai Office'], ['11803', 'Staff Advance - Operations'], ['11804', 'Staff Advance - Sales'],
+  ['11805', 'Rent Deposit - Business Bay Office'], ['11806', 'Guarantee Deposit - DTCM'], ['11807', 'Prepaid Insurance - Vehicles'], ['11808', 'Prepaid Rent - Warehouse'],
+  ['11809', 'Advance to Hotels - Peak Season'], ['11810', 'Visa Deposit - Immigration'], ['11811', 'Utility Deposit - DEWA'], ['11812', 'Advance to Desert Camps'],
+];
+test.describe('Accounts: chart of accounts and tax details on own new parents', () => {
+  let groupId: number, taxId: number, accId: number, stateId: number;
   test.beforeAll(async ({ api }) => {
-    groupId = idOf(await (await api.raw('POST', '/accounts/accountgroup', { data: { name: nm('coa group'), groupClass: 'Assets', groupPriority: '1', isActive: true } })).text())!; cleanup.push(['/accounts/accountgroup', groupId]);
-    taxId = idOf(await (await api.raw('POST', '/accounts/tax', { data: { name: nm('td tax'), factor: 'Perc', taxType: 'VAT', isActive: true } })).text())!; cleanup.push(['/accounts/tax', taxId]);
+    groupId = idOf(await (await api.raw('POST', '/accounts/accountgroup', { data: { name: await fresh(api, '/accounts/accountgroup'), groupClass: 'Assets', groupPriority: '1', isActive: true } })).text())!; cleanup.push(['/accounts/accountgroup', groupId]);
+    taxId = idOf(await (await api.raw('POST', '/accounts/tax', { data: { name: await fresh(api, '/accounts/tax'), factor: 'Perc', taxType: 'VAT', isActive: true } })).text())!; cleanup.push(['/accounts/tax', taxId]);
+    const states = rows(await (await api.get('/core/lookups/states?take=1000')).json());
+    stateId = (states.find((s: any) => /dubai/i.test(String(s.name ?? ''))) ?? states[0])?.id;
   });
-  const coa = (over: object = {}) => ({ code: ('QA' + Math.random().toString(36).slice(2, 7)).toUpperCase(), name: nm('account'), classification: 'Asset', groupId, branchIds: [], departmentIds: [], currencyIds: [], isControlAccount: false, isBankAccount: false, isIcAccount: false, isActive: true, ...over });
+  const coa = (code: string, name: string, over: object = {}) => ({ code, name, classification: 'Asset', groupId, branchIds: [], departmentIds: [], currencyIds: [], isControlAccount: false, isBankAccount: false, isIcAccount: false, isActive: true, ...over });
   test('chart of accounts: create, read back, edit, duplicate code refused, deactivate', async ({ api }) => {
-    const body = coa(); const r = await api.raw('POST', '/accounts/chartofaccounts', { data: body }); const t = await r.text();
+    const flat = await coaFlat(api);
+    const usedCodes = new Set(flat.map((a: any) => String(a.code ?? a.accountCode ?? ''))), usedNames = new Set(flat.map((a: any) => String(a.name ?? '').trim()));
+    const free = COA_POOL.filter(([c, n]) => !usedCodes.has(c) && !usedNames.has(n) && !usedNames.has(`${n} (Main)`));
+    test.skip(free.length < 2, 'not enough unused realistic account codes / names left in COA_POOL');
+    const [[code, name], [, otherName]] = free;
+    const body = coa(code, name); const r = await api.raw('POST', '/accounts/chartofaccounts', { data: body }); const t = await r.text();
     if (r.status() === 400 && /CLASSIFICATION_INVALID/.test(t)) { test.info().annotations.push({ type: 'note', description: 'valid classification values are not documented in swagger: every value tried (Asset, Liability, Income, Expense, 0-5, ...) was refused - QUESTION for the product owner' }); return; }
     expect(r.status(), t).toBeLessThan(300); accId = idOf(t)!; cleanup.push(['/accounts/chartofaccounts', accId]);
     expect(await (await api.get(`/accounts/chartofaccounts/${accId}`)).json()).toMatchObject({ code: body.code, name: body.name, isActive: true });
-    expect((await api.raw('PUT', `/accounts/chartofaccounts/${accId}`, { data: { ...body, name: body.name + ' edited' } })).status()).toBeLessThan(300);
-    const dup = await api.raw('POST', '/accounts/chartofaccounts', { data: coa({ code: body.code }) }); const di = idOf(await dup.text()); if (di) cleanup.push(['/accounts/chartofaccounts', di]);
+    expect((await api.raw('PUT', `/accounts/chartofaccounts/${accId}`, { data: { ...body, name: `${body.name} (Main)` } })).status()).toBeLessThan(300);
+    const dup = await api.raw('POST', '/accounts/chartofaccounts', { data: coa(code, otherName) }); const di = idOf(await dup.text()); if (di) cleanup.push(['/accounts/chartofaccounts', di]);
     expect(isRefused(dup.status()), 'same code twice: HTTP ' + dup.status()).toBe(true);
     expect((await api.raw('DELETE', `/accounts/chartofaccounts/${accId}`)).status()).toBe(204);
   });
-  const td = (over: object = {}) => ({ type: 'Both', taxId, stateId: 1, serviceTypeId: 1, fromDate: '2027-01-01', rangeFrom: '0', rangeTo: '100', value: '5', isActive: true, ...over });
+  // serviceTypeId: DMC product type "Hotel" (assumed to be what tax details call service type - confirm on the first approved run)
+  const td = (over: object = {}) => ({ type: 'Both', taxId, stateId, serviceTypeId: DMC.productType.Hotel, fromDate: '2027-01-01', rangeFrom: '0', rangeTo: '100', value: '5', isActive: true, ...over });
   test('tax detail: create, read back, deactivate', async ({ api }) => {
+    test.skip(!stateId, 'no state found in /core/lookups/states on DMC');
     const r = await api.raw('POST', '/accounts/taxdetail', { data: td() }); const t = await r.text();
     expect(r.status(), t).toBeLessThan(300); const id = idOf(t)!; cleanup.push(['/accounts/taxdetail', id]);
     expect(await (await api.get(`/accounts/taxdetail/${id}`)).json()).toMatchObject({ id, taxId });
@@ -272,6 +325,7 @@ test.describe('Accounts: chart of accounts and tax details on QA parents', () =>
   });
   const badTd: [string, object][] = [['tax that does not exist', { taxId: 999999999 }], ['no tax', { taxId: null }], ['value text', { value: 'abc' }], ['value -5', { value: '-5' }], ['value 500', { value: '500' }], ['from date not a date', { fromDate: 'abc' }], ['state that does not exist', { stateId: 999999999 }], ['service type that does not exist', { serviceTypeId: 999999999 }], ['range to below range from', { rangeFrom: '100', rangeTo: '10' }], ['state missing', { stateId: null }], ['service type missing', { serviceTypeId: null }], ['range missing', { rangeFrom: null, rangeTo: null }], ['from date missing', { fromDate: null }], ['type missing', { type: null }]];
   for (const [label, over] of badTd) test(`tax detail create refused: ${label}`, async ({ api }) => {
+    test.skip(!stateId, 'no state found in /core/lookups/states on DMC');
     const r = await api.raw('POST', '/accounts/taxdetail', { data: td(over) }); const t = await r.text(); const id = idOf(t); if (id) cleanup.push(['/accounts/taxdetail', id]);
     expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
   });

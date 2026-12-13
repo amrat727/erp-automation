@@ -1,31 +1,50 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+import { DMC } from '../_helpers/dmc-data';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
 skipUnlessWritesAllowed();
 
 /*
  * Core API - END TO END flows across entities (parent / child integrity, lookups, usage, audit).
- * REAL saves on "QA Auto API E2E <stamp>" records only; every record is deactivated again with DELETE (soft delete),
- * children first, also when a check fails. Rules that the product owner has not written down are RECORDED as annotations
- * (what the API does) and only the hard integrity rules are asserted.
+ * DMC = real company: REAL saves on realistic records of this file only (names below), found by exact name and reused on
+ * every run (an earlier run leaves them INACTIVE; ensure() switches them back on). Every record is deactivated again with
+ * DELETE (soft delete), children first, also when a check fails. If an ACTIVE record with one of these names already exists
+ * it is treated as real data and not touched (that chain fails). Existing records (UAE, India, Dubai, products) are only referenced.
+ * Rules that the product owner has not written down are RECORDED as annotations (what the API does) and only the hard
+ * integrity rules are asserted.
  */
-const STAMP = process.env.RUN_STAMP || 'KLMNPQ';
-const P = `QA Auto API E2E ${STAMP}`;
 const IN = '/core/region';
+const SHARED_ASSET_TYPE = 'Desert Safari 4x4 (Land Cruiser)';   // resource type of this file, shared by all runs, stays active (see resource chain)
 
 const all = async (api: any, path: string, q = '') => rows(await (await api.get(`${path}${path.includes('?') ? '&' : '?'}page=1&pageSize=1000${q}`)).json());
 const named = async (api: any, path: string, name: string) => (await all(api, path, `&Filters[name]=${encodeURIComponent(name)}`)).find((x: any) => x.name === name);
 const off = async (api: any, path: string, id?: number) => { if (id) await api.send('DELETE', `${path}/${id}`); };
 const note = (type: string, description: string) => test.info().annotations.push({ type, description });
+/** our own record with this exact name: created, or (left INACTIVE by an earlier run) switched back on with a PUT. An ACTIVE one is never touched. */
+const ensure = async (api: any, path: string, body: any) => {
+  const found = await named(api, path, body.name);
+  expect(found?.isActive ? found.name : undefined, `an ACTIVE record "${body.name}" already exists at ${path} - may be real data, not touched`).toBeUndefined();
+  const res = found ? await api.send('PUT', `${path}/${found.id}`, { ...body, id: found.id, isActive: true }) : await api.post(path, body);
+  return { res, row: await named(api, path, body.name) };
+};
+/** POST input that must be refused; returns the record if it was wrongly saved (new, or an inactive leftover switched on) - deactivated at once */
+const refusedCreate = async (api: any, path: string, body: any) => {
+  const prev = await named(api, path, body.name);
+  const res = await api.post(path, body);
+  const row = await named(api, path, body.name);
+  const saved = row && (!prev || (row.isActive && !prev.isActive)) ? row : undefined;
+  if (saved) await off(api, path, saved.id);
+  return { res, row: saved };
+};
 
 // ------------------------------------------------------------------ geography: country > state > city > landmark / province
 test.describe.serial('Core E2E: geography chain (country > state > city > landmark, province)', () => {
   let countryId: number, stateId: number, cityId: number, landmarkId: number, provinceId: number, companyId: number;
-  const S = `${P} State`, C = `${P} City`, L = `${P} Landmark`, PR = `${P} Province`;
+  const S = 'Fujairah Emirate', C = 'Dibba Al Fujairah', L = 'Al Bidyah Mosque', PR = 'East Coast';
 
   test.beforeAll(async ({ api }) => {
-    countryId = (await all(api, `${IN}/countries`, '&IsActive=true'))[0].id;
+    countryId = DMC.country.UAE;   // existing country - only referenced
     companyId = (await (await api.get('/auth/me')).json()).companyId;
   });
   test.afterAll(async ({ api }) => {
@@ -34,14 +53,14 @@ test.describe.serial('Core E2E: geography chain (country > state > city > landma
   });
 
   test('build the chain: state in a country, city in the state, landmark in the city, province over the city', async ({ api }) => {
-    expect((await api.post(`${IN}/states`, { name: S, countryId, isActive: true })).status()).toBeLessThan(300);
-    stateId = (await named(api, `${IN}/states`, S)).id;
-    expect((await api.post(`${IN}/cities`, { code: `E${STAMP}`.slice(0, 6), name: C, countryId, stateId, isActive: true })).status()).toBeLessThan(300);
-    cityId = (await named(api, `${IN}/cities`, C)).id;
-    expect((await api.post(`${IN}/landmarks`, { name: L, description: 'QA Auto API', cityId, isActive: true })).status()).toBeLessThan(300);
-    landmarkId = (await named(api, `${IN}/landmarks`, L)).id;
-    expect((await api.post(`${IN}/provinces`, { id: 0, name: PR, description: 'QA Auto API', countryId, cityIds: [cityId], isActive: true, companyId })).status()).toBeLessThan(300);
-    provinceId = (await named(api, `${IN}/provinces`, PR)).id;
+    let r = await ensure(api, `${IN}/states`, { name: S, countryId, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); stateId = r.row.id;
+    r = await ensure(api, `${IN}/cities`, { code: 'DBA', name: C, countryId, stateId, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); cityId = r.row.id;
+    r = await ensure(api, `${IN}/landmarks`, { name: L, description: 'Oldest mosque in the UAE, near Dibba', cityId, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); landmarkId = r.row.id;
+    r = await ensure(api, `${IN}/provinces`, { id: 0, name: PR, description: 'East coast of the UAE (Gulf of Oman)', countryId, cityIds: [cityId], isActive: true, companyId });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); provinceId = r.row.id;
   });
 
   test('each child shows its parent by name and id', async ({ api }) => {
@@ -61,25 +80,21 @@ test.describe.serial('Core E2E: geography chain (country > state > city > landma
   });
 
   test('a state cannot be created in a country that does not exist', async ({ api }) => {
-    const before = (await all(api, `${IN}/states`)).length;
-    const res = await api.post(`${IN}/states`, { name: `${P} Orphan state`, countryId: 999999999, isActive: true });
-    const after = await all(api, `${IN}/states`);
-    for (const x of after.filter((s: any) => s.name === `${P} Orphan state`)) await off(api, `${IN}/states`, x.id);
+    const before = new Set((await all(api, `${IN}/states`)).map((s: any) => s.id));
+    const res = await api.post(`${IN}/states`, { name: 'Kalba', countryId: 999999999, isActive: true });
+    const saved = (await all(api, `${IN}/states`)).filter((s: any) => !before.has(s.id) && s.name === 'Kalba');
+    for (const x of saved) await off(api, `${IN}/states`, x.id);
     expect(res.status()).toBeLessThan(500);
-    expect(after.length, `a state with a missing country was saved (HTTP ${res.status()})`).toBe(before);
+    expect(saved.map((s: any) => s.id), `a state with a missing country was saved (HTTP ${res.status()})`).toEqual([]);
   });
   test('a city cannot be created with a state that belongs to another country', async ({ api }) => {
-    const other = (await all(api, `${IN}/countries`, '&IsActive=true')).find((c: any) => c.id !== countryId);
-    test.skip(!other, 'only one active country');
-    const res = await api.post(`${IN}/cities`, { code: `X${STAMP}`.slice(0, 6), name: `${P} Mismatch city`, countryId: other.id, stateId, isActive: true });
-    const row = await named(api, `${IN}/cities`, `${P} Mismatch city`);
-    if (row) await off(api, `${IN}/cities`, row.id);
+    const other = (await all(api, `${IN}/countries`, '&IsActive=true')).find((c: any) => c.id === DMC.country.India);
+    test.skip(!other, 'India is not an active country');
+    const { res, row } = await refusedCreate(api, `${IN}/cities`, { code: 'KFK', name: 'Khor Fakkan', countryId: other.id, stateId, isActive: true });
     expect(row, `city of country ${other.id} saved under a state of country ${countryId} (HTTP ${res.status()})`).toBeFalsy();
   });
   test('a landmark cannot be created in a city that does not exist', async ({ api }) => {
-    const res = await api.post(`${IN}/landmarks`, { name: `${P} Orphan landmark`, description: 'x', cityId: 999999999, isActive: true });
-    const row = await named(api, `${IN}/landmarks`, `${P} Orphan landmark`);
-    if (row) await off(api, `${IN}/landmarks`, row.id);
+    const { res, row } = await refusedCreate(api, `${IN}/landmarks`, { name: 'Snoopy Island', description: 'Small island off the Fujairah coast', cityId: 999999999, isActive: true });
     expect(res.status()).toBeLessThan(500);
     expect(row, `landmark with a missing city saved (HTTP ${res.status()})`).toBeFalsy();
   });
@@ -115,9 +130,7 @@ test.describe.serial('Core E2E: geography chain (country > state > city > landma
     test.skip(state.isActive, 'the state could not be deactivated (rule: it has an active child)');
     const lk = rows(await (await api.get(`/core/lookups/states?take=1000`)).json());
     expect(JSON.stringify(lk), 'inactive state in the lookup').not.toContain(S);
-    const res = await api.post(`${IN}/cities`, { code: `Z${STAMP}`.slice(0, 6), name: `${P} City under inactive`, countryId, stateId, isActive: true });
-    const row = await named(api, `${IN}/cities`, `${P} City under inactive`);
-    if (row) await off(api, `${IN}/cities`, row.id);
+    const { res, row } = await refusedCreate(api, `${IN}/cities`, { code: 'MSF', name: 'Masafi', countryId, stateId, isActive: true });
     expect(row, `city created under an inactive state (HTTP ${res.status()})`).toBeFalsy();
   });
 
@@ -127,7 +140,8 @@ test.describe.serial('Core E2E: geography chain (country > state > city > landma
 test.describe.serial('Core E2E: product chain (type > class, supplement, add-on)', () => {
   const B = '/core/product';
   let productId: number, typeId: number, classId: number, suppId: number, addonId: number;
-  const T = `${P} Type`, K = `${P} Class`, SU = `${P} Supplement`, AD = `${P} Addon`;
+  const T = 'Camel Trekking', K = 'Sunset Camel Trek', SU = 'Bedouin Dinner', AD = 'Falcon Photo Session';
+  const T_DESC = 'Guided camel rides in the desert', T_RENAMED = 'Camel Trekking Experience';
 
   test.afterAll(async ({ api }) => {
     await off(api, `${B}/addons`, addonId); await off(api, `${B}/supplements`, suppId);
@@ -135,15 +149,18 @@ test.describe.serial('Core E2E: product chain (type > class, supplement, add-on)
   });
 
   test('build the chain', async ({ api }) => {
-    productId = (await all(api, `${B}/products`))[0].id;
-    expect((await api.post(`${B}/types`, { name: T, description: 'QA Auto API', productId, isActive: true })).status()).toBeLessThan(300);
-    typeId = (await named(api, `${B}/types`, T)).id;
-    expect((await api.post(`${B}/classes`, { name: K, description: 'QA Auto API', productTypeId: typeId, isActive: true })).status()).toBeLessThan(300);
-    classId = (await named(api, `${B}/classes`, K)).id;
-    expect((await api.post(`${B}/supplements`, { name: SU, productTypeId: typeId, sequence: 98, isActive: true })).status()).toBeLessThan(300);
-    suppId = (await named(api, `${B}/supplements`, SU)).id;
-    expect((await api.post(`${B}/addons`, { name: AD, productTypeId: typeId, isActive: true })).status()).toBeLessThan(300);
-    addonId = (await named(api, `${B}/addons`, AD)).id;
+    productId = (await all(api, `${B}/products`))[0].id;   // an existing product - only referenced
+    // a type left with the renamed name by a broken earlier run is renamed back first (our own record, inactive)
+    const left = await named(api, `${B}/types`, T_RENAMED);
+    if (left && !left.isActive && !(await named(api, `${B}/types`, T))) await api.send('PUT', `${B}/types/${left.id}`, { id: left.id, name: T, description: T_DESC, productId, isActive: false });
+    let r = await ensure(api, `${B}/types`, { name: T, description: T_DESC, productId, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); typeId = r.row.id;
+    r = await ensure(api, `${B}/classes`, { name: K, description: 'Camel ride at sunset with photo stop', productTypeId: typeId, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); classId = r.row.id;
+    r = await ensure(api, `${B}/supplements`, { name: SU, productTypeId: typeId, sequence: 98, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); suppId = r.row.id;
+    r = await ensure(api, `${B}/addons`, { name: AD, productTypeId: typeId, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300); addonId = r.row.id;
   });
 
   test('children show the parent type name', async ({ api }) => {
@@ -155,17 +172,15 @@ test.describe.serial('Core E2E: product chain (type > class, supplement, add-on)
   });
 
   test('renaming the type is shown on every child', async ({ api }) => {
-    expect((await api.send('PUT', `${B}/types/${typeId}`, { name: `${T} renamed`, description: 'QA Auto API', productId, isActive: true })).status()).toBeLessThan(300);
-    for (const [p, id] of [[`${B}/classes`, classId], [`${B}/supplements`, suppId], [`${B}/addons`, addonId]] as const) expect((await (await api.get(`${p}/${id}`)).json()).productTypeName, p).toBe(`${T} renamed`);
-    await api.send('PUT', `${B}/types/${typeId}`, { name: T, description: 'QA Auto API', productId, isActive: true });
+    expect((await api.send('PUT', `${B}/types/${typeId}`, { name: T_RENAMED, description: T_DESC, productId, isActive: true })).status()).toBeLessThan(300);
+    for (const [p, id] of [[`${B}/classes`, classId], [`${B}/supplements`, suppId], [`${B}/addons`, addonId]] as const) expect((await (await api.get(`${p}/${id}`)).json()).productTypeName, p).toBe(T_RENAMED);
+    await api.send('PUT', `${B}/types/${typeId}`, { name: T, description: T_DESC, productId, isActive: true });
   });
 
   test('a class / supplement / add-on cannot point at a type that does not exist', async ({ api }) => {
-    const tries: [string, object][] = [[`${B}/classes`, { name: `${P} bad class`, description: 'x', productTypeId: 999999999, isActive: true }], [`${B}/supplements`, { name: `${P} bad supp`, productTypeId: 999999999, sequence: 1, isActive: true }], [`${B}/addons`, { name: `${P} bad addon`, productTypeId: 999999999, isActive: true }]];
+    const tries: [string, object][] = [[`${B}/classes`, { name: 'Overnight Camel Trek', description: 'Camel trek with a night in a desert camp', productTypeId: 999999999, isActive: true }], [`${B}/supplements`, { name: 'Henna Painting', productTypeId: 999999999, sequence: 1, isActive: true }], [`${B}/addons`, { name: 'Sandboarding Kit Rental', productTypeId: 999999999, isActive: true }]];
     for (const [p, body] of tries) {
-      const res = await api.post(p, body);
-      const row = await named(api, p, (body as any).name);
-      if (row) await off(api, p, row.id);
+      const { res, row } = await refusedCreate(api, p, body);
       expect(res.status(), p).toBeLessThan(500);
       expect(row, `${p}: saved with a missing type (HTTP ${res.status()})`).toBeFalsy();
     }
@@ -189,13 +204,14 @@ test.describe.serial('Core E2E: product chain (type > class, supplement, add-on)
 
 // ------------------------------------------------------------------ lookups follow the active flag
 test.describe.serial('Core E2E: inactive records disappear from pick-lists and come back when switched on', () => {
-  const NAME = `${P} Lookup amenity`;
+  const NAME = 'Electric Car Charging';
   let id: number;
   test.afterAll(async ({ api }) => { await off(api, '/core/application/amenities', id); });
 
   test('an active amenity is in the lookup, an inactive one is not', async ({ api }) => {
-    expect((await api.post('/core/application/amenities', { name: NAME, isActive: true })).status()).toBeLessThan(300);
-    id = (await named(api, '/core/application/amenities', NAME)).id;
+    const r = await ensure(api, '/core/application/amenities', { name: NAME, isActive: true });
+    expect(r.res.status(), await r.res.text()).toBeLessThan(300);
+    id = r.row.id;
     const lk = async () => JSON.stringify(rows(await (await api.get(`/core/lookups/amenities?take=1000&search=${encodeURIComponent(NAME)}`)).json()));
     const lkAll = async () => JSON.stringify(rows(await (await api.get('/core/lookups/amenities?take=1000')).json()));
     note('lookup', `lookups/amenities answered ${(await api.get('/core/lookups/amenities?take=5')).status()}`);
@@ -211,40 +227,42 @@ test.describe.serial('Core E2E: inactive records disappear from pick-lists and c
 test.describe.serial('Core E2E: resource chain (type > resource > mapping)', () => {
   let typeId: number, assetTypeId: number, resId: number, resId2: number, mapId: number;
   const R = '/core/resource';
+  const ASSET1 = 'Land Cruiser DXB 41207', ASSET2 = 'Land Cruiser DXB 41208';
   test.afterAll(async ({ api }) => {
     await off(api, `${R}/mappings`, mapId); await off(api, R, resId); await off(api, R, resId2);
     // the asset type is NOT deactivated: it is shared between runs, and a type that ever had resources cannot be deactivated (bug)
   });
 
   test('a new asset type, two assets of it, and a mapping between them', async ({ api }) => {
-    // ONE shared QA type for all runs (name without the run stamp)
-    const SHARED = 'QA Auto API E2E Asset type';
-    let shared = await named(api, `${R}/types`, SHARED);
-    if (!shared) { expect((await api.post(`${R}/types`, { name: SHARED, description: 'QA Auto API', resourceClass: 2, isActive: true })).status()).toBeLessThan(300); shared = await named(api, `${R}/types`, SHARED); }
-    expect(shared.isActive, 'the shared QA asset type is active').toBe(true);
+    // ONE asset type of this file for all runs; it stays ACTIVE on purpose (see afterAll)
+    let shared = await named(api, `${R}/types`, SHARED_ASSET_TYPE);
+    if (!shared) { expect((await api.post(`${R}/types`, { name: SHARED_ASSET_TYPE, description: '4x4 vehicles used on desert safaris', resourceClass: 2, isActive: true })).status()).toBeLessThan(300); shared = await named(api, `${R}/types`, SHARED_ASSET_TYPE); }
+    expect(shared.isActive, 'the shared asset type is active').toBe(true);
+    expect(shared.resourceClass, 'the shared asset type is an asset type').toBe(2);
     assetTypeId = shared.id;
     const schema = await (await api.get(`${R}/types/${assetTypeId}/schema`)).json();
     note('new type schema', `${(Array.isArray(schema) ? schema : schema.fields || []).length} fields offered`);
-    for (const n of ['One', 'Two']) {
-      const res = await api.post(R, { name: `${P} Asset ${n}`, resourceTypeId: assetTypeId, isActive: true, fieldValues: [] });
+    for (const n of [ASSET1, ASSET2]) {
+      const { res } = await ensure(api, R, { name: n, resourceTypeId: assetTypeId, isActive: true, fieldValues: [] });
       note('create asset', `${n}: HTTP ${res.status()} ${res.status() >= 300 ? (await res.text()).slice(0, 120) : ''}`);
       expect(res.status()).toBeLessThan(500);
     }
-    resId = (await named(api, R, `${P} Asset One`))?.id;
-    resId2 = (await named(api, R, `${P} Asset Two`))?.id;
+    resId = (await named(api, R, ASSET1))?.id;
+    resId2 = (await named(api, R, ASSET2))?.id;
     expect(resId && resId2, 'both assets created').toBeTruthy();
   });
 
   test('the resource shows its type name and class', async ({ api }) => {
     const r = await (await api.get(`${R}/${resId}`)).json();
     expect(r.resourceTypeId).toBe(assetTypeId);
-    expect(r.resourceTypeName).toBe('QA Auto API E2E Asset type');
+    expect(r.resourceTypeName).toBe(SHARED_ASSET_TYPE);
     expect(r.resourceClass).toBe(2);
   });
 
   test('an asset cannot be mapped to another asset (a mapping links a person to an asset)', async ({ api }) => {
     const res = await api.post(`${R}/mappings`, { sourceResourceId: resId, targetResourceId: resId2, isPrimary: true, isActive: true });
-    const m = rows(await (await api.get(`${R}/mappings?page=1&pageSize=100&sourceResourceId=${resId}`)).json())[0];
+    // (an inactive mapping left by an earlier run that hit the bug does not count)
+    const m = rows(await (await api.get(`${R}/mappings?page=1&pageSize=100&sourceResourceId=${resId}`)).json()).find((x: any) => x.isActive !== false);
     if (m) mapId = m.id;
     note('rule observed', `asset -> asset mapping: HTTP ${res.status()}`);
     expect(res.status()).toBeLessThan(500);
@@ -253,9 +271,9 @@ test.describe.serial('Core E2E: resource chain (type > resource > mapping)', () 
 
   test('moving a resource to a type of the OTHER class (asset -> personnel) is refused', async ({ api }) => {
     const personnelType = (await all(api, `${R}/types`, '&IsActive=true')).find((t: any) => t.resourceClass === 1);
-    const res = await api.send('PUT', `${R}/${resId}`, { name: `${P} Asset One`, resourceTypeId: personnelType.id, isActive: true, fieldValues: [] });
+    const res = await api.send('PUT', `${R}/${resId}`, { name: ASSET1, resourceTypeId: personnelType.id, isActive: true, fieldValues: [] });   // our asset; the personnel type is only referenced
     const now = await (await api.get(`${R}/${resId}`)).json();
-    if (now.resourceTypeId !== assetTypeId) await api.send('PUT', `${R}/${resId}`, { name: `${P} Asset One`, resourceTypeId: assetTypeId, isActive: true, fieldValues: [] });
+    if (now.resourceTypeId !== assetTypeId) await api.send('PUT', `${R}/${resId}`, { name: ASSET1, resourceTypeId: assetTypeId, isActive: true, fieldValues: [] });
     expect(res.status()).toBeLessThan(500);
     expect(now.resourceTypeId, `asset moved to a personnel type (HTTP ${res.status()})`).toBe(assetTypeId);
   });
@@ -343,11 +361,9 @@ test.describe('Core E2E: existing data is consistent', () => {
 
 // FINDING 30 Nov: a province that lists a city id that does not exist answers HTTP 500 (a 4xx is expected)
 test('Core E2E: a province cannot list a city that does not exist (BUG: 500)', async ({ api }) => {
-  const countryId = (await all(api, `${IN}/countries`, '&IsActive=true'))[0].id;
+  const countryId = DMC.country.UAE;
   const companyId = (await (await api.get('/auth/me')).json()).companyId;
-  const res = await api.post(`${IN}/provinces`, { id: 0, name: `${P} Orphan province`, description: 'x', countryId, cityIds: [999999999], isActive: true, companyId });
-  const row = await named(api, `${IN}/provinces`, `${P} Orphan province`);
-  if (row) await off(api, `${IN}/provinces`, row.id);
+  const { res, row } = await refusedCreate(api, `${IN}/provinces`, { id: 0, name: 'Hajar Mountains', description: 'Mountain range along the UAE - Oman border', countryId, cityIds: [999999999], isActive: true, companyId });
   expect(res.status(), 'HTTP status').toBeLessThan(500);
   expect(row, `province with a missing city saved (HTTP ${res.status()})`).toBeFalsy();
 });
@@ -355,11 +371,15 @@ test('Core E2E: a province cannot list a city that does not exist (BUG: 500)', a
 // FINDING 30 Nov: "Cannot deactivate a resource type that still has resources. Deactivate its resources first." - but the type
 // still cannot be deactivated AFTER every resource of it is inactive (inactive resources are counted), so such a type is stuck active forever.
 test('Core E2E: a resource type whose resources are ALL inactive can be deactivated (BUG: still "in use")', async ({ api }) => {
-  const types = (await all(api, '/core/resource/types', '&IsActive=true')).filter((t: any) => /^QA Auto API E2E/.test(t.name) && t.name !== 'QA Auto API E2E Asset type');
-  test.skip(types.length === 0, 'no stuck QA type present');
-  const res = await api.send('DELETE', `/core/resource/types/${types[0].id}`);
-  const resources = await all(api, '/core/resource');
-  const mine = resources.filter((r: any) => r.resourceTypeId === types[0].id);
+  // checked on the asset type of THIS file only (its two assets are left inactive by the resource chain above); never on a real type
+  const type = await named(api, '/core/resource/types', SHARED_ASSET_TYPE);
+  test.skip(!type?.isActive, 'the asset type of this file is not present / not active (run the resource chain first)');
+  const mine = (await all(api, '/core/resource')).filter((r: any) => r.resourceTypeId === type.id);
+  test.skip(mine.length === 0 || mine.some((r: any) => r.isActive), 'the asset type of this file still has an active resource (or none at all)');
+  const res = await api.send('DELETE', `/core/resource/types/${type.id}`);
+  const text = (await res.text()).slice(0, 140);
+  // fixed: the type went inactive - switch it back on, the resource chain reuses it on the next run
+  if (res.status() < 300) await api.send('PUT', `/core/resource/types/${type.id}`, { id: type.id, name: SHARED_ASSET_TYPE, description: type.description, resourceClass: 2, isActive: true });
   expect(mine.every((r: any) => !r.isActive), 'all resources of that type are inactive').toBe(true);
-  expect(res.status(), `DELETE type "${types[0].name}" (${mine.length} inactive resources) -> HTTP ${res.status()}: ${(await res.text()).slice(0, 140)}`).toBeLessThan(300);
+  expect(res.status(), `DELETE type "${type.name}" (${mine.length} inactive resources) -> HTTP ${res.status()}: ${text}`).toBeLessThan(300);
 });

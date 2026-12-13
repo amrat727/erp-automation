@@ -7,12 +7,15 @@ skipUnlessWritesAllowed();
 /*
  * Core > System > Restriction Groups (access rights) - API checks.
  * A group = Name + permissions { "<module key>": { view, add, modify, delete } }.
- * REAL saves on "QA Auto API Group ..." records only; a group is never given to a user, and ends INACTIVE.
+ * DMC = real company: the run saves ONE realistic group of its own, "Accounts Clerk Read Only" (renamed to
+ * "Accounts Clerk Limited" during the run), found by name and reused on every run. It is never given to a user and ends INACTIVE.
+ * Existing groups (e.g. 38 "Sales Executive Sell only") are only read. If an ACTIVE group with one of these names already
+ * exists it is treated as real data and not touched (the create test fails with a clear message).
  * Not covered here: logging in as a user of a restricted group (needs a second test user).
  */
-const STAMP = process.env.RUN_STAMP || 'KLMNPQ';
 const BASE = '/core/application/restrictions';
-const NAME = `QA Auto API Group ${STAMP}`;
+const NAME = 'Accounts Clerk Read Only';
+const EDITED = 'Accounts Clerk Limited';
 const flags = (view: boolean, add = false, modify = false, del = false) => ({ view, add, modify, delete: del });
 
 test.describe.serial('Core API: Restriction Groups', () => {
@@ -21,6 +24,7 @@ test.describe.serial('Core API: Restriction Groups', () => {
   const list = async (api: any, q = '') => rows(await (await api.get(`${BASE}?page=1&pageSize=1000${q}`)).json());
   const body = (over: object = {}) => ({ name: NAME, permissions: { [keys[0]]: flags(true), [keys[1]]: flags(true, true) }, ...over });
   const flat = (tree: any[]): string[] => tree.flatMap(n => [n.key, ...flat(n.children || [])]);
+  const mine = async (api: any) => (await list(api)).filter((x: any) => [NAME, EDITED].includes(x.name));
 
   test.beforeAll(async ({ api }) => {
     const tree = await (await api.get(`${BASE}/module-tree`)).json();
@@ -28,7 +32,7 @@ test.describe.serial('Core API: Restriction Groups', () => {
     if (keys.length < 2) keys = flat(tree).slice(0, 2);
   });
   test.afterAll(async ({ api }) => {
-    for (const g of (await list(api)).filter((x: any) => x.name?.startsWith(`QA Auto API Group ${STAMP}`) && x.isActive))
+    for (const g of (await mine(api)).filter((x: any) => x.isActive && x.id === id))
       await api.send('PUT', `${BASE}/${g.id}`, { name: g.name, isActive: false, permissions: g.permissions });
   });
 
@@ -59,8 +63,11 @@ test.describe.serial('Core API: Restriction Groups', () => {
     }
   });
 
-  test('create saves the group and the permissions come back exactly as sent', async ({ api }) => {
-    const res = await api.post(BASE, body());
+  test('create (or switch back on our own inactive group) saves it and the permissions come back exactly as sent', async ({ api }) => {
+    const found = await mine(api);
+    const active = found.find((x: any) => x.isActive);
+    expect(active, `an ACTIVE group "${active?.name}" already exists - may be real data, not touched`).toBeFalsy();
+    const res = found.length ? await api.send('PUT', `${BASE}/${found[0].id}`, { ...body(), isActive: true }) : await api.post(BASE, body());
     expect(res.status(), await res.text()).toBeLessThan(300);
     const g = (await list(api)).find((x: any) => x.name === NAME);
     expect(g, 'in the list').toBeTruthy();
@@ -86,16 +93,16 @@ test.describe.serial('Core API: Restriction Groups', () => {
   });
 
   test('edit changes name and permissions', async ({ api }) => {
-    const res = await api.send('PUT', `${BASE}/${id}`, { name: `${NAME} edited`, isActive: true, permissions: { [keys[0]]: flags(true, true, true, true) } });
+    const res = await api.send('PUT', `${BASE}/${id}`, { name: EDITED, isActive: true, permissions: { [keys[0]]: flags(true, true, true, true) } });
     expect(res.status(), await res.text()).toBeLessThan(300);
     const got = await (await api.get(`${BASE}/${id}`)).json();
-    expect(got.name).toBe(`${NAME} edited`);
+    expect(got.name).toBe(EDITED);
     expect(got.permissions[keys[0]]).toMatchObject(flags(true, true, true, true));
     expect(got.permissions[keys[1]] ?? flags(false)).toMatchObject(flags(false));   // removed from the new set = no access
   });
 
   test('deactivate: inactive, record stays, Active filter follows', async ({ api }) => {
-    const res = await api.send('PUT', `${BASE}/${id}`, { name: `${NAME} edited`, isActive: false, permissions: { [keys[0]]: flags(true) } });
+    const res = await api.send('PUT', `${BASE}/${id}`, { name: EDITED, isActive: false, permissions: { [keys[0]]: flags(true) } });
     expect(res.status(), await res.text()).toBeLessThan(300);
     expect((await (await api.get(`${BASE}/${id}`)).json()).isActive).toBe(false);
     expect((await list(api, '&IsActive=true')).map((x: any) => x.id)).not.toContain(id);
@@ -111,26 +118,28 @@ test.describe.serial('Core API: Restriction Groups', () => {
 
   test('unknown id gives 404 on get, edit and delete', async ({ api }) => {
     expect((await api.get(`${BASE}/999999999`)).status()).toBe(404);
-    expect((await api.send('PUT', `${BASE}/999999999`, { name: 'QA Auto API ghost', isActive: true, permissions: {} })).status()).toBe(404);
+    expect((await api.send('PUT', `${BASE}/999999999`, { name: 'Night Shift Supervisor', isActive: true, permissions: {} })).status()).toBe(404);
     expect((await api.send('DELETE', `${BASE}/999999999`)).status()).toBe(404);
   });
 });
 
 // Separate (not serial). Anything these save is deactivated again and reported as a failure.
 test.describe('Core API: Restriction Groups - input that must be refused', () => {
-  const cases: [string, (k: string) => object][] = [
+  const cases: [string, (k: string) => { name: string; permissions: object }][] = [
     ['an empty name', k => ({ name: '', permissions: { [k]: flags(true) } })],
     ['a name of only spaces', k => ({ name: '   ', permissions: { [k]: flags(true) } })],
-    ['a name over 150 characters', k => ({ name: `QA Auto API Group long ${STAMP} ` + 'x'.repeat(200), permissions: { [k]: flags(true) } })],
-    ['a module key that does not exist', () => ({ name: `QA Auto API Group badkey ${STAMP}`, permissions: { 'no.such.module': flags(true, true, true, true) } })],
+    ['a name over 150 characters', k => ({ name: 'Reservations Supervisor Night Shift '.repeat(6).trim(), permissions: { [k]: flags(true) } })],
+    ['a module key that does not exist', () => ({ name: 'Night Auditor', permissions: { 'no.such.module': flags(true, true, true, true) } })],
   ];
   for (const [label, make] of cases) {
     test(`${label} is refused (BUG if it saves)`, async ({ api }) => {
       const k = Object.keys(await (await api.get(`${BASE}/company-ceiling`)).json())[0];
+      const data = make(k);
       const ids = async () => new Set(rows(await (await api.get(`${BASE}?page=1&pageSize=1000`)).json()).map((x: any) => x.id));
       const before = await ids();
-      const res = await api.post(BASE, make(k));
-      const saved = rows(await (await api.get(`${BASE}?page=1&pageSize=1000`)).json()).filter((x: any) => !before.has(x.id));
+      const res = await api.post(BASE, data);
+      // only new groups with the name this check sent (trimmed) - a group a real colleague adds meanwhile is never touched
+      const saved = rows(await (await api.get(`${BASE}?page=1&pageSize=1000`)).json()).filter((x: any) => !before.has(x.id) && ((x.name ?? '').trim() === data.name.trim() || (!!data.name.trim() && String(x.name ?? '').startsWith(data.name.trim().slice(0, 20)))));
       for (const g of saved) await api.send('DELETE', `${BASE}/${g.id}`);   // DELETE = deactivate (a PUT can clash with the name of an earlier stray)
       expect(saved, `${label} saved with HTTP ${res.status()}`).toHaveLength(0);
     });

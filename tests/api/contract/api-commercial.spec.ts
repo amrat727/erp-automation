@@ -1,33 +1,43 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
-import { AG, make, retireAll } from '../_helpers/agent-helpers';
+import { DMC, REAL_NAMES } from '../_helpers/dmc-data';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
 skipUnlessWritesAllowed();
 
 /*
- * Commercial API - coupons, discount offers, pricing rules (QA records scoped to ONE QA agent, so no real agent ever sees them; switched off at the end),
- * plans / loyalty / company plan assignment (READ + invalid input only: the company's plan and loyalty settings are never changed).
+ * Commercial API (company DMC) - coupons, discount offers, pricing rules, all scoped to the test's OWN agent "Blue Lagoon Travels Pvt Ltd"
+ * (found by name, made by the Agent module; never edited here), so no real agent ever sees them; switched off (DELETE) at the end.
+ * Plans / loyalty / company plan assignment: READ + invalid input only - the company's plan and loyalty settings are never changed.
  */
 const isRefused = (s: number) => s >= 400 && s < 500;
-const RUN = Array.from({ length: 6 }, () => 'KLMNPQRSTV'[Math.floor(Math.random() * 10)]).join('');
-const nm = (t: string) => `QA Auto API ${t} ${RUN} ${Math.random().toString(36).slice(2, 6)}`;
+const OWN_AGENT = REAL_NAMES.agent[0];   // 'Blue Lagoon Travels Pvt Ltd'
+/** a short campaign reference so names / codes of different runs do not collide */
+const num = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
+const NAMES: Record<string, string> = { coupon: 'Blue Lagoon Winter Saver', offer: 'Early Bird 15%', rule: 'Blue Lagoon Desert Safari Markup', plan: 'Desert Partner Plan' };
+const nm = (t: string) => `${NAMES[t] ?? t} - Campaign ${num(4)}`;
 const idOf = (t: string) => { try { const j = JSON.parse(t); return typeof j === 'number' ? j : j?.id; } catch { return undefined; } };
-const made: number[] = []; const cleanup: [string, number][] = [];
-let agentId: number;
-test.beforeAll(async ({ api }) => { agentId = (await make(api, 'comm', {}, made)).id!; });
-test.afterAll(async ({ api }) => { for (const [p, id] of cleanup.reverse()) await api.raw('DELETE', `${p}/${id}`); await retireAll(api, made); });
+const cleanup: [string, number][] = [];
+let agentId: number, tierId: number;
+test.beforeAll(async ({ api }) => {
+  const a = rows(await (await api.get('/agent/agents?page=1&pageSize=1000')).json()).find((x: any) => String(x.agentName ?? '').trim() === OWN_AGENT);
+  test.skip(!a, `agent "${OWN_AGENT}" not found - the Agent module creates it; run that first`);
+  agentId = a.id ?? a.agentId;
+  const t = await api.get('/commercial/agent-tiers');
+  tierId = (t.status() === 200 ? rows(await t.json())[0]?.id : undefined) ?? 999999999;   // a real tier if there is one (only sent together with an agent: must be refused)
+});
+test.afterAll(async ({ api }) => { for (const [p, id] of cleanup.reverse()) await api.raw('DELETE', `${p}/${id}`); });
 
 const ENT = {
-  coupon: { path: '/commercial/coupons', label: 'coupon', body: (o: object = {}) => ({ code: ('QA' + Math.random().toString(36).slice(2, 8)).toUpperCase(), name: nm('coupon'), description: 'QA', discountType: 1, value: 5, agentId, isActive: true, ...o }),
+  coupon: { path: '/commercial/coupons', label: 'coupon', body: (o: object = {}) => ({ code: `BLUE${num(4)}`, name: nm('coupon'), description: '5% off desert safaris booked by Blue Lagoon Travels', discountType: 1, value: 5, agentId, isActive: true, ...o }),
     bad: [['empty code', { code: '' }], ['code of 300 characters', { code: 'C'.repeat(300) }], ['empty name', { name: '' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['type 99', { discountType: 99 }], ['value 0', { value: 0 }], ['value -5', { value: -5 }], ['percentage 150', { discountType: 1, value: 150 }], ['max discount -1', { maxDiscount: -1 }], ['min spend -1', { minSpend: -1 }],
       ['valid to before valid from', { validFrom: '2027-12-31', validTo: '2027-01-01' }], ['valid from not a date', { validFrom: 'abc' }], ['usage limit -1', { usageLimit: -1 }], ['per agent limit -1', { perAgentLimit: -1 }], ['per agent limit above usage limit', { usageLimit: 5, perAgentLimit: 50 }],
-      ['agent that does not exist', { agentId: 999999999 }], ['tier that does not exist', { agentId: null, agentTierId: 999999999 }], ['currency that does not exist', { currency: 'ZZZZZZ' }], ['agent AND tier', { agentTierId: 1 }]] as [string, object][] },
-  offer: { path: '/commercial/discount-offers', label: 'discount offer', body: (o: object = {}) => ({ name: nm('offer'), badgeText: 'QA', terms: 'QA', priority: 1, isActive: true, agentId, discountType: 1, value: 5, allowBelowCost: false, ...o }),
+      ['agent that does not exist', { agentId: 999999999 }], ['tier that does not exist', { agentId: null, agentTierId: 999999999 }], ['currency that does not exist', { currency: 'ZZZZZZ' }], ['agent AND tier', { get agentTierId() { return tierId; } }]] as [string, object][] },
+  offer: { path: '/commercial/discount-offers', label: 'discount offer', body: (o: object = {}) => ({ name: nm('offer'), badgeText: 'Early Bird', terms: 'Book at least 60 days before travel', priority: 1, isActive: true, agentId, discountType: 1, value: 5, allowBelowCost: false, ...o }),
     bad: [['empty name', { name: '' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['type 99', { discountType: 99 }], ['value 0', { value: 0 }], ['value -5', { value: -5 }], ['percentage 150', { discountType: 1, value: 150 }], ['max discount -1', { maxDiscount: -1 }], ['min booking -1', { minBookingAmount: -1 }], ['priority -1', { priority: -1 }],
       ['sale to before sale from', { saleFrom: '2027-12-31', saleTo: '2027-01-01' }], ['travel to before travel from', { travelFrom: '2027-12-31', travelTo: '2027-01-01' }], ['sale from not a date', { saleFrom: 'abc' }], ['agent that does not exist', { agentId: 999999999 }],
       ['package that does not exist', { packageId: 999999999 }], ['product that does not exist', { product: 'Pigeon' }], ['badge of 300 characters', { badgeText: 'B'.repeat(300) }]] as [string, object][] },
-  rule: { path: '/commercial/pricing-rules', label: 'pricing rule', body: (o: object = {}) => ({ name: nm('rule'), notes: 'QA', priority: 1, isActive: true, agentId, markupType: 1, value: 5, ...o }),
+  rule: { path: '/commercial/pricing-rules', label: 'pricing rule', body: (o: object = {}) => ({ name: nm('rule'), notes: 'Agreed markup for Blue Lagoon Travels', priority: 1, isActive: true, agentId, markupType: 1, value: 5, ...o }),
     bad: [['empty name', { name: '' }], ['name of 300 characters', { name: 'N'.repeat(300) }], ['markup type 99', { markupType: 99 }], ['value -5', { value: -5 }], ['value 100000000', { value: 100000000 }], ['priority -1', { priority: -1 }], ['min amount above max amount', { minAmount: 100, maxAmount: 10 }], ['min amount -1', { minAmount: -1 }],
       ['sale to before sale from', { saleFrom: '2027-12-31', saleTo: '2027-01-01' }], ['travel to before travel from', { travelFrom: '2027-12-31', travelTo: '2027-01-01' }], ['agent that does not exist', { agentId: 999999999 }], ['currency that does not exist', { currency: 'ZZZZZZ' }], ['product that does not exist', { product: 'Pigeon' }]] as [string, object][] },
 };
@@ -41,7 +51,7 @@ for (const [key, e] of Object.entries(ENT)) {
       expect(rows(await (await api.get(e.path)).json()).some((x: any) => x.id === id), 'listed').toBe(true);
     });
     test('edit is saved', async ({ api }) => {
-      const r = await api.raw('PUT', `${e.path}/${id}`, { data: e.body({ name: name + ' edited', value: 7, ...(key === 'coupon' ? { code: 'QAED' + Math.random().toString(36).slice(2, 6).toUpperCase() } : {}) }) });
+      const r = await api.raw('PUT', `${e.path}/${id}`, { data: e.body({ name: name + ' edited', value: 7, ...(key === 'coupon' ? { code: `BLUE${num(4)}` } : {}) }) });
       expect(r.status(), await r.text()).toBeLessThan(300);
       const l = rows(await (await api.get(e.path)).json()).find((x: any) => x.id === id);
       expect(l.name).toBe(name + ' edited');
@@ -82,14 +92,14 @@ test.describe('Commercial: coupon redemptions, offer simulate, pricing simulate 
     for (const p of ['/commercial/pricing-rules/simulate', '/commercial/discount-offers/simulate']) for (const data of [{}, { product: 'Hotel' }, { amount: -5 }, { amount: 1e15 }, { amount: 'abc' }, { agentId: 999999999, amount: 100 }, { agentId, amount: 100, currency: 'ZZZ' }])
       expect((await api.raw('POST', p, { data })).status(), `${p} ${JSON.stringify(data)}`).toBeLessThan(500);
   });
-  test('a pricing rule changes the simulated price for its agent only (QA rule, then switched off)', async ({ api }) => {
+  test('a pricing rule changes the simulated price for its agent only (own agent rule, then switched off)', async ({ api }) => {
     const r = await api.raw('POST', '/commercial/pricing-rules', { data: ENT.rule.body({ markupType: 1, value: 10 }) }); const id = idOf(await r.text()); if (id) cleanup.push(['/commercial/pricing-rules', id]);
     expect(id).toBeTruthy();
     const sim = await api.raw('POST', '/commercial/pricing-rules/simulate', { data: { agentId, amount: 100, currency: 'AED' } });
-    test.info().annotations.push({ type: 'note', description: 'simulate for the QA agent: ' + (await sim.text()).slice(0, 300) });
+    test.info().annotations.push({ type: 'note', description: 'simulate for Blue Lagoon Travels: ' + (await sim.text()).slice(0, 300) });
     expect(sim.status()).toBeLessThan(500);
-    const other = await api.raw('POST', '/commercial/pricing-rules/simulate', { data: { agentId: 1, amount: 100, currency: 'AED' } });
-    test.info().annotations.push({ type: 'note', description: 'simulate for agent 1: ' + (await other.text()).slice(0, 300) });
+    const other = await api.raw('POST', '/commercial/pricing-rules/simulate', { data: { agentId: DMC.agent.CornicheCorporateTravel, amount: 100, currency: 'AED' } });   // read-only maths for a real agent
+    test.info().annotations.push({ type: 'note', description: 'simulate for Corniche Corporate Travel: ' + (await other.text()).slice(0, 300) });
     expect(other.status()).toBeLessThan(500);
   });
 });
@@ -130,7 +140,11 @@ test.describe('Commercial: plans, loyalty, company plans (read-only and invalid 
   });
   test('promotional supplier credit and company plan assignment: invalid input / unknown ids only', async ({ api }) => {
     expect([403, 404]).toContain((await api.raw('PUT', '/commercial/plans/companies/999999999', { data: { planId: 1 } })).status());
-    expect(isRefused((await api.raw('PUT', '/commercial/plans/companies/2', { data: { planId: 999999999 } })).status())).toBe(true);
+    // own company (DMC): an unknown plan must be refused; if it were accepted, the earlier plan is put back at once
+    const own = await api.get(`/commercial/plans/companies/${DMC.companyId}`); const prev = own.status() === 200 ? await own.json().catch(() => null) : null;
+    const put = await api.raw('PUT', `/commercial/plans/companies/${DMC.companyId}`, { data: { planId: 999999999 } });
+    if (put.status() < 300 && prev?.planId) await api.raw('PUT', `/commercial/plans/companies/${DMC.companyId}`, { data: { planId: prev.planId } });
+    expect(isRefused(put.status()), 'HTTP ' + put.status()).toBe(true);
     for (const raw of ['', '{', '[]', 'null']) expect((await api.raw('PUT', '/commercial/loyalty/promotional-supplier-credit', { data: raw, headers: { 'content-type': 'application/json' } })).status(), raw).toBeLessThan(500);
   });
 });
