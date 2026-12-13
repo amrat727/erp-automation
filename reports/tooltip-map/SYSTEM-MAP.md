@@ -112,19 +112,19 @@ The ones that matter most are **Package, Chart of Accounts, Tax and Tax Detail**
 | Price Rules (18 / 25) | Applies to, Market, Service type, Meal plan, Star rating, Booked from/until |
 
 ### 3c. Tooltips that look WRONG
-| # | Screen › field | Tooltip says | Why it looks wrong |
-|---|---|---|---|
-| 1 | Reservation › Feedback tab | "…as in **Crm › Feedback**" | There is no "Crm" menu. Feedback is its own top-level menu item |
-| 2 | Contract › Rates | "Margin comes from **Commercial › Pricing rules**" | There is no "Commercial" menu. The screen is **Finance › Configuration › Price Rules** |
-| 3 | Supplier Overview › Amenities | "From **Core › Application › Amenity**" | Amenity is under **Core › Product**, not Core › Application |
-| 4 | Payment / Receipt Voucher › Realization mode | "Set up under **Finance › Configuration › Realization**" | Finance › Configuration has no Realization screen in the menu |
-| 5 | Accounting Settings › Journals need approval | "…wait under **Journal Approvals**" | No Journal Approvals screen in the menu |
-| 6 | Agent › **API access** | "On — this agent's people can use the **agent portal**" | The label says API access but the text describes portal access. One of them is wrong |
-| 7 | **Priority** (several screens) | Contract: "the **higher** number wins". Price Rules, Sponsored Offers, Deal Cards: "**lowest** number first" | Same word, opposite meaning. Users will mix them up |
-| 8 | Contract › Tourism fee | "Per room per night, **in AED**" | Hard-coded AED, but a contract can be in USD (e.g. contract 195) |
-| 9 | Accounting Settings › Retained earnings | "A **Liability** account" | Retained earnings is normally **Equity**. Check with your accountant |
-| 10 | Receivables, Payables, Accounting Settings | "**v1's** Receivable tools…", "**v1** counts…" | "v1" is internal version talk. A user doesn't know what v1 is |
-| 11 | Rate Check › Agent | "Adds the agent's **Pricing Rule**" | The menu calls it **Price Rules**. Same thing, two names |
+| # | Screen › field | Tooltip says | Why it looks wrong | Jira |
+|---|---|---|---|---|
+| 1 | Reservation › Feedback tab | "…as in **Crm › Feedback**" | There is no "Crm" menu. Feedback is its own top-level menu item | KAN-252 |
+| 2 | Contract › Rates | "Margin comes from **Commercial › Pricing rules**" | There is no "Commercial" menu. The screen is **Finance › Configuration › Price Rules** | KAN-253 |
+| 3 | Supplier Overview › Amenities | "From **Core › Application › Amenity**" | Amenity is under **Core › Product**, not Core › Application | KAN-254 |
+| 4 | Payment / Receipt Voucher › Realization mode | "Set up under **Finance › Configuration › Realization**" | Finance › Configuration has no Realization screen in the menu | KAN-255 |
+| 5 | Accounting Settings › Journals need approval | "…wait under **Journal Approvals**" | No Journal Approvals screen in the menu | KAN-256 |
+| 6 | Agent › **API access** | "On — this agent's people can use the **agent portal**" | The label says API access but the text describes portal access. One of them is wrong | KAN-257 |
+| 7 | **Priority** (several screens) | Contract: "the **higher** number wins". Price Rules, Sponsored Offers, Deal Cards: "**lowest** number first" | Same word, opposite meaning. Users will mix them up | KAN-258 |
+| 8 | Contract › Tourism fee | "Per room per night, **in AED**" | Looks hard-coded, but NOT proven: the USD contract (195) has no Tourism fee field and all hotel contracts are AED | not raised |
+| 9 | Accounting Settings › Retained earnings | "A **Liability** account" | **Not a tooltip bug.** The system has only 4 account classes (Assets, Liability, Revenue, Expense) - no Equity - and your own 3100 Retained Earnings and 3000 Share Capital are Liability. A design question for your accountant | not raised |
+| 10 | Receivables, Payables, Accounting Settings | "**v1's** Receivable tools…", "**v1** counts…" | "v1" is internal version talk. A user doesn't know what v1 is | KAN-259 |
+| 11 | Rate Check › Agent | "Adds the agent's **Pricing Rule**" | The menu calls it **Price Rules**. Same thing, two names | KAN-260 |
 
 ### 3d. Tooltips that are UNCLEAR
 | Screen › field | Tooltip | Problem |
