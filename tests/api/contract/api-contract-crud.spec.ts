@@ -1,5 +1,9 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { CONTRACTS, SUPPLIER, STYPE, base, contractBody, uniq, makeContract, retire, retireAll, allContracts, isRefused } from '../_helpers/contract-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Contract API - create / edit / status / copy / activate / deactivate on "QA Auto API Contract <run>" records (supplier 18 "Testing season 3", Excursion).

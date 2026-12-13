@@ -2,6 +2,10 @@ import { request } from '@playwright/test';
 import { test, expect } from '../_helpers/api-fixtures';
 import { API_BASE } from '../../../env';
 import { SUP, STAMP, lookups, supplierBody, retireAll, BLOCKED } from '../_helpers/supplier-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Supplier API - FILE UPLOADS: POST /supplier/suppliers/{id}/documents/upload and /images/upload (multipart, field "file").

@@ -1,5 +1,9 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { AG, make, retireAll, APPROVED, RUN } from '../_helpers/agent-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Products API (8 Dec build): external search (Flight / Hotel / Transfer / Activity), ContractedItinerary (options, price, rates, reprice),

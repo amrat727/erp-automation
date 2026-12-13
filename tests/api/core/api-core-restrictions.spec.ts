@@ -1,4 +1,8 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Core > System > Restriction Groups (access rights) - API checks.

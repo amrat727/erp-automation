@@ -1,5 +1,9 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { contractBody, CONTRACTS, SUPPLIER, STYPE, RUN, base, makeContract, retire, retireAll, allContracts, isRefused } from '../_helpers/contract-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Contract API - reads / odd input (read-only), allotments, promotions, rate quote, bulk preview, Excel template.
