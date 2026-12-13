@@ -1,5 +1,9 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { AG, agentBody, make, retire, retireAll, APPROVED, BLOCKED, RUN } from '../_helpers/agent-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Reservation API - WRITES on QA data only: enquiries, quotes, reservations of a QA agent "QA Auto API Agent <run> ...".

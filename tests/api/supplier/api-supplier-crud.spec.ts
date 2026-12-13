@@ -1,4 +1,8 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Supplier API - create / edit / status flow / deactivate, on "QA Auto API Supplier <stamp>" suppliers only.

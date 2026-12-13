@@ -1,5 +1,9 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { AG, make, retireAll } from '../_helpers/agent-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Commercial API - coupons, discount offers, pricing rules (QA records scoped to ONE QA agent, so no real agent ever sees them; switched off at the end),

@@ -1,5 +1,9 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { AG, ONHOLD, APPROVED, BLOCKED, agentBody, uniq, make, retire, retireAll, allAgents, isRefused } from '../_helpers/agent-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Agent API - create / edit / status flow / sub-resources / deactivate, on "QA Auto API Agent <run> ..." agents only.

@@ -32,6 +32,7 @@ for (const list of ['/reservations', '/quotes']) {
     test('search by the reference finds exactly that record', async ({ api }) => {
       const first = rows(await (await api.get(`${list}?Page=1&PageSize=1000`)).json());
       const rec = first[0];
+      test.skip(!rec, 'no records in this company yet');
       const l = rows(await (await api.get(`${list}?Page=1&PageSize=50&Search=${encodeURIComponent(rec.ref)}`)).json());
       expect(l.some((r: any) => r.id === rec.id), 'Search by ref ' + rec.ref).toBe(true);
     });

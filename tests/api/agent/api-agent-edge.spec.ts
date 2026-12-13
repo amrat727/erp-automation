@@ -1,6 +1,10 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { NASTY, pool } from '../_helpers/api-helpers';
 import { AG, BLOCKED, ONHOLD, agentBody, uniq, make, retire, retireAll, allAgents, isRefused, RUN } from '../_helpers/agent-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 /*
  * Agent API - EDGE CASES. Part 1 is READ-ONLY (odd paging / filter / id values on the agent list, bad ids on every single-agent GET).

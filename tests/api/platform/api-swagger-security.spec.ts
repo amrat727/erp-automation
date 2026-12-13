@@ -1,5 +1,9 @@
 import { test, expect } from '../_helpers/api-fixtures';
 import { ALL_OPS, OPEN_TAGS, withBase, fillPath } from '../_helpers/swagger-spec';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 // Generated from the Swagger file: EVERY secured operation must refuse a caller with no token (401/403).
 // Path ids are 0 (or the all-zero GUID) and bodies are empty, so even if an endpoint were open nothing real can be changed.

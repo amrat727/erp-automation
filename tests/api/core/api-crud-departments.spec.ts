@@ -1,4 +1,8 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+
+// SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
+skipUnlessWritesAllowed();
 
 // REAL saves through the API on "QA Auto" departments. DELETE only DEACTIVATES (204, record stays, isActive=false),
 // so every record this run makes ends inactive - the same way the UI tests leave theirs.
