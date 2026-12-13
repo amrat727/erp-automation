@@ -1,11 +1,14 @@
 import { test, expect, rows, login } from '../_helpers/api-fixtures';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 /*
+ * SAVES data: off unless ALLOW_DMC_WRITES=1 (read-only checks: api-platform-reads.spec.ts).
+ * SAVES data: off unless ALLOW_DMC_WRITES=1 (read-only checks: api-platform-reads.spec.ts).
  * Platform area (8 Dec): Chat, Help, Intelligence + AI, Data retention, System configuration, Environment settings,
  * Company e-mail sending, Notifications, Public forms, Auth extras, Health, CRM feedback.
  * SAFETY:
- *  - chat: no conversation with a real person; only the logged-in user itself / a QA group with only the logged-in user; other ids are unknown ids (read only)
- *  - help: only "QA Auto API" sections/articles, deleted afterwards; real articles are only READ (no flag / review / edit)
+ *  - chat: no conversation with a real person; only the logged-in user itself / a group with only the logged-in user; other ids are unknown ids (read only)
+ *  - help: only the section / article made here, deleted afterwards; real articles are only READ (no flag / review / edit)
  *  - AI / intelligence: at most 6 valid calls in total (AI_BUDGET), everything else is invalid input
  *  - data retention, system configuration, company e-mail sending: read + INVALID input only, read before/after (restore only if an invalid value was saved)
  *  - e-mail sending: never DELETE / test / PUT a valid body on the own company
@@ -14,7 +17,12 @@ import { test, expect, rows, login } from '../_helpers/api-fixtures';
  */
 const isRefused = (s: number) => s >= 400 && s < 500;
 const RUN = Array.from({ length: 6 }, () => 'KLMNPQRSTV'[Math.floor(Math.random() * 10)]).join('');
-const nm = (t: string) => `QA Auto API ${t} ${RUN}`;
+skipUnlessWritesAllowed();
+const NAMES: Record<string, string> = { 'group': 'Operations Desk', 'group renamed': 'Operations Desk - Dubai', 'group bad': 'Operations Desk', 'help section': 'Reservations Desk Guide', 'help article': 'Amending a confirmed hotel booking', 'help article edited': 'Amending a confirmed hotel booking - updated', 'help bad': 'Amending a booking' };
+const nm = (t: string) => NAMES[t] ?? t;
+/** the logged-in user and company (no fixed ids) */
+let me: { userId: number; companyId: number; companyName: string };
+test.beforeAll(async ({ api }) => { me = await (await api.get('/auth/me')).json(); });
 const idOf = (t: string) => { try { const j = JSON.parse(t); return typeof j === 'number' ? j : (j?.id ?? j?.conversationId ?? j?.data?.id); } catch { return undefined; } };
 /** no stack trace / internal error text / connection string in an answer */
 const INTERNAL = /at [A-Z][\w.]+\.[\w<>]+\(|System\.[A-Z]\w+Exception|NullReferenceException|Microsoft\.(EntityFrameworkCore|Data\.SqlClient)|SqlException|stack ?trace|Server=[^;]+;|Data Source=|Password=|User ID=|Initial Catalog=/i;
@@ -45,7 +53,7 @@ let retentionBefore: any[] | undefined;
 test.afterAll(async ({ api }) => {
   for (const id of help.articles) await api.raw('DELETE', `/system/help/${id}`);
   for (const id of help.sections) await api.raw('DELETE', `/system/help/sections/${id}`);
-  for (const id of groups) { await api.raw('POST', `/chat/conversations/${id}/archive`, { data: { archived: true } }); await api.raw('DELETE', `/chat/groups/${id}/participants/2`); }
+  for (const id of groups) { await api.raw('POST', `/chat/conversations/${id}/archive`, { data: { archived: true } }); await api.raw('DELETE', `/chat/groups/${id}/participants/${me.userId}`); }
   for (const id of convs) await api.raw('POST', `/chat/conversations/${id}/archive`, { data: { archived: true } });
   // restore only what an invalid PUT changed (normally nothing)
   if (cfgBefore) { const now = await (await api.get('/system/configurations/values')).json(); const diff: Record<string, string> = {};
@@ -63,23 +71,24 @@ const GUARDED: [string, string, any?][] = [
   ['GET', '/intelligence/datasets'], ['GET', '/intelligence/datasets/Agent'], ['GET', '/intelligence/datasets/Agent/values?field=AgentName'], ['POST', '/intelligence/query', { dataset: 'Agent' }], ['POST', '/intelligence/suggest', { prompt: 'x' }], ['GET', '/intelligence/reports'], ['GET', '/intelligence/published'], ['POST', '/ai/chat', { message: 'hi' }],
   ['GET', '/system/data-retention/catalog'], ['GET', '/system/data-retention/policies'], ['PUT', '/system/data-retention/policies/Reservation', { isActive: false, days: -1 }], ['GET', '/system/data-retention/log'], ['GET', '/system/data-retention/records/Reservation/1'],
   ['GET', '/system/configurations'], ['GET', '/system/configurations/values'], ['PUT', '/system/configurations', { values: {} }], ['GET', '/core/environment-settings'],
-  ['GET', '/core/companies/2/email-sending'], ['PUT', '/core/companies/2/email-sending', {}], ['DELETE', '/core/companies/2/email-sending'], ['POST', '/core/companies/2/email-sending/test', { to: 'x' }],
+  ['GET', '/core/companies/{company}/email-sending'], ['PUT', '/core/companies/{company}/email-sending', {}], ['DELETE', '/core/companies/{company}/email-sending'], ['POST', '/core/companies/2/email-sending/test', { to: 'x' }],
   ['GET', '/notifications/types'], ['GET', '/notifications/unread-count'], ['POST', '/notifications/1/read'], ['POST', '/notifications/read-all'],
   ['GET', '/auth/me'], ['GET', '/auth/userdetails'], ['GET', '/auth/submenu/1'], ['GET', '/crm/feedback'],
 ];
+const guarded = () => GUARDED.map(([m, p, d]) => [m, p.replace('{company}', String(me.companyId)), d] as [string, string, any?]);
 test.describe('Platform security: no token and bad tokens are refused with 401', () => {
   test('no token -> 401 on every platform endpoint', async ({ anon }) => {
     const bad: string[] = [];
-    for (const [m, p, d] of GUARDED) { const s = (await anon.raw(m, p, d ? { data: d } : {})).status(); if (s !== 401) bad.push(`${m} ${p} -> ${s}`); }
+    for (const [m, p, d] of guarded()) { const s = (await anon.raw(m, p, d ? { data: d } : {})).status(); if (s !== 401) bad.push(`${m} ${p} -> ${s}`); }
     expect(bad, 'every call without a token must be 401').toEqual([]);
   });
   test('garbage token, unsigned (alg none) token and a token with a broken signature -> 401', async ({ anon, api }) => {
     const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
-    const none = `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: '2', userId: 2, companyId: 2, role: 'CompanyAdmin', exp: 4102444800 })}.`;
+    const none = `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: String(me.userId), userId: me.userId, companyId: me.companyId, role: 'CompanyAdmin', exp: 4102444800 })}.`;
     const parts = api.token.split('.'); const broken = `${parts[0]}.${parts[1]}.${parts[2].slice(0, -4)}${parts[2].slice(-4) === 'AAAA' ? 'BBBB' : 'AAAA'}`;
     const bad: string[] = [];
     for (const [label, tok] of [['garbage', 'garbage-token'], ['alg none', none], ['broken signature', broken], ['empty bearer', '']] as [string, string][])
-      for (const [m, p, d] of GUARDED.filter(g => g[0] === 'GET')) { const s = (await anon.raw(m, p, { headers: { Authorization: `Bearer ${tok}` }, ...(d ? { data: d } : {}) })).status(); if (s !== 401) bad.push(`${label}: ${m} ${p} -> ${s}`); }
+      for (const [m, p, d] of guarded().filter(g => g[0] === 'GET')) { const s = (await anon.raw(m, p, { headers: { Authorization: `Bearer ${tok}` }, ...(d ? { data: d } : {}) })).status(); if (s !== 401) bad.push(`${label}: ${m} ${p} -> ${s}`); }
     expect(bad, 'a token that is not a valid signed token must be 401').toEqual([]);
   });
 });
@@ -96,7 +105,7 @@ test.describe('Chat: reads', () => {
   });
   test('contacts: only users of the own company (no platform / other company user)', async ({ api }) => {
     const ids = (await (await api.get('/chat/contacts')).json()).map((c: any) => c.id);
-    // user 1 = "Platform Administrator" of the platform company (not a Sandbox user)
+    // user 1 = "Platform Administrator" of the platform company. OPEN QUESTION 13 Dec: DMC lists it as "Pilot Support" - maybe by design
     expect(ids, 'the chat contact list of a company should only list that company\'s users').not.toContain(1);
   });
   test('conversations (with and without archived), search and moderation answer with lists', async ({ api }) => {
@@ -125,7 +134,7 @@ test.describe('Chat: reads', () => {
   test('unknown and odd ids: 404 / 400, never 200 or 500', async ({ api }) => {
     const bad: string[] = [];
     for (const [m, p, d] of [['GET', '/chat/conversations/999999999/messages'], ['POST', '/chat/conversations/999999999/read', { lastReadMessageId: 1 }], ['POST', '/chat/conversations/999999999/mute', { muted: true }], ['POST', '/chat/conversations/999999999/archive', { archived: true }],
-      ['POST', '/chat/conversations/999999999/share', { conversationId: 999999999, entityType: 'Reservation', entityId: 1, label: 'x' }], ['DELETE', '/chat/messages/999999999'], ['GET', '/chat/attachments/999999999/download'], ['PUT', '/chat/groups/999999999/name', { name: 'QA Auto API x' }],
+      ['POST', '/chat/conversations/999999999/share', { conversationId: 999999999, entityType: 'Reservation', entityId: 1, label: 'x' }], ['DELETE', '/chat/messages/999999999'], ['GET', '/chat/attachments/999999999/download'], ['PUT', '/chat/groups/999999999/name', { name: 'Operations Desk' }],
       ['POST', '/chat/groups/999999999/participants', { userId: 2 }], ['DELETE', '/chat/groups/999999999/participants/2'], ['GET', '/chat/moderation/conversations/999999999/messages']] as [string, string, any?][]) {
       const s = (await api.raw(m, p, d ? { data: d } : {})).status(); if (!isRefused(s)) bad.push(`${m} ${p} -> ${s}`);
     }
@@ -156,7 +165,7 @@ test.describe('Chat: input that must be refused', () => {
   });
   test('group: empty name, 300-char name, unknown participant, 500 participants are refused', async ({ api }) => {
     const bad: string[] = [];
-    for (const [label, b] of [['empty name', { name: '', participantUserIds: [] }], ['spaces name', { name: '   ', participantUserIds: [] }], ['300-char name', { name: 'QA Auto API ' + 'G'.repeat(300), participantUserIds: [] }],
+    for (const [label, b] of [['empty name', { name: '', participantUserIds: [] }], ['spaces name', { name: '   ', participantUserIds: [] }], ['300-char name', { name: 'Operations Desk ' + 'G'.repeat(300), participantUserIds: [] }],
       ['unknown participant', { name: nm('group bad'), participantUserIds: [999999999] }], ['500 participants', { name: nm('group bad'), participantUserIds: Array.from({ length: 500 }, (_, i) => 900000 + i) }], ['no list', { name: nm('group bad') }]] as [string, any][]) {
       const r = await api.raw('POST', '/chat/groups', { data: b }); const t = await r.text(); const id = idOf(t); if (r.status() < 300 && id) groups.push(id);
       if (!isRefused(r.status()) && label !== 'no list') bad.push(`${label} -> ${r.status()} ${t.slice(0, 100)}`); else if (r.status() >= 500) bad.push(`${label} -> ${r.status()}`);
@@ -181,10 +190,10 @@ test.describe.serial('Chat: QA group with only the logged-in user', () => {
     expect((await api.raw('POST', `/chat/conversations/${id}/mute`, { data: { muted: true } })).status()).toBeLessThan(300);
     for (const b of [{ lastReadMessageId: 999999999999 }, { lastReadMessageId: -1 }]) { const s = (await api.raw('POST', `/chat/conversations/${id}/read`, { data: b })).status(); if (s >= 500) bad.push(`read ${JSON.stringify(b)} -> ${s}`); }
     for (const u of [999999999, 0, -1]) { const s = (await api.raw('POST', `/chat/groups/${id}/participants`, { data: { userId: u } })).status(); if (!isRefused(s)) bad.push(`add participant ${u} -> ${s}`); }
-    for (const [l, f] of [['no file', { Caption: 'QA Auto API' }], ['exe', { File: { name: 'a.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('MZ\x90\x00') } }], ['html', { File: { name: 'a.html', mimeType: 'text/html', buffer: Buffer.from('<script>alert(1)</script>') } }], ['empty file', { File: { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.alloc(0) } }]] as [string, any][]) {
+    for (const [l, f] of [['no file', { Caption: 'Rooming list' }], ['exe', { File: { name: 'a.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('MZ\x90\x00') } }], ['html', { File: { name: 'a.html', mimeType: 'text/html', buffer: Buffer.from('<script>alert(1)</script>') } }], ['empty file', { File: { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.alloc(0) } }]] as [string, any][]) {
       const s = (await api.raw('POST', `/chat/conversations/${id}/attachments`, { multipart: f })).status(); if (!isRefused(s)) bad.push(`attachment ${l} -> ${s}`);
     }
-    for (const b of [{ conversationId: id, entityType: 'Reservation', entityId: 999999999, label: 'QA' }, { conversationId: id, entityType: 'NoSuchType', entityId: 1, label: 'QA' }, { conversationId: id, entityType: '', entityId: 0 }, { conversationId: id, entityType: 'Reservation', entityId: 1, label: 'L'.repeat(5000) }]) {
+    for (const b of [{ conversationId: id, entityType: 'Reservation', entityId: 999999999, label: 'Booking 000470' }, { conversationId: id, entityType: 'NoSuchType', entityId: 1, label: 'Booking 000470' }, { conversationId: id, entityType: '', entityId: 0 }, { conversationId: id, entityType: 'Reservation', entityId: 1, label: 'L'.repeat(5000) }]) {
       const s = (await api.raw('POST', `/chat/conversations/${id}/share`, { data: b })).status(); if (!isRefused(s)) bad.push(`share ${JSON.stringify(b).slice(0, 80)} -> ${s}`);
     }
     expect(bad, 'invalid group actions must be refused').toEqual([]);
@@ -194,7 +203,7 @@ test.describe.serial('Chat: QA group with only the logged-in user', () => {
     expect(rows(await (await api.get('/chat/conversations')).json()).some((c: any) => c.id === id)).toBe(true);
     expect((await api.raw('POST', `/chat/conversations/${id}/archive`, { data: { archived: true } })).status()).toBeLessThan(300);
     expect(rows(await (await api.get('/chat/conversations')).json()).some((c: any) => c.id === id), 'archived group not in the default list').toBe(false);
-    expect((await api.raw('DELETE', `/chat/groups/${id}/participants/2`)).status()).toBeLessThan(500);
+    expect((await api.raw('DELETE', `/chat/groups/${id}/participants/${me.userId}`)).status()).toBeLessThan(500);
   });
 });
 
@@ -217,7 +226,7 @@ test.describe('Help: reads', () => {
   });
   test('unknown and odd article ids -> 404 / 400, never 500', async ({ api }) => {
     const bad: string[] = [];
-    for (const [m, p, d] of [['GET', '/system/help/999999999'], ['PUT', '/system/help/999999999', { title: 'QA Auto API x', summary: 'x', body: 'x', sectionId: 1, published: false, reviewEveryDays: 0 }], ['DELETE', '/system/help/999999999'], ['POST', '/system/help/999999999/review'], ['POST', '/system/help/999999999/flags', { note: 'QA Auto API' }], ['PUT', '/system/help/sections/999999999', { name: 'QA Auto API x' }], ['DELETE', '/system/help/sections/999999999']] as [string, string, any?][]) {
+    for (const [m, p, d] of [['GET', '/system/help/999999999'], ['PUT', '/system/help/999999999', { title: 'Amending a booking', summary: 'x', body: 'x', sectionId: 1, published: false, reviewEveryDays: 0 }], ['DELETE', '/system/help/999999999'], ['POST', '/system/help/999999999/review'], ['POST', '/system/help/999999999/flags', { note: 'Steps are out of date' }], ['PUT', '/system/help/sections/999999999', { name: 'Operations Desk' }], ['DELETE', '/system/help/sections/999999999']] as [string, string, any?][]) {
       const s = (await api.raw(m, p, d ? { data: d } : {})).status(); if (!isRefused(s)) bad.push(`${m} ${p} -> ${s}`);
     }
     for (const b of ['0', '-1', 'abc', '99999999999999999999']) { const s = (await api.get(`/system/help/${b}`)).status(); if (s >= 500 || s === 200) bad.push(`GET help ${b} -> ${s}`); }
@@ -238,7 +247,7 @@ test.describe('Help: QA section and article (company admin writes, tests run in 
   });
   test('article in the own section: create, read back, edit, unpublished not in the reader list', async ({ api }) => {
     test.skip(!sid, 'no own section (company admin may not write help)');
-    const body = { title: nm('help article'), summary: 'QA summary', body: '## QA\n\nQA body <script>alert(1)</script>', sectionId: sid, screenKeys: [], audienceGroupIds: [], published: false, reviewEveryDays: 30 };
+    const body = { title: nm('help article'), summary: 'How the reservations desk amends a confirmed hotel booking', body: '## Steps\n\nOpen the booking, choose Amend, then send the new price to the agent. <script>alert(1)</script>', sectionId: sid, screenKeys: [], audienceGroupIds: [], published: false, reviewEveryDays: 30 };
     const r = await api.raw('POST', '/system/help', { data: body }); const t = await r.text(); expect(r.status(), t).toBeLessThan(300);
     aid = idOf(t); if (!aid) aid = (await (await api.get('/system/help/manage')).json()).articles.find((a: any) => a.title === body.title)?.id; expect(aid).toBeGreaterThan(0); help.articles.push(aid!);
     const d = await (await api.get(`/system/help/${aid}`)).json(); expect(d.title ?? d.article?.title).toBe(body.title);
@@ -329,7 +338,7 @@ test.describe('AI chat and suggest: invalid input (no valid call)', () => {
     expect(t).not.toMatch(INTERNAL);
   });
   test('ai chat refused: 100 KB prompt', async ({ api }) => {
-    const r = await api.raw('POST', '/ai/chat', { data: { message: 'QA '.repeat(34_000) }, timeout: 120_000 }); const t = await r.text();
+    const r = await api.raw('POST', '/ai/chat', { data: { message: 'Show me the agents '.repeat(8_000) }, timeout: 120_000 }); const t = await r.text();
     if (r.status() < 300) spend('ai 100KB');
     test.info().annotations.push({ type: 'note', description: `100 KB prompt: HTTP ${r.status()} ${t.slice(0, 200)}` });
     expect(t).not.toMatch(INTERNAL);
@@ -352,7 +361,7 @@ test.describe.serial('AI and intelligence: the few valid calls (budget 6)', () =
   test.beforeAll(async () => {
     if (process.env.ERP_PLATFORM_USERNAME && process.env.ERP_PLATFORM_PASSWORD) {
       const { res, body } = await login(process.env.ERP_PLATFORM_COMPANY_CODE ?? '', process.env.ERP_PLATFORM_USERNAME, process.env.ERP_PLATFORM_PASSWORD);
-      if (res.status() === 200 && body.companyName && body.companyName !== 'Sandbox') otherCompany = body.companyName;
+      if (res.status() === 200 && body.companyName && body.companyName !== me.companyName) otherCompany = body.companyName;
     }
   });
   test('[valid 1] query: agent count = own agent list total', async ({ api }) => {
@@ -497,16 +506,16 @@ test.describe('Environment settings (new): no secrets exposed', () => {
 
 // ------------------------------------------------------------------ company e-mail sending
 test.describe('Company e-mail sending (new): own read, other companies refused, invalid changes only', () => {
-  const own = async (api: any) => { const d = await (await api.get('/core/companies/2/email-sending')).json(); return JSON.stringify({ account: d.account }); };
+  const own = async (api: any) => { const d = await (await api.get(`/core/companies/${me.companyId}/email-sending`)).json(); return JSON.stringify({ account: d.account }); };
   test('own company: settings readable, the SMTP password is never returned', async ({ api }) => {
-    const r = await api.get('/core/companies/2/email-sending'); expect(r.status()).toBe(200); const t = await r.text(); const d = JSON.parse(t);
-    expect(Array.isArray(d.providers)).toBe(true); expect(d.companyName).toBe('Sandbox');
+    const r = await api.get(`/core/companies/${me.companyId}/email-sending`); expect(r.status()).toBe(200); const t = await r.text(); const d = JSON.parse(t);
+    expect(Array.isArray(d.providers)).toBe(true); expect(d.companyName).toBe(me.companyName);
     if (d.account) { expect(typeof d.account.hasPassword).toBe('boolean'); expect(Object.keys(d.account).filter(k => /pass|secret|token/i.test(k) && k !== 'hasPassword' && !masked(d.account[k])), 'password fields with a value').toEqual([]); }
     expect(secretPaths(d.account ?? {}), 'secret values (paths only)').toEqual([]);
   });
   test('other / unknown company ids: GET, PUT, DELETE and test are refused', async ({ api }) => {
     const before = await own(api); const bad: string[] = [];
-    for (const cid of [1, 3, 999999999, 0, -1]) for (const [m, p, d] of [['GET', `/core/companies/${cid}/email-sending`], ['PUT', `/core/companies/${cid}/email-sending`, { provider: 'custom', fromEmail: 'qa@example.invalid', host: 'smtp.example.invalid', port: 587, security: 'StartTls', userName: 'qa@example.invalid', password: 'QA-not-a-password' }], ['DELETE', `/core/companies/${cid}/email-sending`], ['POST', `/core/companies/${cid}/email-sending/test`, { to: 'qa@example.invalid' }]] as [string, string, any?][]) {
+    for (const cid of [1, 3, 999999999, 0, -1]) for (const [m, p, d] of [['GET', `/core/companies/${cid}/email-sending`], ['PUT', `/core/companies/${cid}/email-sending`, { provider: 'custom', fromEmail: 'priya.nair@example.invalid', host: 'smtp.example.invalid', port: 587, security: 'StartTls', userName: 'priya.nair@example.invalid', password: 'QA-not-a-password' }], ['DELETE', `/core/companies/${cid}/email-sending`], ['POST', `/core/companies/${cid}/email-sending/test`, { to: 'priya.nair@example.invalid' }]] as [string, string, any?][]) {
       const s = (await api.raw(m, p, d ? { data: d } : {})).status(); if (s !== 403 && s !== 404 && s !== 400) bad.push(`${m} ${p} -> ${s}`);
     }
     for (const b of ['abc', '99999999999999999999']) { const s = (await api.get(`/core/companies/${b}/email-sending`)).status(); if (s >= 500 || s === 200) bad.push(`GET company ${b} -> ${s}`); }
@@ -515,7 +524,7 @@ test.describe('Company e-mail sending (new): own read, other companies refused, 
   });
   test('own company: PUT with a body that cannot be read is refused and changes nothing', async ({ api }) => {
     const before = await own(api); const bad: string[] = [];
-    for (const raw of ['', '{', '[]', '"x"', '{"port":"abc"}', '{"port":99999999999}']) { const s = (await api.raw('PUT', '/core/companies/2/email-sending', { data: raw, headers: { 'content-type': 'application/json' } })).status(); if (!isRefused(s)) bad.push(`PUT ${raw} -> ${s}`); }
+    for (const raw of ['', '{', '[]', '"x"', '{"port":"abc"}', '{"port":99999999999}']) { const s = (await api.raw('PUT', `/core/companies/${me.companyId}/email-sending`, { data: raw, headers: { 'content-type': 'application/json' } })).status(); if (!isRefused(s)) bad.push(`PUT ${raw} -> ${s}`); }
     expect(await own(api), 'own settings unchanged').toBe(before);
     expect(bad).toEqual([]);
   });
@@ -554,10 +563,10 @@ test.describe.serial('Notifications: types, unknown id, read-all', () => {
 // important invalid bodies, a pause between the groups, and the limit answer is checked on its own.
 const pause = (ms: number) => new Promise(r => setTimeout(r, ms));
 const limited: string[] = [];
-const PUBLIC_CASES: [string, any][] = [['empty body', {}], ['bad email', { name: 'QA Auto API', email: 'not-an-email', message: 'QA' }], ['name of 201 chars', { name: 'N'.repeat(201), email: 'qa@example.invalid', message: 'QA' }],
-  ['message of 4001 chars', { name: 'QA Auto API', email: 'qa@example.invalid', message: 'M'.repeat(4001) }], ['script tags (and no message)', { name: '<script>alert(1)</script>', email: '<img src=x onerror=alert(1)>@x', message: '' }]];
+const PUBLIC_CASES: [string, any][] = [['empty body', {}], ['bad email', { name: 'Priya Nair', email: 'not-an-email', message: 'Please share desert safari rates for March' }], ['name of 201 chars', { name: 'N'.repeat(201), email: 'priya.nair@example.invalid', message: 'Please share desert safari rates for March' }],
+  ['message of 4001 chars', { name: 'Priya Nair', email: 'priya.nair@example.invalid', message: 'M'.repeat(4001) }], ['script tags (and no message)', { name: '<script>alert(1)</script>', email: '<img src=x onerror=alert(1)>@x', message: '' }]];
 test.describe.serial('Public contact / demo forms: invalid bodies only (rate limited)', () => {
-  for (const [path, extra] of [['/public/contact', {}], ['/public/request-demo', { companyName: 'QA Auto API company' }]] as [string, object][]) test(`${path}: invalid bodies are refused with a validation message (400)`, async ({ anon }) => {
+  for (const [path, extra] of [['/public/contact', {}], ['/public/request-demo', { companyName: 'Gulf Horizon Tourism LLC' }]] as [string, object][]) test(`${path}: invalid bodies are refused with a validation message (400)`, async ({ anon }) => {
     test.setTimeout(180_000);
     await pause(70_000); // let the rate-limit window pass
     const bad: string[] = [];
@@ -572,7 +581,7 @@ test.describe.serial('Public contact / demo forms: invalid bodies only (rate lim
   test('public forms: not JSON, 1 MB body, wrong content type never give a server error (other than the limit)', async ({ anon }) => {
     test.setTimeout(180_000); await pause(70_000);
     const bad: string[] = [];
-    for (const [data, ct] of [['{', 'application/json'], ['"x"', 'application/json'], [JSON.stringify({ name: 'QA Auto API', email: 'not-an-email', message: 'M'.repeat(1_000_000) }), 'application/json'], ['name=x&email=y', 'application/x-www-form-urlencoded']] as [string, string][]) {
+    for (const [data, ct] of [['{', 'application/json'], ['"x"', 'application/json'], [JSON.stringify({ name: 'Priya Nair', email: 'not-an-email', message: 'M'.repeat(1_000_000) }), 'application/json'], ['name=x&email=y', 'application/x-www-form-urlencoded']] as [string, string][]) {
       const r = await anon.raw('POST', '/public/contact', { data, headers: { 'content-type': ct } });
       if (r.status() === 429 || r.status() === 503) { limited.push(`raw -> ${r.status()}`); continue; }
       if (r.status() >= 500) bad.push(`${data.slice(0, 20)} -> ${r.status()}`);
@@ -580,7 +589,7 @@ test.describe.serial('Public contact / demo forms: invalid bodies only (rate lim
     expect(bad).toEqual([]);
   });
   test('public forms: the rate-limit refusal is 429 Too Many Requests (not 503 Service Unavailable)', async ({ anon }) => {
-    let st = 0; for (let i = 0; i < 8; i++) { st = (await anon.raw('POST', '/public/contact', { data: { name: 'QA Auto API', email: 'not-an-email', message: 'QA' } })).status(); if (st !== 400) break; }
+    let st = 0; for (let i = 0; i < 8; i++) { st = (await anon.raw('POST', '/public/contact', { data: { name: 'Priya Nair', email: 'not-an-email', message: 'Please share desert safari rates for March' } })).status(); if (st !== 400) break; }
     test.info().annotations.push({ type: 'note', description: `limit answer: ${st}; earlier: ${limited.join(', ')}` });
     expect(st, 'a rate-limited call should answer 429 (503 tells clients and monitors the service is down)').toBe(429);
   });
@@ -589,7 +598,7 @@ test.describe.serial('Public contact / demo forms: invalid bodies only (rate lim
 // ------------------------------------------------------------------ auth extras, health, feedback
 test.describe('Auth extras: only invalid / unknown input', () => {
   test('me and userdetails: own user, no secrets', async ({ api }) => {
-    const me = await (await api.get('/auth/me')).json(); expect(me).toMatchObject({ userId: 2, companyId: 2, companyName: 'Sandbox' });
+    const me = await (await api.get('/auth/me')).json(); expect(me.userId).toBeGreaterThan(0); expect(me.companyId).toBeGreaterThan(0); expect(me.companyName).toBeTruthy();
     const t = await (await api.get('/auth/userdetails')).text(); expect(t).not.toMatch(/passwordHash|"password"\s*:\s*"[^"]|twoFactorSecret|refreshToken|securityStamp/i);
   });
   test('forgot-password: unknown company and unknown e-mail give the same answer (no user enumeration), no 500', async ({ anon }) => {
@@ -603,7 +612,7 @@ test.describe('Auth extras: only invalid / unknown input', () => {
   });
   test('forgot-password: invalid bodies are refused or answered neutrally, never 500', async ({ anon }) => {
     const bad: string[] = [];
-    for (const b of [{}, { companyCode: '', email: '' }, { companyCode: 'QAZZUNKNOWN', email: 'not-an-email' }, { companyCode: 'C'.repeat(5000), email: 'qa@example.invalid' }, { companyCode: "x' OR '1'='1", email: "x' OR '1'='1@example.invalid" }, { companyCode: 1, email: true }]) {
+    for (const b of [{}, { companyCode: '', email: '' }, { companyCode: 'QAZZUNKNOWN', email: 'not-an-email' }, { companyCode: 'C'.repeat(5000), email: 'priya.nair@example.invalid' }, { companyCode: "x' OR '1'='1", email: "x' OR '1'='1@example.invalid" }, { companyCode: 1, email: true }]) {
       const r = await anon.raw('POST', '/auth/forgot-password', { data: b }); const t = await r.text(); if (r.status() >= 500 || INTERNAL.test(t)) bad.push(`${JSON.stringify(b).slice(0, 50)} -> ${r.status()} ${t.slice(0, 80)}`);
     }
     for (const raw of ['', '{', 'null']) { const s = (await anon.raw('POST', '/auth/forgot-password', { data: raw, headers: { 'content-type': 'application/json' } })).status(); if (s >= 500) bad.push(`raw ${raw} -> ${s}`); }

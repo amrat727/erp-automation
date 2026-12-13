@@ -1,11 +1,14 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 /*
  * Core > Resource - API checks for Resource Fields and Resource Mappings.
  * (Resource Types and Resources are in api-core-masters.spec.ts.)  Class 1 = Personnel, 2 = Asset.
- * REAL saves on "QA Auto API" records only; DELETE only deactivates, so everything ends INACTIVE.
+ * SAVES data: off unless ALLOW_DMC_WRITES=1 (read-only checks: api-core-resources-reads.spec.ts).
+ * Writes only to one realistic driver + vehicle (found by name and reused on every run, never deactivated) and their mapping.
  */
-const STAMP = process.env.RUN_STAMP || 'KLMNPQ';
+skipUnlessWritesAllowed();
+const PERSON = 'Khalid Rahman', ASSET = 'Nissan Patrol - Dubai T 55810';
 
 test.describe('Core API: Resource types and fields - reading', () => {
   test('types are Personnel (1) or Asset (2) and have a schema', async ({ api }) => {
@@ -44,10 +47,10 @@ test.describe('Core API: Resource types and fields - reading', () => {
   });
 });
 
-// Field definitions are platform-level: the Sandbox company admin gets 403 on create / edit / delete.
+// Field definitions are platform-level: a company admin gets 403 on create / edit / delete.
 // (If this ever starts answering 2xx the permission rule changed - revisit this block and add real write checks.)
 test.describe('Core API: Resource Fields - company admin cannot change them', () => {
-  const body = { label: 'QA Auto API Field ' + STAMP, helpText: 'QA Auto API', dataType: 1, applicableResourceClass: 1, isActive: true };
+  const body = { label: 'Driving licence expiry', helpText: 'Expiry date of the UAE driving licence', dataType: 1, applicableResourceClass: 1, isActive: true };
   test('create is forbidden (403) and saves nothing', async ({ api }) => {
     const before = rows(await (await api.get('/core/resource/fields')).json()).length;
     const res = await api.post('/core/resource/fields', body);
@@ -65,11 +68,13 @@ test.describe('Core API: Resource Fields - company admin cannot change them', ()
 test.describe.serial('Core API: Resource Mappings - write', () => {
   let personId: number, assetId: number, mapId: number;
   const mk = async (api: any, name: string, cls: number) => {
+    const found = rows(await (await api.get('/core/resource?page=1&pageSize=1000&Search=' + encodeURIComponent(name))).json()).find((r: any) => r.name === name);
+    if (found) return found.id;   // reuse the same realistic record on every run
     const typeId = rows(await (await api.get('/core/resource/types/active?resourceClass=' + cls)).json())[0].id;
     const schema = await (await api.get('/core/resource/types/' + typeId + '/schema')).json();
     const fields = (Array.isArray(schema) ? schema : schema.fields || []).filter((x: any) => x.isEnabled && x.isMandatory);
     const fieldValues = fields.map((x: any) => {
-      const first = x.optionsJson ? (JSON.parse(x.optionsJson)[0]?.value ?? 'QA') : 'QA Auto API';
+      const first = x.optionsJson ? (JSON.parse(x.optionsJson)[0]?.value ?? 'Dubai') : 'Dubai';
       return { resourceFieldDefinitionId: x.resourceFieldDefinitionId, valueText: String(first), valueNumber: 1, valueDate: '1990-01-01T00:00:00Z', valueBoolean: true };
     });
     const res = await api.post('/core/resource', { name, resourceTypeId: typeId, isActive: true, fieldValues });
@@ -80,12 +85,12 @@ test.describe.serial('Core API: Resource Mappings - write', () => {
   const mine = async (api: any) => rows(await (await api.get(`/core/resource/mappings?page=1&pageSize=50&sourceResourceId=${personId}`)).json());
 
   test.beforeAll(async ({ api }) => {
-    personId = await mk(api, `QA Auto API Person ${STAMP}`, 1);
-    assetId = await mk(api, `QA Auto API Asset ${STAMP}`, 2);
+    personId = await mk(api, PERSON, 1);
+    assetId = await mk(api, ASSET, 2);
   });
   test.afterAll(async ({ api }) => {
     for (const m of await mine(api)) await api.send('DELETE', `/core/resource/mappings/${m.id}`);
-    for (const id of [personId, assetId]) if (id) await api.send('DELETE', `/core/resource/${id}`);
+    // the driver and the vehicle are kept (realistic records, reused next run)
   });
 
   test('map a person to an asset', async ({ api }) => {

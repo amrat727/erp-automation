@@ -1,25 +1,36 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
-import { AG, make, retireAll, APPROVED, RUN } from '../_helpers/agent-helpers';
+import { AG, agentBody, allAgents, APPROVED, ONHOLD } from '../_helpers/agent-helpers';
+import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 /*
  * Reservation API EXTRAS (8 Dec build) - quote workflow, quote + reservation itinerary (manual lines), travellers, money transactions,
  * documents (incl. the new e-mail log endpoints), payment link, feedback form, amendments, statement, status transitions.
- * SAFETY: only a QA agent "QA Auto API Agent <run> resx" and QA quotes / reservations made here are written to.
+ * SAVES data (and posts real receipts that are voided at once): off unless ALLOW_DMC_WRITES=1 (read-only checks: api-reservation-extras-reads.spec.ts).
+ * SAFETY: only the realistic agent "Gulf Horizon Tours LLC" (found by name and reused, kept Approved) and the quotes / reservations made here are written to.
  *   - every receipt posted here is VOIDED in the same test (accounting is live: the void must reverse the journal); afterAll voids anything left
- *   - QA reservations end Cancelled, QA quotes are deleted (switched off), the QA agent ends Blocked + inactive
+ *   - the reservations made here end Cancelled, the quotes made here are deleted (switched off); the agent is kept (a realistic record, reused next run)
+ *   - status 13 below was an inactive status in Sandbox - check what 13 is on DMC before the first approved run
  *   - e-mail / retry / attachment / feedback-send endpoints are called ONLY with unknown ids (nothing can be sent)
  *   - real reservations / amendments are only READ (GET)
  * Itinerary kinds seen on real data: 2 = hotel, 3 = excursion / activity, 4 = transfer; 1 and 5 = other manual kinds. Transaction types: 1 receipt,
- * 2 refund, 3 supplier payment, 4 supplier refund; mode 2 + accountId 2 ("1200 Bank - Online Payments") is what posts a journal.
+ * 2 refund, 3 supplier payment, 4 supplier refund; mode 2 + a bank account is what posts a journal.
+ * DMC accounts (13 Dec): bank 1110 "Emirates NBD - AED Current Account", receivable 1200 "Trade Receivables - Agents". The journal codes below are
+ * what DMC's chart SHOULD give (bank debit, agent receivable credit) - confirm them on the first approved run.
  */
+skipUnlessWritesAllowed();
 const isRefused = (s: number) => s >= 400 && s < 500;
+const AGENT_NAME = 'Gulf Horizon Tours LLC', BANK_CODE = '1110', AR_CODE = '1200';
+/** DMC ids, read at the start (no fixed Sandbox ids) */
+let aedId: number, exTypeId: number, bankAccId: number, arAccId: number;
+const GUESTS = ['Mehta', 'Kapoor', 'Fernandes', 'Al Suwaidi', 'Rao', 'Iyer', 'Siddiqui', 'Petrov'];
+const guest = () => GUESTS[Math.floor(Math.random() * GUESTS.length)];
 const note = (d: string) => test.info().annotations.push({ type: 'note', description: d });
-const made: number[] = []; const resIds: number[] = [], quoteIds: number[] = [];
+const resIds: number[] = [], quoteIds: number[] = [];
 let agentId: number;
 const U = 999999999;
 const idOf = (t: string) => { try { const j = JSON.parse(t); return typeof j === 'number' ? j : j?.id; } catch { return undefined; } };
-const quoteBody = (over: object = {}) => ({ date: '2026-12-01', agentId, currencyId: 161, name: `QA Auto API extras quote ${RUN} ${Math.random().toString(36).slice(2, 6)}`, source: 1, exchangeTypeId: 1, isSic: false, contactPersonName: 'QA', configurations: [{ groupIndex: 1, type: 1, count: 2 }], isActive: true, ...over });
-const resBody = (over: object = {}) => ({ arrivalDate: '2027-03-01', departureDate: '2027-03-05', agentId, currencyId: 161, name: `QA Auto API extras reservation ${RUN} ${Math.random().toString(36).slice(2, 6)}`, exchangeTypeId: 1, isGroupBooking: false, itinerarySource: 1, reservationFor: 'QA Lead', configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true, ...over });
+const quoteBody = (over: object = {}) => ({ date: '2026-12-01', agentId, currencyId: aedId, name: `${guest()} family - Dubai, 4 nights`, source: 1, exchangeTypeId: exTypeId, isSic: false, contactPersonName: 'Ravi Menon', configurations: [{ groupIndex: 1, type: 1, count: 2 }], isActive: true, ...over });
+const resBody = (over: object = {}) => ({ arrivalDate: '2027-03-01', departureDate: '2027-03-05', agentId, currencyId: aedId, name: `${guest()} family - Dubai, 1-5 Mar 2027`, exchangeTypeId: exTypeId, isGroupBooking: false, itinerarySource: 1, reservationFor: 'Arjun Mehta', configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true, ...over });
 const mkQuote = async (api: any) => { const r = await api.raw('POST', '/quotes', { data: quoteBody() }); const t = await r.text(); const id = idOf(t); if (!id) throw new Error('QA quote not created: ' + r.status() + ' ' + t.slice(0, 200)); quoteIds.push(id); return id as number; };
 const mkRes = async (api: any) => { const r = await api.raw('POST', '/reservations', { data: resBody() }); const t = await r.text(); const id = idOf(t); if (!id) throw new Error('QA reservation not created: ' + r.status() + ' ' + t.slice(0, 200)); resIds.push(id); return id as number; };
 /** v1.0.2 rule CANCEL_SERVICES_FIRST: every line is cancelled (charge 0) before the reservation itself */
@@ -28,12 +39,12 @@ const cancel = async (api: any, id: number) => {
   return api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: 2 } });
 };
 /** a manual (non-contracted) itinerary line. NOTE: "payload" must be sent - without it the API answers 500 (see the bug test) */
-const item = (over: object = {}) => ({ kind: 5, serviceDate: '2027-03-02', serviceEndDate: '2027-03-03', description: 'QA Auto API manual line', providerName: 'QA Auto API', adultCount: 2, childCount: 0, infantCount: 0, amount: 100, currency: 'AED', payload: {}, ...over });
+const item = (over: object = {}) => ({ kind: 5, serviceDate: '2027-03-02', serviceEndDate: '2027-03-03', description: 'Dhow dinner cruise, Dubai Marina', providerName: 'Arabian Dunes', adultCount: 2, childCount: 0, infantCount: 0, amount: 100, currency: 'AED', payload: {}, ...over });
 const pricing = (over: object = {}) => ({ amount: 100, currency: 'AED', focCount: 0, taxScheme: 0, sellTaxAmount: 0, discountType: 0, discountValue: 0, discountAmount: 0, cost: 80, costTaxAmount: 0, markupType: 0, markupValue: 0, commissionType: 0, commissionValue: 0, commissionAmount: 0, commissionDue: 3, ...over });
-const receipt = (over: object = {}) => ({ type: 1, mode: 2, amount: 1, currency: 'AED', transactionDate: '2026-12-08', accountId: 2, reference: 'QA Auto API', notes: 'QA Auto API receipt', ...over });
+const receipt = (over: object = {}) => ({ type: 1, mode: 2, amount: 1, currency: 'AED', transactionDate: '2026-12-08', accountId: bankAccId, reference: 'TT 0045821', notes: 'Advance from agent', ...over });
 const json = async (r: any) => { try { return await r.json(); } catch { return null; } };
 const payable = async (api: any, id: number) => Number((await (await api.get(`/reservations/${id}/payment-link`)).json()).amount);
-const voidAll = async (api: any, id: number) => { for (const t of (await json(await api.get(`/reservations/${id}/transactions`))) || []) if (!t.isVoided) await api.raw('PUT', `/reservations/${id}/transactions/${t.id}/void`, { data: { reason: 'QA Auto API cleanup' } }); };
+const voidAll = async (api: any, id: number) => { for (const t of (await json(await api.get(`/reservations/${id}/transactions`))) || []) if (!t.isVoided) await api.raw('PUT', `/reservations/${id}/transactions/${t.id}/void`, { data: { reason: 'Entered in error' } }); };
 /** one shared QA record per key for the parameterised refusal checks (keeps the run small); reset per worker */
 const shared: Record<string, Promise<any>> = {};
 const once = <T>(k: string, fn: () => Promise<T>): Promise<T> => (shared[k] ??= fn());
@@ -43,18 +54,30 @@ const sharedPax = (api: any) => once('pax', async () => { const r = await mkRes(
 /** post a transaction; if it was accepted, void it at once (so a check that "must be refused" never leaves money behind) */
 const tryTx = async (api: any, id: number, body: object) => {
   const r = await api.raw('POST', `/reservations/${id}/transactions`, { data: body }); const t = await r.text(); const tid = r.status() < 300 ? idOf(t) : undefined;
-  if (tid) await api.raw('PUT', `/reservations/${id}/transactions/${tid}/void`, { data: { reason: 'QA Auto API: refusal check' } });
+  if (tid) await api.raw('PUT', `/reservations/${id}/transactions/${tid}/void`, { data: { reason: 'Entered in error' } });
   return { status: r.status(), text: t };
 };
 
 test.beforeAll(async ({ api }) => {
-  const m = await make(api, 'resx', {}, made); agentId = m.id!;
-  await api.raw('PUT', `${AG}/${agentId}`, { data: { ...m.body, status: APPROVED } });
+  const me = await (await api.get('/auth/me')).json();
+  aedId = rows(await (await api.get('/core/application/currencies?page=1&pageSize=300')).json()).find((c: any) => (c.code ?? c.currencyCode) === 'AED').id;
+  const ex = await (await api.get('/accounts/exchangetypes')).json(); exTypeId = (rows(ex).length ? rows(ex) : ex)[0].id;
+  const coa = await (await api.get('/accounts/chartofaccounts')).json(); const flat: any[] = [];
+  const walk = (l: any[]) => { for (const a of l) { flat.push(a); if (a.children) walk(a.children); } }; walk(rows(coa).length ? rows(coa) : coa);
+  const acc = (code: string) => { const a = flat.find((x: any) => String(x.code ?? x.accountCode) === code); if (!a) throw new Error('account ' + code + ' not in the chart'); return a.id as number; };
+  bankAccId = acc(BANK_CODE); arAccId = acc(AR_CODE);
+  // one realistic agent, found by name and reused; created (then approved) only the first time
+  const found = (await allAgents(api)).find((a: any) => String(a.agentName).trim() === AGENT_NAME);
+  if (found) { agentId = found.agentId ?? found.id; return; }
+  const like = await (await api.get(`${AG}/${(await allAgents(api))[0].agentId}`)).json();   // copy country / channel / segment from an existing agent
+  const body = agentBody(AGENT_NAME, { email: 'reservations@gulfhorizontours.example', defaultCountryId: like.defaultCountryId, salesChannelId: like.salesChannelId, segment: like.segment, clientType: like.clientType ?? 0, exchangeTypeId: exTypeId, defaultCurrencyId: aedId, accountManagerUserId: me.userId, status: ONHOLD });
+  const r = await api.raw('POST', AG, { data: body }); const j = await json(r); agentId = j?.agentId ?? j?.id;
+  if (!agentId) throw new Error('agent not created: ' + r.status() + ' ' + JSON.stringify(j).slice(0, 200));
+  await api.raw('PUT', `${AG}/${agentId}`, { data: { ...body, status: APPROVED } });
 });
 test.afterAll(async ({ api }) => {
   for (const id of resIds) { await voidAll(api, id); await cancel(api, id); }
   for (const id of quoteIds) await api.raw('DELETE', `/quotes/${id}`);
-  await retireAll(api, made);
 });
 
 // ================================================================== QuoteWorkflow
@@ -70,9 +93,9 @@ test.describe.serial('resextra: quote workflow (versions, restore, publish, stag
   });
   test('versions: a new quote has none; a version is created with its remarks, number 1 and the line count', async ({ api }) => {
     const l0 = await (await api.get(`/quotes/${q}/versions`)).json(); expect(Array.isArray(l0)).toBe(true); expect(l0.length).toBe(0);
-    const r = await api.raw('POST', `/quotes/${q}/versions`, { data: { remarks: 'QA Auto API version 1' } }); const v = await json(r);
+    const r = await api.raw('POST', `/quotes/${q}/versions`, { data: { remarks: 'First proposal sent to the agent' } }); const v = await json(r);
     expect(r.status(), JSON.stringify(v)).toBeLessThan(300);
-    expect(v).toMatchObject({ number: 1, remarks: 'QA Auto API version 1', lineCount: 1 }); v1 = v.id;
+    expect(v).toMatchObject({ number: 1, remarks: 'First proposal sent to the agent', lineCount: 1 }); v1 = v.id;
     const l1 = await (await api.get(`/quotes/${q}/versions`)).json(); expect(l1.map((x: any) => x.id)).toContain(v1);
     expect((await (await api.get(`/quotes/${q}`)).json()).versionNumber).toBe(1);
   });
@@ -140,7 +163,7 @@ test.describe.serial('resextra: quote workflow (versions, restore, publish, stag
 
 test('resextra: restore of a quote version with an empty body never gives a 500', async ({ api }) => {
   const q = await mkQuote(api); await api.raw('POST', `/quotes/${q}/itinerary`, { data: item() });
-  const v = await json(await api.raw('POST', `/quotes/${q}/versions`, { data: { remarks: 'QA' } }));
+  const v = await json(await api.raw('POST', `/quotes/${q}/versions`, { data: { remarks: 'Revised hotel' } }));
   const r = await api.raw('POST', `/quotes/${q}/versions/${v.id}/restore`, { data: '', headers: { 'content-type': 'application/json' } });
   expect(r.status(), (await r.text()).slice(0, 200)).toBeLessThan(500);
 });
@@ -150,7 +173,7 @@ test.describe('resextra: quote itinerary manual lines', () => {
   test('every manual kind 1..5 can be added, read back and deleted', async ({ api }) => {
     const q = await mkQuote(api); const out: string[] = [];
     for (const k of [1, 2, 3, 4, 5]) {
-      const a = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item({ kind: k, description: 'QA Auto API kind ' + k }) }); const j = await json(a);
+      const a = await api.raw('POST', `/quotes/${q}/itinerary`, { data: item({ kind: k, description: 'Manual service ' + k }) }); const j = await json(a);
       out.push(`${k}:${a.status()}`);
       if (a.status() === 201) { expect(j).toMatchObject({ kind: k, amount: 100, adultCount: 2, currency: 'AED' }); expect((await api.raw('DELETE', `/quotes/${q}/itinerary/${j.id}`)).status()).toBeLessThan(300); }
     }
@@ -221,7 +244,7 @@ test.describe('resextra: reservation itinerary manual lines and totals', () => {
   test('totals: two lines (100 + 50) -> payable 150; repricing to 175 -> 225; deleting the 50 line -> 175', async ({ api }) => {
     const r = await mkRes(api); expect(await payable(api, r)).toBe(0);
     const a = await json(await api.raw('POST', `/reservations/${r}/itinerary`, { data: item({ amount: 100 }) }));
-    const b = await json(await api.raw('POST', `/reservations/${r}/itinerary`, { data: item({ kind: 1, amount: 50, description: 'QA Auto API second line' }) }));
+    const b = await json(await api.raw('POST', `/reservations/${r}/itinerary`, { data: item({ kind: 1, amount: 50, description: 'Airport meet and greet' }) }));
     expect(a?.id && b?.id).toBeTruthy();
     const list = await (await api.get(`/reservations/${r}/itinerary`)).json();
     const sum = list.reduce((s: number, x: any) => s + Number(x.amount), 0);
@@ -313,14 +336,14 @@ test('resextra BUG: reservation itinerary add with only {"kind":1} gives HTTP 50
 test.describe('resextra: travellers on a QA reservation', () => {
   test('add lead + guest, edit one, delete one; the list follows', async ({ api }) => {
     const r = await mkRes(api); const d = await (await api.get(`/reservations/${r}`)).json(); const base = `/reservations/${r}/configurations/${d.configurations[0].id}/travelers`;
-    const lead = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'QA', lastName: 'Lead', age: 40, isLead: true, email: 'qa.lead@example.com', phone: '+971500000000' } });
+    const lead = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'Arjun', lastName: 'Mehta', age: 40, isLead: true, email: 'arjun.mehta@example.invalid', phone: '+971500000000' } });
     expect(lead.status(), await lead.text()).toBeLessThan(300);
-    const g = await api.raw('POST', base, { data: { type: 1, title: 'Ms', firstName: 'QA', lastName: 'Guest', age: 35, isLead: false } }); expect(g.status(), await g.text()).toBeLessThan(300);
+    const g = await api.raw('POST', base, { data: { type: 1, title: 'Ms', firstName: 'Priya', lastName: 'Mehta', age: 35, isLead: false } }); expect(g.status(), await g.text()).toBeLessThan(300);
     const list = await (await api.get(base)).json(); expect(list.length).toBe(2);
-    const guest = list.find((t: any) => t.lastName === 'Guest');
-    const put = await api.raw('PUT', `${base}/${guest.id}`, { data: { type: 1, title: 'Mrs', firstName: 'QA edited', lastName: 'Guest', age: 36, isLead: false, dateOfBirth: '1990-05-05' } });
+    const guest = list.find((t: any) => t.firstName === 'Priya');
+    const put = await api.raw('PUT', `${base}/${guest.id}`, { data: { type: 1, title: 'Mrs', firstName: 'Priyanka', lastName: 'Mehta', age: 36, isLead: false, dateOfBirth: '1990-05-05' } });
     expect(put.status(), await put.text()).toBeLessThan(300);
-    expect((await (await api.get(base)).json()).find((t: any) => t.id === guest.id)).toMatchObject({ firstName: 'QA edited', title: 'Mrs' });
+    expect((await (await api.get(base)).json()).find((t: any) => t.id === guest.id)).toMatchObject({ firstName: 'Priyanka', title: 'Mrs' });
     expect((await api.raw('DELETE', `${base}/${guest.id}`)).status()).toBeLessThan(300);
     expect((await (await api.get(base)).json()).map((t: any) => t.lastName)).toEqual(['Lead']);
   });
@@ -331,14 +354,14 @@ test.describe('resextra: travellers on a QA reservation', () => {
   ];
   for (const [label, over] of bad) test(`traveller refused: ${label}`, async ({ api }) => {
     const base = await sharedPax(api);
-    const a = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'QA', lastName: 'Pax', age: 30, isLead: false, ...over } }); const t = await a.text(); const nid = a.status() < 300 ? idOf(t) : undefined;
+    const a = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'Kabir', lastName: 'Mehta', age: 30, isLead: false, ...over } }); const t = await a.text(); const nid = a.status() < 300 ? idOf(t) : undefined;
     if (nid) await api.raw('DELETE', `${base}/${nid}`);
     expect(isRefused(a.status()), `HTTP ${a.status()} ${t.slice(0, 160)}`).toBe(true);
   });
   test('traveller: adult aged 3 refused (BUG PAPI-156, rule 8 Dec: adult 18+); html / digits first name recorded', async ({ api }) => {
     const base = await sharedPax(api); const out: string[] = [];
     for (const [l, over] of [['adult aged 3', { age: 3 }], ['html first name', { firstName: '<script>alert(1)</script>' }], ['digits first name', { firstName: '12345' }]] as [string, any][]) {
-      const a = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'QA', lastName: 'Pax', age: 30, isLead: false, ...over } }); const t = await a.text(); out.push(`${l} -> ${a.status()}`);
+      const a = await api.raw('POST', base, { data: { type: 1, title: 'Mr', firstName: 'Kabir', lastName: 'Mehta', age: 30, isLead: false, ...over } }); const t = await a.text(); out.push(`${l} -> ${a.status()}`);
       const nid = a.status() < 300 ? idOf(t) : undefined; if (nid) await api.raw('DELETE', `${base}/${nid}`);
       expect(a.status(), l).toBeLessThan(500);
       if (l === 'adult aged 3') expect.soft(isRefused(a.status()), 'adult under 18 must be refused').toBe(true);
@@ -349,7 +372,7 @@ test.describe('resextra: travellers on a QA reservation', () => {
     const a = await mkRes(api), b = await mkRes(api);
     const da = await (await api.get(`/reservations/${a}`)).json(), db = await (await api.get(`/reservations/${b}`)).json();
     const ba = `/reservations/${a}/configurations/${da.configurations[0].id}/travelers`; const out: string[] = [];
-    const t = { type: 1, title: 'Mr', firstName: 'QA', lastName: 'Pax', age: 30, isLead: false };
+    const t = { type: 1, title: 'Mr', firstName: 'Kabir', lastName: 'Mehta', age: 30, isLead: false };
     for (const [m, p, d] of [['PUT', `${ba}/${U}`, t], ['DELETE', `${ba}/${U}`, undefined], ['GET', `/reservations/${U}/configurations/${da.configurations[0].id}/travelers`, undefined], ['POST', `/reservations/${a}/configurations/${db.configurations[0].id}/travelers`, t], ['GET', `/reservations/${a}/configurations/${db.configurations[0].id}/travelers`, undefined]] as [string, string, any][]) {
       const r = await api.raw(m, p, d ? { data: d } : undefined); if (!isRefused(r.status())) out.push(`${m} ${p} -> ${r.status()}`); else if (r.status() !== 404) note(`${m} ${p} -> ${r.status()}`);
     }
@@ -370,29 +393,29 @@ test.describe('resextra: money transactions on a QA reservation (every receipt v
     const p = await api.raw('POST', `/reservations/${r}/transactions`, { data: receipt() }); const tx = await json(p);
     try {
       expect(p.status(), JSON.stringify(tx).slice(0, 200)).toBeLessThan(300);
-      expect(tx).toMatchObject({ type: 1, mode: 2, amount: 1, currency: 'AED', accountId: 2, isVoided: false });
+      expect(tx).toMatchObject({ type: 1, mode: 2, amount: 1, currency: 'AED', accountId: bankAccId, isVoided: false });
       expect(tx.journalEntryId, 'accounting is set up: the receipt must post a journal').toBeTruthy();
       const je = await (await api.get(`/accounts/journals/${tx.journalEntryId}`)).json();
       expect(je.header.reservationId).toBe(r);
       const dr = je.lines.reduce((s: number, l: any) => s + Number(l.debit), 0), cr = je.lines.reduce((s: number, l: any) => s + Number(l.credit), 0);
       expect([dr, cr], 'balanced 1 / 1').toEqual([1, 1]);
-      expect(je.lines.find((l: any) => Number(l.debit) === 1).accountCode).toBe('1200'); expect(je.lines.find((l: any) => Number(l.credit) === 1).accountCode).toBe('1100');
+      expect(je.lines.find((l: any) => Number(l.debit) === 1).accountCode).toBe(BANK_CODE); expect(je.lines.find((l: any) => Number(l.credit) === 1).accountCode).toBe(AR_CODE);
       const st = await (await api.get(`/reservations/${r}/statement`)).json(); const aed = st.totals.find((t: any) => t.currencyCode === 'AED');
       expect(Number(aed.received)).toBe(1);
       expect(await payable(api, r), 'payable = 100 - 1').toBe(99);
     } finally {
       if (tx?.id) {
-        const v = await api.raw('PUT', `/reservations/${r}/transactions/${tx.id}/void`, { data: { reason: 'QA Auto API: same-test void' } });
+        const v = await api.raw('PUT', `/reservations/${r}/transactions/${tx.id}/void`, { data: { reason: 'Entered in error' } });
         expect(v.status(), 'void').toBeLessThan(300);
       }
     }
     const list = await (await api.get(`/reservations/${r}/transactions`)).json();
-    expect(list.find((t: any) => t.id === tx.id)).toMatchObject({ isVoided: true, voidReason: 'QA Auto API: same-test void' });
+    expect(list.find((t: any) => t.id === tx.id)).toMatchObject({ isVoided: true, voidReason: 'Entered in error' });
     const je2 = await (await api.get(`/accounts/journals/${tx.journalEntryId}`)).json();
     expect(je2.header.reversedById, 'void must reverse the journal').toBeTruthy();
     const rev = await (await api.get(`/accounts/journals/${je2.header.reversedById}`)).json();
     expect(rev.header.reversalOfId).toBe(tx.journalEntryId);
-    expect(rev.lines.find((l: any) => Number(l.credit) === 1).accountCode, 'reversal credits the bank').toBe('1200');
+    expect(rev.lines.find((l: any) => Number(l.credit) === 1).accountCode, 'reversal credits the bank').toBe(BANK_CODE);
     const st2 = await (await api.get(`/reservations/${r}/statement`)).json();
     const recv = (st2.totals.find((t: any) => t.currencyCode === 'AED')?.received) ?? 0;
     expect(Number(recv), 'statement: nothing received after the void').toBe(0);
@@ -408,10 +431,10 @@ test.describe('resextra: money transactions on a QA reservation (every receipt v
     const ids: number[] = [];
     try {
       const posted: string[] = [];
-      for (const a of [1, 2]) { const pr = await api.raw('POST', `/reservations/${r}/transactions`, { data: receipt({ amount: a, reference: 'QA Auto API ' + a }) }); const t = await json(pr); posted.push(`${a} AED -> ${pr.status()} ${JSON.stringify(t).slice(0, 200)}`); if (pr.status() < 300 && t?.id) ids.push(t.id); }
+      for (const a of [1, 2]) { const pr = await api.raw('POST', `/reservations/${r}/transactions`, { data: receipt({ amount: a, reference: 'TT 00458' + a }) }); const t = await json(pr); posted.push(`${a} AED -> ${pr.status()} ${JSON.stringify(t).slice(0, 200)}`); if (pr.status() < 300 && t?.id) ids.push(t.id); }
       note(posted.join(' || '));
       expect(ids.length, posted.join(' || ')).toBe(2);
-      await api.raw('PUT', `/reservations/${r}/transactions/${ids[0]}/void`, { data: { reason: 'QA Auto API' } });
+      await api.raw('PUT', `/reservations/${r}/transactions/${ids[0]}/void`, { data: { reason: 'Entered in error' } });
       const txs = await (await api.get(`/reservations/${r}/transactions`)).json(); const diag: string[] = [];
       for (const t of txs) { const je = t.journalEntryId ? await json(await api.get(`/accounts/journals/${t.journalEntryId}`)) : null; diag.push(`tx ${t.id} amt ${t.amount} voided ${t.isVoided} je ${t.journalEntryId} reversedBy ${je?.header?.reversedById}`); }
       diag.push('statement ' + JSON.stringify((await (await api.get(`/reservations/${r}/statement`)).json()).totals));
@@ -425,7 +448,7 @@ test.describe('resextra: money transactions on a QA reservation (every receipt v
   });
   const bad: [string, object][] = [
     ['amount 0', { amount: 0 }], ['amount -1', { amount: -1 }], ['amount 0.001 (below the smallest coin)', { amount: 0.001 }], ['currency that does not exist (ZZZ)', { currency: 'ZZZ' }], ['currency other than the booking currency (USD, rule: booking currency only)', { currency: 'USD' }],
-    ['mode 99', { mode: 99 }], ['mode 0', { mode: 0 }], ['type 99', { type: 99 }], ['account that does not exist', { accountId: U }], ['account that is not a bank account (1100 AR control)', { accountId: 1 }],
+    ['mode 99', { mode: 99 }], ['mode 0', { mode: 0 }], ['type 99', { type: 99 }], ['account that does not exist', { accountId: U }], ['account that is not a bank account (1200 agent receivables)', { accountId: arAccId }],
     ['date not a date', { transactionDate: 'abc' }], ['amount as text', { amount: 'abc' }], ['refund (type 2) with nothing received (rule: refund <= received)', { type: 2 }], ['supplier payment (type 3) to a supplier that does not exist', { type: 3, supplierId: U }],
     ['withheld amount bigger than the amount', { withheldAmount: 50 }],
   ];
@@ -497,7 +520,7 @@ test.describe('resextra: documents (render / download / e-mail log) - nothing is
   test('NEW e-mail log: list is an array on the QA reservation (nothing sent) and on a real reservation (read only)', async ({ api }) => {
     const e = await api.get(`/reservations/${r}/documents/emails`); expect(e.status()).toBe(200);
     const list = await e.json(); expect(Array.isArray(list)).toBe(true); expect(list.length).toBe(0);
-    const real = rows(await (await api.get('/reservations?Page=1&PageSize=50')).json()).find((x: any) => !String(x.name).includes('QA Auto API'));
+    const real = rows(await (await api.get('/reservations?Page=1&PageSize=50')).json()).find((x: any) => !resIds.includes(x.id));
     if (real) { const x = await api.get(`/reservations/${real.id}/documents/emails`); expect(x.status()).toBe(200); const l = await x.json(); expect(Array.isArray(l)).toBe(true); note(`real reservation ${real.ref}: ${l.length} e-mails; keys ${l[0] ? Object.keys(l[0]).join(',') : '-'}`); }
     expect((await api.get(`/reservations/${U}/documents/emails`)).status()).toBe(404);
   });
@@ -514,7 +537,7 @@ test.describe('resextra: documents (render / download / e-mail log) - nothing is
     expect((await (await api.get(`/reservations/${r}/documents/emails`)).json()).length, 'still no e-mail').toBe(0);
   });
   test('documents e-mail / e-mail draft only on an unknown reservation: refused (4xx), nothing sent', async ({ api }) => {
-    const a = await api.raw('POST', `/reservations/${U}/documents/email`, { data: { documents: [], to: [], subject: 'QA' } });
+    const a = await api.raw('POST', `/reservations/${U}/documents/email`, { data: { documents: [], to: [], subject: 'Your booking documents' } });
     note('email on unknown reservation with an empty body -> ' + a.status() + ' ' + (await a.text()).slice(0, 150));
     expect(isRefused(a.status())).toBe(true);
     const b = await api.raw('POST', `/reservations/${U}/documents/email-draft`, { data: { emailTemplate: 'documents.sent' } });
@@ -532,7 +555,7 @@ test.describe('resextra: customer payment link', () => {
     const p = await (await api.get(`/reservations/${r}/payment-link`)).json();
     expect(p).toMatchObject({ currency: 'AED' }); expect(Number(p.amount)).toBe(80); expect(typeof p.onlinePaymentAllowed).toBe('boolean');
   });
-  test('POST create link on a QA reservation: recorded (Sandbox has no payment gateway set up -> a clear 400 is expected), never 500', async ({ api }) => {
+  test('POST create link on a QA reservation: recorded (no payment gateway set up -> a clear 400 is expected), never 500', async ({ api }) => {
     const r = await mkRes(api); await api.raw('POST', `/reservations/${r}/itinerary`, { data: item({ amount: 80 }) });
     const a = await api.raw('POST', `/reservations/${r}/payment-link`); const t = await a.text();
     note('create payment link -> ' + a.status() + ' ' + t.slice(0, 220));
@@ -594,14 +617,14 @@ test.describe('resextra: reservation amendments (read + unknown ids)', () => {
     for (const q of ['take=-1', 'take=0', 'take=1000000', 'status=Banana', 'reservationId=abc', 'reservationId=-1']) { const s = (await api.get(`/reservation-amendments?${q}`)).status(); note(`${q} -> ${s}`); expect(s, q).toBeLessThan(500); }
   });
   test('a real amendment can be read (GET only) and its can* flags match its status', async ({ api }) => {
-    const list = await (await api.get('/reservation-amendments?take=5')).json(); test.skip(!list.length, 'no amendment on Sandbox');
+    const list = await (await api.get('/reservation-amendments?take=5')).json(); test.skip(!list.length, 'no amendment in this company');
     const d = await (await api.get(`/reservation-amendments/${list[0].id}`)).json();
     expect(d.id).toBe(list[0].id);
     if (['Completed', 'Rejected', 'Declined', 'Cancelled'].includes(d.status)) expect([d.canQuote, d.canReject, d.canComplete], 'a closed amendment allows nothing').toEqual([false, false, false]);
   });
   test('quote / reject / complete / GET on an amendment that does not exist: 404', async ({ api }) => {
     const out: string[] = [];
-    for (const [m, p, d] of [['GET', `/reservation-amendments/${U}`, undefined], ['POST', `/reservation-amendments/${U}/quote`, { direction: 'Charge', amount: 10, currency: 'AED', note: 'QA' }], ['POST', `/reservation-amendments/${U}/reject`, { reason: 'QA' }], ['POST', `/reservation-amendments/${U}/complete`, { note: 'QA', serviceUpdates: [] }]] as [string, string, any][]) {
+    for (const [m, p, d] of [['GET', `/reservation-amendments/${U}`, undefined], ['POST', `/reservation-amendments/${U}/quote`, { direction: 'Charge', amount: 10, currency: 'AED', note: 'Extra night' }], ['POST', `/reservation-amendments/${U}/reject`, { reason: 'Not available' }], ['POST', `/reservation-amendments/${U}/complete`, { note: 'Extra night', serviceUpdates: [] }]] as [string, string, any][]) {
       const r = await api.raw(m, p, d ? { data: d } : undefined); if (r.status() !== 404) out.push(`${m} ${p} -> ${r.status()} ${(await r.text()).slice(0, 100)}`);
     }
     expect(out).toEqual([]);
