@@ -90,6 +90,8 @@ help center, data retention.
 ## 3. Tooltip gaps
 
 ### 3a. Screens with NO ⓘ at all
+Raised in Jira: Core KAN-261, Package KAN-262, Finance (Tax, Tax Detail, Chart of Accounts, Exchange Type) KAN-263. Excursion Setup not raised (not fully read).
+
 Currency, Role, Language, Theme, Country, State, Market, Landmark, Province, Airport, Product Type, Product Class,
 View Type, Room Category, Supplement, Allotment (Core), Addon, Amenity, Personnel, Asset, Resource Mapping,
 Branch, Department, **Package**, **Chart of Accounts**, Exchange Type, **Tax**, **Tax Detail**,
@@ -102,6 +104,8 @@ The ones that matter most are **Package, Chart of Accounts, Tax and Tax Detail**
 - Room Type: "Ad chk"
 
 ### 3b. Important fields without ⓘ on screens that do have some
+Raised in Jira: Supplier KAN-264, Agent KAN-265, Contracts KAN-266, Reservation KAN-267, Quotes KAN-268, Price Rules KAN-269.
+
 | Screen | Fields without ⓘ (with ⓘ / without) |
 |---|---|
 | Supplier (44 / 49) | Default currency, **Payment due / Days**, Advance type, Nearest airport, distances |

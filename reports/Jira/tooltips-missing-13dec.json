@@ -1,0 +1,146 @@
+[
+ {
+  "result": "new",
+  "epic": "KAN-6",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "core"
+  ],
+  "priority": "Low",
+  "summary": "BUG-375: 23 Core master screens have no (i) tooltip at all",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nScreens with not one (i) icon (list, Add form and opened record):\n- Core > Application: Currency, Role, Language, Theme\n- Core > Region: Country, State, Market, Landmark, Province, Airport\n- Core > Product: Product Type, Product Class, View Type, Room Category, Supplement, Allotment, Addon, Amenity\n- Core > Resource: Personnel, Asset, Resource Mapping\n- Core > Organization: Branch, Department\nFields that most need one: Supplement \"Sequence\" (the contract tooltip says meal upgrades are the plans with a HIGHER sequence, but the Supplement screen does not say so); Room Type list column \"Ad chk\" (meaning unknown); Market (which countries, and that it decides which contract rates an agent sees); Product Type / Product Class; Resource Mapping.\nScreenshot: Core > Product > Supplement > Add - no (i) anywhere.\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M1-core-supplement.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-12",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "package-builder"
+  ],
+  "priority": "Medium",
+  "summary": "BUG-376: Package screen has no (i) tooltip at all (Type, Pax Min / Max, Book Before, Published ...)",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nSteps: Package > Packages and Bundles tabs.\nActual: no (i) icon anywhere on the screen. Columns / fields without explanation: Name, Type, From, To, Currency, Pax Min, Pax Max, Book Before, Published, Active. A user cannot tell the difference between a Package and a Bundle, what \"Book Before\" counts (days before travel?) or what \"Published\" does (shown on the agent portal?).\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M2-package.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-7",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "accounts-configuration"
+  ],
+  "priority": "Medium",
+  "summary": "BUG-377: Tax, Tax Detail, Chart of Accounts and Exchange Type have no (i) tooltip - accounting fields like \"With Hold\", \"Central\", \"IC Account\" are not explained",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nScreens under Finance > Configuration with not one (i) icon:\n- Tax: Factor, Applied / Applied On, Tax-In Account, Tax-Out Account, With Hold, Central, Include, Tax Seq / Tax Sequence, Tax Type\n- Tax Detail: Tax, State, Service Type, Type, From Date, Range From, Range To, Value\n- Chart of Accounts: Classification, Group, Control Account, Bank Account, IC Account, Branch, Department\n- Exchange Type: Name (what an exchange type is and where it is used)\nThese drive how every invoice is taxed and posted; a wrong setting books wrong amounts. Other Finance screens (Accounting Settings, Service Accounts, Price Rules) do have tooltips.\nScreenshot: Finance > Configuration > Tax > Add - no (i) anywhere.\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M3-finance-tax.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-9",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "supplier-financials"
+  ],
+  "priority": "Low",
+  "summary": "BUG-378: Supplier: Payment due, Advance, VAT, Default currency, Nearest airport and distances have no (i) tooltip",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nFields without (i) on a screen that otherwise has many:\n- Add Supplier: Default currency, Payment due, Days, Advance type\n- Supplier > Financials: Payment due, Advance, VAT (see screenshot - the other fields in the section have (i))\n- Supplier > Overview: Nearest airport, Airport distance (km), Rail distance (km)\n- Supplier > Content: Renovation\nPayment due / Advance decide when the supplier is paid - the user needs to know from what date the days are counted (invoice date, check-in, check-out).\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M4-supplier-payment-due.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-10",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "agent-financials"
+  ],
+  "priority": "Low",
+  "summary": "BUG-379: Agent: Markup, Payment due / Terms, Access ends on and Nationality have no (i) tooltip",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nFields without (i):\n- Add Agent: Payment due, Nationality\n- Agent > Financials: Terms (see screenshot)\n- Agent > Access: Markup, Sub-Agents & markup earnings, Access ends on\n- Agent > Overview: Nationality\nMarkup is added on top of the company Price Rule - the user needs to know whether it is a % or an amount and on what it is applied. Access ends on: what happens after that date (portal login blocked? bookings blocked?).\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M5-agent-markup.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-11",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "contracts"
+  ],
+  "priority": "Low",
+  "summary": "BUG-380: Contract: Rate for, Season, Valid from/to, Min stay, Charge, Value and check-in/out times have no (i) tooltip",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nSteps: Contracts > open a hotel contract (e.g. Creekside Heritage Hotel).\nFields without (i) (most other contract fields have one): Rate for, Valid from, Valid to, Season, Min stay, Charge, Value, Check-in time, Check-out time, Room category; Overview tab: Check-in from, Check-out by; Products / Contract / Allotment tabs: Validity; Rate Check: Check-in.\n\"Rate for\" (per room / per person?) and \"Charge\" / \"Value\" change the price directly and need an explanation most.\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M6-contract-rate-for.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-14",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "reservation-booking"
+  ],
+  "priority": "Low",
+  "summary": "BUG-381: Reservation: Booking Type, Exchange Type, Reservation For and Client Reference have no (i) tooltip",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nSteps: Reservation > Add, or open any reservation > Summary.\nFields without (i): Booking Type, Exchange Type, Reservation For, Client Reference. Booking Type and Reservation For decide how the booking is invoiced; Exchange Type decides which rate converts the price.\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M7-reservation-booking-type.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-13",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "quotes"
+  ],
+  "priority": "Low",
+  "summary": "BUG-382: Quotes: Source, SIC and Next follow-up have no (i) tooltip",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nSteps: Quotes > list and Add.\nFields without (i): Source, SIC, Next follow-up. \"SIC\" is an abbreviation (Seat-in-Coach?) that is not explained anywhere; Next follow-up: does it remind anyone?\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M8-quote.png"
+  ]
+ },
+ {
+  "result": "new",
+  "epic": "KAN-7",
+  "labels": [
+   "tooltip",
+   "missing-tooltip",
+   "accounts-configuration"
+  ],
+  "priority": "Low",
+  "summary": "BUG-383: Price Rules: Applies to, Market, Service type, Meal plan, Star rating and Booked from/until have no (i) tooltip",
+  "description": "Environment: STAGE https://erp.nexgenpilot.com (company DMC, Chrome), build v1.0.2, 13 Dec 2026 | found by hovering every (i) tooltip on 87 screens (saves blocked). Full list: reports/tooltip-map/SYSTEM-MAP.md section 3\nSteps: Finance > Configuration > Price Rules > Add.\nFields without (i): Applies to, Market, Service type, Meal plan, Star rating, Booked from, Booked until. E.g. Booked from/until: booking date or travel date? Empty = all?\nExpected: every field a user fills in or reads has an (i) icon explaining what it is for and how it is used, like the rest of the system (e.g. Supplier > Overview, Contract > Rates).",
+  "comment": "",
+  "shots": [
+   "screenshots/tooltip-bugs/M9-price-rule.png"
+  ]
+ }
+]
