@@ -6,10 +6,13 @@ skipUnlessWritesAllowed();
 
 /*
  * Core - the remaining areas, READ-ONLY checks (audit, error logs, leads, repairs, flex, templates, notification schedules,
- * providers, supplier connectors, lookups, references). Nothing is saved here except one QA Department that the audit check
- * creates and deactivates (it needs something to find in the audit trail).
+ * providers, supplier connectors, lookups, references). Nothing is saved here except ONE realistic department of this file,
+ * "Fleet & Transport" (renamed "Fleet & Transport Services" during the check), that the audit check needs to find in the audit
+ * trail. It is found by name and reused on every run (switched back on, renamed, deactivated) and ends INACTIVE.
+ * If an ACTIVE department with one of these names already exists it is treated as real data and not touched (test fails).
  */
-const STAMP = process.env.RUN_STAMP || 'KLMNPQ';
+const AUDIT_DEPT = 'Fleet & Transport';
+const AUDIT_DEPT_EDITED = 'Fleet & Transport Services';
 
 test.describe('Core API: Audit trail', () => {
   test('audit needs an entity name (400 without it, not a server error)', async ({ api }) => {
@@ -18,11 +21,16 @@ test.describe('Core API: Audit trail', () => {
   });
 
   test('creating and editing a record leaves audit entries with action, user and time', async ({ api }) => {
-    const name = `QA Auto API Audit ${STAMP}`;
-    const res = await api.post('/core/accounts/departments', { name });
+    const depts = async () => rows(await (await api.get('/core/accounts/departments?page=1&pageSize=1000')).json());
+    const found = (await depts()).filter((d: any) => [AUDIT_DEPT, AUDIT_DEPT_EDITED].includes(d.name));
+    const active = found.find((d: any) => d.isActive);
+    expect(active, `an ACTIVE department "${active?.name}" already exists - may be real data, not touched`).toBeFalsy();
+    const res = found.length
+      ? await api.send('PUT', `/core/accounts/departments/${found[0].id}`, { name: AUDIT_DEPT, isActive: true })   // our own inactive one, back on
+      : await api.post('/core/accounts/departments', { name: AUDIT_DEPT });
     expect(res.status(), await res.text()).toBeLessThan(300);
-    const dept = rows(await (await api.get('/core/accounts/departments?page=1&pageSize=1000')).json()).find((d: any) => d.name === name);
-    await api.send('PUT', `/core/accounts/departments/${dept.id}`, { name: `${name} edited`, isActive: true });
+    const dept = (await depts()).find((d: any) => d.name === AUDIT_DEPT);
+    await api.send('PUT', `/core/accounts/departments/${dept.id}`, { name: AUDIT_DEPT_EDITED, isActive: true });
     await api.send('DELETE', `/core/accounts/departments/${dept.id}`);      // deactivate (always, also when a check below fails)
     const entities = ['Department', 'Departments', 'department'];
     let list: any[] = [];
@@ -168,7 +176,8 @@ test.describe('Core API: Providers, supplier connectors, lookups, references', (
   });
 
   test('a record that is in use shows its usage (reference check)', async ({ api }) => {
-    const res = await api.get('/core/references/Department/1/usage');
+    const deptId = rows(await (await api.get('/core/accounts/departments?page=1&pageSize=1&IsActive=true')).json())[0]?.id;   // an existing DMC department - read only
+    const res = await api.get(`/core/references/Department/${deptId}/usage`);
     expect([200, 404]).toContain(res.status());
   });
 

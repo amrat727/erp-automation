@@ -1,6 +1,6 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
-import { NASTY, pool, timed } from '../_helpers/api-helpers';
-import { SUP, BLOCKED, STAMP, lookups, supplierBody, allSuppliers, retire, retireAll } from '../_helpers/supplier-helpers';
+import { timed } from '../_helpers/api-helpers';
+import { SUP, lookups, supplierBody, allSuppliers, supplierIds, newOwn, retire, retireNew, longText, mailN } from '../_helpers/supplier-helpers';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
@@ -8,10 +8,13 @@ skipUnlessWritesAllowed();
 
 /*
  * Supplier API - EDGE CASES. Part 1 is READ-ONLY (odd paging / filter / id values on the supplier lists and on every single-supplier GET).
- * Part 2 creates a SMALL number of QA suppliers (about 14) for unusual names; all end Blocked + inactive, never Approved.
+ * Part 2 creates about 15 suppliers with realistic but unusual names (Arabic, accents, quote, %, slash, 150 chars, spaces...).
+ * All of them end Blocked + inactive (file afterAll), never Approved; real DMC suppliers are never changed.
  * Failing-on-purpose checks (bug evidence) are standalone.
  */
-const MARK = `QA Auto API Supplier ${STAMP} Edge`;
+let before: Set<number>, L: any;
+test.beforeAll(async ({ api }) => { L = await lookups(api); before = await supplierIds(api); });
+test.afterAll(async ({ api }) => { if (before) await retireNew(api, L, before); });
 
 // ============================================================ part 1: read-only
 const ODD: [string, string][] = [
@@ -46,8 +49,8 @@ test.describe('Supplier API edge: the supplier list', () => {
     }
   });
   test('upper and lower case filters find the same suppliers', async ({ api }) => {
-    const a = rows(await (await api.get(`${SUP}?page=1&pageSize=200&Filters[name]=MARINA`)).json()).map((s: any) => s.id).sort();
-    const b = rows(await (await api.get(`${SUP}?page=1&pageSize=200&Filters[name]=marina`)).json()).map((s: any) => s.id).sort();
+    const a = rows(await (await api.get(`${SUP}?page=1&pageSize=200&Filters[name]=DESERT`)).json()).map((s: any) => s.id).sort();
+    const b = rows(await (await api.get(`${SUP}?page=1&pageSize=200&Filters[name]=desert`)).json()).map((s: any) => s.id).sort();
     expect(a).toEqual(b);
     expect(a.length).toBeGreaterThan(0);
   });
@@ -87,23 +90,33 @@ test.describe('Supplier API edge: bad ids on every single-supplier GET give 4xx,
   }
 });
 
-// ============================================================ part 2: a small number of suppliers with unusual names
-test.describe.serial('Supplier API edge: unusual names are stored exactly (8 suppliers)', () => {
+// ============================================================ part 2: a small number of suppliers with unusual (but realistic) names
+// null = the character class cannot be put in a realistic supplier name on real data -> skipped (the read-only filter tests above still send it)
+const UNUSUAL: [string, string | null][] = [
+  ['arabic (right to left)', 'مخيم الخيمة الصحراوي ذ.م.م'],
+  ['emoji', null],
+  ['accents', 'Café Arabesque Hospitality LLC'],
+  ['single quote', "Al Ma'ha Desert Safaris LLC"],
+  ['html tag', null],
+  ['sql injection text', null],
+  ['percent', '100% Arabia Tours LLC'],
+  ['slashes and brackets', 'Gulf Gateway Travel (Dubai/Abu Dhabi) LLC'],
+];
+test.describe.serial('Supplier API edge: unusual names are stored exactly', () => {
   test.setTimeout(300_000);
   let l: any;
   test.beforeAll(async ({ api }) => { l = await lookups(api); });
-  test.afterAll(async ({ api }) => { await retireAll(api, l, MARK); });
-  const picks = NASTY.filter(([label]) => ['arabic (right to left)', 'emoji', 'accents', 'single quote', 'html tag', 'sql injection text', 'percent and underscore', 'backslash and slashes'].includes(label));
-  for (const [label, text] of picks) {
+  for (const [label, name] of UNUSUAL) {
     test(`"${label}" is stored exactly and returned unchanged`, async ({ api }) => {
-      const name = `${MARK} ${text}`;
-      const res = await api.post(SUP, supplierBody(l, name));
+      test.skip(!name, `no realistic supplier name with ${label} - not created on real DMC data`);
+      const res = await api.post(SUP, supplierBody(l, name!));
       expect(res.status(), `HTTP ${res.status()}: ${(await res.text()).slice(0, 150)}`).toBeLessThan(500);
       if (res.status() >= 300) return test.info().annotations.push({ type: 'refused', description: `${label}: HTTP ${res.status()}` });
-      const row = (await allSuppliers(api)).find((s: any) => s.name === name);
-      expect(row, `saved name differs from "${name}"`).toBeTruthy();
-      expect((await (await api.get(`${SUP}/${row.id}`)).json()).name).toBe(name);
-      expect((await (await api.get(`/suppliers/${row.id}`)).json()).name).toBe(name);
+      const id = (await res.json()).id;
+      const row = (await allSuppliers(api)).find((s: any) => s.id === id);
+      expect(row?.name, `saved name differs from "${name}"`).toBe(name);
+      expect((await (await api.get(`${SUP}/${id}`)).json()).name).toBe(name);
+      expect((await (await api.get(`/suppliers/${id}`)).json()).name).toBe(name);
     });
   }
 });
@@ -112,65 +125,73 @@ test.describe('Supplier API edge: names and codes', () => {
   test.setTimeout(300_000);
   let l: any;
   test.beforeAll(async ({ api }) => { l = await lookups(api); });
-  test.afterAll(async ({ api }) => { await retireAll(api, l, MARK); });
-  const byPrefix = async (api: any, p: string) => (await allSuppliers(api)).filter((s: any) => String(s.name).startsWith(p));
+  const norm = (s: any) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
   test('a name of exactly 150 characters is stored in full', async ({ api }) => {
-    const name = (`${MARK} 150 `).padEnd(150, 'x');
+    const name = longText(150);
     const res = await api.post(SUP, supplierBody(l, name));
     expect(res.status(), await res.text()).toBe(201);
-    expect((await byPrefix(api, `${MARK} 150`))[0]?.name.length).toBe(150);
+    const id = (await res.json()).id;
+    expect((await allSuppliers(api)).find((s: any) => s.id === id)?.name.length).toBe(150);
   });
   test('capitals do not make a new name: the same name in other capitals is refused', async ({ api }) => {
-    const n = `${MARK} Caps`;
+    const n = 'Sand Dune Adventures LLC';
+    const pre = await supplierIds(api);
     await api.post(SUP, supplierBody(l, n));
     await api.post(SUP, supplierBody(l, n.toUpperCase()));
     await api.post(SUP, supplierBody(l, n.toLowerCase()));
-    expect((await allSuppliers(api)).filter((s: any) => String(s.name).toLowerCase() === n.toLowerCase())).toHaveLength(1);
+    const made = (await newOwn(api, pre, [n, n.toUpperCase(), n.toLowerCase()])).filter((s: any) => String(s.name).toLowerCase() === n.toLowerCase());
+    for (const s of made) await retire(api, s.id, l);   // cleaned at once
+    expect(made, 'suppliers saved with that name in any capitals').toHaveLength(1);
   });
   test('spaces around a name are trimmed (create)', async ({ api }) => {
-    await api.post(SUP, supplierBody(l, `   ${MARK} Trim   `));
-    expect((await byPrefix(api, `${MARK} Trim`)).map((s: any) => s.name)).toEqual([`${MARK} Trim`]);
+    const n = 'Desert Rose Tours LLC';
+    const pre = await supplierIds(api);
+    await api.post(SUP, supplierBody(l, `   ${n}   `));
+    expect((await newOwn(api, pre, [n])).map((s: any) => s.name)).toEqual([n]);
   });
   // FINDING 30 Nov (read test): existing suppliers have names with spaces around them - saved through EDIT
   test('spaces around a name are trimmed on EDIT too (BUG: kept)', async ({ api }) => {
-    const n = `${MARK} Edit trim`;
-    await api.post(SUP, supplierBody(l, n));
-    const s = (await byPrefix(api, n))[0];
-    await api.send('PUT', `${SUP}/${s.id}`, supplierBody(l, `   ${n}   `));
-    expect((await (await api.get(`${SUP}/${s.id}`)).json()).name, 'name after an edit with spaces').toBe(n);
+    const n = 'Oasis Palm Tours LLC';
+    const res = await api.post(SUP, supplierBody(l, n));
+    const id = (await res.json()).id;
+    await api.send('PUT', `${SUP}/${id}`, supplierBody(l, `   ${n}   `));
+    expect((await (await api.get(`${SUP}/${id}`)).json()).name, 'name after an edit with spaces').toBe(n);
   });
   // 7 Dec build (PAPI-60): a double space inside a name is stored as one space. Two suppliers with the same name are ALLOWED (rule of 16 Nov, see PAPI-43).
   test('a double space inside a name is stored as one space', async ({ api }) => {
-    const n = `${MARK} Twin`;
-    await api.post(SUP, supplierBody(l, n.replace(' Twin', '  Twin')));
-    const mine = (await byPrefix(api, `${MARK}`)).filter((s: any) => String(s.name).replace(/\s+/g, ' ') === n);
+    const n = 'Hatta Mountain Adventures LLC';
+    const pre = await supplierIds(api);
+    await api.post(SUP, supplierBody(l, 'Hatta Mountain  Adventures LLC'));
+    const mine = (await newOwn(api, pre)).filter((s: any) => norm(s.name) === n);
     expect(mine.length).toBeGreaterThan(0);
     for (const s of mine) expect(s.name, 'no double space stored').toBe(n);
   });
   test('a create that sends the id of an existing supplier does not overwrite it', async ({ api }) => {
-    const a = `${MARK} Owner A`;
-    await api.post(SUP, supplierBody(l, a));
-    const rowA = (await byPrefix(api, a))[0];
-    const res = await api.post(SUP, { ...supplierBody(l, `${MARK} Owner B`), id: rowA.id });
+    // "existing" = a supplier this test just created, never a real DMC one
+    const a = 'Pearl Coast Dhow Cruises LLC';
+    const idA = (await (await api.post(SUP, supplierBody(l, a))).json()).id;
+    const res = await api.post(SUP, { ...supplierBody(l, 'Marina Star Yachts LLC'), id: idA });
     expect(res.status()).toBeLessThan(500);
-    expect((await (await api.get(`${SUP}/${rowA.id}`)).json()).name, 'supplier A overwritten by a create with its id').toBe(a);
+    expect((await (await api.get(`${SUP}/${idA}`)).json()).name, 'supplier A overwritten by a create with its id').toBe(a);
   });
   test('the status of a new supplier cannot be set to Approved by a create from the company admin without approval (record what happens)', async ({ api }) => {
-    // NOT executed against the server: approving a QA supplier would show it in B2B and on the dashboards. Only the rule is recorded.
+    // NOT executed against the server: approving a test supplier would show it in B2B and on the dashboards. Only the rule is recorded.
     test.info().annotations.push({ type: 'not run on purpose', description: 'creating an Approved supplier would change Dashboard / B2B numbers' });
     expect(true).toBe(true);
   });
-  test('a name made only of one repeated character and of numbers only are accepted without error', async ({ api }) => {
-    for (const nm of [`${MARK} ${'z'.repeat(30)}`, `${MARK} 1234567890`]) expect((await api.post(SUP, supplierBody(l, nm))).status(), nm).toBeLessThan(500);
+  test('a name made only of one repeated character and of numbers only are accepted without error', async () => {
+    test.skip(true, 'names like "zzzz..." or "1234567890" are not realistic - not created on real DMC data');
   });
   test('1 MB name is refused quickly (BUG on Core lists: HTTP 500)', async ({ api }) => {
-    const res = await api.raw('POST', SUP, { data: supplierBody(l, `${MARK} big ` + 'z'.repeat(1_000_000)), timeout: 60_000 });
+    const pre = await supplierIds(api);
+    const res = await api.raw('POST', SUP, { data: supplierBody(l, 'Al Khayma Desert Camp LLC ' + 'z'.repeat(1_000_000)), timeout: 60_000 });
+    for (const s of await newOwn(api, pre)) await retire(api, s.id, l);   // cleaned at once if it was saved
     expect(res.status(), `HTTP ${res.status()}`).toBeLessThan(500);
     expect(res.status()).toBeGreaterThanOrEqual(400);
   });
   test('broken JSON, empty body and other content types are refused (4xx)', async ({ api }) => {
-    for (const [data, ct] of [['{"name":', 'application/json'], ['', 'application/json'], ['[]', 'application/json'], ['{"name":"x"}', 'text/plain'], ['name=x', 'application/x-www-form-urlencoded'], ['<a/>', 'application/xml']] as const) {
+    for (const [data, ct] of [['{"name":', 'application/json'], ['', 'application/json'], ['[]', 'application/json'], ['{"name":"Sand Dune Adventures LLC"}', 'text/plain'], ['name=Sand+Dune+Adventures+LLC', 'application/x-www-form-urlencoded'], ['<supplier/>', 'application/xml']] as const) {
       const res = await api.raw('POST', SUP, { data: data || undefined, headers: { 'Content-Type': ct } });
       expect(res.status(), `${ct} ${data}`).toBeGreaterThanOrEqual(400);
       expect(res.status(), `${ct} ${data}`).toBeLessThan(500);
@@ -181,20 +202,22 @@ test.describe('Supplier API edge: names and codes', () => {
 test.describe.serial('Supplier API edge: concurrency on ONE supplier', () => {
   test.setTimeout(300_000);
   let l: any, id: number;
-  const n = `${MARK} Concurrent`;
-  test.beforeAll(async ({ api }) => { l = await lookups(api); await api.post(SUP, supplierBody(l, n)); id = (await allSuppliers(api)).find((s: any) => s.name === n).id; });
-  test.afterAll(async ({ api }) => { await retireAll(api, l, MARK); });
+  const n = 'Liwa Oasis Tours LLC';
+  test.beforeAll(async ({ api }) => { l = await lookups(api); id = (await (await api.post(SUP, supplierBody(l, n))).json()).id; });
 
   test('6 identical creates at the same moment save exactly ONE supplier', async ({ api }) => {
-    const name = `${MARK} Race`;
+    const name = 'Jebel Jais Adventures LLC';
+    const pre = await supplierIds(api);
     const res = await Promise.all(Array.from({ length: 6 }, () => api.post(SUP, supplierBody(l, name))));
     const codes = res.map(r => r.status());
+    const made = await newOwn(api, pre, [name]);
+    for (const s of made) await retire(api, s.id, l);   // cleaned at once
     expect(codes.filter(c => c >= 500), codes.join(',')).toEqual([]);
-    expect((await allSuppliers(api)).filter((s: any) => s.name === name), `status codes ${codes.join(',')}`).toHaveLength(1);
+    expect(made.filter((s: any) => s.name === name), `status codes ${codes.join(',')}`).toHaveLength(1);
   });
   test('6 edits with the SAME rowVersion at the same moment: exactly one wins, the others are refused', async ({ api }) => {
     const d = await (await api.get(`/suppliers/${id}`)).json();
-    const res = await Promise.all(Array.from({ length: 6 }, (_, i) => api.send('PUT', `/suppliers/${id}`, { ...d, email: `qa.race${i}@example.com` })));
+    const res = await Promise.all(Array.from({ length: 6 }, (_, i) => api.send('PUT', `/suppliers/${id}`, { ...d, email: mailN(i, 'liwa.oasis') })));
     const ok = res.filter(r => r.status() < 300).length;
     expect(res.map(r => r.status()).filter(c => c >= 500), 'server errors').toEqual([]);
     expect(ok, `edits accepted with the same rowVersion: ${res.map(r => r.status()).join(',')}`).toBe(1);
@@ -205,5 +228,4 @@ test.describe.serial('Supplier API edge: concurrency on ONE supplier', () => {
     expect(res.map(r => r.status()).filter(c => c >= 500)).toEqual([]);
     expect((await (await api.get(`${SUP}/${id}`)).json()).isActive).toBe(false);
   });
-  void pool;
 });

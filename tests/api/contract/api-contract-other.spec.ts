@@ -1,25 +1,36 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
-import { contractBody, CONTRACTS, SUPPLIER, STYPE, RUN, base, makeContract, retire, retireAll, allContracts, isRefused } from '../_helpers/contract-helpers';
+import { C, contractBody, CONTRACTS, base, makeContract, retireAll, isRefused, ensureOwnSupplier, ref } from '../_helpers/contract-helpers';
+import { DMC } from '../_helpers/dmc-data';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
 skipUnlessWritesAllowed();
 
 /*
- * Contract API - reads / odd input (read-only), allotments, promotions, rate quote, bulk preview, Excel template.
- * QA records on supplier 18 (Excursion). Allotments and promotions are switched off at the end; contracts end Draft + inactive.
+ * Contract API (company DMC) - reads / odd input (read-only), allotments, promotions, rate quote, bulk preview, Excel template.
+ * Records only on the test's OWN supplier "Al Khayma Desert Camp LLC" (On hold, Excursion) and its product "Overnight Desert Camp with BBQ Dinner":
+ * allotment "Al Khayma Desert Camp Winter 2027 Allotment", promotion "Early Bird 15%". Allotments and promotions are switched off at the end
+ * (Draft, never Approved); contracts end Draft + inactive. Real DMC contracts, allotments and promotions are only read.
  * SAFETY: bulk actions are only called with preview=true; no real contract is touched.
  */
 const made: number[] = [];
 const allots: number[] = [];
 const promos: number[] = [];
 const ALLOT = '/suppliers/services/allotments', PROMO = '/suppliers/services/promotions';
+test.beforeAll(async ({ api }) => { await ensureOwnSupplier(api); });
 test.afterAll(async ({ api }) => {
   await retireAll(api, made);
+  // own supplier only: anything still active (also from an earlier run) is switched off
+  if (C.supplier) {
+    for (const a of rows(await (await api.get(`${base()}/allotments`)).json())) if (a.isActive && !allots.includes(a.id)) allots.push(a.id);
+    for (const p of rows(await (await api.get(`${base()}/promotions`)).json())) if (p.isActive && !promos.includes(p.id)) promos.push(p.id);
+  }
   for (const id of allots) await api.raw('POST', `${ALLOT}/${id}/deactivate`);
   for (const id of promos) await api.raw('POST', `${PROMO}/${id}/deactivate`);
 });
-const nm = (tag: string) => `QA Auto API ${tag} ${RUN} ${Math.random().toString(36).slice(2, 6)}`;
+const NAMES: Record<string, string> = { Allotment: 'Al Khayma Desert Camp Winter 2027 Allotment', AllotBad: 'Al Khayma Desert Camp Winter 2027 Allotment', Promotion: 'Early Bird 15%', PromoSt: 'Early Bird 15%', PromoBad: 'Early Bird 15%' };
+const nm = (tag: string) => `${NAMES[tag] ?? tag} ${ref()}`;
+const digits = (n: number) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
 const idOf = (t: string) => { try { const j = JSON.parse(t); return typeof j === 'number' ? j : j?.id; } catch { return undefined; } };
 
 // ============================================================ part 1: read-only
@@ -48,9 +59,10 @@ test.describe('Contract API edge: the contract list', () => {
     for (const s of [0, 2]) { const l = rows(await (await api.get(`${CONTRACTS}?Page=1&PageSize=1000&Status=${s}`)).json()); expect(l.every((c: any) => c.status === s), 'Status=' + s).toBe(true); }
   });
   test('filter by supplier returns only that supplier', async ({ api }) => {
-    const l = rows(await (await api.get(`${CONTRACTS}?Page=1&PageSize=1000&SupplierId=${SUPPLIER}`)).json());
+    await makeContract(api, 'findme', {}, made);     // the own supplier has at least one contract
+    const l = rows(await (await api.get(`${CONTRACTS}?Page=1&PageSize=1000&SupplierId=${C.supplier}`)).json());
     expect(l.length).toBeGreaterThan(0);
-    expect(l.every((c: any) => c.supplierId === SUPPLIER)).toBe(true);
+    expect(l.every((c: any) => c.supplierId === C.supplier)).toBe(true);
   });
   test('search finds a contract by its name', async ({ api }) => {
     const m = await makeContract(api, 'findme', {}, made);
@@ -79,7 +91,7 @@ test.describe('Contract API edge: unknown and malformed ids', () => {
   });
   test('lists for a supplier / service type that does not exist', async ({ api }) => {
     const bad: string[] = [];
-    for (const kind of ['contracts', 'allotments', 'promotions']) for (const [l, p] of [['supplier', `/suppliers/999999999/service-types/2/${kind}`], ['service type', `/suppliers/18/service-types/999999999/${kind}`]]) {
+    for (const kind of ['contracts', 'allotments', 'promotions']) for (const [l, p] of [['supplier', `/suppliers/999999999/service-types/${C.stype}/${kind}`], ['service type', `/suppliers/${C.supplier}/service-types/999999999/${kind}`]]) {
       const r = await api.get(p); if (r.status() !== 404) bad.push(`${kind} unknown ${l} -> ${r.status()}`);
     }
     expect(bad, 'unknown parents must be 404 (same as PAPI-44 / PAPI-80)').toEqual([]);
@@ -101,7 +113,7 @@ test.describe('Contract API edge: unknown and malformed ids', () => {
     }
   });
   test('rate quote: bad input is refused, never a 500', async ({ api }) => {
-    for (const data of [{}, { supplierProductId: 999999999, checkIn: '2027-02-01', nights: 1, rooms: 1, adults: 1 }, { supplierProductId: 1, checkIn: 'abc', nights: 1, rooms: 1, adults: 1 }, { supplierProductId: 1, checkIn: '2027-02-01', nights: 0, rooms: 1, adults: 1 }, { supplierProductId: 1, checkIn: '2027-02-01', nights: -3, rooms: 1, adults: 1 }, { supplierProductId: 1, checkIn: '2027-02-01', nights: 1, rooms: 0, adults: 0 }, { supplierProductId: 1, checkIn: '2027-02-01', nights: 99999, rooms: 99999, adults: 99999 }, { supplierProductId: 1, checkIn: '2027-02-01', nights: 1, rooms: 1, adults: 1, childAges: [-1, 99] }]) {
+    for (const data of [{}, { supplierProductId: 999999999, checkIn: '2027-02-01', nights: 1, rooms: 1, adults: 1 }, { supplierProductId: C.product, checkIn: 'abc', nights: 1, rooms: 1, adults: 1 }, { supplierProductId: C.product, checkIn: '2027-02-01', nights: 0, rooms: 1, adults: 1 }, { supplierProductId: C.product, checkIn: '2027-02-01', nights: -3, rooms: 1, adults: 1 }, { supplierProductId: C.product, checkIn: '2027-02-01', nights: 1, rooms: 0, adults: 0 }, { supplierProductId: C.product, checkIn: '2027-02-01', nights: 99999, rooms: 99999, adults: 99999 }, { supplierProductId: C.product, checkIn: '2027-02-01', nights: 1, rooms: 1, adults: 1, childAges: [-1, 99] }]) {
       const r = await api.raw('POST', `${base()}/rate-quote`, { data }); expect(r.status(), JSON.stringify(data)).toBeLessThan(500);
     }
   });
@@ -109,14 +121,14 @@ test.describe('Contract API edge: unknown and malformed ids', () => {
 
 // ============================================================ part 2: allotments
 const allotBody = (name: string, over: object = {}) => ({
-  supplierId: SUPPLIER, serviceTypeId: STYPE, allotmentName: name, allotmentCode: ('QA' + Math.random().toString(36).slice(2, 7)).toUpperCase(), allotmentType: 0, unitName: 'Unit', supplierProductId: 33, rooms: [], serviceContractId: null,
+  supplierId: C.supplier, serviceTypeId: C.stype, allotmentName: name, allotmentCode: `AKW${digits(4)}`, allotmentType: 0, unitName: 'Tent', supplierProductId: C.product, rooms: [], serviceContractId: null,
   validFrom: '2027-01-01', validTo: '2027-12-31', isPooled: false, pooledUnits: 0, releaseDays: 0, autoRelease: false, notifyByEmail: false, isActive: true, remarks: null, blocks: [], days: [], ...over,
 });
-const RATE = { seasonName: 'S', fromDate: '2027-01-01', toDate: '2027-12-31', supplierProductId: 33, occupancyCode: 'Single', costPrice: 5, markupType: 0, markupValue: 0, minPax: 0, maxPax: 0, minNights: 0, maxNights: 0, sortOrder: 0 };
+const RATE = () => ({ seasonName: 'Full Year 2027', fromDate: '2027-01-01', toDate: '2027-12-31', supplierProductId: C.product, occupancyCode: 'Single', costPrice: 350, markupType: 0, markupValue: 0, minPax: 0, maxPax: 0, minNights: 0, maxNights: 0, sortOrder: 0 });
 let cover: number;
 test.describe.serial('Contract API: allotments', () => {
   let id: number, name: string;
-  test.beforeAll(async ({ api }) => { const m = await makeContract(api, 'cover', { rates: [RATE] }, made); cover = m.id!; });
+  test.beforeAll(async ({ api }) => { const m = await makeContract(api, 'cover', { rates: [RATE()] }, made); cover = m.id!; });
   test('create, list, read back', async ({ api }) => {
     name = nm('Allotment');
     const r = await api.raw('POST', `${base()}/allotments`, { data: allotBody(name, { serviceContractId: cover }) }); const t = await r.text();
@@ -127,9 +139,9 @@ test.describe.serial('Contract API: allotments', () => {
   });
   test('edit is saved', async ({ api }) => {
     const d = await (await api.get(`${ALLOT}/${id}`)).json();
-    const r = await api.raw('PUT', `${ALLOT}/${id}`, { data: { ...d, remarks: 'QA remark', releaseDays: 3 } });
+    const r = await api.raw('PUT', `${ALLOT}/${id}`, { data: { ...d, remarks: 'Release unsold tents 3 days before arrival', releaseDays: 3 } });
     expect(r.status(), await r.text()).toBeLessThan(300);
-    expect(await (await api.get(`${ALLOT}/${id}`)).json()).toMatchObject({ remarks: 'QA remark', releaseDays: 3 });
+    expect(await (await api.get(`${ALLOT}/${id}`)).json()).toMatchObject({ remarks: 'Release unsold tents 3 days before arrival', releaseDays: 3 });
   });
   test('deactivate and activate, release answers without a 500', async ({ api }) => {
     expect((await api.raw('POST', `${ALLOT}/${id}/deactivate`)).status()).toBeLessThan(300);
@@ -157,9 +169,9 @@ test.describe('Contract API: allotment input that must be refused', () => {
 });
 
 // ============================================================ part 3: promotions
-const DISC = (over: object = {}) => ({ fromDate: '2027-01-01', toDate: '2027-12-31', marketId: null, supplierProductId: null, bookBefore: 0, sortOrder: 0, discountType: 0, discountValue: 10, minPax: 0, maxPax: 0, mealPlanCode: null, ...over });
+const DISC = (over: object = {}) => ({ fromDate: '2027-01-01', toDate: '2027-12-31', marketId: null, supplierProductId: null, bookBefore: 0, sortOrder: 0, discountType: 0, discountValue: 15, minPax: 0, maxPax: 0, mealPlanCode: null, ...over });
 const promoBody = (name: string, over: object = {}) => ({
-  supplierId: SUPPLIER, serviceTypeId: STYPE, promotionName: name, promotionCode: ('QA' + Math.random().toString(36).slice(2, 7)).toUpperCase(), currencyId: 161, hasDiscount: true, hasStayPay: false, hasMealUpgrade: false, hasServiceUpgrade: false, hasFoc: false,
+  supplierId: C.supplier, serviceTypeId: C.stype, promotionName: name, promotionCode: `EB${digits(5)}`, currencyId: DMC.currency.AED, hasDiscount: true, hasStayPay: false, hasMealUpgrade: false, hasServiceUpgrade: false, hasFoc: false,
   sellFrom: '2027-01-01', sellTo: '2027-12-31', bookBefore: 0, bookBeforeUnit: 0, validDays: { monday: true, tuesday: true, wednesday: true, thursday: true, friday: true, saturday: true, sunday: true },
   minNights: 1, maxNights: 10, isCombinable: false, isCumulative: false, combinableWithIds: [], rateFor: 0, status: 0, isActive: true, contractIds: [], productIds: [], blackouts: [], discounts: [DISC()], stayPays: [], upgrades: [], focs: [], ...over,
 });
@@ -177,9 +189,9 @@ test.describe.serial('Contract API: promotions', () => {
   });
   test('edit is saved', async ({ api }) => {
     const d = await (await api.get(`${PROMO}/${id}`)).json();
-    const r = await api.raw('PUT', `${PROMO}/${id}`, { data: { ...d, remarks: 'QA remark', maxNights: 14 } });
+    const r = await api.raw('PUT', `${PROMO}/${id}`, { data: { ...d, remarks: 'Valid for bookings made 60 days before arrival', maxNights: 14 } });
     expect(r.status(), await r.text()).toBeLessThan(300);
-    expect(await (await api.get(`${PROMO}/${id}`)).json()).toMatchObject({ remarks: 'QA remark', maxNights: 14 });
+    expect(await (await api.get(`${PROMO}/${id}`)).json()).toMatchObject({ remarks: 'Valid for bookings made 60 days before arrival', maxNights: 14 });
   });
   test('status: Approved is refused (supplier On hold), value 99 is refused, deactivate / activate work', async ({ api }) => {
     expect(isRefused((await api.raw('PUT', `${PROMO}/${id}/status`, { data: { status: 2 } })).status()), 'approve').toBe(true);

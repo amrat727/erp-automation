@@ -13,7 +13,7 @@ import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
  */
 skipUnlessWritesAllowed();
 
-type Screen = { key: string; base: string; a: any; b: any; c: any; scope?: string };
+type Screen = { key: string; base: string; a: any; b: any; c: any; scope?: string; max?: number /* name length limit, default 150 */ };
 const SCREENS: Screen[] = [
   { key: 'branches', base: '/core/accounts/branches', a: { name: 'Dubai Marina Sales Office', cityId: 61, address: 'Marina Plaza, Level 12, Dubai Marina' }, b: { name: 'Deira Visa Counter', cityId: 61, address: 'Al Rigga Road, Deira' }, c: { name: 'Jumeirah Lakes Towers Office', cityId: 61, address: 'Cluster X, JLT' } },
   { key: 'departments', base: '/core/accounts/departments', a: { name: 'Visa Services' }, b: { name: 'Ground Handling' }, c: { name: 'Groups & MICE' } },
@@ -23,7 +23,7 @@ const SCREENS: Screen[] = [
   { key: 'languages', base: '/core/application/languages', a: { name: 'Malayalam', isActive: true }, b: { name: 'Tagalog', isActive: true }, c: { name: 'Persian (Farsi)', isActive: true } },
   { key: 'markets', base: '/core/region/markets', a: { name: 'Levant', countryIds: [], isActive: true }, b: { name: 'Far East', countryIds: [], isActive: true }, c: { name: 'Africa', countryIds: [], isActive: true } },
   { key: 'landmarks', base: '/core/region/landmarks', a: { name: 'Dubai Frame', description: 'Picture-frame landmark in Zabeel Park', cityId: 61, latitude: 25.2354, longitude: 55.3003, isActive: true }, b: { name: 'Global Village', description: 'Seasonal cultural festival park', cityId: 61, latitude: 25.0716, longitude: 55.3087, isActive: true }, c: { name: 'Dubai Creek Harbour', description: 'Waterfront district on Dubai Creek', cityId: 61, latitude: 25.1972, longitude: 55.3448, isActive: true } },
-  { key: 'desks', base: '/core/region/desk-locations', a: { name: 'Dubai Marina Hospitality Desk', partnerSupplierIds: [], isActive: true }, b: { name: 'Deira Hospitality Desk', partnerSupplierIds: [], isActive: true }, c: { name: 'Business Bay Hospitality Desk', partnerSupplierIds: [], isActive: true } },
+  { key: 'desks', base: '/core/region/desk-locations', max: 100, a: { name: 'Dubai Marina Hospitality Desk', partnerSupplierIds: [401], isActive: true }, b: { name: 'Deira Hospitality Desk', partnerSupplierIds: [403], isActive: true }, c: { name: 'Business Bay Hospitality Desk', partnerSupplierIds: [403], isActive: true } },
   { key: 'roomtypes', base: '/core/product/roomtypes', a: { name: 'Quadruple', isActive: true, defaultAdults: 4, defaultChildren: 0, defaultInfants: 0, defaultTotal: 4 }, b: { name: 'Quintuple', isActive: true, defaultAdults: 5, defaultChildren: 0, defaultInfants: 0, defaultTotal: 5 }, c: { name: 'Double for Single Use', isActive: true, defaultAdults: 1, defaultChildren: 0, defaultInfants: 0, defaultTotal: 1 } },
   { key: 'viewtypes', base: '/core/product/viewtypes', a: { name: 'Creek View', isActive: true }, b: { name: 'Fountain View', isActive: true }, c: { name: 'Desert View', isActive: true } },
   { key: 'roomcats', base: '/core/product/roomcategories', a: { name: 'Signature', isActive: true }, b: { name: 'Penthouse', isActive: true }, c: { name: 'Villa', isActive: true } },
@@ -40,18 +40,20 @@ const json = async (r: any) => { try { return await r.json(); } catch { return n
 const STORE_EXACT: [string, string][] = [
   ['Arabic', 'شاطئ خاص'], ['Hindi', 'निजी समुद्र तट'], ['Russian', 'Частный пляж'], ['Chinese', '私人海滩'],
   ['accents and apostrophe', "Café l'Été Children's"], ['ampersand and slash', 'Spa & Wellness / Hammam'], ['brackets and digits', 'Room (2) - Block B #14'],
-  ['script tag as text', '<script>alert(1)</script>'], ['SQL text', "Robert'); DROP TABLE x;--"], ['exactly 150 characters', 'Dubai Marina '.repeat(12).slice(0, 150)],
+  ['script tag as text', '<script>alert(1)</script>'], ['SQL text', "Robert'); DROP TABLE x;--"],
 ];
 const MUST_REFUSE: [string, any][] = [
-  ['an empty name', ''], ['a name of spaces only', '     '], ['a name of 151 characters', 'D'.repeat(151)], ['a name of 5000 characters', 'D'.repeat(5000)],
+  ['an empty name', ''], ['a name of spaces only', '     '], ['a name of 5000 characters', 'D'.repeat(5000)],
   ['a name that is a number', 12345], ['a name that is true', true], ['a name that is a list', ['Dubai']], ['a name that is an object', { en: 'Dubai' }], ['a null name', null],
 ];
 
 for (const S of SCREENS.filter(s => !ONLY || s.key === ONLY)) {
-  test.describe.serial(`Core validation: ${S.key}`, () => {
+  test.describe(`Core validation: ${S.key}`, () => {
     let A: any, B: any;
     const all = async (api: any) => rows(await (await api.get(`${S.base}?page=1&pageSize=2000`)).json());
-    const get = async (api: any, id: number) => json(await api.get(`${S.base}/${id}`));
+    const MAX = S.max ?? 150;
+    /** detail by id; screens without GET /{id} (desks) fall back to the list row */
+    const get = async (api: any, id: number) => { const r = await api.get(`${S.base}/${id}`); if (r.status() === 200) return json(r); return (await all(api)).find((x: any) => x.id === id) ?? null; };
     const sameScope = (x: any, body: any) => !S.scope || x[S.scope] === body[S.scope];
     const findByName = async (api: any, body: any) => (await all(api)).find((x: any) => x.name === body.name && sameScope(x, body));
     const put = (api: any, id: number, body: any) => api.raw('PUT', `${S.base}/${id}`, { data: { ...body, id } });
@@ -108,6 +110,17 @@ for (const S of SCREENS.filter(s => !ONLY || s.key === ONLY)) {
       await put(api, A.id, S.a);
       expect(r.status(), t.slice(0, 200)).toBeLessThan(300);
       expect(back, 'comes back exactly as sent').toBe(text);
+    });
+
+    test(`stored exactly: a name of exactly the limit (${S.max ?? 150} characters)`, async ({ api }) => {
+      const text = 'Dubai Marina '.repeat(20).slice(0, MAX);
+      const r = await put(api, A.id, { ...S.a, name: text }); const t = await r.text();
+      const back = (await get(api, A.id))?.name; await put(api, A.id, S.a);
+      expect(r.status(), t.slice(0, 200)).toBeLessThan(300); expect(back).toBe(text);
+    });
+    test(`refused: a name one character over the limit (${(S.max ?? 150) + 1})`, async ({ api }) => {
+      const { status, text, saved } = await mustRefuse(api, { ...S.c, name: 'D'.repeat(MAX + 1) }); note(`${status} ${text.slice(0, 150)}`);
+      expect(saved.map((x: any) => x.id), 'nothing saved').toEqual([]); expect(isRefused(status), `HTTP ${status}`).toBe(true);
     });
 
     // ---------------------------------------------------------------- must be refused

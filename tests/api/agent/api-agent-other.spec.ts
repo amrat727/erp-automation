@@ -1,5 +1,6 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
-import { AG, agentBody, uniq, make, retireAll, isRefused, RUN } from '../_helpers/agent-helpers';
+import { AG, BLOCKED, APPROVED, retireAll, isRefused, ensureAgent, setStatus } from '../_helpers/agent-helpers';
+import { DMC } from '../_helpers/dmc-data';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
@@ -7,17 +8,24 @@ skipUnlessWritesAllowed();
 
 /*
  * Agent API - the remaining areas: on-behalf, supplier access, bank accounts, agent tiers, image upload, invoices (bad input only),
- * credit-request resolve (unknown id only), company agent-credit policy (read only). QA agents only; all end Blocked + inactive.
+ * credit-request resolve (unknown id only), company agent-credit policy (read only). DMC: only this file's own realistic agents, found by name
+ * and reused every run (On hold; the 3 on-behalf agents are Approved for that check and Blocked again after it). Tiers made here are deleted.
  * SAFETY: no real agent's request is resolved, no invoice is created, the company agent-credit policy is never written.
  */
 const made: number[] = [];
-test.afterAll(async ({ api }) => { await retireAll(api, made); for (const x of await (await api.get('/commercial/agent-tiers')).json()) if (String(x.name).startsWith('QA Auto API Tier') && !x.agentCount) await api.raw('DELETE', `/commercial/agent-tiers/${x.id}`); });
+const TIER = 'Emerald Partner (Corporate Agencies)', TIER2 = 'Emerald Partner Plus (Corporate Agencies)', TIER_RANK = 'Ruby Partner (Online Agencies)';
+test.afterAll(async ({ api }) => { await retireAll(api, made); for (const x of await (await api.get('/commercial/agent-tiers')).json()) if ([TIER, TIER2, TIER_RANK].includes(String(x.name)) && !x.agentCount) await api.raw('DELETE', `/commercial/agent-tiers/${x.id}`); });
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
 
 test.describe.serial('Agent API: login on behalf (delegates)', () => {
   let a: number, b: number, c: number;
-  test.beforeAll(async ({ api }) => { a = (await make(api, 'obA', {}, made)).id!; b = (await make(api, 'obB', {}, made)).id!; c = (await make(api, 'obC', {}, made)).id!; for (const x of [a, b, c]) { const d = await (await api.get(`${AG}/${x}`)).json(); await api.raw('PUT', `${AG}/${x}`, { data: agentBody(d.agentName, { status: 1 }) }); } });
+  test.beforeAll(async ({ api }) => {
+    a = await ensureAgent(api, 'Vindhya Valley Tours Pvt Ltd'); b = await ensureAgent(api, 'Narmada Holidays LLP'); c = await ensureAgent(api, 'Godavari Getaways Pvt Ltd');
+    for (const x of [a, b, c]) await setStatus(api, x, APPROVED);   // on-behalf needs Approved agents (On hold -> Approved, or Blocked -> Approved on reuse)
+    await api.raw('PUT', `${AG}/${a}/on-behalf`, { data: { delegateAgentIds: [] } });   // start clean if an earlier run stopped half-way
+  });
+  test.afterAll(async ({ api }) => { await api.raw('PUT', `${AG}/${a}/on-behalf`, { data: { delegateAgentIds: [] } }); for (const x of [a, b, c]) await setStatus(api, x, BLOCKED); });
 
   test('read: limit per agent, no delegates yet', async ({ api }) => {
     const r = await (await api.get(`${AG}/${a}/on-behalf`)).json();
@@ -25,7 +33,7 @@ test.describe.serial('Agent API: login on behalf (delegates)', () => {
     expect(r.delegates).toEqual([]);
   });
   test('grant one delegate, read it back on both sides', async ({ api }) => {
-    const res = await api.raw('PUT', `${AG}/${a}/on-behalf`, { data: { delegateAgentIds: [b], message: 'QA Auto API' } });
+    const res = await api.raw('PUT', `${AG}/${a}/on-behalf`, { data: { delegateAgentIds: [b], message: 'Narmada Holidays may book on our behalf for the Dubai group series' } });
     expect(res.status(), await res.text()).toBeLessThan(300);
     const r = await (await api.get(`${AG}/${a}/on-behalf`)).json();
     expect(r.delegates.map((d: any) => d.delegateAgentId)).toEqual([b]);
@@ -62,7 +70,7 @@ test.describe.serial('Agent API: login on behalf (delegates)', () => {
     expect(isRefused(res.status()), 'HTTP ' + res.status()).toBe(true);
   });
   test('an empty list removes the delegates', async ({ api }) => {
-    const res = await api.raw('PUT', `${AG}/${a}/on-behalf`, { data: { delegateAgentIds: [], message: 'QA Auto API remove' } });
+    const res = await api.raw('PUT', `${AG}/${a}/on-behalf`, { data: { delegateAgentIds: [], message: 'Group series finished' } });
     expect(res.status(), await res.text()).toBeLessThan(300);
     expect((await (await api.get(`${AG}/${a}/on-behalf`)).json()).delegates.length).toBe(0);
   });
@@ -70,20 +78,20 @@ test.describe.serial('Agent API: login on behalf (delegates)', () => {
 
 test.describe('Agent API: supplier access', () => {
   let id: number;
-  test.beforeAll(async ({ api }) => { id = (await make(api, 'supacc', {}, made)).id!; });
+  test.beforeAll(async ({ api }) => { id = await ensureAgent(api, 'Kaziranga Trails Pvt Ltd'); });
   test('read: four product groups, nothing customised on a new agent', async ({ api }) => {
     const r = await (await api.get(`${AG}/${id}/supplier-access`)).json();
     test.info().annotations.push({ type: 'note', description: 'groups on a new agent: ' + r.products.length });
     expect(r.products.length).toBeGreaterThanOrEqual(0);
   });
   test('save the same state back and read it', async ({ api }) => {
-    expect((await api.raw('PUT', `${AG}/${id}/products`, { data: { productTypeIds: [1] } })).status()).toBeLessThan(300);
-    const body = { products: [1].map(category => ({ category, inventory: 'Both', enabledProviderIds: null })) };
+    expect((await api.raw('PUT', `${AG}/${id}/products`, { data: { productTypeIds: [DMC.productType.Hotel] } })).status()).toBeLessThan(300);
+    const body = { products: [DMC.productType.Hotel].map(category => ({ category, inventory: 'Both', enabledProviderIds: null })) };
     const res = await api.raw('PUT', `${AG}/${id}/supplier-access`, { data: body });
     expect(res.status(), await res.text()).toBeLessThan(300);
   });
   test('refused: unknown category, unknown inventory, unknown supplier id', async ({ api }) => {
-    const bad = [{ category: 999 }, { category: 1, inventory: 'NoSuchInventory' }, { category: 1, inventory: 'Both', enabledProviderIds: [999999999] }];
+    const bad = [{ category: 999 }, { category: DMC.productType.Hotel, inventory: 'NoSuchInventory' }, { category: DMC.productType.Hotel, inventory: 'Both', enabledProviderIds: [999999999] }];
     const fails: string[] = [];
     for (const p of bad) { const res = await api.raw('PUT', `${AG}/${id}/supplier-access`, { data: { products: [p] } }); if (!isRefused(res.status())) fails.push(`${JSON.stringify(p)} -> ${res.status()}`); }
     expect(fails).toEqual([]);
@@ -95,22 +103,22 @@ test.describe('Agent API: supplier access', () => {
 
 test.describe('Agent API: bank accounts of an agent currency', () => {
   let id: number;
-  test.beforeAll(async ({ api }) => { id = (await make(api, 'bank', {}, made)).id!; });
-  const put = (api: any, accounts: any) => api.raw('PUT', `${AG}/${id}/currencies/161/bank-accounts`, { data: { accounts } });
+  test.beforeAll(async ({ api }) => { id = await ensureAgent(api, 'Chilika Lake Holidays Pvt Ltd'); });
+  const put = (api: any, accounts: any) => api.raw('PUT', `${AG}/${id}/currencies/${DMC.currency.AED}/bank-accounts`, { data: { accounts } });
   test('save two accounts, read them back, exactly one primary', async ({ api }) => {
-    const res = await put(api, [{ payTo: 'QA Payee', banker: 'QA Bank', accountNumber: '123456789', ibanIfsc: 'AE070331234567890123456', swiftCode: 'QABKAEAA', isPrimary: true }, { payTo: 'QA Payee 2', banker: 'QA Bank 2', accountNumber: '987654321', isPrimary: false }]);
+    const res = await put(api, [{ payTo: 'Chilika Lake Holidays Pvt Ltd', banker: 'HDFC Bank', accountNumber: '50100234567812', ibanIfsc: 'HDFC0000060', swiftCode: 'HDFCINBB', isPrimary: true }, { payTo: 'Chilika Lake Holidays Pvt Ltd', banker: 'ICICI Bank', accountNumber: '000405012345', isPrimary: false }]);
     expect(res.status(), await res.text()).toBeLessThan(300);
-    const c = (await (await api.get(`${AG}/${id}/currencies`)).json()).find((x: any) => x.currencyId === 161);
+    const c = (await (await api.get(`${AG}/${id}/currencies`)).json()).find((x: any) => x.currencyId === DMC.currency.AED);
     expect(c.bankAccounts.length).toBe(2);
     expect(c.bankAccounts.filter((x: any) => x.isPrimary).length).toBe(1);
   });
   test('two primary accounts are refused', async ({ api }) => {
-    const res = await put(api, [{ payTo: 'A', accountNumber: '1', isPrimary: true }, { payTo: 'B', accountNumber: '2', isPrimary: true }]);
+    const res = await put(api, [{ payTo: 'Chilika Lake Holidays Pvt Ltd', accountNumber: '50100234567812', isPrimary: true }, { payTo: 'Chilika Lake Holidays Pvt Ltd', accountNumber: '000405012345', isPrimary: true }]);
     expect(isRefused(res.status()), 'HTTP ' + res.status()).toBe(true);
   });
   test('refused: no account number, invalid swift, 500 character payee', async ({ api }) => {
     const fails: string[] = [];
-    for (const [l, a] of [['no number', { payTo: 'A', isPrimary: true }], ['bad swift', { payTo: 'A', accountNumber: '1', swiftCode: '!!', isPrimary: true }], ['long payee', { payTo: 'P'.repeat(500), accountNumber: '1', isPrimary: true }]] as [string, any][]) {
+    for (const [l, a] of [['no number', { payTo: 'Chilika Lake Holidays Pvt Ltd', isPrimary: true }], ['bad swift', { payTo: 'Chilika Lake Holidays Pvt Ltd', accountNumber: '50100234567812', swiftCode: '!!', isPrimary: true }], ['long payee', { payTo: 'P'.repeat(500), accountNumber: '50100234567812', isPrimary: true }]] as [string, any][]) {
       const res = await put(api, [a]); if (!isRefused(res.status())) fails.push(`${l} -> ${res.status()}`);
     }
     expect(fails).toEqual([]);
@@ -126,15 +134,15 @@ test.describe('Agent API: bank accounts of an agent currency', () => {
     expect((await api.raw('DELETE', `${AG}/${id}/currencies/999999999`)).status()).toBe(404);
   });
   test('the default currency cannot be switched off', async ({ api }) => {
-    const res = await api.raw('PUT', `${AG}/${id}/currencies/161/active`, { data: { isActive: false } });
-    const c = (await (await api.get(`${AG}/${id}/currencies`)).json()).find((x: any) => x.currencyId === 161);
+    const res = await api.raw('PUT', `${AG}/${id}/currencies/${DMC.currency.AED}/active`, { data: { isActive: false } });
+    const c = (await (await api.get(`${AG}/${id}/currencies`)).json()).find((x: any) => x.currencyId === DMC.currency.AED);
     expect(isRefused(res.status()) || c.isActive, 'default currency switched off: HTTP ' + res.status()).toBe(true);
   });
 });
 
 test.describe('Agent API: agent tier rank (stand-alone)', () => {
   test('a negative tier rank is refused', async ({ api }) => {
-    const res = await api.raw('POST', '/commercial/agent-tiers', { data: { name: uniq('rank'), rank: -1, isActive: true } }); const j: any = await res.json().catch(() => null);
+    const res = await api.raw('POST', '/commercial/agent-tiers', { data: { name: TIER_RANK, rank: -1, isActive: true } }); const j: any = await res.json().catch(() => null);
     if (j?.id) await api.raw('DELETE', `/commercial/agent-tiers/${j.id}`);
     expect(isRefused(res.status()), 'rank -1: HTTP ' + res.status()).toBe(true);
   });
@@ -142,18 +150,18 @@ test.describe('Agent API: agent tier rank (stand-alone)', () => {
 
 test.describe.serial('Agent API: agent tiers', () => {
   let tid: number;
-  const name = `QA Auto API Tier ${RUN}`;
+  const name = TIER;
   test('create, list, edit', async ({ api }) => {
-    const c = await api.raw('POST', '/commercial/agent-tiers', { data: { name, description: 'QA', rank: 90, isActive: true } });
+    const c = await api.raw('POST', '/commercial/agent-tiers', { data: { name, description: 'Corporate agencies with over 50 bookings a year', rank: 90, isActive: true } });
     expect(c.status(), await c.text()).toBeLessThan(300);
     const j: any = await c.json(); tid = j.id ?? j.agentTierId;
     expect(tid).toBeTruthy();
     expect((await (await api.get('/commercial/agent-tiers')).json()).some((t: any) => (t.id ?? t.agentTierId) === tid)).toBe(true);
-    const u = await api.raw('PUT', `/commercial/agent-tiers/${tid}`, { data: { name: name + ' edited', description: 'QA 2', rank: 91, isActive: true } });
+    const u = await api.raw('PUT', `/commercial/agent-tiers/${tid}`, { data: { name: TIER2, description: 'Corporate agencies with over 100 bookings a year', rank: 91, isActive: true } });
     expect(u.status(), await u.text()).toBeLessThan(300);
   });
   test('the same tier name twice is refused', async ({ api }) => {
-    const c = await api.raw('POST', '/commercial/agent-tiers', { data: { name: name + ' edited', rank: 92, isActive: true } });
+    const c = await api.raw('POST', '/commercial/agent-tiers', { data: { name: TIER2, rank: 92, isActive: true } });
     const j: any = await c.json().catch(() => null);
     if (j?.id) await api.raw('DELETE', `/commercial/agent-tiers/${j.id}`);
     expect(isRefused(c.status()), 'HTTP ' + c.status()).toBe(true);
@@ -168,7 +176,7 @@ test.describe.serial('Agent API: agent tiers', () => {
     expect(fails).toEqual([]);
   });
   test('assign the tier to an agent, then deleting a tier in use is refused', async ({ api }) => {
-    const id = (await make(api, 'tier', {}, made)).id!;
+    const id = await ensureAgent(api, 'Sundarbans Journeys LLP');
     const put = await api.raw('PUT', `${AG}/${id}/commercial`, { data: { agentTierId: tid } });
     if (put.status() === 400 && /doesn't have Commercial/.test(await put.text())) { test.info().annotations.push({ type: 'note', description: 'company plan has no Agent Tiers feature - tier assignment is refused by design; in-use delete not testable' }); return; }
     expect(put.status(), await put.text()).toBeLessThan(300);
@@ -178,7 +186,7 @@ test.describe.serial('Agent API: agent tiers', () => {
     expect(isRefused(del.status()) || still, 'a tier used by an agent was deleted: HTTP ' + del.status()).toBe(true);
     await api.raw('PUT', `${AG}/${id}/commercial`, { data: { agentTierId: null } });
   });
-  test('cleanup: delete the QA tier, unknown tier -> 404', async ({ api }) => {
+  test('cleanup: delete the tier made here, unknown tier -> 404', async ({ api }) => {
     expect([200, 204, 400, 409]).toContain((await api.raw('DELETE', `/commercial/agent-tiers/${tid}`)).status());
     expect((await api.raw('DELETE', '/commercial/agent-tiers/999999999')).status()).toBe(404);
     expect((await api.raw('PUT', '/commercial/agent-tiers/999999999', { data: { name: 'x', rank: 1, isActive: true } })).status()).toBe(404);
@@ -187,7 +195,7 @@ test.describe.serial('Agent API: agent tiers', () => {
 
 test.describe('Agent API: image upload', () => {
   let id: number;
-  test.beforeAll(async ({ api }) => { id = (await make(api, 'img', {}, made)).id!; });
+  test.beforeAll(async ({ api }) => { id = await ensureAgent(api, 'Aravalli Heritage Tours Pvt Ltd'); });
   const up = (api: any, file: any, agent: number | string = id) => api.raw('POST', `${AG}/${agent}/image`, { multipart: { file }, timeout: 120_000 });
   test('a PNG is accepted, the url is on the agent and readable, delete removes it', async ({ api }) => {
     const res = await up(api, { name: 'a.png', mimeType: 'image/png', buffer: PNG });
@@ -232,13 +240,15 @@ test.describe('Agent API: image upload', () => {
 });
 
 test.describe('Agent API: invoices, credit requests, company policy (read and bad input only)', () => {
+  let own: number;   // DMC: the bad invoices point at this file's own agent, so a broken refusal can never invoice a real agent
+  test.beforeAll(async ({ api }) => { own = await ensureAgent(api, 'Kaziranga Trails Pvt Ltd'); });
   test('create invoice with bad input is refused and no invoice appears', async ({ api }) => {
     const before = (await (await api.get('/accounts/agent-invoices?page=1&pageSize=1')).json()).totalCount;
     const bad: [string, any][] = [
-      ['empty body', {}], ['no agent, no reservation', { invoiceDate: '2026-12-01', lines: [] }], ['agent that does not exist', { agentId: 999999999, invoiceDate: '2026-12-01', currencyId: 161, lines: [{ description: 'x', netAmount: 1, taxAmount: 0 }] }],
-      ['reservation that does not exist', { reservationId: 999999999, invoiceDate: '2026-12-01', lines: [] }], ['bad date', { agentId: 1, invoiceDate: 'abc', lines: [] }],
-      ['due date before invoice date', { agentId: 1, invoiceDate: '2026-12-01', dueDate: '2020-01-01', currencyId: 161, lines: [{ description: 'x', netAmount: 1, taxAmount: 0 }] }],
-      ['no lines', { agentId: 1, invoiceDate: '2026-12-01', currencyId: 161, lines: [] }],
+      ['empty body', {}], ['no agent, no reservation', { invoiceDate: '2026-12-01', lines: [] }], ['agent that does not exist', { agentId: 999999999, invoiceDate: '2026-12-01', currencyId: DMC.currency.AED, lines: [{ description: 'Desert safari, 2 adults', netAmount: 1, taxAmount: 0 }] }],
+      ['reservation that does not exist', { reservationId: 999999999, invoiceDate: '2026-12-01', lines: [] }], ['bad date', { agentId: own, invoiceDate: 'abc', lines: [] }],
+      ['due date before invoice date', { agentId: own, invoiceDate: '2026-12-01', dueDate: '2020-01-01', currencyId: DMC.currency.AED, lines: [{ description: 'Desert safari, 2 adults', netAmount: 1, taxAmount: 0 }] }],
+      ['no lines', { agentId: own, invoiceDate: '2026-12-01', currencyId: DMC.currency.AED, lines: [] }],
     ];
     const fails: string[] = [];
     for (const [l, d] of bad) { const res = await api.raw('POST', '/accounts/agent-invoices', { data: d }); if (!isRefused(res.status())) fails.push(`${l} -> ${res.status()}`); }
@@ -246,7 +256,7 @@ test.describe('Agent API: invoices, credit requests, company policy (read and ba
     expect((await (await api.get('/accounts/agent-invoices?page=1&pageSize=1')).json()).totalCount, 'no invoice created').toBe(before);
   });
   test('cancel / credit note of an invoice that does not exist -> 404', async ({ api }) => {
-    expect((await api.raw('POST', '/accounts/agent-invoices/999999999/cancel', { data: { reason: 'x' } })).status()).toBe(404);
+    expect((await api.raw('POST', '/accounts/agent-invoices/999999999/cancel', { data: { reason: 'Raised in error' } })).status()).toBe(404);
     expect((await api.raw('POST', '/accounts/agent-invoices/999999999/credit-notes', { data: { creditDate: '2026-12-01', lines: [] } })).status()).toBe(404);
   });
   test('invoice export and template answer without a 500; upload of a non-Excel file is refused', async ({ api }) => {
@@ -264,7 +274,7 @@ test.describe('Agent API: invoices, credit requests, company policy (read and ba
   test('company agent-credit policy: read, and writes with bad input are refused (policy is never saved with good input)', async ({ api }) => {
     const pol = await (await api.get('/agent/credit-policy')).json();
     expect(typeof pol.allowed).toBe('boolean');
-    const companyId = 2;
+    const companyId = DMC.companyId;
     const g = await api.get(`/core/companies/${companyId}/agent-credit`);
     expect(g.status()).toBeLessThan(500);
     const cur = g.status() === 200 ? await g.json() : null;

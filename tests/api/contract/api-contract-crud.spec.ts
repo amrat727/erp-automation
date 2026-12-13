@@ -1,19 +1,22 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
-import { CONTRACTS, SUPPLIER, STYPE, base, contractBody, uniq, makeContract, retire, retireAll, allContracts, isRefused } from '../_helpers/contract-helpers';
+import { C, CONTRACTS, base, contractBody, uniq, code, makeContract, retire, retireAll, allContracts, isRefused, ensureOwnSupplier } from '../_helpers/contract-helpers';
+import { DMC } from '../_helpers/dmc-data';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
 skipUnlessWritesAllowed();
 
 /*
- * Contract API - create / edit / status / copy / activate / deactivate on "QA Auto API Contract <run>" records (supplier 18 "Testing season 3", Excursion).
- * Rules (product owner): Sell from MAY be earlier than Valid from (not a bug); Testing season 3 is On hold so contracts cannot be Approved;
+ * Contract API (company DMC) - create / edit / status / copy / activate / deactivate on "Al Khayma Desert Camp 2027 Contract - ..." records of the test's
+ * OWN supplier "Al Khayma Desert Camp LLC" (On hold, Excursion) and its own product "Overnight Desert Camp with BBQ Dinner". Real DMC contracts are never written.
+ * Rules (product owner): Sell from MAY be earlier than Valid from (not a bug); the own supplier is On hold so contracts cannot be Approved;
  * records end Draft + inactive. Bug-evidence checks (input that must be refused) are outside the serial chain and clean up strays.
  */
 const made: number[] = [];
+test.beforeAll(async ({ api }) => { await ensureOwnSupplier(api); });
 test.afterAll(async ({ api }) => { await retireAll(api, made); });
 
-const rate = (over: object = {}) => ({ seasonName: 'S', fromDate: '2027-01-01', toDate: '2027-12-31', supplierProductId: 33, occupancyCode: 'Single', costPrice: 5, markupType: 0, markupValue: 0, minPax: 0, maxPax: 0, minNights: 0, maxNights: 0, sortOrder: 0, ...over });
+const rate = (over: object = {}) => ({ seasonName: 'Full Year 2027', fromDate: '2027-01-01', toDate: '2027-12-31', supplierProductId: C.product, occupancyCode: 'Single', costPrice: 350, markupType: 0, markupValue: 0, minPax: 0, maxPax: 0, minNights: 0, maxNights: 0, sortOrder: 0, ...over });
 
 test.describe.serial('Contract API: create, edit, status, copy, deactivate', () => {
   let id: number, name: string, rv: string;
@@ -23,13 +26,13 @@ test.describe.serial('Contract API: create, edit, status, copy, deactivate', () 
     id = m.id!; name = m.body.contractName;
     expect(id).toBeGreaterThan(0);
     const row = (await allContracts(api)).find((c: any) => c.id === id);
-    expect(row).toMatchObject({ contractName: name, supplierId: SUPPLIER, serviceTypeId: STYPE, status: 0, isActive: true, validFrom: '2027-01-01', validTo: '2027-12-31' });
+    expect(row).toMatchObject({ contractName: name, supplierId: C.supplier, serviceTypeId: C.stype, status: 0, isActive: true, validFrom: '2027-01-01', validTo: '2027-12-31' });
     const per = rows(await (await api.get(`${base()}/contracts`)).json());
     expect(per.some((c: any) => c.id === id)).toBe(true);
   });
   test('GET one: all the sent fields come back', async ({ api }) => {
     const d = await (await api.get(`${CONTRACTS}/${id}`)).json();
-    expect(d).toMatchObject({ id, contractName: name, currencyId: 161, rateBasis: 0, priority: 1, validFrom: '2027-01-01', validTo: '2027-12-31', status: 0, hasCommission: false });
+    expect(d).toMatchObject({ id, contractName: name, currencyId: DMC.currency.AED, rateBasis: 0, priority: 1, validFrom: '2027-01-01', validTo: '2027-12-31', status: 0, hasCommission: false });
     expect(d.rowVersion).toBeTruthy(); rv = d.rowVersion;
   });
   test('sell from before valid from is allowed (product owner rule)', async ({ api }) => {
@@ -40,17 +43,17 @@ test.describe.serial('Contract API: create, edit, status, copy, deactivate', () 
   });
   test('edit: name, remarks, commission, inclusion are saved', async ({ api }) => {
     const d = await (await api.get(`${CONTRACTS}/${id}`)).json();
-    const res = await api.raw('PUT', `${CONTRACTS}/${id}`, { data: { ...d, contractName: name + ' edited', remarks: 'QA remark', hasCommission: true, commissionType: 0, commissionValue: 10, inclusion: 'Lunch' } });
+    const res = await api.raw('PUT', `${CONTRACTS}/${id}`, { data: { ...d, contractName: name + ' edited', remarks: 'Rates confirmed with the camp manager', hasCommission: true, commissionType: 0, commissionValue: 10, inclusion: 'BBQ dinner, camel ride and sandboarding' } });
     expect(res.status(), await res.text()).toBeLessThan(300);
     const n = await (await api.get(`${CONTRACTS}/${id}`)).json();
-    expect(n).toMatchObject({ contractName: name + ' edited', remarks: 'QA remark', hasCommission: true, commissionValue: 10, inclusion: 'Lunch' });
+    expect(n).toMatchObject({ contractName: name + ' edited', remarks: 'Rates confirmed with the camp manager', hasCommission: true, commissionValue: 10, inclusion: 'BBQ dinner, camel ride and sandboarding' });
     name = name + ' edited';
   });
   test('stale row version: a save with the OLD version is refused (no silent overwrite)', async ({ api }) => {
     const cur = await (await api.get(`${CONTRACTS}/${id}`)).json();
-    const res = await api.raw('PUT', `${CONTRACTS}/${id}`, { data: { ...cur, rowVersion: rv, remarks: 'stale write' } });
+    const res = await api.raw('PUT', `${CONTRACTS}/${id}`, { data: { ...cur, rowVersion: rv, remarks: 'Rates to be reconfirmed' } });
     expect(isRefused(res.status()), 'HTTP ' + res.status()).toBe(true);
-    expect((await (await api.get(`${CONTRACTS}/${id}`)).json()).remarks).not.toBe('stale write');
+    expect((await (await api.get(`${CONTRACTS}/${id}`)).json()).remarks).not.toBe('Rates to be reconfirmed');
   });
   test('status: Draft -> 1 -> Draft works, Approved is refused (supplier On hold), 4 cannot be set directly', async ({ api }) => {
     const put = (s: number) => api.raw('PUT', `${CONTRACTS}/${id}/status`, { data: { status: s } });
@@ -98,7 +101,7 @@ test.describe('Contract API: rates and policies', () => {
       expect(m.res.status(), m.text).toBe(201);
       const d = await (await api.get(`${CONTRACTS}/${m.id}`)).json();
       expect(d.rates.length).toBe(1);
-      expect(d.rates[0]).toMatchObject({ costPrice: 5, supplierProductId: 33 });
+      expect(d.rates[0]).toMatchObject({ costPrice: 350, supplierProductId: C.product });
       expect(d.cancellationPolicies.length).toBe(1);
     } finally { for (const i of ids) await retire(api, i); }
   });
@@ -145,17 +148,17 @@ test.describe('Contract API: input that must be refused (each check cleans up a 
   });
   test('supplier or service type that does not exist: create is refused', async ({ api }) => {
     const fails: string[] = [];
-    for (const [l, path] of [['supplier', '/suppliers/999999999/service-types/2/contracts'], ['service type', '/suppliers/18/service-types/999999999/contracts']]) {
-      const r = await api.raw('POST', path, { data: contractBody(uniq('ghost'), { supplierId: l === 'supplier' ? 999999999 : SUPPLIER, serviceTypeId: l === 'service type' ? 999999999 : STYPE }) });
+    for (const [l, path] of [['supplier', `/suppliers/999999999/service-types/${C.stype}/contracts`], ['service type', `/suppliers/${C.supplier}/service-types/999999999/contracts`]]) {
+      const r = await api.raw('POST', path, { data: contractBody(uniq('ghost'), { supplierId: l === 'supplier' ? 999999999 : C.supplier, serviceTypeId: l === 'service type' ? 999999999 : C.stype }) });
       const t = await r.text(); try { const j = JSON.parse(t); if (typeof j === 'number') await retire(api, j); } catch { /* */ }
       if (!isRefused(r.status())) fails.push(`${l} -> ${r.status()}`);
     }
     expect(fails).toEqual([]);
   });
   test('the same contract code twice for one supplier is refused', async ({ api }) => {
-    const ids: number[] = []; const code = 'QADUP' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const ids: number[] = []; const dup = code();
     try {
-      const a = await makeContract(api, 'dup1', { contractCode: code }, ids); const b = await makeContract(api, 'dup2', { contractCode: code }, ids);
+      const a = await makeContract(api, 'dup1', { contractCode: dup }, ids); const b = await makeContract(api, 'dup2', { contractCode: dup }, ids);
       expect(a.res.status()).toBe(201);
       expect(isRefused(b.res.status()), 'same code twice: HTTP ' + b.res.status()).toBe(true);
     } finally { for (const i of ids) await retire(api, i); }
