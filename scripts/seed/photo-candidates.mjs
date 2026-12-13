@@ -19,6 +19,11 @@ const SLOTS = {
   'safari': 'desert safari 4x4 dunes', 'camel': 'camel ride desert', 'bbq': 'desert camp dinner', 'mosque': 'white marble mosque domes', 'citybus': 'sightseeing bus', 'dhow': 'dhow boat',
   'marina': 'marina night skyscrapers', 'coaster': 'roller coaster', 'park': 'amusement park', 'gallery': 'art museum interior', 'deck': 'observation deck skyline', 'passport': 'passport',
   'sedan2': 'Toyota Camry', 'van2': 'Toyota HiAce', 'van3': 'Mercedes-Benz V-Class', 'sedan3': 'Mercedes-Benz E-Class W213',
+  // 13 Dec 2026: theme park products of Capital Leisure Tickets
+  'snow': 'indoor ski slope', 'flowers': 'flower garden', 'lights': 'light festival lanterns night', 'fair': 'night market lights',
+  'vr': 'virtual reality headset', 'arcade': 'amusement arcade', 'zoo': 'giraffe', 'jungle': 'tropical greenhouse plants',
+  'climb': 'indoor climbing wall', 'tunnel': 'indoor skydiving wind tunnel', 'dino': 'dinosaur model park', 'slide': 'water park',
+  'kids': 'children playground', 'zipline': 'zip line',
 };
 const out = {};
 for (const [slot, q] of Object.entries(SLOTS)) {
