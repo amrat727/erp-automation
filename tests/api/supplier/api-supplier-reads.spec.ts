@@ -76,9 +76,9 @@ test.describe('Supplier API: list, detail, summary', () => {
   });
 
   test('the supplier lookup search finds a supplier by part of its name, in any capitals', async ({ api }) => {
-    for (const q of ['marina', 'MARINA', 'Bay Hot']) {
+    for (const q of ['rove', 'ROVE', 'Downt']) {
       const found = rows(await (await api.get(`/suppliers?search=${encodeURIComponent(q)}&take=20`)).json());
-      expect(found.map((s: any) => s.name).join('|'), q).toMatch(/Marina Bay Hotel/);
+      expect(found.map((s: any) => s.name).join('|'), q).toMatch(/Rove Downtown/);
     }
   });
 
