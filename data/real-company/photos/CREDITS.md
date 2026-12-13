@@ -67,3 +67,12 @@ All photos are from Wikimedia Commons under a free licence; none shows the real 
 | coaster_5 | Roller coaster, North Korea 04.jpg | David Clayton Ellsworth | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Roller_coaster,_North_Korea_04.jpg |
 | passport_2 | Four Different Passports.jpg | Horizon206 | CC0 | https://commons.wikimedia.org/wiki/File:Four_Different_Passports.jpg |
 | passport_3 | Russian passport with stamps.jpg | ChelizTolyattida | CC0 | https://commons.wikimedia.org/wiki/File:Russian_passport_with_stamps.jpg |
+
+- coaster_6: "Roller Coaster Prater Vienna.jpg" by Jebulon, CC0, https://commons.wikimedia.org/wiki/File:Roller_Coaster_Prater_Vienna.jpg (Capital Leisure theme parks, 13 Dec 2026)
+- park_4: "Tokyo Summerland amusement park 3.jpg" by Syced, CC0, https://commons.wikimedia.org/wiki/File:Tokyo_Summerland_amusement_park_3.jpg (Capital Leisure theme parks, 13 Dec 2026)
+- a3_6: "Verrückt (water slide) (32137294436) (cropped).jpg" by elisfkc from Orlando, FL, United States, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Verr%C3%BCckt_(water_slide)_(32137294436)_(cropped).jpg (Capital Leisure theme parks, 13 Dec 2026)
+- a2_1: "Georgia Aquarium - Ocean Voyager Tunnel Jan 2006.jpg" by Diliff, CC BY 2.5, https://commons.wikimedia.org/wiki/File:Georgia_Aquarium_-_Ocean_Voyager_Tunnel_Jan_2006.jpg (Capital Leisure theme parks, 13 Dec 2026)
+- tunnel_5: "IFly Indoor Skydiving (31888345242).jpg" by Montgomery County Planning Commission, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:IFly_Indoor_Skydiving_(31888345242).jpg (Capital Leisure theme parks, 13 Dec 2026)
+- climb_1: "Indoor Climbing Wall Bouldering Mats.jpg" by amrufm, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Indoor_Climbing_Wall_Bouldering_Mats.jpg (Capital Leisure theme parks, 13 Dec 2026)
+- park_6: "Greenland Amusement Park, Arao (32703441654).jpg" by Martin Lewison, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Greenland_Amusement_Park,_Arao_(32703441654).jpg (Capital Leisure theme parks, 13 Dec 2026)
+- coaster_1: "Roller coaster at Kozhikode.jpg" by Ganesh Mohan T, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Roller_coaster_at_Kozhikode.jpg (Capital Leisure theme parks, 13 Dec 2026)
