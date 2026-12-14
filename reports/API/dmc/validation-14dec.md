@@ -13,12 +13,15 @@ All modules, one file at a time, with ALLOW_DMC_WRITES=1, realistic data, and th
 | Contracts | 2 | 116 | 1 | 1 local trace-file glitch (re-run, after the supplier fix) |
 | Commercial / Products | 2 | 175 | 13 | plan limits, flight search 503, PAPI-158 |
 | Reservations / CRM | 3 | 273 | 7 | status 11 not active on DMC |
-| Accounts | 2 | 310 | 2 | most posting tests SKIPPED: income account lookup failed |
+| Accounts | 2 | 375 | 1 | after the fix (re-run 14 Dec morning): 107/109 flows + 268 masters; PAPI-165 |
 
 ## New bugs raised in Jira
 - **PAPI-161** View Types and Room Categories save an EMPTY name (records 48 / 298, now inactive)
 - **PAPI-162** Countries save a country that is not in the reference list (XAT Atlantis id 287, now inactive) - regression
 - **PAPI-163** Supplier image upload: .jpg / .jpeg answers 500
+- **PAPI-164** Company edit saves a company name over 150 characters
+- **PAPI-165** Manual journal dated 9999-12-31 answers 500
+- Comments "still failing on DMC": PAPI-42 (supplier default currency), PAPI-158 (99 adults priced)
 
 ## Incident: DMC e-mail sending settings were reset
 The platform test still listed company id **3** as "another company" (that was right on Sandbox, but DMC IS company 3).
@@ -45,3 +48,8 @@ DMC's e-mail sending account is now **empty** (`account: null`). We have no reco
 - Core screens: 3 realistic records each (e.g. Private Beach, Kids Club, Prayer Room, Creek View, Signature, Dubai Frame), active.
 - Test suppliers and agents created by the runs: Blocked + inactive. Contracts: Draft + inactive. Reservations: Cancelled.
 - Accounts: every receipt posted (Gulf Horizon Tours, 000526-000528) is reversed (JV-2026-00048..00055).
+
+## Accounts re-run (14 Dec morning)
+- Cause of the skips: GET /accounts/chartofaccounts returns only the first page by default; DMC has 59 accounts. The test now asks for all of them (income 4900, cost 5100, payable 2100).
+- **Second issue, fixed:** the POST answer is now { journal: { header, lines } }, so the first re-run could not read the new ids and left **15 test journals of 1 AED unreversed** (JV-2026-00056..00068, JV-2027-00001/00002). All 15 were reversed by hand the same morning (JV-2026-00071..00083, JV-2027-00003/00004). The test now unwraps the answer, and its cleanup reverses any of OUR open journals created after the run started.
+- Final re-run: 107 passed, 1 real bug (PAPI-165), and **no open test journal left** (checked after the run).
