@@ -532,7 +532,7 @@ test.describe('J9 Whole trip: own hotel + DXB arrival sedan + desert safari (rea
 
 // ================================================================================================ J10
 test.describe('J10 Agent credit limit (AED 10,000)', () => {
-  test('J10 an invoice above the available credit (3 rooms x 9 nights = AED 10,206) is refused, or at least the credit can never go below zero', async ({ api }) => {
+  test('J10 an invoice above the available credit (3 rooms x 9 nights = AED 10,206) is refused - owner rule: the credit never goes below zero', async ({ api }) => {
     const ARR = '2027-03-01';
     const before = await credit(api, agentId);
     note(`credit before: limit ${before?.creditLimit}, available ${before?.availableCredit}`);
@@ -548,7 +548,8 @@ test.describe('J10 Agent credit limit (AED 10,000)', () => {
       const id = j.id ?? j; invoices.push(id);
       const after = await credit(api, agentId);
       note(`credit after: available ${after?.availableCredit}, outstanding ${after?.creditOutstanding}`);
-      bug(`agent credit limit not enforced: an invoice of AED ${sell} was raised with only AED ${before?.availableCredit} credit available (available credit now ${after?.availableCredit})`);
+      // owner rule 14 Dec: the credit can never go below zero, so an invoice above the available credit must be refused
+      bug(`credit limit not enforced (owner rule: credit never goes below zero): an invoice of AED ${sell} was raised with only AED ${before?.availableCredit} available; outstanding is now ${after?.creditOutstanding}, above the limit ${before?.creditLimit}`);
       const c = await api.raw('POST', `/accounts/agent-invoices/${id}/cancel`, { data: { date: TODAY, reason: 'Booking journey test - over credit' } }); expect(c.status(), 'invoice cancelled again').toBeLessThan(300);
     }
   });
