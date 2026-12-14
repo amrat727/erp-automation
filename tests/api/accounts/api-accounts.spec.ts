@@ -46,7 +46,7 @@ async function fresh(api: any, path: string): Promise<string> {
 async function coaFlat(api: any) {
   const flat: any[] = []; const seen = new Set<number>();
   const walk = (l: any[]) => { for (const a of l || []) { if (a?.id && !seen.has(a.id)) { seen.add(a.id); flat.push(a); } if (Array.isArray(a?.children)) walk(a.children); } };
-  const tree = await (await api.get('/accounts/chartofaccounts')).json().catch(() => []); walk(rows(tree).length ? rows(tree) : (Array.isArray(tree) ? tree : []));
+  const tree = await (await api.get('/accounts/chartofaccounts?Page=1&PageSize=1000')).json().catch(() => []); walk(rows(tree).length ? rows(tree) : (Array.isArray(tree) ? tree : []));
   walk(rows(await (await api.get('/accounts/chartofaccounts?Page=1&PageSize=1000&IsActive=false')).json().catch(() => [])));
   return flat;
 }

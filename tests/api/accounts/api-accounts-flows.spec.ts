@@ -41,16 +41,18 @@ const SUPPLIER_NAME = REAL_NAMES.supplier[0];      // "Al Khayma Desert Camp LLC
 const BLOCKED = 3;
 let AGENT = 0, SUPPLIER = 0, supplierBlocked = false;
 const PARTY_AGENT = DMC.agent.CornicheCorporateTravel;   // real agent: statement / balances READ only
-const r2 = (n: number) => Math.round(n * 100) / 100;
+const r2 = (n: number) => Math.round(n * 100) / 100 + 0;   // + 0 turns -0 into 0
 const idOf = (j: any): number | undefined => typeof j === 'number' ? j : (j?.header?.id ?? j?.id ?? undefined);
-const parse = (t: string) => { try { return JSON.parse(t); } catch { return undefined; } };
+/** the POST answer wraps the journal as { journal: { header, lines } } (seen 14 Dec on DMC) - unwrap it so ids are never missed */
+const unwrap = (j: any) => (j && typeof j === 'object' && j.journal && typeof j.journal === 'object') ? j.journal : j;
+const parse = (t: string) => { try { return unwrap(JSON.parse(t)); } catch { return undefined; } };
 const codeOf = (a: any) => String(a?.code ?? a?.accountCode ?? '');
 
 // ------------------------------------------------------------------ chart of accounts lookup (tree: walk .children)
 async function coaFlat(api: any) {
   const flat: any[] = []; const seen = new Set<number>();
   const walk = (l: any[]) => { for (const a of l || []) { if (a?.id && !seen.has(a.id)) { seen.add(a.id); flat.push(a); } if (Array.isArray(a?.children)) walk(a.children); } };
-  const tree = await (await api.get('/accounts/chartofaccounts')).json().catch(() => []); walk(rows(tree).length ? rows(tree) : (Array.isArray(tree) ? tree : []));
+  const tree = await (await api.get('/accounts/chartofaccounts?Page=1&PageSize=1000')).json().catch(() => []); walk(rows(tree).length ? rows(tree) : (Array.isArray(tree) ? tree : []));
   const off = await (await api.get('/accounts/chartofaccounts?Page=1&PageSize=1000&IsActive=false')).json().catch(() => []); walk(rows(off));
   return flat;
 }
@@ -97,7 +99,7 @@ async function reverseJ(api: any, id: number, data: any) {
   if (rid) track('journals', rid);
   return { status: r.status(), text, j, id: rid };
 }
-const getJ = async (api: any, id: number) => (await (await api.get(`/accounts/journals/${id}`)).json());
+const getJ = async (api: any, id: number) => unwrap(await (await api.get(`/accounts/journals/${id}`)).json());
 /** reverse a journal of ours if it is a normal posted journal that is not reversed yet (reversals themselves are left alone) */
 async function ensureReversed(api: any, id: number) {
   const j = await getJ(api, id).catch(() => undefined); const h = j?.header; if (!h) return;
@@ -125,6 +127,11 @@ test.afterAll(async ({ api }) => {
   for (const { id, body } of s.recurring) await api.raw('PUT', `/accounts/recurring-journals/${id}`, { data: { ...body, isActive: false } });
   for (const id of s.accounts) await api.raw('DELETE', `/accounts/chartofaccounts/${id}`);
   for (const id of [...load().journals]) await ensureReversed(api, id);
+  // 14 Dec: 15 journals were posted but never tracked (answer shape changed). Sweep: any OPEN journal created after this run's baseline
+  // that carries one of OUR narrations is reversed. Real journals (other narrations, or older than the baseline) are never touched.
+  const base = load().base?.maxId;
+  if (base) for (const x of rows(await (await api.get('/accounts/journals?page=1&pageSize=200')).json()))
+    if (x.id > base && x.status === 1 && !x.reversedById && !x.reversalOfId && /^(Bank interest credited - Emirates NBD|Bank charges recovered from )/.test(String(x.narration ?? ''))) await ensureReversed(api, x.id);
   await compensate(api);
 });
 /** last resort: a double reversal (or any other leak) leaves a net effect -> one opposite journal, kept in its own list (never auto-reversed) */
