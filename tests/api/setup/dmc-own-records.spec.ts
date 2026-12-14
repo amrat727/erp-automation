@@ -2,6 +2,7 @@ import { test, expect } from '../_helpers/api-fixtures';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
 import { AG, APPROVED, ensureAgent, setStatus } from '../_helpers/agent-helpers';
 import { ensureOwnSupplier } from '../_helpers/contract-helpers';
+import { ensureOwnHotel, HOTEL } from '../_helpers/own-hotel';
 
 /*
  * SAVES data: run ONCE before the module validation runs. Finds or creates the realistic records the
@@ -20,4 +21,10 @@ test('agent Blue Lagoon Travels Pvt Ltd exists and is Approved', async ({ api })
 
 test('supplier Sahara Nights Desert Camp LLC exists (On hold) with its desert camp product', async ({ api }) => {
   await ensureOwnSupplier(api);
+});
+
+test('own test hotel Bastakiya Courtyard Hotel: Approved, 2 room products, approved contract, allotment and promotion (booking journeys post supplier money only here)', async ({ api }) => {
+  const h = await ensureOwnHotel(api);
+  console.log('OWN_HOTEL', JSON.stringify(h));
+  expect((await (await api.get(`/suppliers/services/contracts/${h.contract}`)).json()).status, HOTEL.contract).toBe(2);
 });
