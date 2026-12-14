@@ -298,9 +298,12 @@ test.describe('J3 Contract pricing rules give the right price (rates only, nothi
     if (!p?.available) bug(`a child sharing the parents' Double room cannot be booked ("${p?.reason}") although the room allows adult-child sharing and the contract's child policy gives 1 child up to 5 free - the same on the real Rove Downtown ("one child under 12 stays free")`);
     else if (r2(p.cost) !== r2(400 * 2 * promo * VAT)) bug(`child sharing priced ${p.cost}, the free-child policy says ${r2(400 * 2 * promo * VAT)}`);
   });
-  test('J3 child aged 8 (6-11 band, AED 60 a night) - the API has no child ages, so the band cannot be chosen (QUESTION)', async ({ api }) => {
+  test('J3 child ages must be asked so the age bands can be priced (owner rule 14 Dec; PAPI-174)', async ({ api }) => {
     const p = await price(api, svc(H.room, W, 2, [{ roomTypeId: RT.Double, adults: 2, children: 2 }]));
-    question(`2 children in a Double: cost ${p?.cost} (2 adults only would be ${r2(400 * 2 * promo * VAT)}). The contracted pax has no child ages, so "1 child up to 5 free, 6-11 AED 60" cannot be applied by age. How should ages reach the price?`);
+    // owner rule 14 Dec: staff must enter each child's age; the contracted pax has no ages at all -> PAPI-174
+    const ages = JSON.stringify(svc(H.room, W, 2, [{ roomTypeId: RT.Double, adults: 2, children: 2 }]));
+    note(`2 children in a Double: cost ${p?.cost}, reason ${p?.reason}`);
+    if (!/age/i.test(ages)) bug('the contracted booking has no child ages, so the age bands (0-5 free / 6-11 AED 60) cannot be applied (PAPI-174)');
   });
 });
 
