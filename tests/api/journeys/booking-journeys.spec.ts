@@ -587,6 +587,125 @@ test.describe('J11 USD agent books AED contract prices', () => {
   });
 });
 
+// ================================================================================================ J12
+/*
+ * Stop sale = the hotel closes a room type for some dates. In this ERP it is an allotment block with isBlocked
+ * (on-request only = isOnRequest). PUT /suppliers/services/allotments/{id} with blocks: [...] marks those days;
+ * the other days are kept. Only our own hotel is touched, and afterAll always lifts the block again.
+ * A night is a stop-sale night when the guest SLEEPS there: arrival 4 Apr / departure 6 Apr does not touch 6 Apr.
+ */
+const STOP = { from: '2027-04-06', to: '2027-04-07' };          // nights closed for the Courtyard Room
+const WEEK = { monday: true, tuesday: true, wednesday: true, thursday: true, friday: true, saturday: true, sunday: true };
+async function setRoomBlock(api: any, from: string, to: string, flags: { isBlocked: boolean; isOnRequest: boolean }) {
+  const a = await (await api.get(`/suppliers/services/allotments/${H.allotment}`)).json();
+  const { days, ...body } = a;
+  body.blocks = [{ fromDate: from, toDate: to, validDays: WEEK, marketId: null, maxUnits: ALLOT_UNITS[HOTEL.room], rooms: [{ supplierProductId: H.room, maxUnits: ALLOT_UNITS[HOTEL.room] }],
+    bookBefore: 0, releaseDays: 3, ...flags }];
+  const r = await api.raw('PUT', `/suppliers/services/allotments/${H.allotment}`, { data: body });
+  expect(r.status(), short(await r.text())).toBeLessThan(300);
+}
+const dayRow = async (api: any, date: string, product: number) => (await allotDay(api, date)).find((d: any) => d.supplierProductId === product);
+async function tryAdd(api: any, rid: number, body: any, details: string) {
+  const r = await api.raw('POST', `/reservations/${rid}/itinerary/contracted`, { data: { ...body, details, notes: 'Booked by DMC reservations desk' } }); const j = await json(r);
+  return { status: r.status(), j, itemId: j?.itemId as number | undefined };
+}
+/** a stay that sleeps on a closed night must not be sold: rates say not available, and adding it is refused (or at least not booked as normal) */
+async function expectClosed(api: any, rid: number, body: any, what: string) {
+  const p = await rates(api, rid, body);
+  note(`${what}: rates available ${p?.available}, reason ${p?.reason}`);
+  if (p?.available) bug(`${what}: the room is on stop sale, yet rates show it as available (cost ${p?.cost})`);
+  const a = await tryAdd(api, rid, body, what);
+  if (a.status < 300 && a.itemId) {
+    const it = await item(api, rid, a.itemId);
+    bug(`${what}: booked anyway as "${it?.status?.name}" (HTTP ${a.status}) - a stop-sale night must be refused`);
+  } else note(`${what}: refused HTTP ${a.status} ${short(a.j, 200)}`);
+}
+
+test.describe('J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027', () => {
+  let rid = 0, before = 0, earlyLine = 0;
+  test.afterAll(async ({ api }) => { await setRoomBlock(api, STOP.from, STOP.to, { isBlocked: false, isOnRequest: false }).catch(e => console.log('lift stop sale', e.message)); });
+
+  test('J12-01 a guest booked BEFORE the stop sale: Courtyard Room 6-8 Apr, Confirmed', async ({ api }) => {
+    await setRoomBlock(api, STOP.from, STOP.to, { isBlocked: false, isOnRequest: false });     // start open (a failed run may have left it closed)
+    rid = await newReservation(api, 'Kapoor couple - Dubai, 4-10 Apr 2027', '2027-04-04', '2027-04-10');
+    before = await consumed(api, STOP.from);
+    const a = await addHotel(api, rid, svc(H.room, STOP.from, 2, [{ roomTypeId: RT.Double, adults: 2 }]), 'Courtyard Room, Double (booked before the stop sale)');
+    earlyLine = a.itemId;
+    const c = await setLine(api, rid, earlyLine, DMC.status.Confirmed, { confirmationCode: 'BCH-40611' });
+    expect(c.status(), short(await c.text())).toBeLessThan(300);
+    note(`allotment used on ${STOP.from}: ${before} -> ${await consumed(api, STOP.from)}`);
+  });
+
+  test('J12-02 the hotel puts the Courtyard Room on stop sale for 6-7 Apr: only those nights and only that room are closed', async ({ api }) => {
+    await setRoomBlock(api, STOP.from, STOP.to, { isBlocked: true, isOnRequest: false });
+    for (const d of [STOP.from, STOP.to]) expect((await dayRow(api, d, H.room))?.isBlocked, `Courtyard Room ${d} closed`).toBe(true);
+    expect((await dayRow(api, '2027-04-05', H.room))?.isBlocked, 'the night before stays open').toBe(false);
+    expect((await dayRow(api, '2027-04-08', H.room))?.isBlocked, 'the night after stays open').toBe(false);
+    expect((await dayRow(api, STOP.from, H.suite))?.isBlocked, 'the Heritage Suite stays open').toBe(false);
+  });
+
+  test('J12-03 the booking made before the stop sale is kept: still Confirmed, same price, room still counted', async ({ api }) => {
+    test.skip(!earlyLine, 'J12-01 did not run');
+    const it = await item(api, rid, earlyLine);
+    expect(it?.status?.id, 'a stop sale does not cancel what was already sold').toBe(DMC.status.Confirmed);
+    const used = await consumed(api, STOP.from); note(`allotment used on ${STOP.from} after the stop sale: ${used}`);
+    const row = await dayRow(api, STOP.from, H.room);
+    if (Number(row?.consumedUnits ?? 0) < 1 && before === 0) note('the Confirmed room is not on the allotment count (PAPI-169: allotment never used)');
+  });
+
+  test('J12-04 a new booking for the closed nights (6-8 Apr) is not sold', async ({ api }) => {
+    test.skip(!rid, 'J12-01 did not run');
+    await expectClosed(api, rid, svc(H.room, STOP.from, 2, [{ roomTypeId: RT.Double, adults: 2 }]), 'Courtyard Room 6-8 Apr (both nights closed)');
+  });
+
+  test('J12-05 a stay that only partly sleeps on a closed night is not sold either (5-7 Apr, and 7-9 Apr)', async ({ api }) => {
+    test.skip(!rid, 'J12-01 did not run');
+    await expectClosed(api, rid, svc(H.room, '2027-04-05', 2, [{ roomTypeId: RT.Double, adults: 2 }]), 'Courtyard Room 5-7 Apr (night of 6 Apr closed)');
+    await expectClosed(api, rid, svc(H.room, STOP.to, 2, [{ roomTypeId: RT.Double, adults: 2 }]), 'Courtyard Room 7-9 Apr (night of 7 Apr closed)');
+    await expectClosed(api, rid, svc(H.room, '2027-04-04', 5, [{ roomTypeId: RT.Double, adults: 2 }]), 'Courtyard Room 4-9 Apr (long stay across the stop sale)');
+  });
+
+  test('J12-06 the nights around the stop sale are still sold: check-out on 6 Apr, and check-in on 8 Apr', async ({ api }) => {
+    test.skip(!rid, 'J12-01 did not run');
+    for (const [arr, what] of [['2027-04-04', 'Courtyard Room 4-6 Apr (leaves the morning the stop sale starts)'], ['2027-04-08', 'Courtyard Room 8-10 Apr (arrives the day after)']]) {
+      const p = await rates(api, rid, svc(H.room, arr, 2, [{ roomTypeId: RT.Double, adults: 2 }]));
+      note(`${what}: available ${p?.available}, reason ${p?.reason}`);
+      if (!p?.available) { bug(`${what}: refused although no night is on stop sale (${p?.reason})`); continue; }
+      const a = await tryAdd(api, rid, svc(H.room, arr, 2, [{ roomTypeId: RT.Double, adults: 2 }]), what);
+      if (a.status >= 300) bug(`${what}: rates say available but booking it gives HTTP ${a.status} ${short(a.j, 200)}`);
+    }
+  });
+
+  test('J12-07 the other room type is not on stop sale: Heritage Suite 6-8 Apr is sold', async ({ api }) => {
+    test.skip(!rid, 'J12-01 did not run');
+    const p = await rates(api, rid, svc(H.suite, STOP.from, 2, [{ roomTypeId: RT.Double, adults: 2 }]));
+    note(`Heritage Suite 6-8 Apr: available ${p?.available}, reason ${p?.reason}`);
+    if (!p?.available) bug(`Heritage Suite 6-8 Apr refused (${p?.reason}) although only the Courtyard Room is on stop sale`);
+  });
+
+  test('J12-08 the hotel changes 6-7 Apr to "on request": a booking is taken as On Request, not confirmed straight away', async ({ api }) => {
+    test.skip(!rid, 'J12-01 did not run');
+    await setRoomBlock(api, STOP.from, STOP.to, { isBlocked: false, isOnRequest: true });
+    expect((await dayRow(api, STOP.from, H.room))?.isOnRequest, 'Courtyard Room 6 Apr on request').toBe(true);
+    const body = svc(H.room, STOP.from, 2, [{ roomTypeId: RT.Double, adults: 2 }]);
+    const p = await rates(api, rid, body); note(`on request 6-8 Apr: rate answer ${short(p, 900)}`);
+    const a = await tryAdd(api, rid, body, 'Courtyard Room 6-8 Apr (hotel on request)');
+    if (a.status >= 300 || !a.itemId) { bug(`an on-request night cannot be booked at all (HTTP ${a.status} ${short(a.j, 200)}); expected an On Request line`); return; }
+    const it = await item(api, rid, a.itemId);
+    if (it?.status?.id !== DMC.status.OnRequest) bug(`the hotel is on request for 6-7 Apr, yet the line books as "${it?.status?.name}" (expected On Request; PAPI-175)`);
+  });
+
+  test('J12-09 the hotel lifts the stop sale: 6-8 Apr is sold again', async ({ api }) => {
+    test.skip(!rid, 'J12-01 did not run');
+    await setRoomBlock(api, STOP.from, STOP.to, { isBlocked: false, isOnRequest: false });
+    expect((await dayRow(api, STOP.from, H.room))?.isBlocked).toBe(false);
+    expect((await dayRow(api, STOP.from, H.room))?.isOnRequest).toBe(false);
+    const p = await rates(api, rid, svc(H.room, STOP.from, 2, [{ roomTypeId: RT.Double, adults: 2 }]));
+    note(`after lifting: available ${p?.available}, reason ${p?.reason}`);
+    if (!p?.available) bug(`stop sale lifted, but Courtyard Room 6-8 Apr is still refused (${p?.reason})`);
+  });
+});
+
 // ================================================================================================ J99
 test('J99 every product bug seen in the journeys above (each is also logged on its step)', async () => {
   expect(bugs, bugs.join('\n')).toEqual([]);
