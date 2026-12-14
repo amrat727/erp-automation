@@ -123,16 +123,18 @@ test.describe('J1 Full booking: book -> confirm -> invoice -> agent pays -> hote
     line = a.itemId; cost = a.price.cost; sell = a.price.sell;
     expect(cost).toBe(expectCost);
     note(`booked line ${line}: cost ${cost}, sell ${sell}, agent markup ${a.price.agentMarkup}`);
-    if (sell <= cost) question(`sell ${sell} = cost ${cost}: no markup at all for agent "${AGENT}" - the DMC earns nothing on this booking. Is a default markup expected?`);
+    // owner rule 14 Dec: the agent's own markup (if any) decides the sell price, the same one the agent sees on B2B; this agent has none, so sell = cost
+    if (sell !== cost) note(`sell ${sell} differs from cost ${cost}: agent markup ${a.price.agentMarkup}`);
     const it = await item(api, rid, line);
     expect(it).toMatchObject({ serviceDate: ARR, serviceEndDate: DEP, providerName: HOTEL.name, adultCount: 2, currency: 'AED' });
     expect(it.status.id, 'a new contracted line starts Pending').toBe(DMC.status.Pending);
   });
-  test('J1-02 the booked room is held on the allotment (Pending line)', async ({ api }) => {
+  test('J1-02 a Pending line does not hold the allotment yet (owner rule 14 Dec)', async ({ api }) => {
     const days = [ARR, addDays(ARR, 1), addDays(ARR, 2)];
     const now = await Promise.all(days.map(d => consumed(api, d)));
     note(`Pending line - allotment used on ${days.join(', ')}: ${now.join(', ')} (before: ${before} on the first night)`);
-    if (now[0] !== before + 1) question(`a Pending hotel line does not hold a room on the allotment (used ${now[0]} on ${ARR}); two agents can book the last room at the same time. Should Pending hold the room?`);
+    // owner rule 14 Dec: a Pending service does NOT hold the allotment (a booking may stay Pending)
+    if (now[0] !== before) bug(`a Pending line already used the allotment (used ${now[0]} on ${ARR}, before ${before}); owner rule: Pending does not hold it`);
   });
   test('J1-03 the hotel confirms: line Confirmed with the hotel confirmation number; the reservation follows', async ({ api }) => {
     const r = await setLine(api, rid, line, DMC.status.Confirmed, { confirmationCode: 'BCH-58213' }); expect(r.status(), short(await r.text())).toBe(200);
@@ -264,7 +266,7 @@ test.describe('J3 Contract pricing rules give the right price (rates only, nothi
     ['Triple 2 nights = 130% of Double', () => svc(H.room, W, 2, [{ roomTypeId: RT.Triple, adults: 3 }]), () => r2(520 * 2 * promo * VAT)],
     ['Heritage Suite Double 2 nights', () => svc(H.suite, W, 2, [{ roomTypeId: RT.Double, adults: 2 }]), () => r2(750 * 2 * promo * VAT)],
     ['1 night: Early Bird needs 2 nights, so no discount', () => svc(H.room, W, 1, [{ roomTypeId: RT.Double, adults: 2 }]), () => r2(400 * VAT)],
-    ['Bed and breakfast: + AED 60 per adult per night (Early Bird is on the room only)', () => svc(H.room, W, 2, [{ roomTypeId: RT.Double, adults: 2 }], 'BB'), () => r2((400 * promo + 2 * MEALS.BB[0]) * 2 * VAT)],
+    ['Bed and breakfast: + AED 60 per adult per night (owner rule: the promotion covers meals only when it is set on the meal plan; ours is not)', () => svc(H.room, W, 2, [{ roomTypeId: RT.Double, adults: 2 }], 'BB'), () => r2((400 * promo + 2 * MEALS.BB[0]) * 2 * VAT)],
     ['Half board: + AED 130 per adult per night (Early Bird is on the room only)', () => svc(H.room, W, 2, [{ roomTypeId: RT.Double, adults: 2 }], 'HB'), () => r2((400 * promo + 2 * MEALS.HB[0]) * 2 * VAT)],
     ['2 rooms (Double + Twin) = 2 x Double price', () => svc(H.room, W, 2, [{ roomTypeId: RT.Double, adults: 2 }, { roomTypeId: RT.Twin, adults: 2 }]), () => r2(800 * 2 * promo * VAT)],
     ['Shoulder season (20 Apr, factor 0.8): no Early Bird outside its dates', () => svc(H.room, '2027-04-20', 2, [{ roomTypeId: RT.Double, adults: 2 }]), () => r2(320 * 2 * VAT)],
@@ -281,9 +283,6 @@ test.describe('J3 Contract pricing rules give the right price (rates only, nothi
     if (w === null) { if (p?.available) bug(`${label}: priced at ${p.cost} although the contract does not allow it`); return; }
     if (!p?.available) { bug(`${label}: not bookable (${p?.reason}) although the contract prices it at ${w}`); return; }
     if (r2(p.cost) !== w) bug(`${label}: cost ${p.cost}, contract says ${w}`);
-  });
-  test('J3 the Early Bird discount is taken off the room only, not the meal supplement (QUESTION)', async () => {
-    question('Early Bird 10% is applied to the room rate only; BB / HB supplements are charged in full (BB 2 nights = (360 + 120) x 2 + VAT = 1,008). Is that the rule, or should a promotion with no meal plan cover meals too?');
   });
   test('J3 Double + adult extra bed (room set up with extra bed allowed; AED 120 a night)', async ({ api }) => {
     const tries: [string, any][] = [['3 adults + 1 extra bed', { roomTypeId: RT.Double, adults: 3, extraBeds: 1 }], ['2 adults + 1 extra bed', { roomTypeId: RT.Double, adults: 2, extraBeds: 1 }]];
