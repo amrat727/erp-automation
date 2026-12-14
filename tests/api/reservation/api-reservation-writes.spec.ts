@@ -52,8 +52,8 @@ async function ensureAgent(api: any, name: string, status: number) {
 
 /** v1.0.2 rule CANCEL_SERVICES_FIRST: every line is cancelled (charge 0) before the reservation itself */
 const cancel = async (api: any, id: number) => {
-  for (const x of (await json(await api.get(`/reservations/${id}/itinerary`))) || []) if (x.status?.name !== 'Cancelled') await api.raw('PUT', `/reservations/${id}/itinerary/${x.id}/status`, { data: { statusId: 2, cancellationCharge: 0 } });
-  return api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: 2 } });
+  for (const x of (await json(await api.get(`/reservations/${id}/itinerary`))) || []) if (x.status?.name !== 'Cancelled') await api.raw('PUT', `/reservations/${id}/itinerary/${x.id}/status`, { data: { statusId: DMC.status.Cancelled, cancellationCharge: 0 } });
+  return api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: DMC.status.Cancelled } });
 };
 const voidAll = async (api: any, id: number) => { for (const t of (await json(await api.get(`/reservations/${id}/transactions`))) || []) if (!t.isVoided) await api.raw('PUT', `/reservations/${id}/transactions/${t.id}/void`, { data: { reason: 'Entered in error' } }); };
 
@@ -154,8 +154,8 @@ test.describe.serial('Reservation API: quotes', () => {
   test('version and follow-up: create and read back', async ({ api }) => {
     expect((await api.raw('POST', `/quotes/${id}/versions`, { data: { remarks: 'First proposal sent to the agent' } })).status()).toBeLessThan(300);
     expect((await (await api.get(`/quotes/${id}/versions`)).json()).length).toBeGreaterThanOrEqual(1);
-    // statusId 3 = Pending (quote status; same id api-reservation-extras uses on DMC)
-    const f = await api.raw('POST', `/quotes/${id}/follow-ups`, { data: { date: day(0), statusId: 3, nextDate: day(7), assignedUserId: meId, remarks: 'Agent will confirm after speaking to the client' } });
+    // follow-up status: Quoted (DMC id 61)
+    const f = await api.raw('POST', `/quotes/${id}/follow-ups`, { data: { date: day(0), statusId: DMC.status.Quoted, nextDate: day(7), assignedUserId: meId, remarks: 'Agent will confirm after speaking to the client' } });
     expect(f.status(), await f.text()).toBeLessThan(300);
     expect((await (await api.get(`/quotes/${id}/follow-ups`)).json()).length).toBeGreaterThanOrEqual(1);
   });
@@ -268,9 +268,9 @@ test.describe('Reservation API: traveller rules (stand-alone, own reservation)',
     expect(fails).toEqual([]);
     expect(before).toBe(0);
   });
-  test('Ticketed (6) on a reservation that has no service is refused', async ({ api }) => {
+  test('Ticketed on a reservation that has no service is refused', async ({ api }) => {
     const m = await mkRes(api);
-    const t = await api.raw('PUT', `/reservations/${m.id}/status`, { data: { statusId: 6 } });
+    const t = await api.raw('PUT', `/reservations/${m.id}/status`, { data: { statusId: DMC.status.Ticketed } });
     await cancel(api, m.id!);
     expect(isRefused(t.status()), 'Ticketed on an empty reservation: HTTP ' + t.status()).toBe(true);
   });

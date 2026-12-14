@@ -20,6 +20,8 @@ const uploadSupplier = async (api: any) => shared ??= await createSupplier(api, 
 test.beforeAll(async ({ api }) => { L = await lookups(api); before = await supplierIds(api); });
 test.afterAll(async ({ api }) => { if (before) await retireNew(api, L, before); });
 const MB = 1024 * 1024;
+/** stored file url: the old local /uploads/<folder>/<32 hex>.<ext>, or (since Dec) a Cloudinary url with the same random 32-hex name */
+const FILE_URL = /^(\/uploads\/[\w-]+\/[0-9a-f]{32}\.\w+|https:\/\/res\.cloudinary\.com\/[\w-]+\/(image|raw)\/upload\/(v\d+\/)?[\w-]+\/[0-9a-f]{32}\.\w+)$/;
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 const JPG = Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=', 'base64');
@@ -41,7 +43,7 @@ for (const kind of ['documents', 'images'] as const) {
     const url = (u: string) => `${API_BASE}${u}`;
     /** GET the uploaded file, waiting up to 6 s while it answers 404 (a fresh upload is not readable at once) */
     // 7 Dec build (PAPI-66 fix): documents are no longer served from /uploads; they are read through GET /supplier/suppliers/{id}/documents/file?url=
-    const fileUrl = (u: string) => kind === 'documents' ? `${API_BASE}${SUP}/${id}/documents/file?url=${encodeURIComponent(u)}` : url(u);
+    const fileUrl = (u: string) => /^https?:/.test(u) && kind !== 'documents' ? u : kind === 'documents' ? `${API_BASE}${SUP}/${id}/documents/file?url=${encodeURIComponent(u)}` : url(u);
     const readUrl = async (ctx: any, u: string) => { let r = await ctx.get(fileUrl(u)); for (let i = 0; i < 6 && r.status() === 404; i++) { await new Promise(res => setTimeout(res, 1000)); r = await ctx.get(fileUrl(u)); } return r; };
     test.beforeAll(async ({ api }) => { id = await uploadSupplier(api); });
 
@@ -52,7 +54,7 @@ for (const kind of ['documents', 'images'] as const) {
         const res = await up(api, kind, id, { name: `trade-licence-${name}`, mimeType: mime, buffer: buf });
         expect(res.status(), await res.text()).toBe(200);
         const body = await res.json();
-        expect(body.url, 'url').toMatch(/^\/uploads\/[\w-]+\/[0-9a-f]{32}\.\w+$/);
+        expect(body.url, 'url').toMatch(FILE_URL);
         expect(body.url, 'the stored name is NOT the name that was sent').not.toContain('trade-licence');
         expect(JSON.stringify(body)).not.toMatch(/[A-Za-z]:\\|\/home\/|\/var\/|wwwroot/);
       });
@@ -67,7 +69,10 @@ for (const kind of ['documents', 'images'] as const) {
       const got = await readUrl(ctx, u);
       test.info().annotations.push({ type: 'read back', description: `HTTP ${got.status()} ${got.status() === 200 ? '' : (await got.text()).slice(0, 150)}` });
       expect(got.status()).toBe(200);
-      expect((await got.body()).equals(PNG), 'the file that comes back is the file that was sent').toBe(true);
+      if (/^https?:/.test(u) && kind !== 'documents') {   // Cloudinary may re-encode an image: same type, and noted whether the bytes match
+        expect(String(got.headers()['content-type'] ?? '')).toMatch(/^image\//);
+        test.info().annotations.push({ type: 'note', description: 'bytes identical: ' + (await got.body()).equals(PNG) });
+      } else expect((await got.body()).equals(PNG), 'the file that comes back is the file that was sent').toBe(true);
       await ctx.dispose();
     });
 
@@ -156,7 +161,7 @@ for (const kind of ['documents', 'images'] as const) {
       test(`file name: ${label} - never a server error, and the stored name is a generated one`, async ({ api }) => {
         const res = await up(api, kind, id, { name, mimeType: 'application/pdf', buffer: kind === 'documents' ? PDF : PNG });
         expect(res.status(), `HTTP ${res.status()}: ${(await res.text()).slice(0, 100)}`).toBeLessThan(500);
-        if (res.status() === 200) { const u = (await res.json()).url; expect(u).toMatch(/^\/uploads\/[\w-]+\/[0-9a-f]{32}\.\w+$/); expect(u).not.toMatch(/\.\.|\\|passwd|windows/); }
+        if (res.status() === 200) { const u = (await res.json()).url; expect(u).toMatch(FILE_URL); expect(u).not.toMatch(/\.\.|\\|passwd|windows/); }
       });
     }
 

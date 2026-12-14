@@ -187,6 +187,7 @@ test.describe('Tasks: input that must be refused', () => {
 test.describe('Disruptions, notifications, calendar, activity: read and invalid input only', () => {
   test('disruption list odd filters, unknown ids -> 404, nothing created', async ({ api }) => {
     test.setTimeout(400000);
+    const g = await api.get('/disruptions'); test.skip(g.status() === 403 && /plan doesn.t include/i.test(await g.text()), 'DMC plan does not include Travel disruption intelligence (403)');
     for (const q of ['status=abc', 'status=99', 'take=-1', 'take=100000', 'take=abc']) expect((await api.get(`/disruptions?${q}`)).status(), q).toBeLessThan(500);
     expect((await api.get('/disruptions/999999999')).status()).toBe(404);
     expect((await api.raw('POST', '/disruptions/999999999/rematch')).status()).toBe(404);
