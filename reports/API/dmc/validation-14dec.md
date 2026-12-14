@@ -112,7 +112,7 @@ core-edge-writes, core-volume and supplier-volume are **off on DMC** (`ALLOW_BUL
 
 ## Real end-to-end booking journeys (14 Dec, afternoon)
 
-The suite is `tests/api/journeys/booking-journeys.spec.ts`; it runs with `ALLOW_DMC_WRITES=1`. 11 journeys, 56 checks.
+The suite is `tests/api/journeys/booking-journeys.spec.ts`; it runs with `ALLOW_DMC_WRITES=1`. 12 journeys, 65 checks (J12 stop sale added 14 Dec night).
 
 - Own test hotel **Bastakiya Courtyard Hotel** (supplier 547): Approved, rooms Courtyard Room / Heritage Suite, contract 217, allotment 50, Early Bird promotion 51. Supplier money is posted only on this hotel.
 - Agents: Arabian Gulf Holidays LLC (AED, credit AED 10,000) and Horizon Global Travels Pvt Ltd (USD, new).
@@ -130,6 +130,7 @@ The suite is `tests/api/journeys/booking-journeys.spec.ts`; it runs with `ALLOW_
 | J9 hotel + transfer + safari trip, one invoice, cancel only the safari → credit note for the safari | ✅. ❌ PAPI-170 also on activities (comment added). |
 | J10 invoice above the agent credit limit | ❌ PAPI-173: accepted; available credit shows 0, not -206 |
 | J11 USD agent: AED price converted at 0.27229, USD receipt to the USD bank (base 36.73) | ✅ |
+| J12 stop sale (14 Dec, night): Courtyard Room closed 6-7 Apr 2027 on our own hotel | ✅ closed nights refused ("Stop sale on 2027-04-06"), also stays that only partly touch them; 4-6 and 8-10 Apr still sold; the Suite still sold; a booking made before the stop sale stays Confirmed; lifting it opens the dates again. ❌ PAPI-175: an "On request" night is sold as a normal Pending line, with no on-request flag |
 
 **Questions for the owner:**
 1. Agent markup is 0, so sell = cost.
