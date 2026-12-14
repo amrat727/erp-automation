@@ -109,3 +109,32 @@ core-edge-writes, core-volume and supplier-volume are **off on DMC** (`ALLOW_BUL
   - Resource mapping: last run's mapping is switched back on.
   - Resource type in use: correctly refused (RESOURCETYPE_IN_USE).
 - **Clean-up:** test reservation 493 (Blue Lagoon) was left Pending and is now cancelled. No other test bookings are open.
+
+## Real end-to-end booking journeys (14 Dec, afternoon)
+
+The suite is `tests/api/journeys/booking-journeys.spec.ts`; it runs with `ALLOW_DMC_WRITES=1`. 11 journeys, 56 checks.
+
+- Own test hotel **Bastakiya Courtyard Hotel** (supplier 547): Approved, rooms Courtyard Room / Heritage Suite, contract 217, allotment 50, Early Bird promotion 51. Supplier money is posted only on this hotel.
+- Agents: Arabian Gulf Holidays LLC (AED, credit AED 10,000) and Horizon Global Travels Pvt Ltd (USD, new).
+
+| Journey | Result |
+|---|---|
+| J1 book → confirm → invoice → receipt → hotel paid → PDFs → free cancel → automatic credit note → refunds; every journal balanced | ✅ works (bugs PAPI-169/170/171 seen on the way) |
+| J2 cancellation charges at 40 / 18 / 10 / 5 days | ❌ PAPI-170: no charge worked out from the policy. A typed-in charge is billed correctly. |
+| J3 pricing: seasons, occupancy, suite, meals, extra bed, minimum stay, Early Bird, season split, out of contract | ✅ correct. ❌ PAPI-172: a child sharing the parents' room cannot be booked. |
+| J4 allotment of 4 rooms | ❌ PAPI-169: never used; a 5th room is sold |
+| J5 amendments (nights, meal plan; dates refused once Confirmed) | ✅ |
+| J6 group of 3 rooms on half board | ✅ |
+| J7 money limits (overpayment, over-refund, overpaying the supplier, wrong currency) | ✅ all refused |
+| J8 quote → accepted → reservation (POST /reservations with quoteId) | ✅ |
+| J9 hotel + transfer + safari trip, one invoice, cancel only the safari → credit note for the safari | ✅. ❌ PAPI-170 also on activities (comment added). |
+| J10 invoice above the agent credit limit | ❌ PAPI-173: accepted; available credit shows 0, not -206 |
+| J11 USD agent: AED price converted at 0.27229, USD receipt to the USD bank (base 36.73) | ✅ |
+
+**Questions for the owner:**
+1. Agent markup is 0, so sell = cost.
+2. Should Early Bird cover meal supplements?
+3. Should a Pending line hold the allotment?
+4. Child ages are not in the contracted pax.
+
+**Clean-up:** every journey booking is cancelled, nothing is due, and both agent credits are back to start.

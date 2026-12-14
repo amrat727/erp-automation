@@ -1,6 +1,7 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { DMC } from '../_helpers/dmc-data';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+import { ensureAgent, setStatus, APPROVED } from '../_helpers/agent-helpers';
 import { ensureOwnHotel, OwnHotel, HOTEL, nightCost, CHILD, EXTRA_BED, MEALS, ALLOT_UNITS, PROMO } from '../_helpers/own-hotel';
 
 /*
@@ -86,6 +87,7 @@ async function txs(api: any, rid: number) { return rows(await (await api.get(`/r
 async function postTx(api: any, rid: number, body: object) {
   const r = await api.raw('POST', `/reservations/${rid}/transactions`, { data: { mode: 2, currency: 'AED', transactionDate: TODAY, accountId: bankAcc, ...body } }); return { r, j: await json(r) };
 }
+async function credit(api: any, agent: number) { return rows(await (await api.get(`/agent/agents/${agent}/wallet`)).json()).find((w: any) => w.code === 'AED'); }
 async function statement(api: any, rid: number) { return await (await api.get(`/reservations/${rid}/statement`)).json(); }
 async function uninvoiced(api: any, rid: number) { return rows(await (await api.get('/accounts/agent-invoices/uninvoiced')).json()).find((x: any) => x.reservationId === rid); }
 async function journalOf(api: any, id: number) { return id ? await (await api.get(`/accounts/journals/${id}`)).json() : undefined; }
@@ -203,7 +205,10 @@ test.describe('J1 Full booking: book -> confirm -> invoice -> agent pays -> hote
     expect(ref.r.status(), short(ref.j)).toBeLessThan(300);
     const sref = await postTx(api, rid, { type: 4, amount: cost, supplierId: H.supplier, serviceKey: String(line), serviceLabel: 'Courtyard Room', reference: 'BCH-REF-58213', notes: 'Hotel refund - free cancellation' });
     expect(sref.r.status(), short(sref.j)).toBeLessThan(300);
+    for (const [what, t] of [['agent refund', ref.j], ['hotel refund', sref.j]] as [string, any][]) { const je = await journalOf(api, t?.journalEntryId); if (!je) bug(`${what} posts no journal`); else if (balanced(je) !== r2(what === 'agent refund' ? sell : cost)) bug(`${what} journal not balanced at the refund amount: ${short(je.lines)}`); }
     const st = await statement(api, rid);
+    const cnDoc = (st.documents ?? []).find((d: any) => d.kind === 'AgentCreditNote');
+    if (cnDoc) { const c = await (await api.get(`/accounts/agent-invoices/${cnDoc.id}`)).json(); const je = await journalOf(api, c.journalEntryId); if (!je) bug('the automatic credit note posts no journal'); else if (balanced(je) !== sell) bug(`credit note journal not balanced at ${sell}: ${short(je.lines)}`); else note(`credit note ${cnDoc.number} journal ${c.journalEntryId}: ${short(je.lines.map((l: any) => [l.accountCode, l.debit, l.credit]))}`); }
     note('final statement: ' + short(st, 600));
     for (const t of st.totals ?? []) for (const [k, v] of Object.entries(t)) if (/due|balance|outstanding/i.test(k) && Number(v) !== 0) bug(`after a full refund the statement still shows ${k} = ${v}`);
   });
@@ -448,6 +453,135 @@ test.describe('J8 Quote -> accepted -> reservation', () => {
     if (its.length !== 1 || r2(its[0].cost) !== r2(aj.price?.cost ?? its[0].cost)) bug(`reservation from quote has ${its.length} lines / cost ${its[0]?.cost}, quote had 1 line at ${aj.price?.cost}`);
   });
   test.afterAll(async ({ api }) => { if (qid) await api.raw('PUT', `/quotes/${qid}/status`, { data: { statusId: DMC.status.Cancelled } }).catch(() => {}); });
+});
+
+// ================================================================================================ J9
+test.describe('J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari', () => {
+  const ARR = '2027-02-15', DEP = '2027-02-18';
+  let rid = 0, inv = 0; const L: Record<string, any> = {};
+  const contractRate = async (api: any, contractId: number, product: number, date: string) => {
+    const c = await (await api.get(`/suppliers/services/contracts/${contractId}`)).json();
+    return { c, rate: (c.rates ?? []).find((r: any) => r.supplierProductId === product && date >= r.fromDate && date <= r.toDate), pax: (c.paxRates ?? []).find((r: any) => r.supplierProductId === product && date >= r.fromDate && date <= r.toDate) };
+  };
+  test('J9-01 book hotel 3 nights + private sedan on arrival + evening safari for 2 adults and 1 child; every line priced from its contract', async ({ api }) => {
+    rid = await newReservation(api, 'Rao family - Dubai, 15-18 Feb 2027', ARR, DEP, 2, 1);
+    L.hotel = await addHotel(api, rid, svc(H.room, ARR, 3, [{ roomTypeId: RT.Double, adults: 2 }]), 'Courtyard Room, Double, room only');
+    const sedan = await api.raw('POST', `/reservations/${rid}/itinerary/contracted`, { data: { supplierProductId: 95, serviceDate: ARR, quantity: 1, pax: { adults: 2, children: 1, teens: 0, infants: 0, extraBeds: 0 }, details: 'DXB arrival EK 512 at 14:35 -> Bastakiya Courtyard Hotel', notes: 'Meet at Terminal 3 arrivals with name board' } });
+    const sj = await json(sedan); expect(sedan.status(), short(sj, 300)).toBeLessThan(300); L.sedan = { itemId: sj.itemId, price: sj.price };
+    const saf = await api.raw('POST', `/reservations/${rid}/itinerary/contracted`, { data: { supplierProductId: 100, serviceDate: addDays(ARR, 1), pax: { adults: 2, children: 1, teens: 0, infants: 0, extraBeds: 0 }, details: 'Evening Desert Safari with BBQ Dinner - 2 adults, 1 child', notes: 'Pick-up from the hotel 15:00' } });
+    const fj = await json(saf); expect(saf.status(), short(fj, 300)).toBeLessThan(300); L.safari = { itemId: fj.itemId, price: fj.price };
+    const s = await contractRate(api, L.sedan.price.serviceContractId, 95, ARR), f = await contractRate(api, L.safari.price.serviceContractId, 100, addDays(ARR, 1));
+    const wantSedan = r2(Number(s.rate?.costPrice) * (1 + Number(s.c.taxPercentage) / 100)), wantSafari = r2((2 * Number(f.pax?.adultCost) + Number(f.pax?.childCost)) * (1 + Number(f.c.taxPercentage) / 100));
+    note(`hotel ${L.hotel.price.cost}; sedan ${L.sedan.price.cost} (contract ${wantSedan}); safari ${L.safari.price.cost} (contract ${wantSafari})`);
+    if (r2(L.sedan.price.cost) !== wantSedan) bug(`private sedan priced ${L.sedan.price.cost}, contract "${s.c.contractName}" says ${wantSedan}`);
+    if (r2(L.safari.price.cost) !== wantSafari) bug(`safari for 2 adults + 1 child priced ${L.safari.price.cost}, contract says ${wantSafari}`);
+    const its = await items(api, rid);
+    expect(its.map((x: any) => x.kind).sort(), 'one hotel, one transfer, one activity line').toHaveLength(3);
+    const total = its.reduce((t: number, x: any) => t + Number(x.amount), 0);
+    expect(r2(total)).toBe(r2(L.hotel.price.sell + L.sedan.price.sell + L.safari.price.sell));
+  });
+  test('J9-02 all three suppliers confirm -> reservation Confirmed; voucher available for each service', async ({ api }) => {
+    for (const [k, code] of [['hotel', 'BCH-81120'], ['sedan', 'DFT-55102'], ['safari', 'ADS-77431']]) { const r = await setLine(api, rid, L[k].itemId, DMC.status.Confirmed, { confirmationCode: code }); expect(r.status(), k).toBe(200); }
+    const res = await (await api.get(`/reservations/${rid}`)).json(); note(`reservation status: ${res.status?.name}`);
+    if (res.status?.id !== DMC.status.Confirmed) bug(`all 3 services Confirmed but the reservation is "${res.status?.name}"`);
+    for (const k of ['hotel', 'sedan', 'safari']) {
+      const rr = await api.raw('POST', `/reservations/${rid}/documents/render`, { data: { types: ['voucher'], serviceIds: [L[k].itemId] } }); const j = await json(rr);
+      if (rr.status() !== 200 || !String(j?.[0]?.fileName ?? '').endsWith('.pdf')) bug(`voucher for the ${k} cannot be printed: ${rr.status()} ${short(j, 150)}`);
+    }
+  });
+  test('J9-03 one invoice for the whole trip (3 lines); the agent credit is used by the invoice total', async ({ api }) => {
+    const before = await credit(api, agentId);
+    const its = await items(api, rid); const total = r2(its.reduce((t: number, x: any) => t + Number(x.amount), 0));
+    const r = await api.raw('POST', '/accounts/agent-invoices', { data: { reservationId: rid, agentId, invoiceDate: TODAY, dueDate: day(14), currencyId: DMC.currency.AED, notes: 'Rao family - Dubai, 15-18 Feb 2027',
+      lines: its.map((x: any) => ({ description: x.description, netAmount: Number(x.amount), taxAmount: 0, reservationItineraryItemId: x.id, serviceKey: String(x.id) })) } });
+    const j = await json(r); expect(r.status(), short(j, 300)).toBeLessThan(300); inv = j.id ?? j; invoices.push(inv);
+    const d = await (await api.get(`/accounts/agent-invoices/${inv}`)).json();
+    expect(d.totalAmount).toBe(total);
+    expect(balanced(await journalOf(api, d.journalEntryId)), 'invoice journal balanced at the trip total').toBe(total);
+    const after = await credit(api, agentId);
+    note(`agent credit: available ${before?.availableCredit} -> ${after?.availableCredit}, outstanding ${before?.creditOutstanding} -> ${after?.creditOutstanding} (invoice ${total})`);
+    if (r2(Number(before?.availableCredit) - Number(after?.availableCredit)) !== total) bug(`raising an invoice of ${total} moved the agent's available credit by ${r2(Number(before?.availableCredit) - Number(after?.availableCredit))} (rule: credit is used when the invoice is raised)`);
+  });
+  test('J9-04 the family drops the safari (free, 2 months ahead): only the safari is cancelled and credited; hotel and transfer stay', async ({ api }) => {
+    const r = await setLine(api, rid, L.safari.itemId, DMC.status.Cancelled, { cancellationCharge: 0 }); expect(r.status(), short(await r.text())).toBe(200);
+    const its = await items(api, rid);
+    expect(its.filter((x: any) => x.status?.id === DMC.status.Confirmed).map((x: any) => x.id).sort()).toEqual([L.hotel.itemId, L.sedan.itemId].sort());
+    const st = await statement(api, rid); const t = (st.totals ?? [])[0] ?? {};
+    note(`after cancelling the safari: ${short(t, 400)}; documents ${short(st.documents?.map((d: any) => [d.kind, d.number, d.amount]))}`);
+    const cn = (st.documents ?? []).find((d: any) => d.kind === 'AgentCreditNote' && !d.isCancelled);
+    if (!cn) bug(`the safari (AED ${L.safari.price.sell}) was cancelled after invoicing, but no credit note was raised for it`);
+    else {
+      if (r2(cn.amount) !== r2(L.safari.price.sell)) bug(`credit note for the cancelled safari is ${cn.amount}, the safari was ${L.safari.price.sell}`);
+      const c = await (await api.get(`/accounts/agent-invoices/${cn.id}`)).json();
+      const je = await journalOf(api, c.journalEntryId);
+      if (!je) bug('the credit note posts no journal'); else if (balanced(je) !== r2(cn.amount)) bug(`credit note journal not balanced at ${cn.amount}: ${short(je.lines)}`);
+    }
+    if (r2(Number(t.invoiced) - Number(t.credited)) !== r2(L.hotel.price.sell + L.sedan.price.sell)) bug(`after the safari is cancelled the agent is billed ${r2(Number(t.invoiced) - Number(t.credited))}, hotel + transfer = ${r2(L.hotel.price.sell + L.sedan.price.sell)}`);
+  });
+  test('J9-05 activity cancellation policy: a safari 2 days ahead falls in "48-72 hours: 50%" - the preview should offer that charge (same as PAPI-170 for hotels)', async ({ api }) => {
+    const d = day(2);
+    const r = await api.raw('POST', `/reservations/${rid}/itinerary/contracted`, { data: { supplierProductId: 100, serviceDate: d, pax: { adults: 2, children: 0, teens: 0, infants: 0, extraBeds: 0 }, details: 'Evening Desert Safari - extra booking' } });
+    const j = await json(r); if (r.status() >= 300) { note(`safari on ${d} not bookable: ${short(j)}`); return; }
+    await setLine(api, rid, j.itemId, DMC.status.Confirmed, { confirmationCode: 'ADS-77502' });
+    const c = await json(await api.raw('GET', `/reservations/${rid}/itinerary/${j.itemId}/cancellation`));
+    note(`safari ${j.price.sell} on ${d}: preview charge ${c.charge}, terms ${c.terms?.length ?? 0}, basis ${c.basis}`);
+    if (c.charge == null && !c.terms?.length) bug(`PAPI-170 also on activities: safari on ${d} (48-72 h band = 50% = ${r2(j.price.sell / 2)}) - preview offers no charge and no terms`);
+    await setLine(api, rid, j.itemId, DMC.status.Cancelled, { cancellationCharge: 0 });
+  });
+});
+
+// ================================================================================================ J10
+test.describe('J10 Agent credit limit (AED 10,000)', () => {
+  test('J10 an invoice above the available credit (3 rooms x 9 nights = AED 10,206) is refused, or at least the credit can never go below zero', async ({ api }) => {
+    const ARR = '2027-03-01';
+    const before = await credit(api, agentId);
+    note(`credit before: limit ${before?.creditLimit}, available ${before?.availableCredit}`);
+    const rid = await newReservation(api, 'Menon wedding party - Dubai, 1-10 Mar 2027', ARR, addDays(ARR, 9), 6);
+    const a = await addHotel(api, rid, svc(H.room, ARR, 9, [{ roomTypeId: RT.Double, adults: 2 }, { roomTypeId: RT.Double, adults: 2 }, { roomTypeId: RT.Double, adults: 2 }]), '3 Courtyard Rooms, Double, 9 nights');
+    const sell = a.price.sell; note(`booking sell ${sell}`);
+    await setLine(api, rid, a.itemId, DMC.status.Confirmed, { confirmationCode: 'BCH-90311' });
+    test.skip(sell <= Number(before?.availableCredit), 'booking does not exceed the credit');
+    const r = await api.raw('POST', '/accounts/agent-invoices', { data: { reservationId: rid, agentId, invoiceDate: TODAY, dueDate: day(14), currencyId: DMC.currency.AED, notes: 'Menon wedding party',
+      lines: [{ description: '3 Courtyard Rooms, 1-10 Mar 2027', netAmount: sell, taxAmount: 0, reservationItineraryItemId: a.itemId, serviceKey: String(a.itemId) }] } });
+    const j = await json(r); note(`invoice over the credit -> ${r.status()} ${short(j, 250)}`);
+    if (r.status() < 300) {
+      const id = j.id ?? j; invoices.push(id);
+      const after = await credit(api, agentId);
+      note(`credit after: available ${after?.availableCredit}, outstanding ${after?.creditOutstanding}`);
+      bug(`agent credit limit not enforced: an invoice of AED ${sell} was raised with only AED ${before?.availableCredit} credit available (available credit now ${after?.availableCredit})`);
+      const c = await api.raw('POST', `/accounts/agent-invoices/${id}/cancel`, { data: { date: TODAY, reason: 'Booking journey test - over credit' } }); expect(c.status(), 'invoice cancelled again').toBeLessThan(300);
+    }
+  });
+});
+
+// ================================================================================================ J11
+test.describe('J11 USD agent books AED contract prices', () => {
+  test('J11 a USD-billing agent gets the AED hotel price converted at the Corporate Rate; the booking, invoice and receipt are in USD', async ({ api }) => {
+    const usdAgent = await ensureAgent(api, 'Horizon Global Travels Pvt Ltd', { defaultCurrencyId: DMC.currency.USD, creditAllowed: false });
+    const d = await (await api.get(`/agent/agents/${usdAgent}`)).json();
+    if (d.status !== APPROVED) { const s = await setStatus(api, usdAgent, APPROVED); expect(s.status(), short(await s.text())).toBeLessThan(300); }
+    const ARR = '2027-03-10';
+    const r = await api.raw('POST', '/reservations', { data: { arrivalDate: ARR, departureDate: addDays(ARR, 2), agentId: usdAgent, currencyId: DMC.currency.USD, name: 'Desai couple - Dubai, 10-12 Mar 2027', exchangeTypeId: DMC.exchangeTypeId,
+      isGroupBooking: false, itinerarySource: 1, reservationFor: 'Nikhil Desai', configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true } });
+    const rj = await json(r); expect(r.status(), short(rj)).toBeLessThan(300); made.push(rj.id); const rid = rj.id;
+    const fx = await json(await api.raw('GET', `/accounts/exchangerates/resolve?exchangeTypeId=${DMC.exchangeTypeId}&from=AED&to=USD&date=${TODAY}`));
+    note(`AED->USD rate: ${short(fx, 200)}`);
+    const a = await addHotel(api, rid, svc(H.room, ARR, 2, [{ roomTypeId: RT.Double, adults: 2 }]), 'Courtyard Room, Double');
+    const aed = r2(400 * 2 * (1 - PROMO.pct / 100) * VAT);
+    const it = await item(api, rid, a.itemId);
+    note(`price in reply: ${a.price.cost} ${a.price.currency} / sell ${a.price.sell}; line: amount ${it.amount} ${it.currency}, cost ${it.cost}; AED price ${aed}`);
+    if (it.currency !== 'USD') bug(`line on a USD reservation is in ${it.currency}, not USD`);
+    const rate = Number(fx?.rate ?? fx?.exchangeRate ?? fx?.value ?? NaN);
+    const usd = Number.isNaN(rate) ? NaN : r2(rate < 1 ? aed * rate : aed / rate);
+    if (Number(it.amount) === aed) bug(`USD booking shows the AED number ${aed} as USD (no conversion): the agent would pay 3.67 times too much`);
+    else if (!Number.isNaN(usd) && Math.abs(Number(it.amount) - usd) > 0.02 * usd) bug(`USD sell ${it.amount} does not match AED ${aed} at the rate ${rate} (= USD ${usd})`);
+    await setLine(api, rid, a.itemId, DMC.status.Confirmed, { confirmationCode: 'BCH-90420' });
+    const usdBank = 11; // 1120 Emirates NBD - USD Account
+    const p = await postTx(api, rid, { type: 1, amount: 10, currency: 'USD', accountId: usdBank, reference: 'TT-USD-DESAI', notes: 'Advance in USD' });
+    note(`USD receipt -> ${p.r.status()} ${short(p.j, 200)}`);
+    if (p.r.status() >= 300) bug(`a USD receipt is refused on a USD booking: ${short(p.j, 200)}`);
+    else { const je = await journalOf(api, p.j.journalEntryId); note(`USD receipt journal: ${short(je?.lines?.map((l: any) => [l.accountCode, l.debit, l.credit, l.baseDebit, l.baseCredit]))}`); }
+  });
 });
 
 // ================================================================================================ J99
