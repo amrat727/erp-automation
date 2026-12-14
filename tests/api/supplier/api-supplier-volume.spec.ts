@@ -1,10 +1,11 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { pool, timed, walk } from '../_helpers/api-helpers';
 import { SUP, BLOCKED, ONHOLD, STAMP, SUP_BULK, lookups, supplierBody, allSuppliers, retire, retireAll } from '../_helpers/supplier-helpers';
-import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+import { skipUnlessWritesAllowed, skipUnlessBulkRecordsAllowed } from '../_helpers/dmc-writes';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
 skipUnlessWritesAllowed();
+skipUnlessBulkRecordsAllowed();   // not on DMC: many permanent test-named records (14 Dec)
 
 /*
  * Supplier API - SMALL VOLUME (default 20 suppliers, API_SUPPLIER_BULK to change). Suppliers can never be removed, so the count is kept small.

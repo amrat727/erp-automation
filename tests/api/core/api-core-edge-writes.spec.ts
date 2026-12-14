@@ -1,9 +1,10 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { NASTY, pool } from '../_helpers/api-helpers';
-import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+import { skipUnlessWritesAllowed, skipUnlessBulkRecordsAllowed } from '../_helpers/dmc-writes';
 
 // SAVES data in the company in .env (DMC = real data): off unless ALLOW_DMC_WRITES=1 and the owner OKs the batch.
 skipUnlessWritesAllowed();
+skipUnlessBulkRecordsAllowed();   // not on DMC: many permanent test-named records (14 Dec)
 
 /*
  * Core API - EDGE CASES on WRITES: Amenity, Department and Language (three plain Name masters).

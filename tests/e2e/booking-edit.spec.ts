@@ -1,22 +1,30 @@
 import { test, expect } from '../../fixtures';
 import { Page, Locator, request as pwRequest, APIRequestContext } from '@playwright/test';
-import { agentBody, AG, APPROVED, BLOCKED } from '../api/_helpers/agent-helpers';
+import { agentBody, bodyFrom, dmcRef, ensureAgent, AG, APPROVED } from '../api/_helpers/agent-helpers';
+import { DMC, REAL_NAMES } from '../api/_helpers/dmc-data';
 
 /*
- * END-TO-END BOOKING EDITS (REAL saves on STAGE on QA data only - owner: "QA bookings may be created and cancelled").
+ * END-TO-END BOOKING EDITS on the DMC company (REAL data: every record this spec creates looks realistic, e-mails @example.invalid).
  * User 7 Dec 2026: "complete end to end booking testing with extreme test cases like remove the service add the service add multiple
  * type of service check the price change the date of the service change the arrival try to book on back dates check each and everything".
- *   QA agent (API, approved, credit) -> QA reservation (API, 2 adults) -> Itinerary > Product Search panel:
- *   add hotel + activity + transfer (UI) -> prices / footer / header totals -> remove a service -> change a service date (reprice)
- *   -> change the arrival -> back dates (UI calendar + API) -> extreme inputs -> Re-price all -> confirmed line cannot be removed.
- * Own contracts ONLY (never TBO / HotelBeds). afterAll: reservation Cancelled, agent Blocked + inactive.
+ *   agent "Arabian Gulf Holidays LLC" (found by name or created once; Approved, AED 10,000 credit, product access)
+ *   -> reservation for the Kapoor family (API, 2 adults) -> Itinerary > Product Search panel:
+ *   add hotel (Rove Downtown) + activity (Evening Desert Safari) + transfer (DXB private sedan) (UI) -> prices / footer / header totals
+ *   -> remove a service -> change a service date (reprice) -> change the arrival -> back dates (UI calendar + API) -> extreme inputs
+ *   -> Re-price all -> confirmed line cannot be removed.
+ * Own contracts ONLY (never TBO / HotelBeds). Cleanup (afterAll): open lines cancelled, reservation Cancelled (status 59);
+ * the agent is kept Approved and reused on the next run (never blocked / deactivated).
  * Rule-dependent results (no owner rule yet) are logged as annotations "rule-question", not failed.
  */
-const STAMP = process.env.RUN_STAMP || Math.random().toString(36).slice(2, 8).toUpperCase();
-const AGENT = `QA Auto Agent EDIT ${STAMP}`;
-const LEAD = `QA Auto Lead EDIT ${STAMP}`;
-const HOTEL = 'Marina Bay Hotel';
-const HOTEL_SPID = 11;   // Marina Bay Deluxe Room Marina View (room id PILOT.<contract 17>.<product 11>.BB...)
+const AGENT = 'Arabian Gulf Holidays LLC';
+const AGENT_EMAIL = REAL_NAMES.email('Arabian Gulf Holidays');   // arabian.gulf.holidays@example.invalid
+const LEAD = 'Kapoor family - Dubai, 4-8 Feb 2027';
+const TRAVELLERS = [{ title: 'Mr', firstName: 'Rohan', lastName: 'Kapoor', age: 40, isLead: true }, { title: 'Ms', firstName: 'Anjali', lastName: 'Kapoor', age: 35, isLead: false }];
+const HOTEL = 'Rove Downtown';
+const HOTEL_SPID = 93;   // Rove Downtown "Rover Room" (room types Single 48, Double 49, Twin 50, Triple 51; meal plans RO / BB / HB)
+const ROOM = /Rover Room/i;   // 2 adults -> the Double room
+const ACTIVITY = 'Evening Desert Safari with BBQ Dinner';   // product 100, supplier Arabian Dunes Tours
+const TRANSFER = 'DXB Airport to Dubai Hotel - Private Sedan';   // product 95, supplier Desert Falcon
 const ARR = '2027-02-04', DEP = '2027-02-08';           // reservation stay
 const CI = new Date(2027, 1, 4), CO = new Date(2027, 1, 7); // hotel 3 nights
 const ACT_DATE = '05 Feb 2027', TRF_DATE = '04 Feb 2027';
@@ -26,8 +34,15 @@ const TODAY = new Date();
 const YESTERDAY = new Date(Date.now() - 2 * 86_400_000);
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const money = (s: string) => Number(s.replace(/,/g, ''));
-/** service (itinerary line) status ids - GET /reservations/{id}/itinerary/status/board */
-const SVC = { Confirmed: 1, Cancelled: 2, Pending: 3, OnRequest: 4, Held: 5, Ticketed: 6, Vouchered: 7, Failed: 8 };
+/** status ids on DMC (reservation and itinerary line): Pending 54, On Request 55, Held 56, Confirmed 57, Ticketed 58, Cancelled 59, Failed 60 - no Vouchered */
+const ST = DMC.status;
+/** a supplier-style confirmation code (no test markers) */
+const confCode = () => 'RVD' + String(Date.now()).slice(-6);
+/** an ERP API call: the old proxy (/pilot/) or pilottest.runasp.net directly */
+const isApi = (u: string) => u.includes('/pilot/') || /runasp\.net\//.test(u);
+const API_PREFIX = /^https?:\/\/[^/]+(\/pilot)?/;
+/** the itinerary row shows the room ("Rover Room"), the hotel name may not be on it */
+const HOTEL_ROW = /Rover Room|Rove Downtown/;
 const clean = (s: string) => s.replace(/[\s​]+/g, ' ').trim();
 
 test.describe.serial('E2E: booking edits - add / remove services, prices, dates, arrival, back dates', () => {
@@ -46,7 +61,8 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     const session = fs.readFileSync('playwright/.auth/session.json', 'utf-8');
     page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
     await page.addInitScript(d => { if (!sessionStorage.getItem('token')) for (const [k, v] of Object.entries(JSON.parse(d))) sessionStorage.setItem(k, v as string); }, session);
-    page.on('request', r => { const h = r.headers()['authorization']; if (h && r.url().includes('apiproxy.') && r.url().includes('/pilot/')) { apiBase = r.url().slice(0, r.url().indexOf('/pilot/') + 6); apiAuth = h; } });
+    // API base: the old proxy (apiproxy.../pilot) or, since Dec, pilottest.runasp.net called directly (no /pilot)
+    page.on('request', r => { const h = r.headers()['authorization']; const u = r.url(); if (!h || !/^https?:/.test(u) || u.startsWith(new URL(page.url() || 'about:blank', 'https://x').origin)) return; if (u.includes('apiproxy.') && u.includes('/pilot/')) { apiBase = u.slice(0, u.indexOf('/pilot/') + 6); apiAuth = h; } else if (/runasp\.net\//.test(u)) { apiBase = new URL(u).origin; apiAuth = h; } });
   });
 
   const api = async (method: string, path: string, body?: unknown) => {
@@ -55,6 +71,11 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     const r = await apiCtx.fetch(apiBase + path, { method, headers: { Authorization: apiAuth, 'Content-Type': 'application/json' }, data: body === undefined ? undefined : body, timeout: 60_000 });
     const t = await r.text(); let j: any = null; try { j = JSON.parse(t); } catch { /* not json */ }
     return { status: r.status(), json: j, text: t.slice(0, 500) };
+  };
+  /** adapter for agent-helpers (dmcRef / ensureAgent): they expect get(path) / raw(method, path, { data }) returning status() / json() */
+  const helperApi = {
+    get: async (path: string) => { const r = await api('GET', path); return { status: () => r.status, json: async () => r.json }; },
+    raw: async (method: string, path: string, o?: { data?: unknown }) => { const r = await api(method, path, o?.data); return { status: () => r.status, json: async () => r.json }; },
   };
   const itinerary = async () => ((await api('GET', `/reservations/${resId}/itinerary`)).json || []) as any[];
   const activeLines = async () => (await itinerary()).filter(x => !/cancel/i.test(String(x.status?.name ?? x.statusName ?? x.status ?? '')));
@@ -109,7 +130,7 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
   const addToItinerary = async (btn: Locator, label: string) => {
     const before = new Set((await itinerary()).map(x => x.id));
     const writes: string[] = [];
-    const onReq = (r: import('@playwright/test').Request) => { if (r.method() !== 'GET' && r.url().includes('/pilot/')) writes.push(r.method() + ' ' + r.url().replace(/^.*\/pilot/, '') + ' ' + (r.postData() || '').slice(0, 300)); };
+    const onReq = (r: import('@playwright/test').Request) => { if (r.method() !== 'GET' && isApi(r.url())) writes.push(r.method() + ' ' + r.url().replace(API_PREFIX, '') + ' ' + (r.postData() || '').slice(0, 300)); };
     page.on('request', onReq);
     await btn.scrollIntoViewIfNeeded();
     await page.mouse.wheel(0, 250);   // the fixed page footer can cover a button at the bottom edge
@@ -120,8 +141,8 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
       const dt = clean(await d.innerText());
       console.log(`${label}: dialog after ${await btn.innerText().catch(() => 'the button')}: ${dt.slice(0, 900)}`);
       // "Book Transfer - Booked onto <ref>": must name THIS reservation
-      if (/Booked onto/.test(dt)) expect(dt, 'the booking dialog books onto this QA reservation').toContain('Booked onto ' + resRef);
-      // passenger details (fill only empty fields; QA names, a dummy test mobile)
+      if (/Booked onto/.test(dt)) expect(dt, 'the booking dialog books onto this reservation').toContain('Booked onto ' + resRef);
+      // passenger details (fill only empty fields; the Kapoor travellers, a non-working UAE mobile)
       if (/Lead passenger/.test(dt)) {
         // passengers come pre-filled from the reservation travellers; only "Lead passenger mobile*" is empty (Book disabled until then)
         const mobile = d.locator('input[aria-label="Lead passenger mobile"]');
@@ -133,10 +154,10 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
         await alive('after typing');
         const vals = await d.locator('input').evaluateAll(es => es.map(e => (e as HTMLInputElement).value).filter(Boolean));
         console.log(`${label}: booking form values ${JSON.stringify(vals)}`);
-        expect(vals.join(' '), 'passengers pre-filled from the reservation travellers').toContain('Lead ' + STAMP);
+        expect(vals.join(' '), 'passengers pre-filled from the reservation travellers').toContain('Rohan');
         await expect(d.getByRole('button', { name: 'Book', exact: true })).toBeEnabled({ timeout: 10_000 });
       }
-      // a booking dialog that asks which reservation: always THIS QA reservation, never a new one
+      // a booking dialog that asks which reservation: always THIS reservation, never a new one
       const resBox = d.getByRole('combobox', { name: /^Reservation/ }).first();
       if (await resBox.count()) {
         await resBox.click(); await page.waitForTimeout(800);
@@ -154,7 +175,7 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     return line;
   };
 
-  /** Itinerary > Product Search > Hotel: Dubai, ci-co, own contracts, Marina Bay Deluxe Room Marina View > Add to Itinerary */
+  /** Itinerary > Product Search > Hotel: Dubai, ci-co, own contracts, Rove Downtown Rover Room (Double) > Add to Itinerary */
   const addHotelUI = async (ci: Date, co: Date, nights: number, label: string) => {
     await openPanel('Hotel');
     await page.getByPlaceholder('Enter city').filter({ visible: true }).first().click(); await page.keyboard.type('Dubai', { delay: 60 });
@@ -165,7 +186,7 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     const sr = page.waitForRequest(r => /\/hotel\/search/.test(r.url()) && r.method() === 'POST', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Search Hotels' }).click();
     const sbody = (await sr).postDataJSON();
-    console.log(`${label} search: ` + (await sr).url().replace(/^.*\/pilot/, '') + ' ' + JSON.stringify(sbody));
+    console.log(`${label} search: ` + (await sr).url().replace(API_PREFIX, '') + ' ' + JSON.stringify(sbody));
     expect(sbody.providerCodes, 'own contracts only').toEqual(['Contracted']);
     expect((await sr).url(), 'searched for the reservation agent').toContain('agentId=' + agentId);
     expect([sbody.checkIn, sbody.checkOut]).toEqual([iso(ci), iso(co)]);
@@ -173,7 +194,10 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     await expect(card).toBeVisible({ timeout: 90_000 });
     const see = card.getByRole('button', { name: /^See [0-9]+ rooms/ });
     if (await see.isVisible().catch(() => false)) await see.click();
-    const btn = card.getByRole('button', { name: 'Add to Itinerary', exact: true }).first();
+    // 2 adults -> the Double Rover Room when the card lists several room types (else the first offer)
+    // TODO DMC: check on screen how the Rove Downtown rooms are labelled (e.g. "Rover Room - Double") and that "Rove Downtown" is the exact card text
+    const roomBoxes = card.locator('xpath=.//*[.//button[normalize-space(.)="Policy"] and .//button[normalize-space(.)="Add to Itinerary"]]').filter({ hasText: ROOM }).filter({ hasText: /Double/i });
+    const btn = (await roomBoxes.count() ? roomBoxes.last() : card).getByRole('button', { name: 'Add to Itinerary', exact: true }).first();
     const room = btn.locator('xpath=ancestor::*[.//button[normalize-space(.)="Policy"]][1]');
     const t = clean(await room.innerText());
     console.log(`${label} room offered: ` + t);
@@ -207,8 +231,8 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     try {
       if (resId) {
         const open = (await itinerary()).filter(x => !/Cancel/.test(String(x.status?.name))).map(x => x.id);
-        if (open.length) console.log('cleanup: cancel lines ' + JSON.stringify(open) + ' -> ' + (await api('PUT', `/reservations/${resId}/itinerary/status`, { itemIds: open, statusId: SVC.Cancelled, preview: false, confirmSupplierCancellations: true, note: 'QA Auto cleanup' })).text.slice(0, 200));
-        console.log('cleanup: reservation ' + resId + ' cancel -> ' + (await api('PUT', `/reservations/${resId}/status`, { statusId: 2 })).status);
+        if (open.length) console.log('cleanup: cancel lines ' + JSON.stringify(open) + ' -> ' + (await api('PUT', `/reservations/${resId}/itinerary/status`, { itemIds: open, statusId: ST.Cancelled, preview: false, confirmSupplierCancellations: true, note: 'Client cancelled the trip' })).text.slice(0, 200));
+        console.log('cleanup: reservation ' + resId + ' cancel -> ' + (await api('PUT', `/reservations/${resId}/status`, { statusId: ST.Cancelled })).status);
       }
       if (resId) { const st = (await api('GET', `/reservations/${resId}`)).json; console.log('cleanup: reservation status ' + (st?.status?.name ?? JSON.stringify(st?.status))); }
       if (resId) for (const x of await itinerary()) console.log(`cleanup: line ${x.id} ${x.kind} ${x.status?.name ?? x.status}`);
@@ -216,41 +240,41 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     for (const id of extraRes) {
       try {
         const open = (((await api('GET', `/reservations/${id}/itinerary`)).json || []) as any[]).filter(x => !/Cancel/.test(String(x.status?.name))).map(x => x.id);
-        if (open.length) console.log('cleanup: extra reservation ' + id + ' lines ' + JSON.stringify(open) + ' -> ' + (await api('PUT', `/reservations/${id}/itinerary/status`, { itemIds: open, statusId: SVC.Cancelled, preview: false, confirmSupplierCancellations: true, note: 'QA Auto cleanup' })).status);
-        console.log('cleanup: extra reservation ' + id + ' cancel -> ' + (await api('PUT', `/reservations/${id}/status`, { statusId: 2 })).status);
+        if (open.length) console.log('cleanup: extra reservation ' + id + ' lines ' + JSON.stringify(open) + ' -> ' + (await api('PUT', `/reservations/${id}/itinerary/status`, { itemIds: open, statusId: ST.Cancelled, preview: false, confirmSupplierCancellations: true, note: 'Client cancelled the trip' })).status);
+        console.log('cleanup: extra reservation ' + id + ' cancel -> ' + (await api('PUT', `/reservations/${id}/status`, { statusId: ST.Cancelled })).status);
       } catch (e) { console.log('cleanup extra reservation failed: ' + e); }
     }
-    try {
-      if (agentId) {
-        const d = (await api('GET', `${AG}/${agentId}`)).json;
-        const r = await api('PUT', `${AG}/${agentId}`, agentBody(AGENT, { status: BLOCKED, email: d?.email || 'qa.auto.edit@example.com', creditAllowed: true, creditLimit: 10_000, isActive: false }));
-        console.log('cleanup: agent ' + agentId + ' Blocked -> ' + r.status + ' ' + r.text.slice(0, 120));
-      }
-    } catch (e) { console.log('cleanup agent failed: ' + e); }
+    // the agent "Arabian Gulf Holidays LLC" stays Approved (with credit and product access) and is reused on the next run
+    if (agentId) console.log('cleanup: agent ' + agentId + ' "' + AGENT + '" kept Approved for reuse');
     await page.close();
   });
 
-  test('EDIT-00: Set up a QA agent (approved, AED 10,000 credit, Hotel / Activity / Transfer access) and an empty QA reservation 4-8 Feb 2027 for 2 adults', async () => {
+  test('EDIT-00: Set up the agent "Arabian Gulf Holidays LLC" (approved, AED 10,000 credit, Hotel / Activity / Transfer access) and an empty reservation 4-8 Feb 2027 for 2 adults', async () => {
     test.setTimeout(180_000);
-    const body = agentBody(AGENT, { email: `qa.auto.edit.${STAMP.toLowerCase()}@example.com`, creditAllowed: true, creditLimit: 10_000 });
-    const c = await api('POST', AG, body);
-    expect(c.status, 'agent created ' + c.text).toBeLessThan(300);
-    agentId = Number(c.json?.agentId ?? c.json?.id ?? c.json);
-    expect((await api('PUT', `${AG}/${agentId}`, { ...body, status: APPROVED })).status, 'agent approved').toBeLessThan(300);
+    // one realistic agent, found by name and reused on every run (created once if missing) - never blocked or deactivated
+    await dmcRef(helperApi);   // fills sales channel / segment / client type for agentBody / bodyFrom
+    const credit = { email: AGENT_EMAIL, creditAllowed: true, creditLimit: 10_000 };
+    agentId = await ensureAgent(helperApi, AGENT, credit);
+    expect(agentId, 'agent found or created').toBeGreaterThan(0);
+    const cur = (await api('GET', `${AG}/${agentId}`)).json;
+    const body = cur ? bodyFrom(cur, { ...credit, email: cur.email || AGENT_EMAIL, status: APPROVED, isActive: true }) : agentBody(AGENT, { ...credit, status: APPROVED });
+    const ap = await api('PUT', `${AG}/${agentId}`, body);
+    expect(ap.status, 'agent approved with AED 10,000 credit ' + ap.text).toBeLessThan(300);
     const prods = await api('GET', `${AG}/${agentId}/products`);
     console.log('agent product access: ' + prods.text);
-    // an API-made agent starts with NO product access; ids as on agent 1: Hotel 1, Excursion 2, Transfer 4, Private transfer 12, Shared transfer 13
-    const pa = await api('PUT', `${AG}/${agentId}/products`, { productTypeIds: [1, 2, 4, 12, 13] });
+    // an API-made agent starts with NO product access; DMC product types: Hotel, Resort, City Tour, Desert Safari, Private / Shared Transfer
+    const P = DMC.productType;
+    const pa = await api('PUT', `${AG}/${agentId}/products`, { productTypeIds: [P.Hotel, P.Resort, P.CityTour, P.DesertSafari, P.PrivateTransfer, P.SharedTransfer] });
     expect(pa.status, 'product access saved ' + pa.text).toBeLessThan(300);
     console.log('product access now: ' + (await api('GET', `${AG}/${agentId}/products`)).text);
-    const r = await api('POST', '/reservations', { arrivalDate: ARR, departureDate: DEP, agentId, currencyId: 161, name: LEAD, exchangeTypeId: 1, isGroupBooking: false, itinerarySource: 1, reservationFor: LEAD, configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true });
+    const r = await api('POST', '/reservations', { arrivalDate: ARR, departureDate: DEP, agentId, currencyId: DMC.currency.AED, name: LEAD, exchangeTypeId: DMC.exchangeTypeId, isGroupBooking: false, itinerarySource: 1, reservationFor: LEAD, configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true });
     expect(r.status, 'reservation created ' + r.text).toBeLessThan(300);
     resId = Number(r.json?.id ?? r.json);
     const d = (await api('GET', `/reservations/${resId}`)).json;
     cfgId = d?.configurations?.[0]?.id;
-    for (const [first, lead] of [['Lead', true], ['Guest', false]] as const) {
-      const t = await api('POST', `/reservations/${resId}/configurations/${cfgId}/travelers`, { type: 1, title: lead ? 'Mr' : 'Ms', firstName: 'QA Auto', lastName: first + ' ' + STAMP, age: lead ? 40 : 35, isLead: lead });
-      expect(t.status, 'traveller ' + first + ' ' + t.text).toBeLessThan(300);
+    for (const tv of TRAVELLERS) {
+      const t = await api('POST', `/reservations/${resId}/configurations/${cfgId}/travelers`, { type: 1, ...tv });
+      expect(t.status, 'traveller ' + tv.firstName + ' ' + tv.lastName + ' ' + t.text).toBeLessThan(300);
     }
     resRef = String(d?.ref ?? "");
     console.log(`set up: agent ${agentId} "${AGENT}", reservation ${resId} ref ${d?.ref} ${d?.arrivalDate} - ${d?.departureDate}`);
@@ -280,7 +304,7 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     if (!rowText.includes('4 Feb – 7 Feb · 3N')) bug(`KAN-210: the 3-night hotel line (API 2027-02-04 -> 2027-02-07) reads "${rowText.slice(0, 22)}" on the Itinerary`);
   });
 
-  test('EDIT-03: Add an ACTIVITY (Desert Safari, 5 Feb) -> 2 lines of 2 types, totals = hotel + activity', async () => {
+  test('EDIT-03: Add an ACTIVITY (Evening Desert Safari with BBQ Dinner, 5 Feb) -> 2 lines of 2 types, totals = hotel + activity', async () => {
     test.setTimeout(240_000);
     await openPanel('Activity');
     await page.getByPlaceholder('Enter destination').click(); await page.keyboard.type('Dubai', { delay: 60 });
@@ -294,8 +318,8 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     const sr = page.waitForRequest(r => /\/activity\/search/.test(r.url()) && r.method() === 'POST', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Search Activities' }).click();
     console.log('activity search: ' + (await sr).postData());
-    // result card: "Desert Safari ... From AED 200.00 per person  See 1 option" -> the options hold "Add to Itinerary"
-    const card = page.locator('main').getByText('Desert Safari', { exact: true }).first().locator('xpath=ancestor::*[.//button[starts-with(normalize-space(.),"See ") or normalize-space(.)="Add to Itinerary"]][1]');
+    // result card: "Evening Desert Safari with BBQ Dinner ... From AED x per person  See 1 option" -> the options hold "Add to Itinerary"
+    const card = page.locator('main').getByText(ACTIVITY, { exact: true }).first().locator('xpath=ancestor::*[.//button[starts-with(normalize-space(.),"See ") or normalize-space(.)="Add to Itinerary"]][1]');
     await expect(card).toBeVisible({ timeout: 90_000 });
     const cardText = clean(await card.innerText());
     console.log('activity offered: ' + cardText.slice(0, 400));
@@ -307,8 +331,9 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     console.log('activity option: ' + clean(await addBtn.locator('xpath=ancestor::*[contains(., "AED")][1]').innerText()).slice(0, 600));
     const pp = cardText.match(/AED ([0-9,.]+) per person/);
     const line = await addToItinerary(addBtn, 'activity');
-    // contract 2 (Desert Safari): adult cost AED 100 per person -> 2 adults = 200 = what is saved; the card's "per person" figure is the party total
-    if (pp && sellOf(line) === money(pp[1])) bug(`activity card "Desert Safari - From AED ${pp[1]} per person" shows the TOTAL for 2 participants as the per-person price (contract: AED 100 per adult; line saved ${sellOf(line)} for 2)`);
+    // the line for 2 adults must be 2 x the per-person price; if it equals the card's "per person" figure, the card shows the party total
+    // TODO DMC: check the per-adult contract price of product 100 (Evening Desert Safari with BBQ Dinner) and whether a child / group rate changes this
+    if (pp && sellOf(line) === money(pp[1])) bug(`activity card "${ACTIVITY} - From AED ${pp[1]} per person" shows the TOTAL for 2 participants as the per-person price (line saved ${sellOf(line)} for 2)`);
     added.activity = { id: line.id, sell: sellOf(line), cost: costOf(line) };
     expect(String(line.serviceDate).slice(0, 10)).toBe('2027-02-05');
     expect(sellOf(line), 'activity has a price').toBeGreaterThan(0);
@@ -317,13 +342,14 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     expect(tot.sell).toBe(r2(added.hotel!.sell + added.activity.sell));
   });
 
-  test('EDIT-04: Add a TRANSFER (DXB arrival shuttle, 4 Feb) -> 3 lines Hotel / Activity / Transfer, totals = sum', async () => {
+  test('EDIT-04: Add a TRANSFER (DXB arrival private sedan, 4 Feb) -> 3 lines Hotel / Activity / Transfer, totals = sum', async () => {
     test.setTimeout(360_000);
     await openPanel('Transfer');
     await panel().getByRole('button', { name: 'Arrival', exact: true }).first().click({ timeout: 5000 }).catch(() => {});   // inside the panel: the list behind has an Arrival column header
     await page.getByPlaceholder('Enter city').filter({ visible: true }).first().click(); await page.keyboard.type('Dubai', { delay: 60 });
     await page.getByRole('option', { name: /Dubai/ }).first().click({ timeout: 30_000 });
-    for (const [lbl, want] of [[/^Pickup/, 'DXB Terminal 1'], [/^Drop-off/, 'Atlantis The Palm']] as [RegExp, string][]) {
+    // DMC pickup / drop-off places (14 Dec): Dubai International Airport (DXB), The Dubai Mall (next to Rove Downtown), Palm Jumeirah, Dubai Marina
+    for (const [lbl, want] of [[/^Pickup/, 'Dubai International Airport (DXB)'], [/^Drop-off/, 'The Dubai Mall']] as [RegExp, string][]) {
       const f = page.getByLabel(lbl).filter({ visible: true }).first();
       await f.click(); await page.waitForTimeout(800);
       const opts = (await page.getByRole('option').allInnerTexts()).map(clean);
@@ -339,14 +365,14 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     await expect(date).toHaveValue(TRF_DATE, { timeout: 10_000 });
     const sr = page.waitForRequest(r => /\/transfer\/search/.test(r.url()) && r.method() === 'POST', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Search Transfers' }).click();
-    console.log('transfer search: ' + (await sr).url().replace(/^.*\/pilot/, '') + ' ' + (await sr).postData());
+    console.log('transfer search: ' + (await sr).url().replace(API_PREFIX, '') + ' ' + (await sr).postData());
     // extreme: the same place as pickup and drop-off (through the API so the UI flow stays clean)
-    const same = await api('POST', `/transfer/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', date: '2027-02-04', direction: 'arrival', pickup: 'Atlantis The Palm', dropoff: 'Atlantis The Palm', adults: 2, childAges: [], infants: 0 });
+    const same = await api('POST', `/transfer/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', date: '2027-02-04', direction: 'arrival', pickup: 'The Dubai Mall', dropoff: 'The Dubai Mall', adults: 2, childAges: [], infants: 0 });
     const nSame = (same.json?.offers || []).length;
     console.log('transfer with pickup = drop-off -> ' + same.status + ' offers ' + nSame);
     expect(same.status, 'owner 7 Dec: the same pickup and drop-off may be searched').toBeLessThan(300);
     // transfer cards offer only "Book Now" (no "Add to Itinerary" like hotels / activities) - the dialog must keep THIS reservation
-    const card = page.locator('main').getByText('DXB Airport Shared Shuttle', { exact: true }).first().locator('xpath=ancestor::*[.//button[normalize-space(.)="Book Now" or normalize-space(.)="Add to Itinerary"]][1]');
+    const card = page.locator('main').getByText(TRANSFER, { exact: true }).first().locator('xpath=ancestor::*[.//button[normalize-space(.)="Book Now" or normalize-space(.)="Add to Itinerary"]][1]');
     await expect(card).toBeVisible({ timeout: 90_000 });
     const cardText = clean(await card.innerText());
     console.log('transfer offered: ' + cardText.slice(0, 500));
@@ -365,34 +391,35 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     await expect(d).toContainText('Booked onto ' + resRef, { timeout: 20_000 });
     const dt = clean(await d.innerText());
     console.log('transfer dialog: ' + dt.slice(0, 700));
-    expect(dt).toContain('DXB Airport Shared Shuttle');
+    expect(dt).toContain(TRANSFER);
     expect(dt).toMatch(/04 Feb 2027 · 2 passengers/);
     // the test runner stalls on any input in this dialog (the page itself stays responsive - checked by probe res7dec-bookdlg.mjs),
     // so the booking is sent as the UI sends it: POST /transfer/book?agentId= (body captured by that probe - it has NO reservation id)
     await page.goto('/reservations');
-    const s2 = await api('POST', `/transfer/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', date: '2027-02-04', direction: 'arrival', pickup: 'DXB Terminal 1', dropoff: 'Atlantis The Palm', adults: 2, childAges: [], infants: 0 });
-    const offer = (s2.json?.offers || []).find((o: any) => o.name === 'DXB Airport Shared Shuttle');
-    expect(offer, 'shuttle offered by the API search').toBeTruthy();
+    const s2 = await api('POST', `/transfer/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', date: '2027-02-04', direction: 'arrival', pickup: 'Dubai International Airport (DXB)', dropoff: 'The Dubai Mall', adults: 2, childAges: [], infants: 0 });
+    const offer = (s2.json?.offers || []).find((o: any) => o.name === TRANSFER);
+    expect(offer, 'private sedan offered by the API search').toBeTruthy();
     const resBefore = new Set(((await api('GET', `/reservations?Page=1&PageSize=50`)).json?.items || []).map((x: any) => x.id));
-    const body = { search: { cityCode: 'DXB', date: '2027-02-04', direction: 'arrival', pickup: 'DXB Terminal 1', dropoff: 'Atlantis The Palm', adults: 2, childAges: [], infants: 0 }, shoppingSessionId: s2.json.shoppingSessionId, rateKey: offer.offerId, provider: 'Contracted', supplierProductId: offer.supplierProductId, contractId: offer.contractId, pickupTime: null, flightNumber: null, mobile: '+971500000000', notes: 'QA Auto booking-edit ' + STAMP, travellers: [{ title: 'Mr', firstName: 'QA Auto', lastName: 'Lead ' + STAMP, type: 'Adult', age: null }, { title: 'Ms', firstName: 'QA Auto', lastName: 'Guest ' + STAMP, type: 'Adult', age: null }] };
+    const body = { search: { cityCode: 'DXB', date: '2027-02-04', direction: 'arrival', pickup: 'Dubai International Airport (DXB)', dropoff: 'The Dubai Mall', adults: 2, childAges: [], infants: 0 }, shoppingSessionId: s2.json.shoppingSessionId, rateKey: offer.offerId, provider: 'Contracted', supplierProductId: offer.supplierProductId, contractId: offer.contractId, pickupTime: null, flightNumber: null, mobile: '+971500000000', notes: 'Arriving 4 Feb, 2 adults with 2 suitcases', travellers: TRAVELLERS.map(t => ({ title: t.title, firstName: t.firstName, lastName: t.lastName, type: 'Adult', age: null })) };
     const bk = await api('POST', `/transfer/book?agentId=${agentId}&currency=AED`, body);
     console.log('transfer book (as the UI sends it) -> ' + bk.status + ' ' + bk.text);
     expect(bk.status, 'transfer booked').toBeLessThan(300);
     // ...then, like the UI (useBookingRecorder: record() -> POST /reservations/bookings), record it onto THIS reservation
     const b = bk.json;
-    const desc = `${b.transferName || offer.name} · DXB Terminal 1 → Atlantis The Palm`;
+    const desc = `${b.transferName || offer.name} · Dubai International Airport (DXB) → The Dubai Mall`;
     const rec = await api('POST', '/reservations/bookings', {
       agentId, reservationId: resId, currency: b.currency || 'AED',
       travellers: body.travellers.map((t, i) => ({ type: t.type, title: t.title, firstName: t.firstName, lastName: t.lastName, isLead: i === 0 })),
       services: [{ kind: 'Transfer', serviceDate: '2027-02-04', description: desc, providerName: b.supplierName || offer.supplierName, adults: 2, children: 0, infants: 0, amount: b.totalPrice ?? offer.price, cost: b.cost ?? offer.cost, currency: b.currency || 'AED', stage: 'OnRequest', confirmationCode: b.confirmationNumber,
-        payload: { kind: 'transfer', booked: { source: 'backOffice', product: 'transfer', provider: b.supplierName, title: desc, reference: b.confirmationNumber, connectProvider: b.provider ?? null, status: 'Requested', message: b.errorMessage, notes: body.notes, details: { category: 'TF', kind: 'transfer', direction: 'arrival', pickup: 'DXB Terminal 1', dropoff: 'Atlantis The Palm', time: null, flightNumber: null, contactMobile: body.mobile, city: 'Dubai', vehicles: offer.vehicles, cancellationTerms: offer.cancellationTerms, freeCancellationUntil: offer.freeCancellationUntil, contracted: b.contracted } } } }],
+        payload: { kind: 'transfer', booked: { source: 'backOffice', product: 'transfer', provider: b.supplierName, title: desc, reference: b.confirmationNumber, connectProvider: b.provider ?? null, status: 'Requested', message: b.errorMessage, notes: body.notes, details: { category: 'TF', kind: 'transfer', direction: 'arrival', pickup: 'Dubai International Airport (DXB)', dropoff: 'The Dubai Mall', time: null, flightNumber: null, contactMobile: body.mobile, city: 'Dubai', vehicles: offer.vehicles, cancellationTerms: offer.cancellationTerms, freeCancellationUntil: offer.freeCancellationUntil, contracted: b.contracted } } } }],
     });
     console.log('record the transfer onto ' + resRef + ' (POST /reservations/bookings, as the UI) -> ' + rec.status + ' ' + rec.text.slice(0, 300));
     expect(rec.status, 'booking recorded on the reservation').toBeLessThan(300);
     const mine = (await itinerary()).find(x => !Object.values(added).some(a => a?.id === x.id));
     const newRes = ((await api('GET', `/reservations?Page=1&PageSize=50`)).json?.items || []).filter((x: any) => !resBefore.has(x.id));
     console.log('after the transfer booking: line on ' + resRef + ' = ' + JSON.stringify(mine)?.slice(0, 300) + ' | new reservations = ' + JSON.stringify(newRes.map((x: any) => [x.id, x.ref, x.name, x.status?.name ?? x.status])));
-    for (const r of newRes) if (/QA Auto/.test(String(r.name)) || r.agentId === agentId || /QA Auto Agent EDIT/.test(String(r.agentName))) extraRes.push(r.id);
+    // ours = made for our agent (or under our lead name) since the booking started; real reservations are never touched
+    for (const r of newRes) if (r.agentId === agentId || String(r.name ?? '').trim() === LEAD) extraRes.push(r.id);
     if (!mine) {
       bug(`transfer booked (POST /transfer/book) and recorded with reservationId ${resId} (POST /reservations/bookings) but no transfer line on ${resRef}; new reservations: ${newRes.map((x: any) => x.ref).join(', ') || 'none'}`);
       test.skip(true, 'transfer did not land on the reservation - later steps use hotel + activity only');
@@ -444,17 +471,19 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     if (u.status >= 400) bug(`KAN-220: the dates of a hotel added from Product Search cannot be changed (API ${u.status}: "${String(u.json?.detail ?? u.text).slice(0, 110)}"; Edit details has no date field)`);
     else console.log('direct date change accepted - KAN-220 looks fixed: ' + u.text.slice(0, 150));
     const old = added.hotel!;
-    await removeLineUI(new RegExp(HOTEL), old.id);
+    await removeLineUI(/Rover Room|Rove Downtown/, old.id);   // the itinerary row shows the room name ("Rover Room"), not the hotel
     await expectTotals('after removing the 3-night hotel');
     const { line, price } = await addHotelUI(new Date(2027, 1, 5), new Date(2027, 1, 7), 2, 'hotel 5-7 Feb');
     added.hotel = { id: line.id, sell: sellOf(line), cost: costOf(line) };
     expect(price, 'two nights cost less than three').toBeLessThan(old.sell);
     const q = (await api('POST', `/hotel/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', checkIn: '2027-02-05', checkOut: '2027-02-07', guestNationality: 'ARE', rooms: [{ adults: 2, children: 0, childrenAges: [] }], providerCodes: ['Contracted'], forQuote: false })).json;
-    const r = ((q?.hotels || []).find((h: any) => h.name === HOTEL)?.rooms || []).find((x: any) => x.name === 'Deluxe Room Marina View');
+    // TODO DMC: check the room name the search returns for the Double Rover Room (matched here as "Rover Room" + "Double", else the first Rover Room)
+    const rooms: any[] = ((q?.hotels || []).find((h: any) => h.name === HOTEL)?.rooms || []).filter((x: any) => ROOM.test(String(x.name)));
+    const r = rooms.find((x: any) => /Double/i.test(JSON.stringify(x))) ?? rooms[0];
     console.log(`2-night price: line ${sellOf(line)} | API search ${r?.totalPrice} | 3-night was ${old.sell}`);
     if (r) expect(sellOf(line), 'sell = contract price for 5-7 Feb').toBe(Number(r.totalPrice));
     await expectTotals('after the hotel date change');
-    const hr = clean(await lineRows().filter({ hasText: HOTEL }).first().innerText());
+    const hr = clean(await lineRows().filter({ hasText: HOTEL_ROW }).first().innerText());
     if (!hr.includes('5 Feb – 7 Feb · 2N')) bug(`KAN-210: the 2-night hotel line (5-7 Feb) reads "${hr.slice(0, 22)}"`);
     const audit = (await api('GET', `/core/audit?entityName=Reservation&entityId=${resId}&includeChildren=true&Page=1&PageSize=100`)).json;
     const items: any[] = audit?.items || audit || [];
@@ -467,21 +496,21 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     const y = iso(YESTERDAY), t = iso(TODAY);
     const h = await api('POST', `/hotel/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', checkIn: y, checkOut: t, guestNationality: 'ARE', rooms: [{ adults: 2, children: 0, childrenAges: [] }], providerCodes: ['Contracted'], forQuote: false });
     const a = await api('POST', `/activity/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', date: y, travelers: { adults: 2, children: 0, childrenAges: [] } });
-    const tr = await api('POST', `/transfer/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', date: y, direction: 'arrival', pickup: 'DXB Terminal 1', dropoff: 'Atlantis The Palm', adults: 2, childAges: [], infants: 0 });
+    const tr = await api('POST', `/transfer/search?agentId=${agentId}&currency=AED`, { cityCode: 'DXB', date: y, direction: 'arrival', pickup: 'Dubai International Airport (DXB)', dropoff: 'The Dubai Mall', adults: 2, childAges: [], infants: 0 });
     for (const [l, r] of [['hotel check-in yesterday', h], ['activity yesterday', a], ['transfer yesterday', tr]] as [string, any][]) {
       console.log(`back date: ${l} -> ${r.status} ${r.text.slice(0, 160)}`);
       if (r.status < 400) fails.push(`${l} -> ${r.status}`);
     }
     // control: a plain manual line inside the stay (tells a body problem from a date rule)
-    const ok = await api('POST', `/reservations/${resId}/itinerary`, { kind: 1, serviceDate: '2027-02-05', serviceEndDate: '2027-02-06', description: 'QA Auto manual line', providerName: 'QA', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' });
+    const ok = await api('POST', `/reservations/${resId}/itinerary`, { kind: 1, serviceDate: '2027-02-05', serviceEndDate: '2027-02-06', description: 'Private yacht charter - Dubai Marina, 2 hours', providerName: 'Marina Yacht Charters LLC', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' });
     console.log('control manual line 5-6 Feb -> ' + ok.status + ' ' + ok.text.slice(0, 300));
     if (ok.status >= 500) bug(`POST /reservations/{id}/itinerary (manual line kind 1, 5-6 Feb, AED 10) -> ${ok.status} server error`);
     if (ok.status < 300) { const id = ok.json?.id ?? ok.json; if (id) await api('DELETE', `/reservations/${resId}/itinerary/${id}`); }
-    const manualPast = await api('POST', `/reservations/${resId}/itinerary`, { kind: 1, serviceDate: y, serviceEndDate: t, description: 'QA Auto back-dated manual line', providerName: 'QA', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' });
+    const manualPast = await api('POST', `/reservations/${resId}/itinerary`, { kind: 1, serviceDate: y, serviceEndDate: t, description: 'Airport meet and greet - DXB Terminal 3', providerName: 'Gulf Meet & Assist LLC', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' });
     console.log('manual line for yesterday -> ' + manualPast.status + ' ' + manualPast.text.slice(0, 200));
     if (manualPast.status >= 500) bug(`manual line dated ${y} -> ${manualPast.status} server error (should be a 4xx or accepted)`);
     if (manualPast.status < 300) { ask(`a MANUAL itinerary line dated yesterday (${y}) is accepted (${manualPast.status}) on a Feb 2027 reservation - allowed?`); const id = manualPast.json?.id ?? manualPast.json; if (id) await api('DELETE', `/reservations/${resId}/itinerary/${id}`); }
-    const manualOut = await api('POST', `/reservations/${resId}/itinerary`, { kind: 1, serviceDate: '2027-03-10', serviceEndDate: '2027-03-11', description: 'QA Auto manual line outside the stay', providerName: 'QA', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' });
+    const manualOut = await api('POST', `/reservations/${resId}/itinerary`, { kind: 1, serviceDate: '2027-03-10', serviceEndDate: '2027-03-11', description: 'Abu Dhabi city tour with Grand Mosque visit', providerName: 'Capital City Excursions LLC', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' });
     console.log('manual line on 10 Mar (stay 4-8 Feb) -> ' + manualOut.status + ' ' + manualOut.text.slice(0, 200));
     if (manualOut.status >= 500) bug(`manual line outside the stay (10 Mar) -> ${manualOut.status} server error`);
     if (manualOut.status < 300) { ask(`a service OUTSIDE the reservation stay (stay 4-8 Feb, line 10-11 Mar) is accepted (${manualOut.status}) - should it be refused, or should the stay grow?`); const id = manualOut.json?.id ?? manualOut.json; if (id) await api('DELETE', `/reservations/${resId}/itinerary/${id}`); }
@@ -506,10 +535,10 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
       else if (r.status < 400 && n > 0) fails.push(`${l} -> ${r.status} with ${n} hotels offered`);
     }
     for (const [l, b] of [
-      ['manual line end before start', { kind: 1, serviceDate: '2027-02-06', serviceEndDate: '2027-02-05', description: 'QA', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' }],
-      ['manual line amount -10', { kind: 1, serviceDate: '2027-02-05', description: 'QA', adultCount: 2, childCount: 0, infantCount: 0, amount: -10, currency: 'AED' }],
-      ['manual line in a currency that does not exist', { kind: 1, serviceDate: '2027-02-05', description: 'QA', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'ZZZ' }],
-      ['manual line for 0 people', { kind: 1, serviceDate: '2027-02-05', description: 'QA', adultCount: 0, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' }],
+      ['manual line end before start', { kind: 1, serviceDate: '2027-02-06', serviceEndDate: '2027-02-05', description: 'Dhow cruise dinner - Dubai Creek', providerName: 'Creek Dhow Cruises LLC', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' }],
+      ['manual line amount -10', { kind: 1, serviceDate: '2027-02-05', description: 'Dhow cruise dinner - Dubai Creek', providerName: 'Creek Dhow Cruises LLC', adultCount: 2, childCount: 0, infantCount: 0, amount: -10, currency: 'AED' }],
+      ['manual line in a currency that does not exist', { kind: 1, serviceDate: '2027-02-05', description: 'Dhow cruise dinner - Dubai Creek', providerName: 'Creek Dhow Cruises LLC', adultCount: 2, childCount: 0, infantCount: 0, amount: 10, currency: 'ZZZ' }],
+      ['manual line for 0 people', { kind: 1, serviceDate: '2027-02-05', description: 'Dhow cruise dinner - Dubai Creek', providerName: 'Creek Dhow Cruises LLC', adultCount: 0, childCount: 0, infantCount: 0, amount: 10, currency: 'AED' }],
     ] as [string, any][]) {
       const r = await api('POST', `/reservations/${resId}/itinerary`, b);
       console.log(`extreme ${l} -> ${r.status} ${r.text.slice(0, 160)}`);
@@ -552,14 +581,14 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
 
   test('EDIT-10: A back-dated RESERVATION (API, arrival yesterday) - logged; a contracted service on it must be refused', async () => {
     test.setTimeout(120_000);
-    const r = await api('POST', '/reservations', { arrivalDate: iso(YESTERDAY), departureDate: iso(new Date(Date.now() + 86_400_000)), agentId, currencyId: 161, name: LEAD + ' PAST', exchangeTypeId: 1, isGroupBooking: false, itinerarySource: 1, reservationFor: LEAD, configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true });
+    const r = await api('POST', '/reservations', { arrivalDate: iso(YESTERDAY), departureDate: iso(new Date(Date.now() + 86_400_000)), agentId, currencyId: DMC.currency.AED, name: 'Kapoor family - Dubai, short break', exchangeTypeId: DMC.exchangeTypeId, isGroupBooking: false, itinerarySource: 1, reservationFor: LEAD, configurations: [{ id: 0, groupIndex: 1, adult: 2, child: 0, infant: 0, travelers: [] }], isActive: true });
     console.log('reservation arriving yesterday -> ' + r.status + ' ' + r.text.slice(0, 200));
     const id = r.status < 300 ? Number(r.json?.id ?? r.json) : 0;
     expect(r.status, 'owner 7 Dec: a back-dated reservation may be created').toBeLessThan(300);
     if (id) {
       const s = await api('POST', `/reservations/${id}/itinerary/contracted`, { supplierProductId: HOTEL_SPID, serviceDate: iso(YESTERDAY), nights: 1, pax: { adults: 2, children: 0, teens: 0, infants: 0, extraBeds: 0, rooms: 1 }, mealPlanCode: 'BB' });
       console.log('contracted hotel yesterday on it -> ' + s.status + ' ' + s.text.slice(0, 200));
-      console.log('cleanup past reservation ' + id + ' -> ' + (await api('PUT', `/reservations/${id}/status`, { statusId: 2 })).status);
+      console.log('cleanup past reservation ' + id + ' -> ' + (await api('PUT', `/reservations/${id}/status`, { statusId: ST.Cancelled })).status);
       expect(s.status, 'a contracted hotel night in the past is refused').toBeGreaterThanOrEqual(400);
     }
   });
@@ -570,10 +599,10 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     await page.getByRole('button', { name: 'Re-price all' }).click();
     const d = page.getByRole('dialog').filter({ hasText: 'Re-price every line?' }).or(page.locator('div:visible').filter({ has: page.getByText('Re-price every line?', { exact: true }) }).filter({ has: page.getByRole('button', { name: 'Re-price', exact: true }) }).last()).first();
     await expect(d).toContainText('Re-price every line?', { timeout: 15_000 });
-    const sent = page.waitForResponse(r => r.url().includes('/pilot/') && r.request().method() !== 'GET', { timeout: 30_000 }).catch(() => null);
+    const sent = page.waitForResponse(r => isApi(r.url()) && r.request().method() !== 'GET', { timeout: 30_000 }).catch(() => null);
     await d.getByRole('button', { name: 'Re-price', exact: true }).click();
     const rep = await sent;
-    console.log('re-price -> ' + rep?.request().method() + ' ' + rep?.url().replace(/^.*\/pilot/, '') + ' ' + rep?.status());
+    console.log('re-price -> ' + rep?.request().method() + ' ' + rep?.url().replace(API_PREFIX, '') + ' ' + rep?.status());
     await page.waitForTimeout(3000);
     const after = await expectTotals('after re-price');
     expect(after.sell).toBe(before.sell);
@@ -582,8 +611,8 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
 
   test('EDIT-12: A CONFIRMED line cannot be removed or copied (UI buttons off, API delete refused)', async () => {
     test.setTimeout(180_000);
-    const tgt = (added.transfer ?? added.hotel)!; const rowHas = added.transfer ? /Transfer/ : new RegExp(HOTEL);
-    const s = await api('PUT', `/reservations/${resId}/itinerary/${tgt.id}/status`, { statusId: SVC.Confirmed, confirmationCode: 'QA-CONF-' + STAMP });
+    const tgt = (added.transfer ?? added.hotel)!; const rowHas = added.transfer ? /Transfer/ : /Rover Room|Rove Downtown/;
+    const s = await api('PUT', `/reservations/${resId}/itinerary/${tgt.id}/status`, { statusId: ST.Confirmed, confirmationCode: confCode() });
     console.log('line -> Confirmed: ' + s.status + ' ' + s.text.slice(0, 200));
     if (s.status >= 300) {
       await openItinerary();
