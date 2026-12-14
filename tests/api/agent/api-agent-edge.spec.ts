@@ -69,6 +69,7 @@ test.describe('Agent API edge: unknown and malformed agent ids on every single-a
   for (const s of SUBS) {
     test(`GET /agent/agents/{id}${s}: an agent that does not exist -> 404`, async ({ api }) => {
       const res = await api.get(`${AG}/999999999${s}`);
+      test.skip(res.status() === 403 && /plan doesn.t include/i.test(await res.text()), 'DMC plan does not include this feature (403 before the id is checked)');
       expect(res.status(), `HTTP ${res.status()} ${(await res.text()).slice(0, 120)}`).toBe(404);
     });
     test(`GET /agent/agents/{id}${s}: ids 0, -1, text, huge -> 4xx, never 500`, async ({ api }) => {

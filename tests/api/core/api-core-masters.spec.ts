@@ -29,10 +29,10 @@ type Master = { entity: string; base: string; name: string; edited: string; extr
 const MASTERS: Master[] = [
   { entity: 'Role', base: '/core/application/contacttypes', name: 'Transport Coordinator', edited: 'Senior Transport Coordinator' },
   { entity: 'Amenity', base: '/core/application/amenities', name: 'Shisha Lounge', edited: 'Shisha Terrace' },
-  { entity: 'Theme', base: '/core/application/themes', name: 'Wellness', edited: 'Wellness & Spa' },
+  { entity: 'Theme', base: '/core/application/themes', name: 'Desert Glamping', edited: 'Desert Glamping & Stargazing' },
   { entity: 'Language', base: '/core/application/languages', name: 'Swahili', edited: 'Kiswahili' },
-  { entity: 'View Type', base: '/core/product/viewtypes', name: 'Marina View', edited: 'Partial Marina View' },
-  { entity: 'Room Category', base: '/core/product/roomcategories', name: 'Executive', edited: 'Executive Club' },
+  { entity: 'View Type', base: '/core/product/viewtypes', name: 'Lagoon View', edited: 'Partial Lagoon View' },
+  { entity: 'Room Category', base: '/core/product/roomcategories', name: 'Grand Deluxe', edited: 'Grand Deluxe Plus' },
   { entity: 'Department', base: '/core/accounts/departments', name: 'Corporate Events', edited: 'Corporate Events & Incentives' },
   { entity: 'Branch', base: '/core/accounts/branches', name: 'Al Quoz Operations Office', edited: 'Al Quoz Transport Depot', extra: async () => ({ cityId: DMC.city.Dubai }) },
   // Region (need a parent country / city)

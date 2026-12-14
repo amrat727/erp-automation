@@ -18,6 +18,8 @@ export const DMC = {
   agent: { SahilChauhan: 761, CornicheCorporateTravel: 762 },
   // chart of accounts (ids of the account rows)
   account: { bankAED_1110: 10, bankUSD_1120: 11, gatewayClearing_1150: 14, receivablesAgents_1200: 15, receivablesDirect_1210: 16 },
+  // reservation / quote statuses on DMC (by name, GET /core/application/statuses 14 Dec) - Sandbox ids (1,2,3,6,11,12) do NOT exist here; no Vouchered on DMC
+  status: { Pending: 54, OnRequest: 55, Held: 56, Confirmed: 57, Ticketed: 58, Cancelled: 59, Failed: 60, Quoted: 61, Accepted: 62 },
   // products that the contracted price endpoint prices (read / calculate only)
   product: { excursionPriced: 111, hotelRoomPriced: 93 },
 };

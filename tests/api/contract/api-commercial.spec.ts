@@ -18,11 +18,15 @@ const NAMES: Record<string, string> = { coupon: 'Blue Lagoon Winter Saver', offe
 const nm = (t: string) => `${NAMES[t] ?? t} - Campaign ${num(4)}`;
 const idOf = (t: string) => { try { const j = JSON.parse(t); return typeof j === 'number' ? j : j?.id; } catch { return undefined; } };
 const cleanup: [string, number][] = [];
+/** features DMC's plan does not include answer 403 "Your plan doesn't include ..." - those checks are skipped, not failed */
+// 404 = endpoint not on this build (pricing rules, 14 Dec)
+const planCache: Record<string, boolean> = {};
+async function planOff(api: any, path: string) { if (!(path in planCache)) { const r = await api.get(path); planCache[path] = r.status() === 404 || (r.status() === 403 && /plan doesn.t include/i.test(await r.text())); } return planCache[path]; }
 let agentId: number, tierId: number;
 test.beforeAll(async ({ api }) => {
   const a = rows(await (await api.get('/agent/agents?page=1&pageSize=1000')).json()).find((x: any) => String(x.agentName ?? '').trim() === OWN_AGENT);
   test.skip(!a, `agent "${OWN_AGENT}" not found - the Agent module creates it; run that first`);
-  agentId = a.id ?? a.agentId;
+  agentId = a.agentId ?? a.id;   // the agent list's id field is agentId
   const t = await api.get('/commercial/agent-tiers');
   tierId = (t.status() === 200 ? rows(await t.json())[0]?.id : undefined) ?? 999999999;   // a real tier if there is one (only sent together with an agent: must be refused)
 });
@@ -45,6 +49,7 @@ const ENT = {
 for (const [key, e] of Object.entries(ENT)) {
   test.describe.serial(`Commercial: ${e.label} create, edit, switch off`, () => {
     let id: number, name: string;
+    test.beforeEach(async ({ api }) => { test.skip(await planOff(api, e.path), `${e.label}s are not available on DMC (plan 403 or endpoint 404)`); });
     test('create, read back, listed (active)', async ({ api }) => {
       const body: any = e.body(); name = body.name; const r = await api.raw('POST', e.path, { data: body }); const t = await r.text();
       expect(r.status(), t).toBeLessThan(300); id = idOf(t)!; expect(id).toBeGreaterThan(0); cleanup.push([e.path, id]);
@@ -63,6 +68,7 @@ for (const [key, e] of Object.entries(ENT)) {
     });
   });
   test.describe(`Commercial: ${e.label} input that must be refused`, () => {
+    test.beforeEach(async ({ api }) => { test.skip(await planOff(api, e.path), `${e.label}s are not available on DMC (plan 403 or endpoint 404)`); });
     for (const [label, over] of e.bad) test(`${e.label} create refused: ${label}`, async ({ api }) => {
       const r = await api.raw('POST', e.path, { data: e.body(over) }); const t = await r.text(); const id = idOf(t); if (id) cleanup.push([e.path, id]);
       expect(isRefused(r.status()), `HTTP ${r.status()} ${t.slice(0, 160)}`).toBe(true);
@@ -82,17 +88,19 @@ for (const [key, e] of Object.entries(ENT)) {
 }
 
 test.describe('Commercial: coupon redemptions, offer simulate, pricing simulate (read-only maths)', () => {
-  test('redemptions of a coupon that does not exist -> 404', async ({ api }) => { expect((await api.get('/commercial/coupons/999999999/redemptions')).status()).toBe(404); });
+  test('redemptions of a coupon that does not exist -> 404', async ({ api }) => { test.skip(await planOff(api, '/commercial/coupons'), 'DMC plan does not include coupons (403)'); expect((await api.get('/commercial/coupons/999999999/redemptions')).status()).toBe(404); });
   test('discount offer GET and active switch for an unknown id -> 404', async ({ api }) => {
+    test.skip(await planOff(api, '/commercial/discount-offers'), 'DMC plan does not include discount offers (403)');
     expect((await api.get('/commercial/discount-offers/999999999')).status()).toBe(404);
     expect((await api.raw('PUT', '/commercial/discount-offers/999999999/active', { data: { isActive: false } })).status()).toBe(404);
   });
-  test('pricing rule GET for an unknown id -> 404', async ({ api }) => { expect((await api.get('/commercial/pricing-rules/999999999')).status()).toBe(404); });
+  test('pricing rule GET for an unknown id -> 404', async ({ api }) => { test.skip(await planOff(api, '/commercial/pricing-rules'), 'pricing rules endpoint not on this build'); expect((await api.get('/commercial/pricing-rules/999999999')).status()).toBe(404); });
   test('simulate with odd input never gives a 500', async ({ api }) => {
     for (const p of ['/commercial/pricing-rules/simulate', '/commercial/discount-offers/simulate']) for (const data of [{}, { product: 'Hotel' }, { amount: -5 }, { amount: 1e15 }, { amount: 'abc' }, { agentId: 999999999, amount: 100 }, { agentId, amount: 100, currency: 'ZZZ' }])
       expect((await api.raw('POST', p, { data })).status(), `${p} ${JSON.stringify(data)}`).toBeLessThan(500);
   });
   test('a pricing rule changes the simulated price for its agent only (own agent rule, then switched off)', async ({ api }) => {
+    test.skip(await planOff(api, '/commercial/pricing-rules'), 'pricing rules are not available on DMC (GET /commercial/pricing-rules -> 404)');
     const r = await api.raw('POST', '/commercial/pricing-rules', { data: ENT.rule.body({ markupType: 1, value: 10 }) }); const id = idOf(await r.text()); if (id) cleanup.push(['/commercial/pricing-rules', id]);
     expect(id).toBeTruthy();
     const sim = await api.raw('POST', '/commercial/pricing-rules/simulate', { data: { agentId, amount: 100, currency: 'AED' } });

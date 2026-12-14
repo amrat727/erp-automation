@@ -134,15 +134,16 @@ test.describe('Supplier API edge: names and codes', () => {
     const id = (await res.json()).id;
     expect((await allSuppliers(api)).find((s: any) => s.id === id)?.name.length).toBe(150);
   });
-  test('capitals do not make a new name: the same name in other capitals is refused', async ({ api }) => {
+  // owner rule 16 Nov: two suppliers with the same name ARE allowed -> other capitals may save too; only a server error fails
+  test('the same name in other capitals: no server error (same names are allowed by rule), count recorded', async ({ api }) => {
     const n = 'Sand Dune Adventures LLC';
     const pre = await supplierIds(api);
-    await api.post(SUP, supplierBody(l, n));
-    await api.post(SUP, supplierBody(l, n.toUpperCase()));
-    await api.post(SUP, supplierBody(l, n.toLowerCase()));
+    const codes: number[] = [];
+    for (const x of [n, n.toUpperCase(), n.toLowerCase()]) codes.push((await api.raw('POST', SUP, { data: supplierBody(l, x) })).status());
     const made = (await newOwn(api, pre, [n, n.toUpperCase(), n.toLowerCase()])).filter((s: any) => String(s.name).toLowerCase() === n.toLowerCase());
     for (const s of made) await retire(api, s.id, l);   // cleaned at once
-    expect(made, 'suppliers saved with that name in any capitals').toHaveLength(1);
+    test.info().annotations.push({ type: 'note', description: `answers ${codes.join(',')}; saved ${made.length} (all blocked again at once)` });
+    expect(codes.filter(c => c >= 500)).toEqual([]);
   });
   test('spaces around a name are trimmed (create)', async ({ api }) => {
     const n = 'Desert Rose Tours LLC';
@@ -205,7 +206,7 @@ test.describe.serial('Supplier API edge: concurrency on ONE supplier', () => {
   const n = 'Liwa Oasis Tours LLC';
   test.beforeAll(async ({ api }) => { l = await lookups(api); id = (await (await api.post(SUP, supplierBody(l, n))).json()).id; });
 
-  test('6 identical creates at the same moment save exactly ONE supplier', async ({ api }) => {
+  test('6 identical creates at the same moment: no server error (same names are allowed by rule), count recorded', async ({ api }) => {
     const name = 'Jebel Jais Adventures LLC';
     const pre = await supplierIds(api);
     const res = await Promise.all(Array.from({ length: 6 }, () => api.post(SUP, supplierBody(l, name))));
@@ -213,7 +214,7 @@ test.describe.serial('Supplier API edge: concurrency on ONE supplier', () => {
     const made = await newOwn(api, pre, [name]);
     for (const s of made) await retire(api, s.id, l);   // cleaned at once
     expect(codes.filter(c => c >= 500), codes.join(',')).toEqual([]);
-    expect(made.filter((s: any) => s.name === name), `status codes ${codes.join(',')}`).toHaveLength(1);
+    test.info().annotations.push({ type: 'note', description: `answers ${codes.join(',')}; saved ${made.length} (all blocked again at once)` });
   });
   test('6 edits with the SAME rowVersion at the same moment: exactly one wins, the others are refused', async ({ api }) => {
     const d = await (await api.get(`/suppliers/${id}`)).json();

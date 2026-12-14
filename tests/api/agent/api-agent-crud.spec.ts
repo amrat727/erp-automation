@@ -95,7 +95,8 @@ test.describe.serial('Agent API: create, edit, status flow, deactivate', () => {
   });
 
   test('payment settings: override, read back, remove the override', async ({ api }) => {
-    const put = await api.raw('PUT', `${AG}/${id}/payment-settings`, { data: { walletPaymentAllowed: false, topUpAllowed: false, onlinePaymentAllowed: true, balancePaymentAllowed: false, allowedGateways: null, defaultGateway: null } });
+    // DMC has no payment gateway tagged, so online payment stays OFF (switching it on is refused with NO_GATEWAYS)
+    const put = await api.raw('PUT', `${AG}/${id}/payment-settings`, { data: { walletPaymentAllowed: false, topUpAllowed: false, onlinePaymentAllowed: false, balancePaymentAllowed: false, allowedGateways: null, defaultGateway: null } });
     expect(put.status(), await put.text()).toBeLessThan(300);
     const s = await (await api.get(`${AG}/${id}/payment-settings`)).json();
     expect(s.override).toBeTruthy();

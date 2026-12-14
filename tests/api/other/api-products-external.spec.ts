@@ -72,7 +72,7 @@ test.afterAll(async ({ api }) => {
   for (const id of resIds) {
     const it = await api.raw('GET', `/reservations/${id}/itinerary`);
     if (it.status() === 200) for (const x of rows(await it.json())) await api.raw('DELETE', `/reservations/${id}/itinerary/${x.id}`);
-    await api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: 2 } });   // Cancelled
+    await api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: DMC.status.Cancelled } });
   }
 });
 
@@ -280,6 +280,7 @@ const flBody = (over: object = {}) => ({ origin: 'DXB', destination: 'BOM', depa
 test('BUG: flight search DXB->BOM one way, 1 adult, 40 days ahead gives HTTP 500 (no offers and no clear error)', async ({ api }) => {
   const r = await api.raw('POST', '/flight/search' + Q(), { data: flBody() }); const t = await r.text();
   note(`valid flight search -> ${r.status()} ${short(t)}`);
+  test.skip(r.status() === 503 && /FLIGHT_SEARCH_UNAVAILABLE/.test(t), 'flight search is switched off on DMC right now (503 FLIGHT_SEARCH_UNAVAILABLE - a clear answer, not a crash)');
   expect(r.status(), `valid search must never be a 500: ${short(t)}`).toBeLessThan(500);
   expect(r.status()).toBe(200);
 });
@@ -413,15 +414,14 @@ test.describe('Products API: contracted price', () => {
     expect(j).toMatchObject({ available: true, nights: 2, serviceEndDate: D42, mealPlanCode: MP });
     expect(j.sell).toBeGreaterThan(0); expect(j.currency).toBeTruthy();
   });
-  test('a date with no approved contract (past) answers available=false with a reason, price 0', async ({ api }) => {
-    const j = await (await api.raw('POST', '/contracted/price', { data: priceBody({ serviceDate: '2020-01-20' }) })).json();
+  test('a date with no approved contract (2031, after every contract) answers available=false with a reason, price 0', async ({ api }) => {
+    const j = await (await api.raw('POST', '/contracted/price', { data: priceBody({ serviceDate: '2031-01-20' }) })).json();
     expect(j.available).toBe(false); expect(j.reason).toBeTruthy(); expect(j.sell).toBe(0);
   });
-  test('BUG?: a service date in the past that IS inside a contract is priced (should a past date be sellable?)', async ({ api }) => {
-    // QUESTION, not asserted as bug: rule "back-dated reservation ok" (7 Dec) - only noted
-    const j = await (await api.raw('POST', '/contracted/price', { data: priceBody({ serviceDate: day(-5) }) })).json();
-    note(`5 days ago -> available=${j.available} sell=${j.sell} reason=${j.reason}`);
-    expect(typeof j.available).toBe('boolean');
+  test('a service date in the past is refused by the price check (400 "The service date is in the past" - seen 14 Dec)', async ({ api }) => {
+    const r = await api.raw('POST', '/contracted/price', { data: priceBody({ serviceDate: day(-5) }) }); const t = await r.text();
+    note(`5 days ago -> ${r.status()} ${short(t, 150)}`);
+    expect(r.status(), t).toBe(400); expect(t).toMatch(/past/i);
   });
   test('unknown product -> 404', async ({ api }) => {
     const r = await api.raw('POST', '/contracted/price', { data: priceBody({ supplierProductId: 999999999 }) }); expect(r.status()).toBe(404);
@@ -588,7 +588,11 @@ test.describe.serial('Products API: contracted rates and reprice on an own-agent
     expect(bad).toEqual([]);
   });
   test('rates on a Cancelled reservation of the own agent: noted (should a cancelled booking still be priced?), never 500', async ({ api }) => {
-    await api.raw('PUT', `/reservations/${rid}/status`, { data: { statusId: 2 } });
+    // DMC Cancelled = 59 (Sandbox id 2 does not exist here - that made PAPI-167 look like a bug). Lines are cancelled first (CANCEL_SERVICES_FIRST).
+    for (const x of rows(await (await api.get(`/reservations/${rid}/itinerary`)).json().catch(() => []))) await api.raw('PUT', `/reservations/${rid}/itinerary/${x.id}/status`, { data: { statusId: DMC.status.Cancelled, cancellationCharge: 0 } });
+    const cs = await api.raw('PUT', `/reservations/${rid}/status`, { data: { statusId: DMC.status.Cancelled } });
+    const now = (await (await api.get(`/reservations/${rid}`)).json()).status; note(`cancel -> ${cs.status()}, now ${now?.name ?? now}`);
+    expect(now?.name ?? now, 'the reservation really is Cancelled before the checks').toBe('Cancelled');
     const r = await api.raw('POST', `/reservations/${rid}/itinerary/contracted/rates`, { data: ratesBody() }); note(`cancelled -> ${r.status()} ${short(await r.text(), 150)}`);
     expect(r.status()).toBeLessThan(500);
     const a = await api.raw('POST', `/reservations/${rid}/itinerary/contracted`, { data: ratesBody() }); const at = await a.text(); note(`add to cancelled -> ${a.status()} ${short(at, 150)}`);

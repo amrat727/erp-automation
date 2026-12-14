@@ -14,7 +14,7 @@ skipUnlessWritesAllowed();
  */
 const made: number[] = [];
 const TIER = 'Emerald Partner (Corporate Agencies)', TIER2 = 'Emerald Partner Plus (Corporate Agencies)', TIER_RANK = 'Ruby Partner (Online Agencies)';
-test.afterAll(async ({ api }) => { await retireAll(api, made); for (const x of await (await api.get('/commercial/agent-tiers')).json()) if ([TIER, TIER2, TIER_RANK].includes(String(x.name)) && !x.agentCount) await api.raw('DELETE', `/commercial/agent-tiers/${x.id}`); });
+test.afterAll(async ({ api }) => { await retireAll(api, made); for (const x of ([] as any[]).concat(await (await api.get('/commercial/agent-tiers')).json().catch(() => []) as any).filter((t: any) => t && typeof t === 'object' && 'name' in t)) if ([TIER, TIER2, TIER_RANK].includes(String(x.name)) && !x.agentCount) await api.raw('DELETE', `/commercial/agent-tiers/${x.id}`); });
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 const PDF = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
 
@@ -77,7 +77,7 @@ test.describe.serial('Agent API: login on behalf (delegates)', () => {
 });
 
 test.describe('Agent API: supplier access', () => {
-  let id: number;
+  let id: number; const HOTELS = 1;
   test.beforeAll(async ({ api }) => { id = await ensureAgent(api, 'Kaziranga Trails Pvt Ltd'); });
   test('read: four product groups, nothing customised on a new agent', async ({ api }) => {
     const r = await (await api.get(`${AG}/${id}/supplier-access`)).json();
@@ -85,13 +85,14 @@ test.describe('Agent API: supplier access', () => {
     expect(r.products.length).toBeGreaterThanOrEqual(0);
   });
   test('save the same state back and read it', async ({ api }) => {
+    // /products takes product TYPE ids (Hotel 68); /supplier-access takes product GROUP ids (1 Hotels, 2 Activities, 3 Transfers)
     expect((await api.raw('PUT', `${AG}/${id}/products`, { data: { productTypeIds: [DMC.productType.Hotel] } })).status()).toBeLessThan(300);
-    const body = { products: [DMC.productType.Hotel].map(category => ({ category, inventory: 'Both', enabledProviderIds: null })) };
+    const body = { products: [HOTELS].map(category => ({ category, inventory: 'Both', enabledProviderIds: null })) };
     const res = await api.raw('PUT', `${AG}/${id}/supplier-access`, { data: body });
     expect(res.status(), await res.text()).toBeLessThan(300);
   });
   test('refused: unknown category, unknown inventory, unknown supplier id', async ({ api }) => {
-    const bad = [{ category: 999 }, { category: DMC.productType.Hotel, inventory: 'NoSuchInventory' }, { category: DMC.productType.Hotel, inventory: 'Both', enabledProviderIds: [999999999] }];
+    const bad = [{ category: 999 }, { category: HOTELS, inventory: 'NoSuchInventory' }, { category: HOTELS, inventory: 'Both', enabledProviderIds: [999999999] }];
     const fails: string[] = [];
     for (const p of bad) { const res = await api.raw('PUT', `${AG}/${id}/supplier-access`, { data: { products: [p] } }); if (!isRefused(res.status())) fails.push(`${JSON.stringify(p)} -> ${res.status()}`); }
     expect(fails).toEqual([]);
@@ -153,6 +154,7 @@ test.describe.serial('Agent API: agent tiers', () => {
   const name = TIER;
   test('create, list, edit', async ({ api }) => {
     const c = await api.raw('POST', '/commercial/agent-tiers', { data: { name, description: 'Corporate agencies with over 50 bookings a year', rank: 90, isActive: true } });
+    test.skip(c.status() === 403 && /plan doesn.t include/i.test(await c.text()), 'DMC plan does not include Agent tiers (403)');
     expect(c.status(), await c.text()).toBeLessThan(300);
     const j: any = await c.json(); tid = j.id ?? j.agentTierId;
     expect(tid).toBeTruthy();
@@ -176,6 +178,7 @@ test.describe.serial('Agent API: agent tiers', () => {
     expect(fails).toEqual([]);
   });
   test('assign the tier to an agent, then deleting a tier in use is refused', async ({ api }) => {
+    test.skip(!tid, 'no tier was created (DMC plan does not include Agent tiers)');
     const id = await ensureAgent(api, 'Sundarbans Journeys LLP');
     const put = await api.raw('PUT', `${AG}/${id}/commercial`, { data: { agentTierId: tid } });
     if (put.status() === 400 && /doesn't have Commercial/.test(await put.text())) { test.info().annotations.push({ type: 'note', description: 'company plan has no Agent Tiers feature - tier assignment is refused by design; in-use delete not testable' }); return; }
@@ -187,6 +190,7 @@ test.describe.serial('Agent API: agent tiers', () => {
     await api.raw('PUT', `${AG}/${id}/commercial`, { data: { agentTierId: null } });
   });
   test('cleanup: delete the tier made here, unknown tier -> 404', async ({ api }) => {
+    test.skip(!tid, 'no tier was created (DMC plan does not include Agent tiers - every tier call is 403)');
     expect([200, 204, 400, 409]).toContain((await api.raw('DELETE', `/commercial/agent-tiers/${tid}`)).status());
     expect((await api.raw('DELETE', '/commercial/agent-tiers/999999999')).status()).toBe(404);
     expect((await api.raw('PUT', '/commercial/agent-tiers/999999999', { data: { name: 'x', rank: 1, isActive: true } })).status()).toBe(404);
@@ -201,7 +205,7 @@ test.describe('Agent API: image upload', () => {
     const res = await up(api, { name: 'a.png', mimeType: 'image/png', buffer: PNG });
     expect(res.status(), await res.text()).toBeLessThan(300);
     const d = await (await api.get(`${AG}/${id}`)).json();
-    expect(d.profileImageUrl).toMatch(/^\/uploads\/agents\//);
+    expect(d.profileImageUrl).toMatch(/^(\/uploads\/agents\/|https:\/\/res\.cloudinary\.com\/[\w-]+\/image\/upload\/(v\d+\/)?agents\/)/);   // files moved to Cloudinary (Dec)
     const del = await api.raw('DELETE', `${AG}/${id}/image`);
     expect(del.status()).toBeLessThan(300);
     expect((await (await api.get(`${AG}/${id}`)).json()).profileImageUrl).toBeFalsy();

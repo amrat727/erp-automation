@@ -1,6 +1,7 @@
 import { test, expect, rows } from '../_helpers/api-fixtures';
 import { AG, agentBody, allAgents, APPROVED, ONHOLD } from '../_helpers/agent-helpers';
 import { skipUnlessWritesAllowed } from '../_helpers/dmc-writes';
+import { DMC } from '../_helpers/dmc-data';
 
 /*
  * Reservation API EXTRAS (8 Dec build) - quote workflow, quote + reservation itinerary (manual lines), travellers, money transactions,
@@ -35,8 +36,8 @@ const mkQuote = async (api: any) => { const r = await api.raw('POST', '/quotes',
 const mkRes = async (api: any) => { const r = await api.raw('POST', '/reservations', { data: resBody() }); const t = await r.text(); const id = idOf(t); if (!id) throw new Error('QA reservation not created: ' + r.status() + ' ' + t.slice(0, 200)); resIds.push(id); return id as number; };
 /** v1.0.2 rule CANCEL_SERVICES_FIRST: every line is cancelled (charge 0) before the reservation itself */
 const cancel = async (api: any, id: number) => {
-  for (const x of (await json(await api.get(`/reservations/${id}/itinerary`))) || []) if (x.status?.name !== 'Cancelled') await api.raw('PUT', `/reservations/${id}/itinerary/${x.id}/status`, { data: { statusId: 2, cancellationCharge: 0 } });
-  return api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: 2 } });
+  for (const x of (await json(await api.get(`/reservations/${id}/itinerary`))) || []) if (x.status?.name !== 'Cancelled') await api.raw('PUT', `/reservations/${id}/itinerary/${x.id}/status`, { data: { statusId: DMC.status.Cancelled, cancellationCharge: 0 } });
+  return api.raw('PUT', `/reservations/${id}/status`, { data: { statusId: DMC.status.Cancelled } });
 };
 /** a manual (non-contracted) itinerary line. NOTE: "payload" must be sent - without it the API answers 500 (see the bug test) */
 const item = (over: object = {}) => ({ kind: 5, serviceDate: '2027-03-02', serviceEndDate: '2027-03-03', description: 'Dhow dinner cruise, Dubai Marina', providerName: 'Arabian Dunes', adultCount: 2, childCount: 0, infantCount: 0, amount: 100, currency: 'AED', payload: {}, ...over });
@@ -138,16 +139,16 @@ test.describe.serial('resextra: quote workflow (versions, restore, publish, stag
     note('stage matrix after publish: ' + seen.join(' | '));
     for (const s of [0, -1, 8, 99, 'x', null]) expect(isRefused((await api.raw('POST', `/quotes/${q}/stage`, { data: { stage: s } })).status()), 'stage ' + s).toBe(true);
   });
-  test('status: quote statuses Quoted (11) / Accepted (12) / Pending (3) are saved; unknown, inactive and non-quote ids are refused', async ({ api }) => {
-    for (const s of [11, 12, 3]) {
+  test('status: quote statuses Quoted / Accepted are saved; unknown and non-quote ids (Confirmed) are refused', async ({ api }) => {
+    for (const s of [DMC.status.Quoted, DMC.status.Accepted]) {
       const r = await api.raw('PUT', `/quotes/${q}/status`, { data: { statusId: s } }); const t = await r.text();
       note(`quote status ${s} -> ${r.status()} ${t.slice(0, 120)}`);
       expect(r.status(), `status ${s}: ${t.slice(0, 150)}`).toBeLessThan(300);
       expect((await (await api.get(`/quotes/${q}`)).json()).status.id).toBe(s);
     }
     const bad: string[] = [];
-    for (const s of [13, 999, 0, -1, 2147483647]) { const r = await api.raw('PUT', `/quotes/${q}/status`, { data: { statusId: s } }); if (!isRefused(r.status())) bad.push(`${s} -> ${r.status()}`); }
-    expect(bad, 'inactive QA status 13 / unknown ids must be refused').toEqual([]);
+    for (const s of [DMC.status.Confirmed, 999, 0, -1, 2147483647]) { const r = await api.raw('PUT', `/quotes/${q}/status`, { data: { statusId: s } }); if (!isRefused(r.status())) bad.push(`${s} -> ${r.status()}`); }
+    expect(bad, 'a reservation-only status (Confirmed) / unknown ids must be refused on a quote').toEqual([]);
   });
   test('status / publish / stage on a quote that does not exist: 404', async ({ api }) => {
     const out: string[] = [];
@@ -345,7 +346,7 @@ test.describe('resextra: travellers on a QA reservation', () => {
     expect(put.status(), await put.text()).toBeLessThan(300);
     expect((await (await api.get(base)).json()).find((t: any) => t.id === guest.id)).toMatchObject({ firstName: 'Priyanka', title: 'Mrs' });
     expect((await api.raw('DELETE', `${base}/${guest.id}`)).status()).toBeLessThan(300);
-    expect((await (await api.get(base)).json()).map((t: any) => t.lastName)).toEqual(['Lead']);
+    expect((await (await api.get(base)).json()).map((t: any) => t.firstName)).toEqual(['Arjun']);   // only the lead Arjun Mehta is left
   });
   const bad: [string, object][] = [
     ['type 2 (not in the type list 1/3/4)', { type: 2 }], ['type 0', { type: 0 }], ['child (type 3) aged 40', { type: 3, age: 40 }], ['infant (type 4) aged 10', { type: 4, age: 10 }],
@@ -593,6 +594,7 @@ test.describe('resextra: feedback form (read + invalid input only)', () => {
   test('resextra QUESTION: feedback-form GET on a Pending QA reservation returns 200 (a read should not fail with "nothing was sent")', async ({ api }) => {
     const r = await mkRes(api);
     const a = await api.get(`/reservations/${r}/feedback-form`); const t = await a.text();
+    test.skip(a.status() === 400 && /Pilot.Business isn.t answering/i.test(t), 'the agent portal (Pilot.Business) is not answering - the read cannot be judged now');
     expect(a.status(), t.slice(0, 200)).toBe(200);
   });
   test('unknown ids: GET / send / link on a reservation that does not exist are 404; link for a traveller that does not exist is refused', async ({ api }) => {
@@ -640,22 +642,23 @@ test.describe.serial('resextra: reservation status transitions on a QA reservati
   let r: number; const matrix: string[] = [];
   const set = async (api: any, s: number) => { const a = await api.raw('PUT', `/reservations/${r}/status`, { data: { statusId: s } }); const t = await a.text(); const now = (await (await api.get(`/reservations/${r}`)).json()).status; return { code: a.status(), t, now }; };
   test.beforeAll(async ({ api }) => { r = await mkRes(api); await api.raw('POST', `/reservations/${r}/itinerary`, { data: item() }); });
-  test('walk Pending -> On Request -> Held -> Confirmed -> Vouchered -> Ticketed -> Failed -> Pending and record each answer', async ({ api }) => {
+  test('walk Pending -> On Request -> Held -> Confirmed -> Ticketed -> Failed -> Pending and record each answer (DMC has no Vouchered)', async ({ api }) => {
     let prev = 'Pending';
-    for (const s of [4, 5, 1, 7, 6, 8, 3]) { const x = await set(api, s); matrix.push(`${prev} -> ${s}: ${x.code}${x.code >= 300 ? ' ' + x.t.slice(0, 90) : ''} (now ${x.now.name})`); expect(x.code, `-> ${s}`).toBeLessThan(500); prev = x.now.name; }
+    const S = DMC.status;
+    for (const s of [S.OnRequest, S.Held, S.Confirmed, S.Ticketed, S.Failed, S.Pending]) { const x = await set(api, s); matrix.push(`${prev} -> ${s}: ${x.code}${x.code >= 300 ? ' ' + x.t.slice(0, 90) : ''} (now ${x.now.name})`); expect(x.code, `-> ${s}`).toBeLessThan(500); prev = x.now.name; }
     note('transitions: ' + matrix.join(' || '));
   });
-  test('quote-only statuses (Quoted 11, Accepted 12) and the inactive QA status 13 are refused on a reservation', async ({ api }) => {
+  test('quote-only statuses (Quoted, Accepted) and an unknown id are refused on a reservation', async ({ api }) => {
     const out: string[] = [];
-    for (const s of [11, 12, 13]) { const x = await set(api, s); if (!isRefused(x.code)) out.push(`${s} -> ${x.code} (now ${x.now.name})`); }
+    for (const s of [DMC.status.Quoted, DMC.status.Accepted, 999]) { const x = await set(api, s); if (!isRefused(x.code)) out.push(`${s} -> ${x.code} (now ${x.now.name})`); }
     expect(out).toEqual([]);
   });
   test('Cancelled -> Pending / Confirmed is recorded (Cancelled -> Pending is an open owner question)', async ({ api }) => {
-    const direct = await set(api, 2); note(`cancel with a live line -> ${direct.code} ${direct.t.slice(0, 120)}`);
+    const direct = await set(api, DMC.status.Cancelled); note(`cancel with a live line -> ${direct.code} ${direct.t.slice(0, 120)}`);
     expect(isRefused(direct.code), 'v1.0.2: services must be cancelled first').toBe(true);
     const c = await cancel(api, r); expect(c.status()).toBeLessThan(300); expect((await (await api.get(`/reservations/${r}`)).json()).status.name).toBe('Cancelled');
-    const back = await set(api, 3); note(`Cancelled -> Pending: ${back.code} ${back.t.slice(0, 120)} (now ${back.now.name})`);
-    const conf = await set(api, 1); note(`Cancelled -> Confirmed: ${conf.code} ${conf.t.slice(0, 120)} (now ${conf.now.name})`);
+    const back = await set(api, DMC.status.Pending); note(`Cancelled -> Pending: ${back.code} ${back.t.slice(0, 120)} (now ${back.now.name})`);
+    const conf = await set(api, DMC.status.Confirmed); note(`Cancelled -> Confirmed: ${conf.code} ${conf.t.slice(0, 120)} (now ${conf.now.name})`);
     expect(back.code).toBeLessThan(500); expect(conf.code).toBeLessThan(500);
     await cancel(api, r);
     expect((await (await api.get(`/reservations/${r}`)).json()).status.name).toBe('Cancelled');

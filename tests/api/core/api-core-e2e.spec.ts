@@ -354,8 +354,9 @@ test.describe('Core E2E: existing data is consistent', () => {
   test('the active status list only holds active statuses and every reservation status exists in it', async ({ api }) => {
     for (const s of rows(await (await api.get('/core/application/statuses/active?scope=Reservation')).json())) expect(s.isActive ?? true).toBe(true);
   });
-  test('country / currency lists: every ACTIVE entry has a 3-letter code', async ({ api }) => {
-    for (const p of [`${IN}/countries`, '/core/application/currencies']) for (const c of await all(api, p, '&IsActive=true')) expect(c.code, `${p} ${c.name}`).toMatch(/^[A-Z]{3}$/);
+  test('country / currency lists: every ACTIVE entry has a code (currencies 3 letters, countries 2 or 3 - DMC countries use ISO-2)', async ({ api }) => {
+    for (const c of await all(api, '/core/application/currencies', '&IsActive=true')) expect(c.code, `currency ${c.name}`).toMatch(/^[A-Z]{3}$/);
+    for (const c of await all(api, `${IN}/countries`, '&IsActive=true')) expect(c.code, `country ${c.name}`).toMatch(/^[A-Z]{2,3}$/);
   });
 });
 

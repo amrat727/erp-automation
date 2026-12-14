@@ -53,3 +53,17 @@ DMC's e-mail sending account is now **empty** (`account: null`). We have no reco
 - Cause of the skips: GET /accounts/chartofaccounts returns only the first page by default; DMC has 59 accounts. The test now asks for all of them (income 4900, cost 5100, payable 2100).
 - **Second issue, fixed:** the POST answer is now { journal: { header, lines } }, so the first re-run could not read the new ids and left **15 test journals of 1 AED unreversed** (JV-2026-00056..00068, JV-2027-00001/00002). All 15 were reversed by hand the same morning (JV-2026-00071..00083, JV-2027-00003/00004). The test now unwraps the answer, and its cleanup reverses any of OUR open journals created after the run started.
 - Final re-run: 107 passed, 1 real bug (PAPI-165), and **no open test journal left** (checked after the run).
+
+## Test clean-up (14 Dec, later)
+
+- **49 leftover test reservations** of the test agent "Gulf Horizon Tours LLC" were cancelled (lines first, then the reservation, DMC status 59). None are left Pending. The tests had been cancelling with Sandbox status id 2, which does not exist on DMC.
+- Tests now use DMC status ids (`DMC.status` in dmc-data.ts): Pending 54 … Accepted 62.
+- **PAPI-167 is not a bug.** A cancelled reservation refuses new services (400). The ticket has a comment saying it can be closed.
+- Other test-only fixes:
+  - Master names no longer clash with real DMC records.
+  - Countries accept 2-letter codes.
+  - Cloudinary upload URLs are accepted.
+  - Same supplier name is allowed (owner's rule).
+  - Plan-limited features (wallet, tiers, discount offers, disruptions), the missing pricing-rules endpoint, the flight 503 and Pilot.Business being down are skipped with a reason.
+  - Past service date: the price check refuses it (400).
+- Re-run of the 14 changed files: all clean except the real bugs **PAPI-158** (99 adults priced) and **PAPI-163** (jpg/jpeg upload 500).
