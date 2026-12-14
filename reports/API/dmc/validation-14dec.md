@@ -67,3 +67,45 @@ DMC's e-mail sending account is now **empty** (`account: null`). We have no reco
   - Plan-limited features (wallet, tiers, discount offers, disruptions), the missing pricing-rules endpoint, the flight 503 and Pilot.Business being down are skipped with a reason.
   - Past service date: the price check refuses it (400).
 - Re-run of the 14 changed files: all clean except the real bugs **PAPI-158** (99 adults priced) and **PAPI-163** (jpg/jpeg upload 500).
+
+## Retest of open PAPI bugs (14 Dec)
+
+- **Fixed, moved to Done (18):** PAPI-23, 130, 138, 139, 142, 143, 144, 146, 147, 148, 149, 150, 151, 153, 154, 155, 156, 159. Each has a retest comment.
+- **Still failing (open):** PAPI-42 (supplier with no default currency saved), PAPI-158 (99 adults priced).
+- **Not retestable on DMC:**
+  - PAPI-129: needs a year-end call (not allowed).
+  - PAPI-132, PAPI-133: flight search is down (503).
+  - PAPI-141: would sign in to the mailbox.
+  - PAPI-152: DMC has no closed year.
+  - PAPI-160: no hotel supplier of our own.
+- PAPI-167: not a bug (the test had used the Sandbox cancel id). A comment was added.
+
+## booking-edit UI journey on DMC
+
+All 14 steps pass. It uses agent "Arabian Gulf Holidays LLC", Rove Downtown (Rover Room), the Evening Desert Safari and the DXB → The Dubai Mall private sedan transfer.
+
+- Product bugs seen are all already open: KAN-210, KAN-220 (a hotel's dates can't be changed; re-pricing falls back to the Single room), KAN-221.
+- Rule questions:
+  - A back-dated manual line is accepted.
+  - A line outside the stay is accepted.
+- Test bookings were cancelled.
+
+## Bulk / volume files
+
+core-edge-writes, core-volume and supplier-volume are **off on DMC** (`ALLOW_BULK_RECORDS=1` to run). Each would leave 20–200 permanent test-named records. Their checks are covered by core-validation with realistic records.
+
+## Full run on DMC (14 Dec)
+
+47 files: **5,960 passed, 10 failed**, the rest skipped (plan limits, endpoints removed, bulk files off). api-auth was not run (wrong-password logins could lock the account).
+
+- **8 failures are known open bugs:**
+  - PAPI-165: journal dated 9999 gives 500.
+  - PAPI-164: company name over 150 characters saved.
+  - PAPI-158, twice: 99 adults priced.
+  - PAPI-166: Pilot Support appears in chat contacts.
+  - PAPI-42: no default currency.
+  - PAPI-163, twice: jpg/jpeg upload gives 500.
+- **2 were test problems, fixed and re-run green:**
+  - Resource mapping: last run's mapping is switched back on.
+  - Resource type in use: correctly refused (RESOURCETYPE_IN_USE).
+- **Clean-up:** test reservation 493 (Blue Lagoon) was left Pending and is now cancelled. No other test bookings are open.
