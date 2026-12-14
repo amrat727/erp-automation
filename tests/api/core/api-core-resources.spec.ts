@@ -93,8 +93,10 @@ test.describe.serial('Core API: Resource Mappings - write', () => {
     // the driver and the vehicle are kept (realistic records, reused next run)
   });
 
-  test('map a person to an asset', async ({ api }) => {
-    const res = await api.post('/core/resource/mappings', map());
+  test('map a person to an asset (or switch last run\'s switched-off mapping back on)', async ({ api }) => {
+    // the driver and vehicle are reused every run; a switched-off mapping still holds the pair (DUPLICATE_KEY), so it is switched on again with PUT
+    const old = rows(await (await api.get(`/core/resource/mappings?page=1&pageSize=50&sourceResourceId=${personId}&isActive=false`)).json()).find((m: any) => m.sourceResourceId === personId && m.targetResourceId === assetId);
+    const res = old ? await api.send('PUT', `/core/resource/mappings/${old.id}`, map()) : await api.post('/core/resource/mappings', map());
     expect(res.status(), await res.text()).toBeLessThan(300);
     const m = (await mine(api))[0];
     expect(m).toBeTruthy();

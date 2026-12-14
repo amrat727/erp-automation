@@ -203,9 +203,10 @@ for (const S of SCREENS.filter(s => !ONLY || s.key === ONLY)) {
       note(`${r.status()} ${(await r.text()).slice(0, 120)}`);
     });
     test('deactivate twice: no server error, record stays inactive, then switched on again', async ({ api }) => {
-      const s1 = (await api.raw('DELETE', `${S.base}/${B.id}`)).status(), s2 = (await api.raw('DELETE', `${S.base}/${B.id}`)).status();
+      const r1 = await api.raw('DELETE', `${S.base}/${B.id}`), t1 = await r1.text(), s1 = r1.status(), s2 = (await api.raw('DELETE', `${S.base}/${B.id}`)).status();
       await put(api, B.id, { ...S.b, isActive: true });
-      note(`first ${s1}, second ${s2}`); expect(s1).toBeLessThan(300); expect(s2, 'second call').toBeLessThan(500);
+      note(`first ${s1} ${t1.slice(0, 160)}, second ${s2}`); if (s1 === 400 && /RESOURCETYPE_IN_USE/.test(t1)) { note('type is in use by active resources (the Resources tests use it) - correctly refused'); return; }
+      expect(s1, t1.slice(0, 200)).toBeLessThan(300); expect(s2, 'second call').toBeLessThan(500);
     });
 
     // ---------------------------------------------------------------- security
