@@ -1,0 +1,16 @@
+[
+["Q1","High","Rules, AC-01 to AC-07","The BRD treats Sedan as a Resource Type (\"1 Driver + 1 Sedan\"). In the live ERP the type is \"Vehicle\" and Sedan is its Category, and rules can only ask for a type.","Should a rule be able to ask for a vehicle category, or must every company create one type per category (Sedan, Van, Coach...)?"],
+["Q2","High","Working days and hours check, RD-06","Operating Days is a Personnel field today, and Working hours and Base City are added as Personnel fields only. Vehicles would have none, so every vehicle would always give a \"data missing\" warning and never show utilisation.","Do vehicles get working days and hours, or is this check skipped for assets?"],
+["Q3","High","RA-62, change table","A pax, product or city change is only flagged Needs review, not \"Changed since notified\". Notify sends only pending messages, so after the review the driver may never hear about the new pax number.","Should these changes also set Changed since notified?"],
+["Q4","Medium","RA-01","Priority \"breaks ties\", but the BRD does not say if 1 or 10 wins, or what happens when the priority is equal too.","Which number wins, and what is the last tie-breaker?"],
+["Q5","Medium","RA-10","The purpose says \"confirmed reservation services\", but the run-sheet hides only cancelled and closed lines, so Pending, On Request, Held and Failed lines would be listed.","Can a service that is not confirmed yet be assigned and notified?"],
+["Q6","Medium","RA-23","A line can have no start time (both lines of our reservation 000691 have none), and a rule's duration is optional.","Is From left empty for the user to type?"],
+["Q7","Medium","RS-01, hours check","Night shifts such as 20:00-04:00 are not described.","Can working hours pass midnight?"],
+["Q8","Medium","City check","Papers are checked on every day of the job, but the city pass only on the service date. A pass that ends on day 2 of a 4-day job would be accepted.","Should the pass be valid on every day too?"],
+["Q9","High","TA-04","An assignment can be on one sheet only, but a Per day driver with two jobs on one day can be on two sheets (for example one per branch) and get the daily rate twice.","Should the daily rate be paid once per person and day over all sheets?"],
+["Q10","Medium","RA-28, RA-29","A removed or replaced resource gets a release message, even if they were never told about the job.","Is the release sent only to resources that were notified before?"],
+["Q11","Medium","Notify the client","Messages go to the \"reservation contact\", but this can be empty (it is on our 000691).","Use the lead traveller's contact then, or skip and list it?"],
+["Q12","Medium","BU-64","If a file is corrected and uploaded again with the same Group key, the rows are only reported as already created and the corrections are ignored.","Is that right, or should the user be warned that the content is different?"],
+["Q13","Low","Background, RS-02","The BRD says Time Slot is Morning / Afternoon. Live it also has Evening and Full Day, and 6 of the 9 active staff with a Time Slot use Full Day.","Please correct the BRD, so all old values are handled."],
+["Q14","Low","Glossary, RA-41, AC-04","A clash is \"warned, never blocked\", but the save is refused without a reason.","Please confirm that a reason is always required."]
+]
