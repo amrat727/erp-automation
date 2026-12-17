@@ -1,0 +1,212 @@
+# 1 Resource setup
+RS-01|H|Functional|New Personnel fields can be switched on|Open Resource Types > Driver; look for Mobile, WhatsApp, Email, Working hours From, Working hours To, Base City, Layover allowed; enable all; save; open a driver|All 7 fields are offered, save, and show on the driver form
+RS-01|H|Negative|Phone, email and time fields are validated|On a driver enter Mobile "12ab", Email "imran@", Working hours "25:70"; save|Each field shows its own error and nothing is saved
+RS-01|M|Edge|Working hours To earlier than From|Enter From 20:00, To 04:00; save|Follows the answer to question Q7 (night shift or refused); never saved silently with a wrong meaning
+RS-02|H|Migration|Old Time Slot value stays visible, read-only|Open Imran Qureshi (Full Day) and Suresh Kumar Nair (Morning) after the release|Old value is shown and cannot be edited; a new driver has no Time Slot field
+RS-02|H|Business rule|Checks ignore Time Slot and use Working hours|Driver with Time Slot Morning and Working hours 08:00-20:00; assign at 15:00|No working-hours block
+RS-03|H|Functional|Linked supplier makes a resource third-party|On a driver made for the test pick a supplier; save; clear it again|With supplier: marked third-party in lists and picker; without: own
+RS-04|H|Functional|Vehicle Category is an editable list|Open the Vehicle Category list; check the 5 seeded values; add "4x4"; open the vehicle form|Sedan, SUV, Van, Bus, Coach are there; 4x4 is offered on the vehicle
+RS-04|M|Negative|Duplicate code and deactivated category|Add a category with code SEDAN; then deactivate one that a vehicle uses|Duplicate is refused; the vehicle keeps its value, the inactive one is not offered for new vehicles
+RS-05|H|Migration|City Operates moves to rows with no pass|Open Imran Qureshi (2 cities) and the HiAce (3 cities) after the release|Same cities, one row each, Pass No. and Pass Expiry empty
+RS-05|H|Functional|Pass number and expiry save per city|Add pass no. and expiry on one city; save; reopen; add the same city twice|Values are kept on the right city; the duplicate city is refused
+RS-06|H|Functional|Expiry flag is on the right fields|Open the field catalog|Licence Validity, Insurance, Permit, Pollution and Pass Expiry are marked; Registration Date and Date of Birth are not
+RS-07|H|Functional|Create a Team|Resource Mapping > Team: driver + guide + escort + car; save|Team is saved with 4 members; the person-to-vehicle links are unchanged
+RS-07|M|Negative|Team rules|Save with no name, with no members, with the same member twice, with an inactive member|Each is refused with a clear message
+RS-08|H|Functional|Primary vehicle is suggested|Put Imran Qureshi on a crew row|Toyota Camry N 48213 is suggested (his primary link)
+RS-08|M|Edge|No primary, or inactive link|Use a person whose only link is not primary and inactive (Khalid Rahman)|No vehicle is suggested; no error
+RS-09|M|Functional|Deactivating a resource with future jobs|Deactivate an assigned test driver|Future jobs are listed, each one is flagged Needs review; past jobs are untouched
+RS-10|M|Functional|Expired / expiring filter|Filter vehicles expiring within 30 days, then 7 days (HiAce insurance ends 31 Dec 2026)|The HiAce appears or not according to the days left; expired ones always appear
+# 2 Assignment Rules
+RA-01|H|Business rule|Most specific rule wins|Rules: A = Transfer; B = Transfer + Dubai; C = Transfer + Dubai + 1-3 pax. Open a Dubai transfer for 2 pax|Rule C is used
+RA-01|H|Business rule|Priority breaks a tie|Two rules with the same number of conditions, priorities 1 and 5|The winner follows Priority (direction: question Q4)
+RA-01|H|Business rule|Product beats product type|One rule on the product type, one on the product itself|The product rule wins
+RA-01|H|Edge|Pax range limits|Rule 1-3 pax; lines with 3 pax, 4 pax, and 2 adults + 1 child + 1 infant|3 matches; 4 does not; infants count, so 2+1+1 does not match
+RA-01|M|Business rule|Booking type follows the Group toggle|Same transfer on a Private and on a Group reservation; rule for Group only|Rule matches only the Group reservation
+RA-02|H|Business rule|No matching rule|Open a service with no rule; assign one guide|Any active type is offered; one resource makes it Assigned
+RA-03|H|Business rule|Status goes Not > Partly > Assigned|Rule: 1 Driver + 1 vehicle required, 1 Escort optional. Add the driver, then the vehicle|Not assigned, Partly assigned, Assigned; the missing escort does not lower it
+RA-03|M|Edge|Minimum quantity 2|Rule needs 2 guides; assign 1, then 2|Partly assigned, then Assigned
+RA-04|H|Business rule|A rule change applies at once|Make the escort required on a rule in use; open the run-sheet; also look at a travelled service|Future services become Partly assigned; travelled services keep their status
+RA-05|M|Functional|"Which rule wins" on the rule screen|Choose a sample service line|The winning rule is named with the reason
+RA-06|H|Negative|Rule without a requirement row|Save a rule with name and kind only|Refused: at least one requirement row
+RA-06|M|Negative|Same conditions as another active rule|Save a duplicate rule|Warning is shown; saving is still possible
+RA-06|M|Negative|Required fields and bad ranges|Save without name, without kind, pax From 5 To 2, quantity 0, duration -1|Each is refused on its own field
+# 3 Run-sheet
+RA-10|H|Functional|Which lines are listed|Reservation with transfer, activity, hotel, other, flight, one cancelled and one closed line|Four kinds are listed; flight never; cancelled and closed only when the filter asks
+RA-10|H|Functional|Default filters|Open the run-sheet|Service date = tomorrow (company date), status = Not assigned + Partly assigned; other multi-selects all ticked
+RA-10|H|Functional|Every filter works alone and together|Use each filter once: dates, arrival, type, resource, notification, needs review, own / third-party, Ref, kind, statuses, booking type, branch, department, city, supplier, agent, channel|Only matching lines stay; clearing brings all back
+RA-10|M|Negative|Filter limits|Empty service date; From after To; a Ref that does not exist|Date is required; wrong range is refused; unknown Ref shows a clear empty message
+RA-11|H|Functional|Fixed columns show the right data|Compare one row with its reservation, column by column|All 17 columns match; Ref opens the reservation; Pax is A/C/I
+RA-12|H|Functional|One column per type used on services|Switch "Used on services" off for a type; change the order; add a third-party resource|Column disappears / moves; third-party name is marked
+RA-13|M|Functional|Sorting, grouping, saved layout|Hide and move columns; reload; look as a second user|Grouped by date, sorted by time; layout is kept for me only
+RA-14|H|Functional|Row actions|Use assign, open reservation, print voucher, print duty sheet|Each opens the right thing for that row
+RA-15|H|Functional|Tick rows for bulk assign and Notify|Tick 3 rows; then change a filter|Both actions use exactly the ticked rows; hidden rows are not acted on silently
+RA-16|M|Functional|Footer totals|Compare the footer with a manual count, also with filters|Services, pax, Not assigned and Partly assigned match
+RA-17|M|Functional|Excel export and print|Export and print a filtered result; one guest name starts with "="|Same rows and columns as on the screen; the cell is text, not a formula
+# 4 Assigning
+RA-20|H|Functional|Another vehicle can be chosen|Pick Imran, replace the Camry by the Lexus|Saved with the Lexus; the mapping is unchanged
+RA-20|M|Functional|Third-party vehicle without a driver|Book only a supplier's vehicle on a row|Saved; driver stays empty
+RA-21|H|Functional|Picker order and details|Open the picker when one driver is free, one has a clash, one does not work that day|Free first, warnings next, blocked last in grey with the reason; capacity, languages, base city, supplier are shown
+RA-22|M|Functional|Narrow to the line's supplier|Turn the supplier filter on|Only resources linked to that supplier are listed
+RA-23|H|Functional|From and To are filled in|Transfer at 09:00, rule duration 2 h|From 09:00, To 11:00, both editable
+RA-23|H|Negative|From / To required and in order|Clear From; then set To before From; then To equal to From|Each is refused
+RA-23|H|Edge|Line without a start time, rule without a duration|Use our own tour line on reservation 000691 (no start time)|No invented time; the user must type From / To (question Q6)
+RA-23|M|Functional|Multi-day job|Assign an escort to a 4-night hotel stay|Multi-day From-To is accepted
+RA-24|H|Functional|Split named travellers over two cars|6 named guests; 3 in each crew row|Each guest sits in one row only; both rows save
+RA-24|H|Functional|No names: use counts|Line without names; enter 2A+1C and 1A|Counts are accepted per row
+RA-25|H|Business rule|Travellers do not add up|5 pax line, only 4 placed; also 6 placed|Warning is shown, save still works
+RA-26|H|Functional|Apply to all eligible lines|Reservation with 2 transfers, 1 tour, 1 hotel, 1 flight, 1 cancelled line|Only eligible lines get the person, each with its own times; checks run per line
+RA-27|H|Functional|All ticked rows|Give one guide to 4 ticked services; one of them fails a check|3 saved, 1 refused with the reason in the result list
+RA-28|H|Functional|Re-assign|Replace Imran by Joseph on a notified row; press Notify|Imran gets a release, Joseph gets the job
+RA-29|H|Permission|Removing needs the Delete right|Try with a user without Delete, then with it|First refused (button and server), then removed and a release is queued
+RA-30|H|Functional|Saved at once, with the right notification state|Save a new assignment; change a notified one|Not notified; then Changed since notified; nothing was sent
+RA-31|H|Concurrency|Two users on one line|Open the panel as A and B; A saves; B saves|B is refused and the panel reloads with A's data
+RA-32|H|Audit|History|Assign, re-assign, override, notify, remove|Five history entries with user, time and reason
+RA-33|H|Functional|Closed and cancelled lines are read-only|Open the panel on both|Assignments are visible, nothing can be changed, also not through the API
+RS-07|H|Functional|Picking a team fills the rows|Choose the team in the assign panel|One row per person, each with the mapped vehicle; nobody twice
+# 5 Checks and overrides
+RA-40|H|Business rule|Expired papers block|Job on 5 Jan 2027 with the HiAce (insurance ends 31 Dec 2026)|Blocked: Expired papers, naming the paper and date
+RA-40|H|Edge|Paper expires on the job day or inside a multi-day job|Expiry = job date; then expiry on day 2 of a 3-day job|Valid on the last day itself; blocked when any day is after the expiry
+RA-40|H|Business rule|Working days block|Assign Imran (Mon-Sat) on a Sunday|Blocked: not a working day
+RA-40|H|Business rule|Working hours block|Hours 08:00-18:00; job 17:00-19:00; then 16:00-18:00|First blocked; second allowed
+RA-40|H|Business rule|Overnight job and Layover|Job 22:00-02:00 with Layover No, then Yes|Blocked for layover with No; not with Yes
+RA-40|H|Business rule|City block|Assign Bilal (one city, not Dubai) to a Dubai service; then a driver whose Dubai pass has expired|Both blocked, each with its own reason
+RA-40|H|Business rule|Seats block|4 pax on the Camry (3 seats); then exactly 3|4 is blocked: Seats; 3 is allowed
+RA-40|H|Security|Server repeats the checks|Send the save straight to the API without an override|Server refuses with the same reason
+RA-41|H|Business rule|Clash warning|Driver on 10:00-12:00; assign 09:00-11:00 on another reservation|Warning names the other reservation, service and times; needs a reason; any assigning user may continue
+RA-41|H|Edge|Back-to-back jobs|10:00-12:00 and then 12:00-14:00|No clash
+RA-41|H|Edge|Clash on the vehicle only|Two drivers, same car, same time|Clash is shown for the vehicle
+RA-42|H|Negative|Inactive resources|Deactivate a test driver; search the picker; send the id through the API|Not offered; the API refuses, also with an override
+RA-43|H|Business rule|Missing data only warns|Assign a resource without hours, capacity and city (Khalid Rahman)|Warnings say which data is missing; save works
+RA-44|H|Permission|Override needs the right and a reason|Blocked row: user without the right; user with it but no reason; then with a reason|Refused; refused; saved and marked as overridden
+RA-44|M|Edge|Two blocks on one row|Expired papers and seats together|Both are listed and both are stored with the reason
+RA-45|M|Background job|Daily re-check|Assigned job within 14 days; move the insurance date to the past; let the job run twice|Row is flagged Needs review once; a job 15 days ahead is not touched
+RA-46|H|Business rule|Released jobs do not clash|Release a job, assign the same driver to the same time|No clash warning
+# 6 Notify
+RA-50|H|Functional|Channels on and off|Switch WhatsApp off, email on; Notify|Only email is sent; nobody gets a disabled channel
+RA-51|H|Functional|Provider set-up per company|Save the provider settings; send a test; enter a wrong key|Test arrives; a wrong key gives a clear error; the key is never shown again
+RA-52|H|Functional|Four new templates|Open message templates; change the Resource job text; Notify|Four templates exist; the new text is used; all placeholders are filled
+RA-53|H|Functional|Duty sheet PDF|Print for one day and for a range, from the run-sheet and from the resource|Jobs in time order with all details; released jobs are missing; readable on a phone
+RA-54|H|Functional|Failed send and Retry|Use an address that fails; correct it and press Retry|3 tries, then Notify failed; each try is logged; Retry sends once
+RA-55|H|Functional|The four notification states|Follow one row through save, notify, change, failed send|Not notified, Notified with time, Changed since notified, Notify failed
+RA-55|H|Functional|Notify all / selected / row / resource|Use each of the four ways|Only the pending messages of that scope go out; pressing again sends nothing
+RA-55|H|Functional|One message per resource|A driver with 3 new, 1 changed and 1 released job; Notify once|One message with the three groups
+RA-56|H|Edge|Resource without contact details|Notify a driver with no email and no mobile|Skipped and listed in the result; the others are still sent
+RA-57|M|Privacy|Lead traveller's mobile|Switch the setting off, then on; Notify|Mobile is in the message only when on
+RA-58|H|Functional|Released resource disappears|Release, then look at voucher, client view and agent portal before and after the release is sent|Gone once the release is sent
+RA-58|H|B2B|Agent portal shows only notified jobs|Assign, look at the B2B booking; Notify; look again|Nothing before Notify; name, mobile, vehicle, pickup after it; another agent cannot see it
+# 7 Changes after assignment
+RA-60|H|Functional|Clear Needs review|Press Mark reviewed on one row; save a change on another|Both flags are cleared and it is in the history
+RA-60|H|Business rule|Pax change runs the seats check again|Camry row with 3 pax; change the line to 4|Kept, Needs review, and the Seats result shows on the row
+RA-60|H|Business rule|City or product change finds the rule again|Change an assigned Dubai tour to an Abu Dhabi tour|Kept, rule is matched again, status may change, Needs review
+RA-60|H|Business rule|Cancelled line made live again|Cancel an assigned line, then set it to Confirmed|Not restored; Not assigned; history shows who was on it
+RA-60|M|Business rule|Line removed from the itinerary|Delete an assigned line|Released like a cancellation
+RA-61|H|Functional|What changed|Change pickup time 09:00 to 10:00; hover the flag; open the panel|Old and new value are shown in both places
+RA-62|H|Functional|Notify after review|Notify the reviewed change|Resource, client and agent get the new details
+RA-63|H|B2B|Cancel from the agent portal / storefront|Cancel an assigned and notified line there|Released and the release message goes out by itself, once
+# 8 Resource Dashboard
+RD-01|H|Functional|Filters|Use own / third-party / all, each period, custom dates, time window|Numbers follow the filter; To before From is refused
+RD-02|H|Data|Tiles add up|Compare each tile with the resource list|Total = Available + Not available
+RD-03|H|Business rule|Four reasons in order|One inactive, one expired for the whole period, one not working, one fully booked; one both inactive and expired|Each has the right reason; the double one counts once, as Inactive
+RD-03|H|Edge|Papers expire half-way|Period that includes 31 Dec 2026, HiAce|Still Available, because it has a valid free slot
+RD-04|H|Functional|Click a number|Click Available and Not available|Right names, reason and next free slot
+RD-05|H|Data|Services per resource and top ten|Compare with the run-sheet|Counts match; not more than ten; released jobs are ignored
+RD-06|H|Data|Utilisation|One driver, 8 h a day, 5 days, 10 h assigned|25 %; resources without hours are left out and counted in the note
+RD-07|H|Data|Hours per week / month|Compare the chart with the assignments; include a job over midnight at month end|Totals match; hours fall in the right period
+RD-08|H|Functional|Unassigned services tile|Click it|Run-sheet opens with the same period, filter and count
+RD-09|M|Functional|Papers expiring in 30 days|Open the tile|The HiAce is counted until it is renewed
+# 9 Allowances
+TA-01|H|Functional|Create allowance rates|Create a Per day rate for drivers; leave amount and type empty; negative amount; overlapping dates|Valid one saves; missing and negative values are refused; overlap is handled clearly
+TA-01|H|Functional|Build a sheet|Build for a range with own and third-party drivers|Only own staff; filters by type, resource and branch work
+TA-01|H|Calculation|Per day: highest rate once|Two jobs on one day with rates 100 and 150|150 once, not 250
+TA-01|H|Calculation|Per trip and per hour|3 trips at 40; then 2.5 h planned and 3 h actual at 20|120; then 60 (actual is used)
+TA-01|H|Calculation|Most specific rate and effective dates|General and Sedan rate; a new rate from the 15th|Sedan rate is used; days before the 15th keep the old rate
+TA-02|H|Functional|Row and total columns|Tick Night halt, add -20 with and without a reason|Totals per person and sheet are right; an adjustment without a reason is refused
+TA-03|H|Permission|Draft > Approved > Posted|Approve and post with and without the two rights; edit in each state; send Approved back|Rights are enforced on the server; only Draft can be edited; Posted cannot go back
+TA-04|H|Business rule|Nobody is paid twice|Build a second sheet over the same dates; discard the first and build again|Second one leaves those jobs out; after the discard they are available
+TA-04|H|Edge|One day split over two sheets|Per day driver, two jobs on one day in two branches; one sheet per branch|The day is paid once (question Q9)
+TA-05|H|Accounts|Posting|Post a sheet for 2 drivers|One journal: expense debit = sum of one payable credit per person; refused clearly if an account is not set
+TA-06|H|Accounts|Correct a posted sheet|Try to edit; reverse in Accounts; build again|Edit refused; after the reversal the jobs can be used again
+TA-07|H|Accounts|Pay a driver|Payment voucher, party type Resource, full balance|Driver is in Payables; balance becomes 0
+TA-08|M|Functional|Email statements|Send from a Draft, then from an Approved sheet|Only Approved or Posted; each person gets only their own
+TA-09|H|Business rule|Closed reservation|Close a travelled reservation; build the sheet|Its jobs are included
+# 10 Equipment
+EQ-01|H|Functional|Used on services switch|Create type GPS Tracker|Off by default; not on the run-sheet and not in rules until switched on
+EQ-02|H|Functional|Equipment fields|Enable Tag / Serial No., Purchase Date, Cost, Warranty Expiry|They save; Warranty Expiry is an expiry date; negative cost is refused
+EQ-03|H|Functional|Issue an item|Issue to a person, to a vehicle, to a branch|Holder, date, time and condition are saved
+EQ-03|H|Negative|Issue twice|Issue an item that is already out|Not possible to have two holders; clear message
+EQ-04|H|Functional|Return and Transfer|Return an item; transfer another; return date before the issue date|Return frees it; transfer writes a return and an issue; the wrong date is refused
+EQ-05|H|Functional|Holder and history|Open an item after 3 moves|Current holder and since when; history is newest first
+EQ-06|H|Functional|What a person holds|Open the driver and the vehicle|Items held now are listed
+EQ-07|H|Functional|Deactivate a holder|Deactivate a person who holds a tracker|Warning lists the items
+EQ-08|M|Data|Count per type|Compare with the active items|Equal; inactive items are not counted
+# 11 Bulk Service Update
+BU-01|H|Functional|Same search, flights included|Compare with the run-sheet for one day|Same lines plus flights
+BU-02|H|Functional|Columns|Compare a row with its reservation|All 17 columns match; assigned resources is read-only
+BU-03|H|Functional|Editable fields only|Try every column|Only the 7 allowed can be edited; date, pax and price cannot, also not through the API
+BU-04|H|Business rule|Allowed status moves|Open the status list on Pending, Confirmed and Cancelled lines; save one|Only allowed moves are offered; the reservation status follows
+BU-05|H|Business rule|Confirmation no. on a Pending line|Type a number and save|Saved with a warning; the status stays Pending
+BU-06|H|B2B|Portal booking is written back|Change the pickup on a B2B booking|ERP and agent portal show the same
+BU-07|H|Business rule|Assigned line is flagged|Change the time of an assigned line|Needs review
+BU-08|H|Concurrency|All or nothing per reservation|Two reservations; one has a line changed by someone else|That reservation is a Conflict and nothing of it is saved; the other is Saved
+BU-09|H|Functional|Cancelled and closed lines|Try to edit them|Read-only
+BU-10|H|Audit|History|Save a bulk run|Each change is in the reservation history with the bulk run
+# 12 Bulk Close and Reopen
+BU-20|H|Functional|Three tabs and upload|Open each; upload good refs, an unknown ref, the same ref twice, a wrong file type|Valid ones are previewed; each problem is named
+BU-21|H|Business rule|Who can be closed|Departure yesterday and today; one line Pending, On Request, Held|Only yesterday with no open line; each refusal has its reason
+BU-22|H|Business rule|Warnings do not block|Open balance, not invoiced, no supplier invoice|Warnings are shown and it can be closed
+BU-23|H|Functional|Preview, then Apply|Untick one row and apply|Only the ticked rows are closed; nothing changes in Preview
+BU-24|H|Business rule|Close a reservation or one line|Do each once|All lines closed / the reservation stays open
+BU-25|H|Business rule|Closed means frozen|Try edit, price, traveller, assignment, amendment, cancel, invoice, credit note, receipt, payment, supplier invoice - on screen and through the API|All 11 are refused with a clear message
+BU-25|H|B2B|Changes from the agent portal|Amend and cancel the closed booking in B2B|Refused with a clear message
+BU-26|H|Functional|Closed files can be found|Use the Closed filter and a report|They are there
+BU-27|H|Accounts|Automatic payment on a closed file|Let a portal payment arrive (gateway test mode only)|Kept as unallocated and staff are alerted
+BU-28|H|Permission|Reopen|Without the right; without a reason; with both; then reopen one line of a closed reservation|Refused; refused; reopened; the reservation opens and the other lines stay closed
+BU-29|H|Audit|Log|Close and reopen|User, time, reason and bulk run are logged
+# 13 Bulk Reprice
+BU-40|H|Business rule|Only own contracted lines|Include a supplier API line, a flight and a manual line|Listed as Not repriceable
+BU-41|H|Functional|Filters and mode|Use every filter; check the default mode|Right lines; default is Except manual changes
+BU-42|H|Business rule|Override reason|Change one price with a reason, one without|With a reason: protected; without: repriced
+BU-43|H|Functional|Preview|Compare old and new with Rate Check|Cost, sell, tax and margin match; every skipped line has a reason; nothing is saved yet
+BU-44|H|Calculation|New cost and sell|Own contract: rate +10 %; a markup rule of 5 %; apply|Cost from the contract, sell from today's pricing rules, tax recalculated
+BU-45|H|Calculation|Contract in another currency|USD contract, AED booking; the exchange rate has changed since the booking|The exchange rate stored at booking is used
+BU-46|H|Business rule|Skipped lines|One each: invoiced, supplier invoice, paid, cancelled, closed, rate gone|All six are skipped and listed
+BU-47|H|Audit|Price history|Reprice in All mode|Old and new value, user, time and run; the manual flag is cleared
+BU-48|H|B2B|Email about the new price|Reprice a portal booking (own agent, own mailbox)|Agent gets the new price once; no mail if the sell did not change
+BU-49|H|Business rule|Promotion stays|Booking with Early Bird 10 %; the promotion has ended since|Discount is kept as booked
+# 14 Reservation Upload
+BU-60|H|Functional|Upload a good file|Two Group keys, 3 lines, named travellers; Validate; Create|Two reservations with the right lines, travellers and refs
+BU-60|H|Negative|Wrong codes|Wrong agent, currency, city, supplier, product, status; a code of another company|Error per row and column; nothing is created for that group
+BU-61|H|Business rule|Contract price beats file price|Row with a contract code and a different price|Contract price is used; the difference is a warning
+BU-62|H|Business rule|Allotment|Upload more rooms than are left|Allotment goes down; the line is created and flagged overbooked
+BU-63|H|Business rule|Credit limit|Agent goes over the limit|Created with a warning
+BU-64|H|Business rule|Same file twice|Create again; also with one Group key half wrong|Reported as already created, no duplicates; the half-wrong group creates nothing
+BU-65|H|Functional|Uploaded lines on the run-sheet|Open the run-sheet for that date|Default status; the rule is applied; Not assigned
+BU-66|H|Edge|File limits|1,000 and 1,001 rows; over 5 MB; dates 05-01-2027, Excel date, 2027/01/05, 31-02-2027; a flight row|1,000 rows and the first two dates work (05-01 is 5 January); the others are refused clearly
+BU-67|H|Security|Error file|A failing row with the name =1+1|It is plain text in the error file
+# 15 Non-functional
+NFR|H|Permission|Menu rights|User with View only, and with no right, on each of the 9 Operations menus|No buttons / no menu; the API also refuses
+NFR|H|Security|Company separation|Ask for a resource, assignment and sheet id of another company|Not found, never the data
+NFR|M|Platform|Platform admin|Open Operations before choosing a company|Asked to choose one company first
+NFR|H|Time zone|Company business date|Check "tomorrow" and "travelled" between 00:00 and 04:00 Dubai time|Dubai date, not UTC
+NFR|M|Performance|Speed|500 lines in a day; 31 days; picker with 200 resources (test company, not DMC)|Under 2 s; under 5 s; under 1 s
+NFR|M|Performance|Bulk size|Run more than 500 rows (test company, not DMC)|Chunks of 200 with a progress bar; nothing twice
+NFR|M|Privacy|Data retention|Open Data Retention|Mobile, WhatsApp, email and message logs are in the list
+NFR|M|UI|Phone screen|Run-sheet and duty sheet at 375 px|Readable, no cut-off actions
+NFR|M|UI|Same look as Core|Add, edit, deactivate, errors and (i) tooltips on every new screen|Same as the Core screens
+# 16 Acceptance (BRD)
+AC-01|H|Acceptance|Run-sheet shows an unassigned transfer|Confirmed airport transfer, 2 pax, tomorrow 09:00, nothing assigned; default filters|Not assigned; Driver and vehicle columns are empty
+AC-02|H|Acceptance|Suggested vehicle and times|Pick Imran Qureshi on a crew row|Camry is suggested; 09:00-11:00
+AC-03|H|Acceptance|Driver only|Save without a vehicle|Partly assigned; Not notified
+AC-04|H|Acceptance|Clash|Imran has 10:00-12:00; save 09:00-11:00|Warning names the other job; saved only with a reason; reason is in the history
+AC-05|H|Acceptance|Expired insurance, no right|Save a vehicle whose insurance ended yesterday|Refused: Expired papers
+AC-06|H|Acceptance|Same, with the right|Save with a reason|Saved, marked overridden, history shows check, user and reason
+AC-07|H|Acceptance|Seats|5 pax on a smaller car (Camry, 3 seats)|Refused: Seats
+AC-08|H|Acceptance|Notify row|Driver and car saved; Notify row (test contacts only)|Driver: one email + one WhatsApp with duty sheet; client and agent get the details; Notified
+AC-09|H|Acceptance|Pickup time changes|Change it on a notified job|Needs review and Changed since notified; nothing is sent
+AC-10|H|Acceptance|Agent cancels in the portal|Cancel a notified line in B2B|Released; the release message goes out by itself
+AC-11|H|Acceptance|Apply to all|Escort on a reservation with 4 eligible lines|On all 4 with their own times; checks ran per line
+AC-12|H|Acceptance|Allowance sheet|3 days, 1 night halt; build, approve, post|3 daily amounts + 1 night halt; one journal; balance = total
+AC-13|H|Acceptance|Close with an open line|Travelled, one line On Request; preview|Refused: Pending lines
+AC-14|H|Acceptance|Receipt on a closed file|Record a receipt; reopen with a reason; try again|Refused; works after the reopen
+AC-15|H|Acceptance|Reprice|Corrected rate; one override with a reason; one invoiced line|Both skipped and listed; the others change; customers are emailed
+AC-16|H|Acceptance|Upload twice|Create the same file a second time|No duplicates; "already created"

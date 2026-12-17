@@ -50,6 +50,7 @@ export default defineConfig({
     { name: 'package', testDir: './tests/package', dependencies: ['setup'], use: wide },
     { name: 'quotes', testDir: './tests/quotes', dependencies: ['setup'], use: wide },
     { name: 'reservation', testDir: './tests/reservation', dependencies: ['setup'], use: wide },
+    { name: 'operations', testDir: './tests/operations', dependencies: ['setup'], use: wide },   // Resource Assignment & Operations BRD (Dec 2026)
     { name: 'crm', testDir: './tests/crm', dependencies: ['setup'], use: wide },           // Enquiries, Amendment Requests, Feedback
     { name: 'insights', testDir: './tests/insights', dependencies: ['setup'], use: wide },  // Dashboard, Reports, Playground
     { name: 'portal-cms', testDir: './tests/portal-cms', dependencies: ['setup'], use: wide }, // Portal CMS, Company, Product Search
