@@ -29,7 +29,7 @@ const base = [
   ['OPS-B07', 'Seven service statuses in the BRD order', 'Passed', ''],
   ['OPS-B08', 'Service line has the fields the BRD lists', 'Passed', 'Reservation 000691'],
   ['OPS-B09', 'City and supplier can be found for the backfill', 'Passed', 'Only the contracted lines of 000691 were checked'],
-  ['OPS-B10', 'Active vehicles have a Passenger Capacity', 'Failed', 'Nissan Patrol - Dubai T 55810 has no capacity or papers, and its type is Boat. Data to correct; not an ERP bug'],
+  ['OPS-B10', 'Active vehicles have a Passenger Capacity', 'Passed', 'Failed at first: Nissan Patrol - Dubai T 55810, a record made by our own API tests, had no data. Corrected on 17 Dec'],
   ['OPS-S01', 'Operations menu is not there yet', 'Passed', NL],
   ['OPS-S02', 'No Operations endpoints in the API yet', 'Passed', NL],
   ['OPS-S03', 'No contact, hours or expiry fields yet', 'Passed', NL],
