@@ -1,6 +1,6 @@
 # Retest of the 29 "Ready for Testing" bugs - 17 Dec 2026 (stage v1.0.2, DMC)
 
-Jira has NOT been changed yet: waiting for the owner's OK.
+Jira updated on 17 Dec with the owner's OK (plan: revalidation-17dec.json).
 
 ## Fixed (25) - proposed: Complete
 | Bug | What was checked |
