@@ -50,5 +50,5 @@ PUT /core/resource/{id} with operating day "FUNDAY", operating days as "MON,TUE"
 - Refused correctly: name over 150 characters, missing required fields (API), fields of another type, changing personnel to a vehicle type, unknown type, person-to-person, self, same pair again, inactive or unknown vehicle.
 - Service details: wrong time and pick-up over 300 characters are refused; good values are kept.
 
-## Question, not a bug
-- The same driver name can be used twice. KAN-163 stopped this for assets; is it wanted for people?
+## 10. The same name can be used for two drivers (Medium, PAPI, resource) - PAPI-182
+- PUT /core/resource/76 with the name of another own driver: 200. Expected: refused, as for assets (KAN-163). Only edit through the API was tried.
