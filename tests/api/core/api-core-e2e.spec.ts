@@ -157,14 +157,16 @@ test.describe.serial('Core E2E: product chain (type > class, supplement, add-on)
     expect(r.res.status(), await r.res.text()).toBeLessThan(300); typeId = r.row.id;
     r = await ensure(api, `${B}/classes`, { name: K, description: 'Camel ride at sunset with photo stop', productTypeId: typeId, isActive: true });
     expect(r.res.status(), await r.res.text()).toBeLessThan(300); classId = r.row.id;
-    r = await ensure(api, `${B}/supplements`, { name: SU, productTypeId: typeId, sequence: 98, isActive: true });
+    r = await ensure(api, `${B}/supplements`, { name: SU, productId, sequence: 98, isActive: true });   // 18 Dec: supplements belong to a base product, not a type
     expect(r.res.status(), await r.res.text()).toBeLessThan(300); suppId = r.row.id;
-    r = await ensure(api, `${B}/addons`, { name: AD, productTypeId: typeId, isActive: true });
+    r = await ensure(api, `${B}/addons`, { name: AD, productId, isActive: true });   // 18 Dec: add-ons also belong to a base product
     expect(r.res.status(), await r.res.text()).toBeLessThan(300); addonId = r.row.id;
   });
 
   test('children show the parent type name', async ({ api }) => {
-    for (const [p, id] of [[`${B}/classes`, classId], [`${B}/supplements`, suppId], [`${B}/addons`, addonId]] as const) {
+    expect((await (await api.get(`${B}/supplements/${suppId}`)).json()).productId, 'supplement keeps its product').toBe(productId);
+    expect((await (await api.get(`${B}/addons/${addonId}`)).json()).productId, 'add-on keeps its product').toBe(productId);
+    for (const [p, id] of [[`${B}/classes`, classId]] as const) {
       const r = await (await api.get(`${p}/${id}`)).json();
       expect(r.productTypeId, p).toBe(typeId);
       expect(r.productTypeName, p).toBe(T);
@@ -173,12 +175,12 @@ test.describe.serial('Core E2E: product chain (type > class, supplement, add-on)
 
   test('renaming the type is shown on every child', async ({ api }) => {
     expect((await api.send('PUT', `${B}/types/${typeId}`, { name: T_RENAMED, description: T_DESC, productId, isActive: true })).status()).toBeLessThan(300);
-    for (const [p, id] of [[`${B}/classes`, classId], [`${B}/supplements`, suppId], [`${B}/addons`, addonId]] as const) expect((await (await api.get(`${p}/${id}`)).json()).productTypeName, p).toBe(T_RENAMED);
+    for (const [p, id] of [[`${B}/classes`, classId]] as const) expect((await (await api.get(`${p}/${id}`)).json()).productTypeName, p).toBe(T_RENAMED);
     await api.send('PUT', `${B}/types/${typeId}`, { name: T, description: T_DESC, productId, isActive: true });
   });
 
   test('a class / supplement / add-on cannot point at a type that does not exist', async ({ api }) => {
-    const tries: [string, object][] = [[`${B}/classes`, { name: 'Overnight Camel Trek', description: 'Camel trek with a night in a desert camp', productTypeId: 999999999, isActive: true }], [`${B}/supplements`, { name: 'Henna Painting', productTypeId: 999999999, sequence: 1, isActive: true }], [`${B}/addons`, { name: 'Sandboarding Kit Rental', productTypeId: 999999999, isActive: true }]];
+    const tries: [string, object][] = [[`${B}/classes`, { name: 'Overnight Camel Trek', description: 'Camel trek with a night in a desert camp', productTypeId: 999999999, isActive: true }], [`${B}/supplements`, { name: 'Henna Painting', productId: 999999999, sequence: 1, isActive: true }], [`${B}/addons`, { name: 'Sandboarding Kit Rental', productId: 999999999, isActive: true }]];
     for (const [p, body] of tries) {
       const { res, row } = await refusedCreate(api, p, body);
       expect(res.status(), p).toBeLessThan(500);
@@ -343,10 +345,11 @@ test.describe('Core E2E: existing data is consistent', () => {
     for (const l of await all(api, `${IN}/landmarks`)) expect(cities.has(l.cityId), `landmark ${l.name}: city ${l.cityId}`).toBe(true);
   });
   test('no ACTIVE child sits under an INACTIVE parent (state/city, type/class, type/supplement, type/add-on)', async ({ api }) => {
-    const checks: [string, string, string, string][] = [[`${IN}/states`, `${IN}/cities`, 'stateId', 'city'], ['/core/product/types', '/core/product/classes', 'productTypeId', 'class'], ['/core/product/types', '/core/product/supplements', 'productTypeId', 'supplement'], ['/core/product/types', '/core/product/addons', 'productTypeId', 'add-on']];
+    const checks: [string, string, string, string][] = [[`${IN}/states`, `${IN}/cities`, 'stateId', 'city'], ['/core/product/types', '/core/product/classes', 'productTypeId', 'class'], ['/core/product/products', '/core/product/supplements', 'productId', 'supplement'], ['/core/product/products', '/core/product/addons', 'productId', 'add-on']];
     const problems: string[] = [];
     for (const [parentPath, childPath, key, label] of checks) {
-      const inactive = new Map((await all(api, parentPath, '&IsActive=false')).map((p: any) => [p.id, p.name]));
+      // base products have no active flag (isActive null) and ignore the IsActive filter - only a real false counts
+      const inactive = new Map((await all(api, parentPath, '&IsActive=false')).filter((p: any) => p.isActive === false).map((p: any) => [p.id, p.name]));
       for (const c of await all(api, childPath, '&IsActive=true')) if (inactive.has(c[key])) problems.push(`${label} "${c.name}" is active under inactive "${inactive.get(c[key])}"`);
     }
     expect(problems.slice(0, 15), `${problems.length} active children under inactive parents`).toEqual([]);

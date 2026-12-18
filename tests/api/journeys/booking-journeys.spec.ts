@@ -473,7 +473,16 @@ test.describe('J9 Whole trip: own hotel + DXB arrival sedan + desert safari (rea
     const saf = await api.raw('POST', `/reservations/${rid}/itinerary/contracted`, { data: { supplierProductId: 100, serviceDate: addDays(ARR, 1), pax: { adults: 2, children: 1, teens: 0, infants: 0, extraBeds: 0 }, details: 'Evening Desert Safari with BBQ Dinner - 2 adults, 1 child', notes: 'Pick-up from the hotel 15:00' } });
     const fj = await json(saf); expect(saf.status(), short(fj, 300)).toBeLessThan(300); L.safari = { itemId: fj.itemId, price: fj.price };
     const s = await contractRate(api, L.sedan.price.serviceContractId, 95, ARR), f = await contractRate(api, L.safari.price.serviceContractId, 100, addDays(ARR, 1));
-    const wantSedan = r2(Number(s.rate?.costPrice) * (1 + Number(s.c.taxPercentage) / 100)), wantSafari = r2((2 * Number(f.pax?.adultCost) + Number(f.pax?.childCost)) * (1 + Number(f.c.taxPercentage) / 100));
+    // 18 Dec: approved promotions are now applied to activities too (e.g. promo 42 "Desert Safari group 10%", minPax 0 = any group size)
+    const promos = rows(await (await api.get(`/suppliers/${f.c.supplierId}/service-types/${f.c.serviceTypeId}/promotions?Page=1&PageSize=50`)).json());
+    let safariOff = 0;
+    for (const p of promos.filter((x: any) => x.isActive && x.effectiveStatus === 2)) {
+      const d = await (await api.get(`/suppliers/services/promotions/${p.id}`)).json();
+      if (!(d.contractIds ?? []).includes(f.c.id)) continue;
+      const disc = (d.discounts ?? []).find((x: any) => x.discountType === 0 && addDays(ARR, 1) >= x.fromDate && addDays(ARR, 1) <= x.toDate && (!x.minPax || x.minPax <= 3) && (!x.maxPax || x.maxPax >= 3));
+      if (disc) { safariOff = Math.max(safariOff, Number(disc.discountValue)); note(`safari promotion applies: ${d.promotionName} (${disc.discountValue}%, min guests ${disc.minPax || 'none'})`); }
+    }
+    const wantSedan = r2(Number(s.rate?.costPrice) * (1 + Number(s.c.taxPercentage) / 100)), wantSafari = r2((2 * Number(f.pax?.adultCost) + Number(f.pax?.childCost)) * (1 - safariOff / 100) * (1 + Number(f.c.taxPercentage) / 100));
     note(`hotel ${L.hotel.price.cost}; sedan ${L.sedan.price.cost} (contract ${wantSedan}); safari ${L.safari.price.cost} (contract ${wantSafari})`);
     if (r2(L.sedan.price.cost) !== wantSedan) bug(`private sedan priced ${L.sedan.price.cost}, contract "${s.c.contractName}" says ${wantSedan}`);
     if (r2(L.safari.price.cost) !== wantSafari) bug(`safari for 2 adults + 1 child priced ${L.safari.price.cost}, contract says ${wantSafari}`);

@@ -1,0 +1,29 @@
+{
+ "epics": ["Packages"],
+ "bugs": [
+  {
+   "id": "BUG-434",
+   "epic": "Packages",
+   "labels": ["automation", "api", "packages", "data-lost"],
+   "priority": "High",
+   "summary": "BUG-434: Package cancellation rules and cancellation policy text are never saved - the API answers 200/201 but reads back an empty list",
+   "description": "Module: Packages | Type: Data not saved | Severity: High\nSteps: 1) Take own package 97 \"Old Dubai Heritage Break 3 Nights - May 2027\". 2) PUT /packages/97/policies with cancellationPolicy \"25% from 30 days, 100% inside 14 days\" and cancellationRules [{fromDaysBefore:30,toDaysBefore:15,chargeType:\"Percentage\",value:25},{fromDaysBefore:14,toDaysBefore:0,chargeType:\"Percentage\",value:100}]. 3) GET /packages/97.\nActual: HTTP 200, but cancellationRules is [] and cancellationPolicy is null. Inclusions and Terms & Conditions sent in the same call ARE saved. The same happens with the full edit (PUT /packages/97) and on create (POST /packages), and even with the exact rules that package 89 holds ({\"chargeType\":\"Percent\"...}). Of the 18 packages on DMC only package 89 (saved from the screen on 16 Dec) holds rules.\nBecause the rules are thrown away, nothing in them is checked either: a 150 % charge, a negative charge, a band from 5 to 30 days (upside down) and two overlapping bands are all answered 201.\nExpected: the rules and the policy text are stored and read back as sent; bad rules (over 100 %, negative, upside-down or overlapping bands) are refused with 400.\nImpact: packages are sold without any cancellation terms, so no charge can be worked out on cancellation.\nEnvironment: DMC company, API pilottest.runasp.net, 18 Dec 2026 | Automated test: tests/api/package/api-package-validation.spec.ts \"policies: cancellation rules are stored\" and the 4 \"cancellation ...\" refusal checks. Test packages 100-103 (switched off) show it."
+  },
+  {
+   "id": "BUG-435",
+   "epic": "Packages",
+   "labels": ["automation", "api", "packages", "validation"],
+   "priority": "Medium",
+   "summary": "BUG-435: A package whose whole validity is in the past (1-31 Jan 2025) can be created",
+   "description": "Module: Packages | Type: Validation | Severity: Medium\nSteps: POST /packages with a normal 3-night contracted package (hotel + transfer + city tour) but fromDate 2025-01-01 and toDate 2025-01-31.\nActual: HTTP 201, package 98 created.\nExpected: 400 - a package that ended before today can never be sold (see also KAN-300: validity / book-before not checked).\nEnvironment: DMC company, API pilottest.runasp.net, 18 Dec 2026 | Automated test: tests/api/package/api-package-validation.spec.ts \"refused: package already ended (Jan 2025)\". Package 98 was switched off after the test."
+  },
+  {
+   "id": "BUG-436",
+   "epic": "Packages",
+   "labels": ["automation", "api", "packages", "validation"],
+   "priority": "Medium",
+   "summary": "BUG-436: Package API saves a hotel stay longer than the package (5 hotel nights in a 3-night package)",
+   "description": "Module: Packages | Type: Validation | Severity: Medium\nSteps: POST /packages with nights 3 and the hotel service (Bastakiya Courtyard Hotel, Courtyard Room, product 223) on day 1 with nights 5.\nActual: HTTP 201, package 99 created with a 5-night hotel inside a 3-night package.\nExpected: 400 - a hotel stay cannot run past the last night of the package. (Same family as KAN-310 / KAN-311 on the screen; a service on day 10 of a 3-night package IS refused, so only the hotel length is missed.)\nEnvironment: DMC company, API pilottest.runasp.net, 18 Dec 2026 | Automated test: tests/api/package/api-package-validation.spec.ts \"refused: hotel for 5 nights in a 3-night package\". Package 99 was switched off after the test."
+  }
+ ]
+}
