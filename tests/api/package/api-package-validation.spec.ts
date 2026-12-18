@@ -132,13 +132,24 @@ test.describe.serial('Package API - create, read back, edit, delete (own package
     expect(r.status(), await r.text()).toBeLessThan(300);
     expect((await (await api.get(`/packages/${id}`)).json()).highlights).toEqual(['Abra ride across Dubai Creek', 'Gold and Spice Souk visit']);
   });
-  test('policies: cancellation rules are stored', async ({ api }) => {
-    const rules = [{ fromDaysBefore: 30, toDaysBefore: 15, chargeType: 'Percentage', value: 25 }, { fromDaysBefore: 14, toDaysBefore: 0, chargeType: 'Percentage', value: 100 }];
+  test('policies: a CONTRACTED package refuses rules of its own (each service cancels under its contract) - CANCELLATION_STATIC_ONLY', async ({ api }) => {
+    // 18 Dec build d6d347b6: only a Static package has cancellation rules (before: 200 and silently dropped, PAPI-183)
+    const rules = [{ fromDaysBefore: 30, toDaysBefore: 15, chargeType: 'Percent', value: 25 }, { fromDaysBefore: 14, toDaysBefore: 0, chargeType: 'Percent', value: 100 }];
     const r = await api.send('PUT', `/packages/${id}/policies`, { inclusions: ['4 nights in a Courtyard Room'], exclusions: ['Tourism Dirham fee'], cancellationPolicy: '25% from 30 days, 100% inside 14 days', cancellationRules: rules, termsAndConditions: null });
+    expect(r.status()).toBe(400);
+    expect((await r.json()).errorCode).toBe('CANCELLATION_STATIC_ONLY');
+  });
+  test('policies: own STATIC package 89 stores its rules and policy text (changed, read back, put back)', async ({ api }) => {
+    const g = await (await api.get('/packages/89')).json();
+    const orig = { inclusions: g.inclusions, exclusions: g.exclusions, cancellationPolicy: g.cancellationPolicy, cancellationRules: g.cancellationRules, termsAndConditions: g.termsAndConditions };
+    const rules = [{ fromDaysBefore: 45, toDaysBefore: 8, chargeType: 'Percent', value: 40 }, { fromDaysBefore: 7, toDaysBefore: 0, chargeType: 'Percent', value: 100 }];
+    const r = await api.send('PUT', '/packages/89/policies', { ...orig, cancellationPolicy: '40% from 45 days, 100% inside 7 days', cancellationRules: rules });
+    const p = await (await api.get('/packages/89')).json();
+    await api.send('PUT', '/packages/89/policies', orig);
     expect(r.status(), await r.text()).toBeLessThan(300);
-    const p = await (await api.get(`/packages/${id}`)).json();
-    expect(p.cancellationRules.length).toBe(2);
-    expect(p.cancellationRules.map((x: any) => x.value).sort()).toEqual([100, 25]);
+    expect(p.cancellationRules.map((x: any) => x.value)).toEqual([40, 100]);
+    expect(p.cancellationPolicy).toBe('40% from 45 days, 100% inside 7 days');
+    expect((await (await api.get('/packages/89')).json()).cancellationRules).toEqual(g.cancellationRules);
   });
   test('services: replacing the list swaps the city tour for the desert safari', async ({ api }) => {
     const r = await api.send('PUT', `/packages/${id}/services`, { services: [hotel({ nights: 4 }), transfer(), tour({ supplierProductId: 100, title: 'Evening Desert Safari with BBQ Dinner', dayNumber: 3 })] });
@@ -185,10 +196,10 @@ const BAD: [string, object][] = [
   ['hotel with 0 nights', { services: [hotel({ nights: 0 }), transfer(), tour()] }],
   ['transfer time 25:99', { services: [hotel(), transfer({ details: { fromType: 'Airport', from: 'DXB', toType: 'Hotel', to: 'Bastakiya Courtyard Hotel', time: '25:99' } }), tour()] }],
   ['hotel product sent as an excursion (category mismatch)', { services: [hotel({ category: 2 }), transfer(), tour()] }],
-  ['cancellation charge of 150 %', { policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 30, toDaysBefore: 0, chargeType: 'Percentage', value: 150 }] } }],
-  ['cancellation charge negative', { policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 30, toDaysBefore: 0, chargeType: 'Percentage', value: -10 }] } }],
-  ['cancellation band upside down (from 5 to 30 days)', { policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 5, toDaysBefore: 30, chargeType: 'Percentage', value: 50 }] } }],
-  ['cancellation bands overlap', { policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 30, toDaysBefore: 10, chargeType: 'Percentage', value: 25 }, { fromDaysBefore: 20, toDaysBefore: 0, chargeType: 'Percentage', value: 100 }] } }],
+  ['cancellation charge of 150 %', { pricingType: 1, packageType: 1, basePrice: 1325.5, policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 30, toDaysBefore: 0, chargeType: 'Percentage', value: 150 }] } }],
+  ['cancellation charge negative', { pricingType: 1, packageType: 1, basePrice: 1325.5, policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 30, toDaysBefore: 0, chargeType: 'Percentage', value: -10 }] } }],
+  ['cancellation band upside down (from 5 to 30 days)', { pricingType: 1, packageType: 1, basePrice: 1325.5, policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 5, toDaysBefore: 30, chargeType: 'Percentage', value: 50 }] } }],
+  ['cancellation bands overlap', { pricingType: 1, packageType: 1, basePrice: 1325.5, policies: { inclusions: [], exclusions: [], cancellationRules: [{ fromDaysBefore: 30, toDaysBefore: 10, chargeType: 'Percentage', value: 25 }, { fromDaysBefore: 20, toDaysBefore: 0, chargeType: 'Percentage', value: 100 }] } }],
 ];
 
 test.describe('Package API - bad input is refused', () => {
