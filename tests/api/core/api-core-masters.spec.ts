@@ -53,8 +53,8 @@ const MASTERS: Master[] = [
   { entity: 'Product Type', base: '/core/product/types', name: 'Hot Air Balloon', edited: 'Hot Air Balloon Ride', extra: async api => ({ description: 'Sunrise balloon flight over the desert', productId: await firstId(api, '/core/product/products') }) },
   { entity: 'Product Class', base: '/core/product/classes', name: 'Serviced Residence', edited: 'Serviced Residence Deluxe', extra: async () => ({ description: 'Hotel with serviced residences', productTypeId: DMC.productType.Hotel }) },
   { entity: 'Room Type', base: '/core/product/roomtypes', name: 'Twin Sharing', edited: 'Twin Sharing with Extra Bed' },
-  { entity: 'Supplement', base: '/core/product/supplements', name: 'Iftar Buffet - Ramadan', edited: 'Iftar and Suhoor - Ramadan', extra: async () => ({ sequence: 99, productTypeId: DMC.productType.Hotel }) },
-  { entity: 'Add-on', base: '/core/product/addons', name: 'Sandboarding Lesson', edited: 'Private Sandboarding Lesson', extra: async () => ({ productTypeId: DMC.productType.DesertSafari }) },
+  { entity: 'Supplement', base: '/core/product/supplements', name: 'Iftar Buffet - Ramadan', edited: 'Iftar and Suhoor - Ramadan', extra: async () => ({ sequence: 99, productId: 1 /* 18 Dec: supplements belong to a base product, 1 = Accommodation */ }) },
+  { entity: 'Add-on', base: '/core/product/addons', name: 'Sandboarding Lesson', edited: 'Private Sandboarding Lesson', extra: async () => ({ productId: 5 /* 18 Dec: add-ons belong to a base product, 5 = Excursion */ }) },
 ];
 
 for (const m of MASTERS) {

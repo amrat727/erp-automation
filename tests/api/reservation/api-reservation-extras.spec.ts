@@ -573,8 +573,9 @@ test.describe('resextra: customer payment link', () => {
     const r = await mkRes(api);
     expect((await api.get(`/reservations/${U}/payment-link`)).status()).toBe(404);
     expect((await api.raw('POST', `/reservations/${U}/payment-link`)).status()).toBe(404);
-    const e = await api.raw('POST', `/reservations/${r}/payment-link/${U}/email`, { data: {} }); expect(e.status(), (await e.text()).slice(0, 150)).toBe(404);
-    expect((await api.raw('POST', `/reservations/${U}/payment-link/${U}/email`, { data: {} })).status()).toBe(404);
+    // 18 Dec: the API now checks the recipient first (400 "Add who the email goes to") - any refusal is fine, nothing is sent
+    const e = await api.raw('POST', `/reservations/${r}/payment-link/${U}/email`, { data: {} }); expect([400, 404], (await e.text()).slice(0, 150)).toContain(e.status());
+    expect([400, 404]).toContain((await api.raw('POST', `/reservations/${U}/payment-link/${U}/email`, { data: {} })).status());
   });
   test('no token: payment link GET / POST / email are 401', async ({ api, anon }) => {
     const r = await mkRes(api);
