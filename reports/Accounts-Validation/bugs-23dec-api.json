@@ -1,0 +1,8 @@
+{ "bugs": [
+ { "id": "API-ACC-01", "priority": "High", "labels": ["accounts", "invoices", "vat"],
+   "summary": "POST /accounts/agent-invoices and /accounts/supplier-invoices accept a 5% VAT taxId with taxAmount 0 - INV-2026-00030 posted with 'UAE VAT 5%' and no VAT (KAN-342)",
+   "description": "Sent by the Raise Agent Invoice screen: lines [{netAmount: 800, taxId: 73 (UAE VAT 5% Standard Rated), taxAmount: 0}] -> 200, INV-2026-00030, journal JV-2026-00311 Dr 1200 800 / Cr 4100 800, nothing to 2300.\nExpected: 400 'Tax amount does not match the tax rate' (or the server computes 40.00 itself). Same for supplier invoices (taxId 73 with taxAmount 0 accepted on the form before the amount was typed).\nScreen side: KAN-342.", "shots": [] },
+ { "id": "API-ACC-02", "priority": "High", "labels": ["accounts", "supplier-invoices", "profit-per-booking"],
+   "summary": "POST /accounts/supplier-invoices with lines from 'To Be Invoiced' (reservationItineraryItemId set) saves reservationId null on the invoice and its journal - booking profit shows cost 0 (KAN-344)",
+   "description": "Payload from the screen: { supplierId: 547, reservationId: null, lines: [{ ..., reservationItineraryItemId: 548 }] } -> PI-2026-00008, journal JV-2026-00318 header reservationId null. Same for PI-2026-00009 (item 550).\nGET /accounts/reports/booking-profit?basis=2: 000819 sell 990 cost 0, 000820 sell 800.02 cost 0.\nExpected: when the lines belong to one booking the invoice + journal get that reservationId (or each journal line carries its booking), so booking-profit includes the cost.\nScreen side: KAN-344.", "shots": [] }
+]}

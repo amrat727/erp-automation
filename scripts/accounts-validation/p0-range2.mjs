@@ -1,0 +1,11 @@
+import { open } from '../../scripts/lib/probe-lib.mjs';
+import { setRangeYear } from './post-lib.mjs';
+const log = []; const { browser, page } = await open({ log });
+const calls = []; page.on('request', q => { if (/reports/.test(q.url())) calls.push(q.url().replace(/^https:\/\/[^/]+/, '')); });
+await page.goto('/financereports/trial-balance'); await page.waitForTimeout(11000);
+const pop0 = page.locator('main').getByText(/\d{2} \w{3} \d{4} – /).first(); await pop0.click(); await page.waitForTimeout(1500);
+console.log('POP BTN LABELS', JSON.stringify(await page.locator('.MuiPopover-paper:visible, .MuiPopper-root:visible').last().locator('button').evaluateAll(es => es.slice(0, 12).map(e => (e.getAttribute('aria-label') || '') + ':' + e.innerText.trim()))));
+await page.keyboard.press('Escape'); await page.waitForTimeout(800);
+console.log('SET', await setRangeYear(page)); await page.waitForTimeout(8000);
+console.log('LABEL NOW', await page.locator('main').getByText(/\d{2} \w{3} \d{4} – /).first().innerText(), 'CALLS', calls.slice(-2).join(' '));
+await browser.close();

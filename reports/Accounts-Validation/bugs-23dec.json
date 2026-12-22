@@ -1,0 +1,251 @@
+{
+ "bugs": [
+  {
+   "id": "ACC-01",
+   "priority": "High",
+   "labels": [
+    "accounts",
+    "invoices",
+    "vat"
+   ],
+   "summary": "Agent / supplier invoice: the booking's VAT is lost - 'To Invoice' and 'To Be Invoiced' put the VAT-inclusive price as Net with Tax 'None' (AED 840 incl. 40 VAT posted as 840 sales, 0 VAT)",
+   "description": "Where: Finance > Agent Invoices > To Invoice > Raise Invoice, and Finance > Supplier Invoices > Enter Supplier Invoice > Add from To Be Invoiced.\nBooking 000819 (Arabian Gulf Holidays LLC, Bastakiya Courtyard Hotel, 12-14 Jan 2027) is priced AED 840 of which AED 40 is UAE VAT 5% (itinerary line: sell tax 40).\nThe invoice form opens with ONE line 'Services for reservation 000819': Net 840, Tax None, Tax amount empty, Revenue account Default. The supplier invoice line is the same (Total 840, Tax 0).\nIf the user just clicks Post, the whole 840 goes to 4100 Hotel Sales and nothing to 2300 VAT Payable - the company under-declares 5% VAT on every booking.\nExpected (accountant view): Net 800, Tax 'UAE VAT 5% (Standard Rated)', Tax amount 40 -> Dr 1200 840 / Cr 4100 800 / Cr 2300 40. Supplier side: Dr 5100 800 / Dr 1400 40 / Cr 2100 840.\nThe prefill should split the booking price into net + tax using the tax already on the itinerary line.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-invoice-form-000819.png",
+    "reports/Accounts-Validation/shots/p0-supinv-tbi.png"
+   ]
+  },
+  {
+   "id": "ACC-02",
+   "priority": "High",
+   "labels": [
+    "accounts",
+    "invoices",
+    "vat"
+   ],
+   "summary": "Invoice forms: choosing tax 'UAE VAT 5%' does not calculate the Tax amount - INV-2026-00030 was posted with the VAT code and AED 0 tax, and the server accepts it",
+   "description": "Where: Raise Agent Invoice and Enter Supplier Invoice, line grid.\nSteps: Net 800 > Tax = 'UAE VAT 5% (Standard Rated)'. The Tax amount box stays empty (0). Total stays 800.\nPosted like this: INV-2026-00030 (journal JV-2026-00311) = Dr 1200 800 / Cr 4100 800 - no VAT at all although the line says VAT 5%. The API also accepted taxId 73 with taxAmount 0.\nExpected: Tax amount = 5% of Net (40.00), recalculated when Net changes; the server should reject (or recalculate) a tax code whose amount does not match its rate.\nSame on the supplier invoice form (tax amount empty after choosing VAT 5%, had to type 40 / 10.89 / 20 by hand).\nI cancelled INV-2026-00030 (reversal JV-2026-00312) and re-issued it as INV-2026-00031 with the tax typed in.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-invoice-detail-INV-2026-00030.png",
+    "reports/Accounts-Validation/shots/p1-E6-supinv-form.png"
+   ]
+  },
+  {
+   "id": "ACC-03",
+   "priority": "High",
+   "labels": [
+    "accounts",
+    "invoices",
+    "service-accounts"
+   ],
+   "summary": "Agent invoice from 'To Invoice' ignores Service Accounts - a City Tour (mapped to 4120 Tours & Activities Sales) is posted to 4100 Hotel Sales (INV-2026-00034)",
+   "description": "Setup: Finance > Configuration > Service Accounts - Excursion / City Tour = cost 5120, revenue 4120 (saved 23 Dec, shows after reload).\nBooking 000819 got an add-on 'Dubai City Tour - Half Day' 13 Jan 2027 (AED 199.50 incl. 9.50 VAT).\nTo Invoice > Raise Invoice prefills one lump line 'Services for reservation 000819', Revenue account 'Default', and sends serviceKey null and reservationItineraryItemId null.\nPosted INV-2026-00034 / JV-2026-00325: Cr 4100 Hotel Sales 190 - expected Cr 4120 Tours & Activities Sales 190.\nResult: P&L by product is wrong - every booking's revenue lands on Hotel Sales whatever was sold (also seen before: INV-2026-00029 dhow cruise on Hotel Sales). A booking with hotel + transfer + tour should produce one line per service, each using its Service Accounts revenue account.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p1-serviceaccounts-after.png",
+    "reports/Accounts-Validation/shots/p1-E16-invoice-form.png"
+   ]
+  },
+  {
+   "id": "ACC-04",
+   "priority": "High",
+   "labels": [
+    "accounts",
+    "supplier-invoices",
+    "profit-per-booking"
+   ],
+   "summary": "Supplier invoice raised from 'To Be Invoiced' is not linked to the booking - Profit per Booking shows cost 0 and 100% margin (000819, 000820) and Payables shows Booking '-'",
+   "description": "Steps: Supplier Invoices > Enter Supplier Invoice > Bastakiya Courtyard Hotel > Add from To Be Invoiced > tick 000819 > Add 1 Lines > Post. Result PI-2026-00008 (and PI-2026-00009 for 000820).\nThe line keeps the itinerary item (548 / 550) but the invoice header reservationId is null and its journal JV-2026-00318 / 00319 has no reservation.\nEffect:\n- Finance > Reports > Profit per Booking (by posting date): 000819 sell 990 cost 0 margin 100%; 000820 sell 800.02 cost 0 margin 100%. Real cost is AED 800 / 800.02.\n- Payables > Bastakiya open invoices: Booking column '-'. Purchase Register: no booking ref.\nThe 7 older supplier invoices (created another way) do carry the booking. Expected: header and journal tagged with the booking of the lines (or each journal line tagged), so profit per booking includes the cost.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-payables-bastakiya.png"
+   ]
+  },
+  {
+   "id": "ACC-05",
+   "priority": "High",
+   "labels": [
+    "reservation",
+    "product-search",
+    "supplier-invoices"
+   ],
+   "summary": "Activity added from a reservation's Product Search is saved with NO supplier - it never shows in the supplier's 'To Be Invoiced' or Payables Accrual, so its cost is never recorded",
+   "description": "Steps: Reservation 000819 > Itinerary > Product Search > Activity > Dubai, 13 Jan 2027, 2 participants > Search Activities > 'Dubai City Tour - Half Day' (contracted, description says Arabian Dunes Tours) > Add to Itinerary. Line 564 confirmed with ADT-270113-2291.\nThe line's supplier is empty (supplierId null). The same tour on 000693 (line 426) has supplier 405 Arabian Dunes Tours.\nEffect: Enter Supplier Invoice > Arabian Dunes Tours > Add from To Be Invoiced does not list 000819's tour; the accrual will not pick it up either; the agent was invoiced AED 199.50 (INV-2026-00034) but the AED 199.50 cost can never be billed against the booking - profit is overstated.\nExpected: the line gets the contract's supplier.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p1-E16-activity-results.png",
+    "reports/Accounts-Validation/shots/p0-tbi-arabian-dunes.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "ACC-07",
+   "priority": "Medium",
+   "labels": [
+    "accounts",
+    "supplier-invoices"
+   ],
+   "summary": "Supplier 'To Be Invoiced' lists services that are still Pending (not confirmed) - the agent side was fixed in KAN-237, the supplier side was not",
+   "description": "Enter Supplier Invoice > Arabian Dunes Tours > Add from To Be Invoiced lists 000693 'Dubai City Tour - Half Day' 16 Mar 2027 and 'Evening Desert Safari' 17 Mar 2027. Both itinerary lines are status Pending.\nA supplier should not be billed / accrued for an unconfirmed service. KAN-237 removed Pending / On Request bookings from the agent 'To Invoice' list; the same rule should apply to 'To Be Invoiced'.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-tbi-arabian-dunes.png"
+   ]
+  },
+  {
+   "id": "ACC-08",
+   "priority": "Medium",
+   "labels": [
+    "accounts",
+    "cancellation",
+    "supplier-invoices"
+   ],
+   "summary": "Hotel cancellation charge (supplier charge AED 420 on cancelled 000821) is not offered in the supplier's 'To Be Invoiced' - it has to be keyed by hand without the booking link",
+   "description": "Reservation 000821 (Bastakiya, 8-10 Jan 2027) cancelled 23 Dec within the hotel's 50% window: the system created charge line 561 'Cancellation charge' sell 420 / cost 420 (Confirmed) and credit note CN-2026-00014.\nEnter Supplier Invoice > Bastakiya > Add from To Be Invoiced shows 000691 / 000693 / 000695 only - neither the cancelled room nor the AED 420 supplier charge.\nI had to enter PI-2026-00010 by hand (net 400 + VAT 20) - it is not linked to 000821, so Profit per Booking shows 000821 sell 400 / cost 0 / margin 100%.\nExpected: the supplier's cancellation charge appears in To Be Invoiced for that booking.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p1-E13c-supinv-error.png",
+    "reports/Accounts-Validation/shots/p1-E13-cancel-dialog.png"
+   ]
+  },
+  {
+   "id": "ACC-09",
+   "priority": "Medium",
+   "labels": [
+    "accounts",
+    "receivables",
+    "credit-note"
+   ],
+   "summary": "Receivables: a credit note cannot be refunded to the agent - 'Adjust' says 'Nothing is open', 'Refund' exists only for advances; a manual journal is the only way",
+   "description": "After cancelling 000821 the agent Arabian Gulf Holidays LLC had CN-2026-00014 AED 420 unapplied (already paid in full by RCT-2026-00002).\nReceivables > Unapplied advances and credits > CN-2026-00014 has only 'Adjust', which says 'Nothing is open on this account to adjust against'. The advance RCT-2026-00004 has 'Adjust' AND 'Refund'. Payment Vouchers are for non-agents only and do not offer account 1200.\nTo give the money back I posted journal JV-2026-00322 (Dr 1200 party Arabian Gulf Holidays / Cr 1110) and then used Adjust to match the CN against it.\nExpected: a 'Refund' action on unapplied credit notes too (pays out through a realization mode, like the advance refund).",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-adjust-dialog.png",
+    "reports/Accounts-Validation/shots/p1-E13-receivables-after-cancel.png"
+   ]
+  },
+  {
+   "id": "ACC-10",
+   "priority": "Low",
+   "labels": [
+    "accounts",
+    "bank-reconciliation",
+    "ux"
+   ],
+   "summary": "Bank Reconciliation: 'Finish Statement' locks the statement at once - no confirmation, no summary of what is being agreed",
+   "description": "Bank Reconciliation > Reconciliation account 'Emirates NBD current - AED' > tick lines > statement balance 33,568.50 > Finish Statement. It saved straight away (statement 1, 23 Dec 2026) - no 'Finish statement to 23 Dec 2026 at AED 33,568.50? Cleared lines can no longer be changed' confirmation.\nAlso: ticking a line saves immediately (PUT .../cleared) with no undo note, and the list shows all ~300 lines of the year on one page with no search, date filter or paging - hard to find the statement lines on a real account.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p1-E15-bankrec-ticked.png",
+    "reports/Accounts-Validation/shots/p0-bankrec-1110-Reconciliation.png"
+   ]
+  },
+  {
+   "id": "ACC-11",
+   "priority": "Low",
+   "labels": [
+    "accounts",
+    "supplier-invoices",
+    "ux"
+   ],
+   "summary": "Enter Supplier Invoice > Add from To Be Invoiced: button says 'Add 1 Lines'",
+   "description": "After ticking one booking in 'Add from To Be Invoiced' the button reads 'Add 1 Lines' - should be 'Add 1 line' (and 'Add 2 lines').",
+   "shots": [
+    "reports/Accounts-Validation/shots/p1-E6-supinv-error.png"
+   ]
+  },
+  {
+   "id": "ACC-12",
+   "priority": "Medium",
+   "labels": [
+    "accounts",
+    "ux",
+    "1366"
+   ],
+   "summary": "Finance lists cut off the document number and status - Supplier Invoices shows 'PI-2026-00...' on every row and 'Pos...', Agent Invoices 'Cancel...' and 'against INV-2026-000...', Sales Register 'CN-2026-0000...' at 1366 px",
+   "description": "Supplier Invoices list (1500 px wide window): every number reads 'PI-2026-00...' - the rows can't be told apart; Status reads 'Pos...'; header 'Reservation...' and 'Status...'.\nAgent Invoices list: status 'Cancel...' on cancelled rows; credit notes show 'against INV-2026-000...' so you can't see which invoice was credited.\nFinance > Reports > Sales Register at 1366 x 768 (normal laptop): credit note numbers 'CN-2026-0000...', agent names cut ('Corniche Corporate Tr...'), and Tax (AED) / Total (AED) are off-screen to the right.\nThe document number is the key an accountant searches by - it must always be shown in full (widen the column or wrap).",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-supinv.png",
+    "reports/Accounts-Validation/shots/p0-agentinv.png",
+    "reports/Accounts-Validation/shots/p2-sales-register-1366.png"
+   ]
+  },
+  {
+   "id": "ACC-13",
+   "priority": "Low",
+   "labels": [
+    "accounts",
+    "ux",
+    "date-format"
+   ],
+   "summary": "Agent invoice detail shows dates as '2026-12-23' / '2027-01-06' - everywhere else the app writes '23 Dec 2026'",
+   "description": "Agent Invoices > open INV-2026-00030: chips 'Dated 2026-12-23' and 'Due 2027-01-06'. Lists, reports and forms use '23 Dec 2026'. Use the same format here (and in the supplier invoice detail if it is the same component).",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-invoice-detail-INV-2026-00030.png"
+   ]
+  },
+  {
+   "id": "ACC-14",
+   "priority": "Low",
+   "labels": [
+    "accounts",
+    "receivables",
+    "ux"
+   ],
+   "summary": "Receivables: 'Last receipt AED 1,000.00 CCT-RCPT-R10DEC7' but the 'Receipts and advances' list below says 'No receipts or advances recorded here yet'",
+   "description": "Receivables > agent Corniche Corporate Travel LLC. The top card 'Last receipt' shows AED 1,000.00 CCT-RCPT-R10DEC7 (10 Dec 2026) and 'What settled what' lists CCT-RCPT-R10DEC5/6/7, but 'Receipts and advances' at the bottom is empty. Either list every receipt of the agent there (also those recorded outside this screen) or say where they come from.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-receivables-corniche.png"
+   ]
+  },
+  {
+   "id": "ACC-15",
+   "priority": "Low",
+   "labels": [
+    "accounts",
+    "periods",
+    "ux"
+   ],
+   "summary": "Financial Periods shows a 'Create 2026' button while year 2026 already exists and is selected",
+   "description": "Finance > Financial Periods, year 2026 selected, 12 periods listed - the main button still says 'Create 2026'. It should offer the next year (Create 2027) or be hidden when the selected year exists.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p0-periods-top.png"
+   ]
+  },
+  {
+   "id": "ACC-16",
+   "priority": "Low",
+   "labels": [
+    "ux",
+    "layout"
+   ],
+   "summary": "The floating 'Nexgenpilot (c) 2026 ... v1.0.2' footer covers table rows (Trial Balance last row, Receivables 'What settled what')",
+   "description": "On a 1366 x 768 screen the footer pill is drawn on top of the content: Trial Balance hides part of '6500 Bank Charges / Expense'; Receivables (Corniche) hides 'CN-2026-00003 Automatic'. Give the page bottom padding equal to the footer height, or make the footer part of the page flow.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p2-trial-balance-1366.png",
+    "reports/Accounts-Validation/shots/p0-receivables-corniche.png"
+   ]
+  },
+  {
+   "id": "ACC-17",
+   "priority": "Low",
+   "labels": [
+    "accounts",
+    "reports",
+    "ux"
+   ],
+   "summary": "Cash & Bank Book: 'Not cleared' column shows a count of lines (13, 162, 64) between money columns with no unit",
+   "description": "Finance > Reports > Cash & Bank Book: Opening / Receipts / Payments / Closing are AED amounts; the last column 'Not cleared' shows 13, 162, 64, 2, 3 - number of uncleared lines, which reads like an amount. Call it 'Uncleared lines' (or show the uncleared AMOUNT, which is what an accountant needs for the bank reconciliation).",
+   "shots": [
+    "reports/Accounts-Validation/shots/p2-cash-book-1366.png"
+   ]
+  },
+  {
+   "id": "ACC-18",
+   "priority": "Low",
+   "labels": [
+    "accounts",
+    "reports",
+    "balance-sheet"
+   ],
+   "summary": "Balance Sheet: the 'Liabilities' tile shows AED 94,496.52, which includes Share Capital 50,000 - real liabilities are 44,496.52",
+   "description": "Finance > Reports > Balance Sheet as at 31 Dec 2026 (screen and PDF): tiles 'Assets 80,832.05 | Liabilities 94,496.52 | Earnings -13,664.47'. The 94,496.52 is Equity 50,000.00 + Current Liabilities 44,496.52. Label it 'Liabilities & equity' (or show the three separately) - read as it is, the company seems to owe 94k.",
+   "shots": [
+    "reports/Accounts-Validation/shots/p2-balance-sheet-1500.png"
+   ]
+  }
+ ]
+}

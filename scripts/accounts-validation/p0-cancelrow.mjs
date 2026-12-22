@@ -1,0 +1,10 @@
+import { open } from '../../scripts/lib/probe-lib.mjs';
+import { setRangeYear } from './post-lib.mjs';
+const log = []; const { browser, page } = await open({ log });
+await page.goto('/financereports/sales-register'); await page.waitForTimeout(10000); await setRangeYear(page); await page.waitForTimeout(8000);
+await page.getByText('Show cancelled').click(); await page.waitForTimeout(9000);
+const row = page.locator('main tr').filter({ hasText: 'INV-2026-00030' }).first(); await row.scrollIntoViewIfNeeded();
+console.log('ROW', await row.innerText(), '| style', await row.evaluate(r => { const c = getComputedStyle(r.querySelector('td')); return c.textDecorationLine + ' ' + c.opacity + ' ' + c.color; }));
+console.log('TILES', (await page.locator('main').innerText()).replace(/\s+/g, ' ').match(/Documents.*?Total AED [\d,.]+/)?.[0]);
+await page.screenshot({ path: 'reports/Accounts-Validation/shots/p2-sales-register-cancelled-row.png' });
+await browser.close();

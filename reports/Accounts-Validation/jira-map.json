@@ -1,0 +1,118 @@
+{
+ "bugs": {
+  "ACC-01": {
+   "key": "KAN-341",
+   "url": "https://piloterp.atlassian.net/browse/KAN-341",
+   "summary": "Agent / supplier invoice: the booking's VAT is lost - 'To Invoice' and 'To Be Invoiced' put the VAT-inclusive price as Net with Tax 'None' (AED 840 incl. 40 VAT posted as 840 sales, 0 VAT)",
+   "priority": "High"
+  },
+  "ACC-02": {
+   "key": "KAN-342",
+   "url": "https://piloterp.atlassian.net/browse/KAN-342",
+   "summary": "Invoice forms: choosing tax 'UAE VAT 5%' does not calculate the Tax amount - INV-2026-00030 was posted with the VAT code and AED 0 tax, and the server accepts it",
+   "priority": "High"
+  },
+  "ACC-03": {
+   "key": "KAN-343",
+   "url": "https://piloterp.atlassian.net/browse/KAN-343",
+   "summary": "Agent invoice from 'To Invoice' ignores Service Accounts - a City Tour (mapped to 4120 Tours & Activities Sales) is posted to 4100 Hotel Sales (INV-2026-00034)",
+   "priority": "High"
+  },
+  "ACC-04": {
+   "key": "KAN-344",
+   "url": "https://piloterp.atlassian.net/browse/KAN-344",
+   "summary": "Supplier invoice raised from 'To Be Invoiced' is not linked to the booking - Profit per Booking shows cost 0 and 100% margin (000819, 000820) and Payables shows Booking '-'",
+   "priority": "High"
+  },
+  "ACC-05": {
+   "key": "KAN-345",
+   "url": "https://piloterp.atlassian.net/browse/KAN-345",
+   "summary": "Activity added from a reservation's Product Search is saved with NO supplier - it never shows in the supplier's 'To Be Invoiced' or Payables Accrual, so its cost is never recorded",
+   "priority": "High"
+  },
+  "ACC-07": {
+   "key": "KAN-346",
+   "url": "https://piloterp.atlassian.net/browse/KAN-346",
+   "summary": "Supplier 'To Be Invoiced' lists services that are still Pending (not confirmed) - the agent side was fixed in KAN-237, the supplier side was not",
+   "priority": "Medium"
+  },
+  "ACC-08": {
+   "key": "KAN-347",
+   "url": "https://piloterp.atlassian.net/browse/KAN-347",
+   "summary": "Hotel cancellation charge (supplier charge AED 420 on cancelled 000821) is not offered in the supplier's 'To Be Invoiced' - it has to be keyed by hand without the booking link",
+   "priority": "Medium"
+  },
+  "ACC-09": {
+   "key": "KAN-348",
+   "url": "https://piloterp.atlassian.net/browse/KAN-348",
+   "summary": "Receivables: a credit note cannot be refunded to the agent - 'Adjust' says 'Nothing is open', 'Refund' exists only for advances; a manual journal is the only way",
+   "priority": "Medium"
+  },
+  "ACC-10": {
+   "key": "KAN-349",
+   "url": "https://piloterp.atlassian.net/browse/KAN-349",
+   "summary": "Bank Reconciliation: 'Finish Statement' locks the statement at once - no confirmation, no summary of what is being agreed",
+   "priority": "Low"
+  },
+  "ACC-11": {
+   "key": "KAN-350",
+   "url": "https://piloterp.atlassian.net/browse/KAN-350",
+   "summary": "Enter Supplier Invoice > Add from To Be Invoiced: button says 'Add 1 Lines'",
+   "priority": "Low"
+  },
+  "ACC-12": {
+   "key": "KAN-351",
+   "url": "https://piloterp.atlassian.net/browse/KAN-351",
+   "summary": "Finance lists cut off the document number and status - Supplier Invoices shows 'PI-2026-00...' on every row and 'Pos...', Agent Invoices 'Cancel...' and 'against INV-2026-000...', Sales Register 'CN-2026-0000...' at 1366 px",
+   "priority": "Medium"
+  },
+  "ACC-13": {
+   "key": "KAN-352",
+   "url": "https://piloterp.atlassian.net/browse/KAN-352",
+   "summary": "Agent invoice detail shows dates as '2026-12-23' / '2027-01-06' - everywhere else the app writes '23 Dec 2026'",
+   "priority": "Low"
+  },
+  "ACC-14": {
+   "key": "KAN-353",
+   "url": "https://piloterp.atlassian.net/browse/KAN-353",
+   "summary": "Receivables: 'Last receipt AED 1,000.00 CCT-RCPT-R10DEC7' but the 'Receipts and advances' list below says 'No receipts or advances recorded here yet'",
+   "priority": "Low"
+  },
+  "ACC-15": {
+   "key": "KAN-354",
+   "url": "https://piloterp.atlassian.net/browse/KAN-354",
+   "summary": "Financial Periods shows a 'Create 2026' button while year 2026 already exists and is selected",
+   "priority": "Low"
+  },
+  "ACC-16": {
+   "key": "KAN-355",
+   "url": "https://piloterp.atlassian.net/browse/KAN-355",
+   "summary": "The floating 'Nexgenpilot (c) 2026 ... v1.0.2' footer covers table rows (Trial Balance last row, Receivables 'What settled what')",
+   "priority": "Low"
+  },
+  "ACC-17": {
+   "key": "KAN-356",
+   "url": "https://piloterp.atlassian.net/browse/KAN-356",
+   "summary": "Cash & Bank Book: 'Not cleared' column shows a count of lines (13, 162, 64) between money columns with no unit",
+   "priority": "Low"
+  },
+  "ACC-18": {
+   "key": "KAN-357",
+   "url": "https://piloterp.atlassian.net/browse/KAN-357",
+   "summary": "Balance Sheet: the 'Liabilities' tile shows AED 94,496.52, which includes Share Capital 50,000 - real liabilities are 44,496.52",
+   "priority": "Low"
+  },
+  "API-ACC-01": {
+   "key": "PAPI-200",
+   "url": "https://piloterp.atlassian.net/browse/PAPI-200",
+   "summary": "POST /accounts/agent-invoices and /accounts/supplier-invoices accept a 5% VAT taxId with taxAmount 0 - INV-2026-00030 posted with 'UAE VAT 5%' and no VAT (KAN-342)",
+   "priority": "High"
+  },
+  "API-ACC-02": {
+   "key": "PAPI-201",
+   "url": "https://piloterp.atlassian.net/browse/PAPI-201",
+   "summary": "POST /accounts/supplier-invoices with lines from 'To Be Invoiced' (reservationItineraryItemId set) saves reservationId null on the invoice and its journal - booking profit shows cost 0 (KAN-344)",
+   "priority": "High"
+  }
+ }
+}

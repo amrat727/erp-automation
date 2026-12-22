@@ -1,0 +1,11 @@
+import { open, buttons } from '../../scripts/lib/probe-lib.mjs';
+const log = []; const { browser, page } = await open({ log });
+await page.goto('/financereports/trial-balance'); await page.waitForTimeout(11000);
+const b = page.getByText(/01 Jan 2026 –/).first(); console.log('HTML', (await b.evaluate(e => e.closest('div,button').outerHTML)).replace(/class="[^"]*"/g,'').slice(0,600)); console.log('range btn', await b.count(), await b.innerText().catch(() => ''));
+await b.click(); await page.waitForTimeout(2500);
+const pop = page.locator('.MuiPopover-paper:visible, [role=dialog]:visible, .MuiPopper-root:visible').last();
+console.log('POP', (await pop.innerText()).replace(/\s+/g, ' ').slice(0, 1200));
+console.log('POP INPUTS', (await pop.locator('input').evaluateAll(es => es.map(e => (e.getAttribute('placeholder') || '') + '/' + (e.getAttribute('aria-label') || '') + '=' + e.value))).join(' ; '));
+console.log('POP BTNS', (await pop.locator('button').allInnerTexts()).map(s => s.trim()).filter(Boolean).join(' / ').slice(0, 800));
+await page.screenshot({ path: 'reports/Accounts-Validation/shots/p0-range-picker.png' });
+await browser.close();

@@ -1,0 +1,755 @@
+[
+ {
+  "event": "E0",
+  "type": "Journal",
+  "number": "JV-2026-00305",
+  "id": 628,
+  "date": "2026-12-22",
+  "narration": "Additional share capital introduced by the partners - Emirates NBD transfer",
+  "lines": [
+   {
+    "acc": "1110",
+    "dr": 50000,
+    "cr": 0
+   },
+   {
+    "acc": "3000",
+    "dr": 0,
+    "cr": 50000
+   }
+  ],
+  "at": "2026-12-22T18:07:20.545Z"
+ },
+ {
+  "event": "E10a",
+  "type": "Journal",
+  "number": "JV-2026-00306",
+  "id": 629,
+  "date": "2026-12-22",
+  "narration": "Office rent December 2026 - Al Fahidi office, Bur Dubai (cheque 000318)",
+  "lines": [
+   {
+    "acc": "6200",
+    "dr": 12500,
+    "cr": 0
+   },
+   {
+    "acc": "1110",
+    "dr": 0,
+    "cr": 12500
+   }
+  ],
+  "at": "2026-12-22T18:08:09.793Z"
+ },
+ {
+  "event": "E10b",
+  "type": "Journal",
+  "number": "JV-2026-00307",
+  "id": 630,
+  "date": "2026-12-22",
+  "narration": "Emirates NBD account maintenance and transfer charges - December 2026",
+  "lines": [
+   {
+    "acc": "6500",
+    "dr": 52.5,
+    "cr": 0
+   },
+   {
+    "acc": "1110",
+    "dr": 0,
+    "cr": 52.5
+   }
+  ],
+  "at": "2026-12-22T18:08:43.658Z"
+ },
+ {
+  "event": "E11a",
+  "type": "Journal",
+  "number": "JV-2026-00308",
+  "id": 631,
+  "date": "2026-12-22",
+  "narration": "Dell Latitude 7450 laptop for the reservations team - Jumbo Electronics invoice 88213",
+  "lines": [
+   {
+    "acc": "1500",
+    "dr": 4299,
+    "cr": 0
+   },
+   {
+    "acc": "1110",
+    "dr": 0,
+    "cr": 4299
+   }
+  ],
+  "at": "2026-12-22T18:09:19.173Z"
+ },
+ {
+  "event": "E11b",
+  "type": "Journal",
+  "number": "JV-2026-00309",
+  "id": 632,
+  "date": "2026-12-31",
+  "narration": "Depreciation December 2026 - office equipment (36 months straight line)",
+  "lines": [
+   {
+    "acc": "6600",
+    "dr": 119.42,
+    "cr": 0
+   },
+   {
+    "acc": "1590",
+    "dr": 0,
+    "cr": 119.42
+   }
+  ],
+  "at": "2026-12-22T18:09:52.123Z"
+ },
+ {
+  "event": "E12",
+  "type": "Journal",
+  "number": "JV-2026-00310",
+  "id": 633,
+  "date": "2026-12-31",
+  "narration": "Salaries for December 2026 - accrued, paid through WPS on 3 Jan 2027",
+  "lines": [
+   {
+    "acc": "6100",
+    "dr": 38000,
+    "cr": 0
+   },
+   {
+    "acc": "2400",
+    "dr": 0,
+    "cr": 38000
+   }
+  ],
+  "at": "2026-12-22T18:10:26.811Z"
+ },
+ {
+  "event": "E9",
+  "type": "Contra",
+  "number": "CV-2026-00001",
+  "id": 634,
+  "date": "2026-12-22",
+  "narration": "Cash withdrawn for Dubai office petty cash - December 2026",
+  "lines": [
+   {
+    "acc": "1010",
+    "dr": 2000,
+    "cr": 0
+   },
+   {
+    "acc": "1110",
+    "dr": 0,
+    "cr": 2000
+   }
+  ],
+  "at": "2026-12-22T18:13:41.984Z"
+ },
+ {
+  "event": "E14",
+  "type": "Recurring template (inactive, posts nothing)",
+  "number": 8,
+  "date": "2027-01-01",
+  "narration": "Office rent - Al Fahidi office (monthly), Manual, inactive",
+  "lines": [],
+  "at": "2026-12-22T18:15:06.195Z"
+ },
+ {
+  "event": "E1",
+  "type": "Agent invoice",
+  "number": "INV-2026-00030",
+  "journal": "JV-2026-00311",
+  "journalId": 635,
+  "reservation": "000819",
+  "date": "2026-12-23",
+  "currency": "AED",
+  "net": 800,
+  "tax": 40,
+  "total": 800,
+  "expected": {
+   "note": "accountant view: Dr 1200 total / Cr 4100 net / Cr 2300 VAT (in base AED)"
+  },
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 800,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 800
+   },
+   {
+    "acc": "4100",
+    "dr": 0,
+    "cr": 800,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 800
+   }
+  ],
+  "at": "2026-12-22T18:45:58.512Z",
+  "lines": [
+   {
+    "acc": "1200",
+    "dr": 800,
+    "cr": 0
+   },
+   {
+    "acc": "4100",
+    "dr": 0,
+    "cr": 800
+   }
+  ],
+  "note": "wrong: VAT code but 0 tax (bug); cancelled"
+ },
+ {
+  "event": "E1x",
+  "type": "Agent invoice cancelled",
+  "number": "INV-2026-00030",
+  "journal": "JV-2026-00311",
+  "reason": "Issued without the 5% VAT - re-issued with VAT",
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 800,
+    "cr": 0
+   },
+   {
+    "acc": "4100",
+    "dr": 0,
+    "cr": 800
+   }
+  ],
+  "at": "2026-12-22T18:50:20.871Z"
+ },
+ {
+  "event": "E1x",
+  "type": "Reversal (invoice cancel)",
+  "number": "JV-2026-00312",
+  "date": "2026-12-23",
+  "narration": "Reversal of JV-2026-00311: INV-2026-00030 cancelled",
+  "lines": [
+   {
+    "acc": "4100",
+    "dr": 800,
+    "cr": 0
+   },
+   {
+    "acc": "1200",
+    "dr": 0,
+    "cr": 800
+   }
+  ],
+  "at": "2026-12-22T18:50:38.321Z"
+ },
+ {
+  "event": "E1",
+  "type": "Agent invoice",
+  "number": "INV-2026-00031",
+  "journal": "JV-2026-00313",
+  "journalId": 637,
+  "reservation": "000819",
+  "date": "2026-12-23",
+  "currency": "AED",
+  "net": 800,
+  "tax": 40,
+  "total": 840,
+  "expected": {
+   "note": "accountant view: Dr 1200 total / Cr 4100 net / Cr 2300 VAT (in base AED)"
+  },
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 840,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 840
+   },
+   {
+    "acc": "4100",
+    "dr": 0,
+    "cr": 800,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 800
+   },
+   {
+    "acc": "2300",
+    "dr": 0,
+    "cr": 40,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 40
+   }
+  ],
+  "at": "2026-12-22T18:51:26.732Z"
+ },
+ {
+  "event": "E4",
+  "type": "Agent invoice",
+  "number": "INV-2026-00032",
+  "journal": "JV-2026-00314",
+  "journalId": 638,
+  "reservation": "000820",
+  "date": "2026-12-23",
+  "currency": "USD",
+  "net": 217.84,
+  "tax": 10.89,
+  "total": 228.73,
+  "expected": {
+   "note": "accountant view: Dr 1200 total / Cr 4100 net / Cr 2300 VAT (in base AED)"
+  },
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 840.01,
+    "cr": 0,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 228.73
+   },
+   {
+    "acc": "4100",
+    "dr": 0,
+    "cr": 800.02,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 217.84
+   },
+   {
+    "acc": "2300",
+    "dr": 0,
+    "cr": 39.99,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 10.89
+   }
+  ],
+  "at": "2026-12-22T18:52:30.098Z"
+ },
+ {
+  "event": "E13a",
+  "type": "Agent invoice",
+  "number": "INV-2026-00033",
+  "journal": "JV-2026-00315",
+  "journalId": 639,
+  "reservation": "000821",
+  "date": "2026-12-23",
+  "currency": "AED",
+  "net": 800,
+  "tax": 40,
+  "total": 840,
+  "expected": {
+   "note": "accountant view: Dr 1200 total / Cr 4100 net / Cr 2300 VAT (in base AED)"
+  },
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 840,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 840
+   },
+   {
+    "acc": "4100",
+    "dr": 0,
+    "cr": 800,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 800
+   },
+   {
+    "acc": "2300",
+    "dr": 0,
+    "cr": 40,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 40
+   }
+  ],
+  "at": "2026-12-22T18:53:19.114Z"
+ },
+ {
+  "event": "SETUP",
+  "type": "Realization modes created",
+  "number": "ENBD-AED-TT, ENBD-AED-CHQ, ENBD-USD-TT, PC-DXB",
+  "lines": [],
+  "at": "2026-12-22T18:56:23.948Z"
+ },
+ {
+  "event": "E3",
+  "type": "Agent receipt",
+  "number": "RCT-2026-00002",
+  "journal": "JV-2026-00316",
+  "journalId": 640,
+  "agent": "Arabian Gulf Holidays LLC",
+  "date": "23 Dec 2026",
+  "mode": "ENBD-AED-TT",
+  "reference": "TT AGH-77410",
+  "allocation": {
+   "INV-2026-00031": "840",
+   "INV-2026-00033": "840"
+  },
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 0,
+    "cr": 1680,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 1680
+   },
+   {
+    "acc": "1110",
+    "dr": 1680,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 1680
+   }
+  ],
+  "at": "2026-12-22T18:57:36.677Z"
+ },
+ {
+  "event": "E4b",
+  "type": "Agent receipt",
+  "number": "RCT-2026-00003",
+  "journal": "JV-2026-00317",
+  "journalId": 641,
+  "agent": "Horizon Global Travels Pvt Ltd",
+  "date": "23 Dec 2026",
+  "mode": "ENBD-USD-TT",
+  "reference": "SWIFT HGT-20261223-118",
+  "allocation": {
+   "INV-2026-00032": "228.73"
+  },
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 0,
+    "cr": 840.01,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 228.73
+   },
+   {
+    "acc": "1120",
+    "dr": 840.01,
+    "cr": 0,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 228.73
+   }
+  ],
+  "at": "2026-12-22T18:58:28.277Z"
+ },
+ {
+  "event": "E6",
+  "type": "Supplier invoice",
+  "number": "PI-2026-00008",
+  "supplierRef": "BCH/INV/2026/1187",
+  "journal": "JV-2026-00318",
+  "journalId": 642,
+  "reservation": "000819",
+  "date": "2026-12-23",
+  "currency": "AED",
+  "net": 800,
+  "tax": 40,
+  "total": 840,
+  "actualLines": [
+   {
+    "acc": "5100",
+    "dr": 800,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 800
+   },
+   {
+    "acc": "1400",
+    "dr": 40,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 40
+   },
+   {
+    "acc": "2100",
+    "dr": 0,
+    "cr": 840,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 840
+   }
+  ],
+  "at": "2026-12-22T19:02:06.875Z"
+ },
+ {
+  "event": "E6b",
+  "type": "Supplier invoice",
+  "number": "PI-2026-00009",
+  "supplierRef": "BCH/INV/2026/1188",
+  "journal": "JV-2026-00319",
+  "journalId": 643,
+  "reservation": "000820",
+  "date": "2026-12-23",
+  "currency": "USD",
+  "net": 217.84,
+  "tax": 10.89,
+  "total": 228.73,
+  "actualLines": [
+   {
+    "acc": "5100",
+    "dr": 800.02,
+    "cr": 0,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 217.84
+   },
+   {
+    "acc": "1400",
+    "dr": 39.99,
+    "cr": 0,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 10.89
+   },
+   {
+    "acc": "2100",
+    "dr": 0,
+    "cr": 840.01,
+    "cur": "USD",
+    "fx": 3.6725,
+    "amt": 228.73
+   }
+  ],
+  "at": "2026-12-22T19:03:15.368Z"
+ },
+ {
+  "event": "E8",
+  "type": "Supplier payment",
+  "number": "PAY-2026-00001",
+  "journal": "JV-2026-00320",
+  "journalId": 644,
+  "agent": "Bastakiya Courtyard Hotel",
+  "date": "23 Dec 2026",
+  "mode": "ENBD-AED-TT",
+  "reference": "TT ENBD-OUT-55821",
+  "allocation": {
+   "PI-2026-00008": "840"
+  },
+  "actualLines": [
+   {
+    "acc": "2100",
+    "dr": 840,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 840
+   },
+   {
+    "acc": "1110",
+    "dr": 0,
+    "cr": 840,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 840
+   }
+  ],
+  "at": "2026-12-22T19:05:58.993Z"
+ },
+ {
+  "event": "E13",
+  "type": "Reservation cancelled",
+  "number": "000821",
+  "date": "2026-12-23",
+  "lines": [],
+  "at": "2026-12-22T19:07:24.779Z"
+ },
+ {
+  "event": "E13b",
+  "type": "Journal (agent refund)",
+  "number": "JV-2026-00322",
+  "id": 646,
+  "date": "2026-12-23",
+  "narration": "Refund of cancellation credit CN-2026-00014",
+  "lines": [
+   {
+    "acc": "1200",
+    "dr": 420,
+    "cr": 0,
+    "party": "Arabian Gulf Holidays LLC"
+   },
+   {
+    "acc": "1110",
+    "dr": 0,
+    "cr": 420
+   }
+  ],
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 420,
+    "cr": 0,
+    "party": "Arabian Gulf Holidays LLC"
+   },
+   {
+    "acc": "1110",
+    "dr": 0,
+    "cr": 420,
+    "party": null
+   }
+  ],
+  "at": "2026-12-22T19:11:56.421Z"
+ },
+ {
+  "event": "E13c",
+  "type": "Supplier invoice",
+  "number": "PI-2026-00010",
+  "supplierRef": "BCH/INV/2026/1189",
+  "journal": "JV-2026-00323",
+  "journalId": 647,
+  "reservation": "MANUAL:Cancellation charge (one night) - 000821 Menon couple - Courtyard Room 08-10 Jan 2027",
+  "date": "2026-12-23",
+  "currency": "AED",
+  "net": 400,
+  "tax": 20,
+  "total": 420,
+  "actualLines": [
+   {
+    "acc": "5100",
+    "dr": 400,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 400
+   },
+   {
+    "acc": "1400",
+    "dr": 20,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 20
+   },
+   {
+    "acc": "2100",
+    "dr": 0,
+    "cr": 420,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 420
+   }
+  ],
+  "at": "2026-12-22T19:17:19.384Z"
+ },
+ {
+  "event": "E5",
+  "type": "Agent advance",
+  "number": "RCT-2026-00004",
+  "journal": "JV-2026-00324",
+  "journalId": 648,
+  "date": "2026-12-23",
+  "amount": 2000,
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 0,
+    "cr": 2000,
+    "party": "Arabian Gulf Holidays LLC"
+   },
+   {
+    "acc": "1110",
+    "dr": 2000,
+    "cr": 0,
+    "party": null
+   }
+  ],
+  "at": "2026-12-22T19:19:09.005Z"
+ },
+ {
+  "event": "E13d",
+  "type": "Allocation (no journal)",
+  "number": "CN-2026-00014 vs JV-2026-00322",
+  "lines": [],
+  "at": "2026-12-22T19:19:58.888Z"
+ },
+ {
+  "event": "SETUP",
+  "type": "Agent Wallet vs GL setup",
+  "number": "deposit 2200, bank 1110, adjustment 4900, go-live 23 Dec 2026",
+  "lines": [],
+  "at": "2026-12-22T19:22:39.854Z"
+ },
+ {
+  "event": "SETUP",
+  "type": "Service Accounts mapping",
+  "number": "Hotel cost 5100; Hotel revenue 4100; Hotel Apartment cost 5100; Hotel Apartment revenue 4100; Private Villa cost 5100; Private Villa revenue 4100; Resort cost 5100; Resort revenue 4100; Chauffeur Driven cost 5110; Chauffeur Driven revenue 4110; Self Drive cost 5110; Self Drive revenue 4110; Yacht Charter cost 5120; Yacht Charter revenue 4120; Attraction Ticket cost 5120; Attraction Ticket revenue 4120; City Tour cost 5120; City Tour revenue 4120; Cultural Experience cost 5120; Cultural Experience revenue 4120; Desert Safari cost 5120; Desert Safari revenue 4120; Dhow Cruise cost 5120; Dhow Cruise revenue 4120; Theme Park cost 5120; Theme Park revenue 4120; Water Activity cost 5120; Water Activity revenue 4120; Holiday Package revenue 4140; Dinner Cruise cost 5120; Dinner Cruise revenue 4120; Fine Dining cost 5120; Fine Dining revenue 4120; Inter-city Transfer cost 5110; Inter-city Transfer revenue 4110; Private Transfer cost 5110; Private Transfer revenue 4110; Shared Transfer cost 5110; Shared Transfer revenue 4110; UAE Tourist Visa cost 5130; UAE Tourist Visa revenue 4130",
+  "lines": [],
+  "at": "2026-12-22T19:28:02.043Z"
+ },
+ {
+  "event": "E15",
+  "type": "Bank reconciliation finished",
+  "number": "Emirates NBD current - AED, statement 23 Dec 2026, closing 33568.50",
+  "cleared": [
+   "JV-2026-00305",
+   "JV-2026-00306",
+   "JV-2026-00307",
+   "JV-2026-00308",
+   "CV-2026-00001",
+   "JV-2026-00316",
+   "JV-2026-00320",
+   "JV-2026-00322",
+   "JV-2026-00324"
+  ],
+  "lines": [],
+  "at": "2026-12-22T19:33:00.438Z"
+ },
+ {
+  "event": "E16",
+  "type": "Agent invoice",
+  "number": "INV-2026-00034",
+  "journal": "JV-2026-00325",
+  "journalId": 649,
+  "reservation": "000819",
+  "date": "2026-12-23",
+  "currency": "AED",
+  "net": 190,
+  "tax": 9.5,
+  "total": 199.5,
+  "expected": {
+   "note": "accountant view: Dr 1200 total / Cr 4100 net / Cr 2300 VAT (in base AED)"
+  },
+  "actualLines": [
+   {
+    "acc": "1200",
+    "dr": 199.5,
+    "cr": 0,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 199.5
+   },
+   {
+    "acc": "4100",
+    "dr": 0,
+    "cr": 190,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 190
+   },
+   {
+    "acc": "2300",
+    "dr": 0,
+    "cr": 9.5,
+    "cur": "AED",
+    "fx": 1,
+    "amt": 9.5
+   }
+  ],
+  "at": "2026-12-22T19:36:20.247Z"
+ }
+]
