@@ -1,0 +1,17 @@
+{
+ "note": "Found on DMC, 23 Dec 2026, Reservation module validation run: ERP booking 000829 made by the DMC for agent Sahil Chauhan, then checked on the agent portal.",
+ "bugs": [
+  {
+   "id": "RS-B1", "priority": "Low", "epic": "PB2B-4", "labels": ["bookings", "cancellation"],
+   "summary": "Cancelled booking says 'Everyone is on all 3 services' - the cancellation charge is counted as a service the travellers are on",
+   "description": "Steps: ERP cancels #000829 (hotel + safari); a 'Cancellation charge' line AED 945 is added. Agent portal > Bookings > #000829.\nActual: Who's on What says 'Everyone is on all 3 services' - the two cancelled services plus the charge line.\nExpected: count only real services (and say they are cancelled); a charge is not something a traveller is 'on'.\nRecord: #000829.",
+   "shots": ["reports/Reservation-Validation/shots/p6-R2-cancelled-portal-detail.png"]
+  },
+  {
+   "id": "RS-B2", "priority": "Low", "epic": "PB2B-4", "labels": ["bookings", "hotel"],
+   "summary": "Booking detail does not show the hotel's meal plan - a Bed & Breakfast room shows only '3 nights · 2 adults'",
+   "description": "Steps: ERP reservation 000829: Bastakiya Courtyard Hotel, Courtyard Room, Breakfast, confirmed BCH-58307. Agent portal > Bookings > #000829.\nActual: the hotel line shows hotel, room, dates, '3 nights · 2 adults', Confirmed, conf. no. and price - no board. The agent cannot tell the client breakfast is included.\nExpected: show the meal plan (Breakfast) on the hotel line, as the agent sees it at search time.\nRecord: #000829.",
+   "shots": ["reports/Reservation-Validation/shots/p6-R2-portal-detail.png"]
+  }
+ ]
+}

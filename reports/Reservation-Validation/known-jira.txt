@@ -1,0 +1,100 @@
+KAN-14 | Idea | Reservation
+KAN-81 | Complete | BUG-63: Contract warns "No allotment holds <room> ... bookings go on request" (the contract always comes before the allotment)
+KAN-82 | Complete | BUG-64: A cancellation charge of 150% is accepted (max 100%)
+KAN-103 | Complete | BUG-85: Agent and Package lists have no "Audit history" button (Core, Supplier, Quotes, Reservation have it)
+KAN-106 | Complete | BUG-88: Active filter says "Inactive" in Quotes and Reservation but "Deactive" in Core and Package
+KAN-123 | Complete | BUG-107: Add Quote, Add Reservation and Product Search offer Blocked agents in the Agent list
+KAN-124 | Complete | BUG-108: Quote and Reservation history show an internal number ("Quote / Reservation -9223372036854774807") instead of the record
+KAN-125 | Complete | BUG-109: Reservation history shows raw JSON as the changed value instead of readable fields
+KAN-146 | Complete | BUG-130: A confirmed reservation is cancelled with one click from the status menu - no "Are you sure?" and no cancellation charge shown
+KAN-147 | Complete | BUG-131: Cancelling a reservation leaves its hotel line Confirmed, and the agent and supplier amounts stay unpaid / open
+KAN-156 | Complete | BUG-141: Dashboard shortcut buttons are not Title Case: "Search products", "New reservation", "New quote", "View all"
+KAN-157 | Complete | BUG-142: Reservation / Quote buttons are not Title Case: "Send to customer", "Add room", "Build now", "From a quote", "From a package"
+KAN-160 | Complete | BUG-145: Accounts buttons are not Title Case: "New journal voucher", "Post journal", "Close year", "Raise invoice"...
+KAN-167 | Complete | Suggestion: Dashboard - show confirmed and cancelled bookings separately (today cancelled bookings are left out: "Reservations · last 30 days 0" while 18 were booked and cancelled)
+KAN-170 | Complete | BUG-154: Dashboard Look-to-book shows "No search log yet" although agents searched on the agent portal
+KAN-173 | Complete | BUG-157: Dashboard Allotments leaves out ACTIVE allotments that have no room linked - Ace Travels "10/26 - 10/27 Allotments" and "Full Allotment" (1,000 units each)
+KAN-174 | Complete | BUG-158: Cancelling a reservation does not give the rooms back to the allotment - Marina Bay "Deluxe Room Marina View" shows 19 consumed, 15 of them from cancelled bookings
+KAN-175 | Complete | Suggestion: Dashboard Allotments - show WHICH bookings / quotes hold the rooms behind "Active holds"
+KAN-179 | Complete | BUG-162: Form buttons are not "Cancel" + "Save" on 7 screens ("Create Agent", "Create Supplier", "Post Journal", "Create & Continue" ...)
+KAN-198 | Complete | BUG-180: "Deactivate allotment?" popup text is broken English: "Rooms bookings already hold stay held"
+KAN-199 | Ready for Testing | BUG-181: Dashboard Look-to-book shows "38 : 1" - the ratio is 37.5 (75 searches / 2 bookings), rounded on screen
+KAN-205 | Ready for Testing | Base products control agent access: remove Portal menus "Book" tab, add Combined products, redesign Base products picker
+KAN-208 | Ready for Testing | Reservation / Quote itinerary grid (design spec) and room photo in Service Detail
+KAN-210 | Complete | BUG-296: Reservation Itinerary shows every hotel stay one night short ("1 Nov – 2 Nov · 1N" for a 2-night booking 1 Nov – 3 Nov)
+KAN-212 | Complete | BUG-298: Reservation > Documents no longer offers "LPO (purchase order)" - only 8 document types on build v1.0.2
+KAN-213 | Complete | BUG-299: Reservations list lost the Country and Branch columns on build v1.0.2 - not in the table and not in the Columns menu
+KAN-214 | Complete | BUG-300: Record Agent Receipt accepts an overpayment - AED 3,203.20 recorded on a booking that owes AED 2,203.20 (no warning, saved 200)
+KAN-215 | Complete | BUG-301: Posting an agent invoice for an ERP booking does not use the agent credit - INV-2026-00002 (AED 2,203.20) posted, credit still 10,000.00 available of 10,000.00
+KAN-218 | Complete | BUG-304: POST /reservations/{id}/itinerary (manual service line) returns 500 "An unexpected error occurred" even for a valid line
+KAN-220 | Complete | BUG-306: The dates of a hotel on a reservation cannot be changed - Edit details has no date field and the API refuses ("Only a contracted service can be changed here")
+KAN-221 | Complete | BUG-307: Transfers in a reservation's Product Search have no "Add to Itinerary" - only "Book Now" (hotels and activities have both)
+KAN-222 | Complete | BUG-308: Cancelling an invoiced booking (free cancellation) raises no credit note - the invoice stays Posted and the agent still "owes" it
+KAN-223 | Complete | BUG-309: Reservation Audit History leaves out the money - receipts, supplier payments, refunds and voids are not shown (they are audited only as separate ReservationTransaction entries)
+KAN-226 | Complete | BUG-312: Cancelling a booking inside the contract's charge window records no cancellation charge - no charge field, charge null, booking cancelled for free (25% = AED 648 expected)
+KAN-227 | Complete | BUG-313: The same booking is "Partially refundable" in Product Search but "Refundable: No / Non-refundable" on the itinerary line
+KAN-228 | Complete | BUG-314: Reservation documents use their own numbers - the tax invoice PDF says INV-000327 / AINV-000327 while the posted invoice is INV-2026-00016; the credit note is "against invoice INV-000327"
+KAN-231 | Complete | BUG-317: After a free cancellation the invoice, agent invoice, statement and confirmation PDFs still show "Balance due AED 1,203.20" while the credit note credits the whole AED 2,203.20
+KAN-232 | Complete | BUG-318: The itinerary document of a cancelled booking shows the cancelled hotel as a normal stay (no "Cancelled")
+KAN-233 | Complete | BUG-319: A hotel booked on the B2B portal reaches the ERP reservation with cost = sell (AED 2,203.20 / 2,203.20, margin 0.00) and no contract link - the contract cost is AED 1,927.80
+KAN-234 | Complete | BUG-320: Amendment Requests - "Send Quote" and "Reject" always fail with "The change request couldn't be updated right now - try again in a moment" (400), so no portal change request can be handled
+KAN-237 | Complete | BUG-354: "To Invoice" offers Pending and On Request bookings - an agent can be invoiced for services that are not confirmed
+KAN-244 | Complete | BUG-361: Contact e-mail and mobile entered at B2B checkout are not saved on the ERP reservation (contact and lead traveller e-mail/phone empty)
+KAN-246 | Complete | BUG-363: Transfer booked from B2B: pickup time, pickup point, drop-off and flight are not shown on the ERP reservation itinerary
+KAN-247 | Ready for Testing | BUG-364: Cancellation charge line of a B2B booking gets cost = sell (AED 460 / 460) - the hotel's charge is the contract cost AED 420, so the markup earned on the charge is lost
+KAN-248 | Complete | BUG-365: Amendment Requests - a quote the agent has accepted and PAID cannot be completed: "Complete" always answers 400 "The agent portal isn't answering back-office requests", so the booking stays locked (agent cannot cancel)
+KAN-250 | Ready for Testing | Hotel contracts: group rates for bookings of "Group from" rooms or more
+KAN-252 | Complete | BUG-366: Reservation > Feedback tab tooltip points to "Crm › Feedback" - there is no Crm menu
+KAN-255 | Complete | BUG-369: Payment / Receipt Voucher > Realization mode tooltip sends the user to "Finance › Configuration › Realization" - that screen is not in the menu
+KAN-262 | Complete | BUG-376: Package screen has no (i) tooltip at all (Type, Pax Min / Max, Book Before, Published ...)
+KAN-267 | Complete | BUG-381: Reservation: Booking Type, Exchange Type, Reservation For and Client Reference have no (i) tooltip
+KAN-269 | Complete | BUG-383: Price Rules: Applies to, Market, Service type, Meal plan, Star rating and Booked from/until have no (i) tooltip
+KAN-274 | Complete | BUG-389: Audit History entries don't say WHICH record changed - "Amrat updated this record" (Journals, Vouchers, Agent Invoices, Contracts, Resource Mapping) and "updated address / currency" without the type
+KAN-276 | Complete | BUG-391: No "Audit History" on 5 screens where data is edited - Excursion Setup, Service Accounts, Amendment Requests, Configurations, Bank Reconciliation
+KAN-277 | Complete | BUG-392: Journals, Contra, Payment and Receipt Vouchers all show the SAME Audit History (405 entries) - not filtered by voucher type
+KAN-278 | Complete | BUG-393: Payment, Receipt and Contra Vouchers lists say "There are no records in Journals" when empty
+KAN-288 | Complete | BUG-404: Itinerary calendar cannot set the number of nights - every click is taken as check-in (quote and reservation)
+KAN-294 | Complete | BUG-410: Quote / Reservation layout at 1500 px: Sell column hidden behind the action icons, agent name under the header icons; "Save all" shows the Mac shortcut ⌘S on Windows
+KAN-296 | Complete | BUG-412: Reservation changed from 2 to 3 adults: the services stay priced for 2 and nothing warns about it
+KAN-297 | Complete | BUG-413: Two fields change the typed value without a message: traveller birth date in the future disappears, Sell "-50" becomes "50.00"
+KAN-300 | Complete | BUG-416: Package rules are not checked when it is used: validity dates, "Book before" days and minimum guests
+KAN-302 | Reopened | BUG-418: Reservation from a package for 2 adults + 1 child is saved WITHOUT the hotel - only a short pop-up says so, the "to check" list does not
+KAN-304 | Complete | BUG-420: Service voucher does not print the start time, pick-up and drop-off that are saved on the service
+KAN-309 | Complete | BUG-429: Reservation from a package: pick-up, drop-off and time of the transfer stay EMPTY in the service details
+KAN-313 | To Do | Reservation header at 1500 px: TOTAL is cut to "AED 2,..." and the agent to "Ar..." - neither can be read
+KAN-323 | Idea | Reservation hotel line priced with a promotion keeps Contract ID and Promotion ID empty - res 000459 got Early Bird 15% but the line does not say so
+KAN-324 | Idea | Reservation > Itinerary > Add product: Activity search starts with 2 adults / 0 children although the reservation has a child
+KAN-325 | Idea | Book Activity: traveller names entered in the booking form are not saved - reservation shows "0 of N named" and supplier portal shows the reservation name instead of the guest
+KAN-333 | Idea | Operations > Settings > Edit: the 'No changes to save yet' tip covers the Lead traveller's mobile switch
+KAN-336 | Idea | System > Assignment Rules > Test a booking shows 'Request failed' for every booking reference, also for a reference that does not exist
+KAN-341 | Idea | Agent / supplier invoice: the booking's VAT is lost - 'To Invoice' and 'To Be Invoiced' put the VAT-inclusive price as Net with Tax 'None' (AED 840 incl. 40 VAT posted as 840 sales, 0 VAT)
+KAN-344 | Idea | Supplier invoice raised from 'To Be Invoiced' is not linked to the booking - Profit per Booking shows cost 0 and 100% margin (000819, 000820) and Payables shows Booking '-'
+KAN-345 | Idea | Activity added from a reservation's Product Search is saved with NO supplier - it never shows in the supplier's 'To Be Invoiced' or Payables Accrual, so its cost is never recorded
+KAN-347 | Idea | Hotel cancellation charge (supplier charge AED 420 on cancelled 000821) is not offered in the supplier's 'To Be Invoiced' - it has to be keyed by hand without the booking link
+KAN-351 | Idea | Finance lists cut off the document number and status - Supplier Invoices shows 'PI-2026-00...' on every row and 'Pos...', Agent Invoices 'Cancel...' and 'against INV-2026-000...', Sales Register 'CN-2026-0000...' at 1366 px
+KAN-356 | Idea | Cash & Bank Book: 'Not cleared' column shows a count of lines (13, 162, 64) between money columns with no unit
+KAN-360 | Idea | Add Enquiry: 'Travel to' before 'Travel from' shows a red error but Save still works and the end date is silently dropped
+KAN-361 | Idea | Enquiries: a Won enquiry (with a reservation) can be set back to New with no warning - it looks saved, then silently returns to Won
+KAN-362 | Idea | Create Client from an enquiry: the new client has no product access and is On hold, so the quote and the booking from the same enquiry fail
+KAN-366 | Idea | Add Enquiry accepts travel dates in the past (1-5 Dec 2026 on 23 Dec 2026)
+KAN-368 | Idea | Create Reservation from an enquiry asks to move the quote to status 'Quote Reserv', which the quote's status menu does not offer
+KAN-377 | Idea | Convert to Reservation fills 4 adults / 0 children although every service on the quote is for 2 adults + 2 children (ages 5 and 11)
+KAN-378 | Idea | A Cancelled quote can still be published (and edited) - QT-000232 shows status Cancelled with progress 'Published'
+KAN-382 | Idea | Activity names are doubled on the quote, pricing, printed quotation and reservation: 'Evening Desert Safari with BBQ Dinner · Evening Desert Safari with BBQ Dinner · 15:00'
+KAN-383 | Idea | Printed quotation shows no cancellation policy - the hotel's 14-21 / 7-13 / 6-day charges are only in the system
+KAN-384 | Idea | Quotes 'Follow-up Due' keeps Booked / Accepted quotes - QT-000192 (Booked) is listed and QT-000229 (Booked) keeps its 28 Dec follow-up
+KAN-385 | Idea | Add Follow-up: 'Outcome' only offers the quote statuses (Quoted / Cancelled / Accepted) - no call result such as No answer, Call back, Thinking, Price too high
+PAPI-90 | Backlog | Reservation
+PAPI-91 | Done | BUG-264: A reservation can be created for a BLOCKED agent (rule: Blocked agent = no bookings)
+PAPI-92 | Done | BUG-265: POST /reservations answers HTTP 500 for a missing / unknown agent, currency, exchange type, branch or department
+PAPI-94 | Done | BUG-267: Long text answers HTTP 500: reservation name (300), remarks (100000), client reference (300); quote name and contact person (300); traveller name (300)
+PAPI-95 | Done | BUG-268: Reservation create accepts a quote that does not exist, itinerary source 99, 100000 adults, an arrival in 1990 and a stay of 400 nights
+PAPI-97 | Done | BUG-270: Traveller: age -1 and 200 and an empty first name are saved; a second lead traveller in one room is accepted; travellers in the create body are silently dropped
+PAPI-98 | Done | BUG-271: A reservation with no service can be set to Ticketed (status 6)
+PAPI-99 | Done | BUG-272: Reservation transaction is posted with an unknown currency ("ZZZ") and an unknown supplier id
+PAPI-100 | Done | BUG-273: Reservation and quote lists answer HTTP 500 for Page=0, Page=-1 and PageSize=-5
+PAPI-101 | Done | BUG-274: GET /reservations/{id}/itinerary and /quotes/{id}/itinerary for an id that does not exist answer 200 []
+PAPI-102 | Done | BUG-275: Amendment reject / complete for an id that does not exist answer 400, and complete forwards the call to the B2B service first (503 text in the error)
+PAPI-103 | Done | BUG-276: Enquiry accepts 0 travellers in total and a phone number like "abc!!"
+PAPI-120 | Done | BUG-287: Package create accepts an empty name, pax min 0 / -1, pax max 100000, 0 nights, book-before -1, base price 1e15, pricing type 99 and kind 99
+PAPI-128 | Done | BUG-295: POST /reservations/{id}/itinerary answers HTTP 500 for kind 99, a negative amount, an end date before the start, and -1 adults

@@ -1,0 +1,53 @@
+{
+ "note": "Found on DMC, 23 Dec 2026, Reservation module validation run as a real reservations user (ERP screens, user Amrat; agent portal as Sahil Chauhan). Records: reservation 000828 (Sharma family, from QT-000229, Confirmed, invoiced INV-2026-00035, part paid) and 000829 (Mehra couple, Sahil Chauhan, cancelled with 50% hotel charge, refunded).",
+ "bugs": [
+  {
+   "id": "RS-01", "priority": "Medium", "epic": "KAN-14", "labels": ["reservation", "documents", "supplier"],
+   "summary": "LPO (purchase order) to the hotel says 'Meal plan: Room only' for a Bed & Breakfast booking - the hotel is told not to serve breakfast",
+   "description": "Steps: 1. Reservation 000828: Bastakiya Courtyard Hotel, Heritage Suite, board Breakfast (BB), 18-23 Apr 2027, 2 adults + 2 children. Cost AED 5,670 includes the contract's BB supplement (2 x 60 + 2 x 30 per night). Line confirmed BCH-58213. 2. Documents > LPO (purchase order) > View.\nActual: LPO-000828-568 says 'Meal plan Room only' and 'Booking value AED 5,670.00'. The hotel receives a Room Only order for a value that includes breakfast.\nExpected: the LPO shows the booked board (Bed and breakfast) - it is the document the hotel works from.\nRecord: 000828.",
+   "shots": ["reports/Reservation-Validation/shots/p3-R1-LPO_purchase_order_.png", "reports/Reservation-Validation/shots/p2-edit-service.png"]
+  },
+  {
+   "id": "RS-02", "priority": "Medium", "epic": "KAN-14", "labels": ["reservation", "list", "operations"],
+   "summary": "Reservations list 'Travelling Now', 'Arriving Today' and 'Arriving in 7 Days' include CANCELLED bookings (000798, 000753 with no products shown as travelling now)",
+   "description": "Steps: Reservations list > Arriving Today / Travelling Now / Arriving in 7 Days on 23 Dec 2026.\nActual: Arriving Today (2) and Travelling Now (2) are both 000798 and 000753 'Iyer couple', status Cancelled, 'No products'. Arriving in 7 Days (9) also lists cancelled 000797 and 000798. Ops staff working from these lists would prepare arrivals and transfers for guests who are not coming.\nExpected: the operational filters leave out Cancelled (and empty) reservations, or at least show them apart.\nRecords: 000798, 000753, 000797 (existing data, read-only).",
+   "shots": ["reports/Reservation-Validation/shots/p8-list-1500.png"]
+  },
+  {
+   "id": "RS-03", "priority": "Medium", "epic": "KAN-14", "labels": ["reservation", "agent-portal", "privacy"],
+   "summary": "Reservation 'Remarks' typed in the ERP are shown to the agent on the portal as 'Notes from our team' - the ERP form gives no hint that the field is public",
+   "description": "Steps: 1. Add Reservation 000829 for agent Sahil Chauhan with Remarks 'Honeymoon couple - please request a quiet courtyard room'. 2. Agent portal (Sahil Chauhan) > Bookings > #000829.\nActual: the portal shows the text under 'Notes from our team'. In the ERP the field is just 'Remarks' with no (i) tooltip or label saying the agent sees it, so staff will type internal notes there (credit problems, supplier issues, margins).\nExpected: either label the field clearly ('Note to agent - shown on the agent portal') and keep a separate internal note, or do not publish Remarks.\nRecord: 000829.",
+   "shots": ["reports/Reservation-Validation/shots/p5-R2-form.png", "reports/Reservation-Validation/shots/p6-R2-portal-detail.png"]
+  },
+  {
+   "id": "RS-04", "priority": "Low", "epic": "KAN-14", "labels": ["reservation", "documents"],
+   "summary": "Hotel service voucher shows no meal plan or room type detail - 'Hotel · 18 Apr - 23 Apr 2027 · 2 adults, 2 children' only",
+   "description": "Steps: 000828 > Documents > Service voucher > View (hotel line Heritage Suite, Breakfast, conf. BCH-58213).\nActual: voucher VCH-000828-568 shows the room name in the title, dates, people and confirmation number, but not the board (Breakfast), number of rooms, check-in / check-out times. The guest has nothing to show that breakfast is included.\nExpected: hotel vouchers show board, rooms and check-in / check-out.\nRecord: 000828.",
+   "shots": ["reports/Reservation-Validation/shots/p3-R1-Service_voucher.png"]
+  },
+  {
+   "id": "RS-05", "priority": "Low", "epic": "KAN-14", "labels": ["reservation", "accounting", "form"],
+   "summary": "Raise Agent Invoice from a reservation leaves Due date empty - the agent's payment terms (30 days after invoice) are not used",
+   "description": "Steps: 000828 (agent Arabian Gulf Holidays LLC, terms '30 days after invoice' on the agent's Financials tab) > Accounting > Invoice.\nActual: Invoice date = today, Due date empty. If the user does not type it, the invoice has no due date and ageing / reminders cannot work. (I typed 22 Jan 2027 for INV-2026-00035.)\nExpected: Due date = invoice date + the agent's payment terms, editable.\nRecord: 000828 / INV-2026-00035.",
+   "shots": ["reports/Reservation-Validation/shots/p4-Invoice-form.png"]
+  },
+  {
+   "id": "RS-06", "priority": "Low", "epic": "KAN-14", "labels": ["reservation", "itinerary", "cancellation"],
+   "summary": "After a cancellation with a charge the Itinerary footer says Total Cost 0.00 / Total Sell 0.00 while the header TOTAL is AED 945 (the charge)",
+   "description": "Steps: 000829 cancelled 13 days before arrival; the hotel's 50% charge (AED 945) is added as a 'Cancellation charge' line.\nActual: Itinerary footer: Total Cost 0.00 AED, Margin 0.00, Total Sell 0.00 AED; the charge is listed under 'Charges' but not counted. Header TOTAL says AED 945.00 and Payable shows cost AED 945.00.\nExpected: the footer totals include charge lines (sell 945, cost 945) so the screen agrees with the header and accounting.\nRecord: 000829.",
+   "shots": ["reports/Reservation-Validation/shots/p7-829-itinerary-after-cancel.png"]
+  },
+  {
+   "id": "RS-07", "priority": "Low", "epic": "KAN-14", "labels": ["reservation", "accounting", "ui"],
+   "summary": "Reservation Accounting tab shows 'Due on invoices -AED 945.00' (and -1,890.00 before the refund) when the reservation has no invoice at all",
+   "description": "Steps: 000829: agent receipt AED 1,890, cancellation (charge 945), agent refund AED 945. No invoice was raised.\nActual: 'Invoices · 0 - There are no records in Invoices' and right below 'Invoiced AED 0.00 · Received AED 945.00 - Due on invoices -AED 945.00' (before the refund: -AED 1,890.00). A negative due on non-existent invoices confuses the user; the AED 945 charge billed to the agent has no invoice either.\nExpected: no 'Due on invoices' line when nothing is invoiced (or show 'Not invoiced: AED 945' so the user knows to invoice the charge).\nRecord: 000829.",
+   "shots": ["reports/Reservation-Validation/shots/p4-R2-paycharge-after.png", "reports/Reservation-Validation/shots/p7-829-accounting-after-cancel.png"]
+  },
+  {
+   "id": "RS-08", "priority": "Low", "epic": "KAN-14", "labels": ["reservation", "list", "ui"],
+   "summary": "Reservations list cuts Name, Products and Currency at 1366 and 1500 px (Name still cut at 1920)",
+   "description": "Steps: Reservations list at 1366, 1500 and 1920 px wide.\nActual: 'Mehra couple - Dubai 3 nights, 5-8 Jan 2027', 'Hotel + Activity' and 'UAE Dirham' are cut with '...' at 1366 and 1500; the name is cut even at 1920. The Ref column is readable (unlike Quotes, KAN-316).\nExpected: the name wraps or the column is wider; Currency can be the code (AED) to save room.\nRecords: list view.",
+   "shots": ["reports/Reservation-Validation/shots/p8-list-1366.png", "reports/Reservation-Validation/shots/p8-list-1920.png"]
+  }
+ ]
+}

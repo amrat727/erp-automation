@@ -53,7 +53,7 @@ Done as a real sales user (Amrat) through the ERP screens. The API was used only
 | KAN-389 | Low | Add Quote date is empty, not today. |
 
 **Already in Jira, not raised again:**
-- KAN-290: Preview fails. It still fails today, now saying "Pilot can't be reached right now".
+- KAN-290: Preview fails. Rechecked 23 Dec with the call allowed: POST /quotes/{id}/preview answers 400 "the agent portal (Pilot.Business) isn't picking up requests". (A first try showed "Pilot can't be reached right now", but that was the test's own read-only block, not the system.)
 - KAN-316: Ref column cut to "QT-000…". It is cut at 1500 and 1920 px too, not only at 1366.
 - KAN-194 (reopened): lines are sold at cost (margin 0) until markup is typed by hand.
 
