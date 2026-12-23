@@ -1,5 +1,5 @@
 // Maps every failing test of a Playwright JSON report to the PAPI bug that covers it.
-//   node scripts/validate-api-map.cjs scratch-validate.json
+//   node scripts/jira/validate-api-map.cjs scratch-validate.json
 const r = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));
 // [file part, title regex, PAPI key]
 const MAP = [

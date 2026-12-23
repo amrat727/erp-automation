@@ -1,7 +1,7 @@
 /*
  * The review list for the ERP UI/UX consistency check: every difference with its screen, what is shown, the standard and
  * the Jira issue - plus a sheet per bug and the full check.
- *   node scripts/reports/ui-consistency-list.cjs  ->  reports/UI-Consistency/ERP-UI-Consistency-Review.xlsx
+ *   node scripts/reports/UI-Consistency-list.cjs  ->  reports/UI-Consistency/ERP-UI-Consistency-Review.xlsx
  */
 const fs = require('fs');
 const ExcelJS = require('exceljs');

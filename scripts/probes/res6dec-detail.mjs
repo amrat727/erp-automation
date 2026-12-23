@@ -34,6 +34,6 @@ await page.goto('/reservations/new'); await page.waitForTimeout(9000);
 await dump('new-form');
 out.newLabels = await page.locator('main label:visible, main [role=radio]:visible, main input:visible').evaluateAll(es => es.map(e => `${e.tagName}|${(e.innerText || '').trim()}|${e.getAttribute('placeholder') || ''}|${e.getAttribute('aria-label') || ''}|${e.getAttribute('role') || ''}|${e.type || ''}`));
 out.blocked = log;
-fs.writeFileSync('reports/res6dec-probe.json', JSON.stringify(out, null, 1));
+fs.writeFileSync('reports/Probes/res6dec-probe.json', JSON.stringify(out, null, 1));
 await browser.close();
 console.log('done; blocked writes:', JSON.stringify(log));

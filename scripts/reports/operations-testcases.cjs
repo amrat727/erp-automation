@@ -1,5 +1,5 @@
 // Builds reports/Operations/Operations-BRD-Test-Cases.xlsx from cases.txt + questions.json.
-// Run: node scripts/operations-testcases.cjs <text of the BRD>   (stops if a BRD requirement has no test case)
+// Run: node scripts/reports/operations-testcases.cjs <text of the BRD>   (stops if a BRD requirement has no test case)
 const fs = require('fs'), X = require('exceljs');
 const D = 'reports/Operations/';
 const brd = fs.readFileSync(process.argv[2], 'latin1');

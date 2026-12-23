@@ -1,11 +1,11 @@
 // Helper (not a test): READ-ONLY UI/UX crawl of every ERP screen. For each screen it records the same facts (toolbar,
 // table, search, filters, paging, empty message, row click, deactivate popup, Add form + empty save, audit drawer) so they
 // can be compared with the Core standard. EVERY save is BLOCKED (probe-lib); popups are always cancelled.
-//   node scripts/probes/ui-consistency-crawl.mjs [path ...]   -> reports/ui-consistency/facts.json + screenshots/ui-consistency/*.png
+//   node scripts/probes/ui-consistency-crawl.mjs [path ...]   -> reports/UI-Consistency/facts.json + screenshots/ui-consistency/*.png
 import { open } from '../lib/probe-lib.mjs';
 import fs from 'fs';
 
-const OUT = 'reports/ui-consistency', SHOT = 'screenshots/ui-consistency';
+const OUT = 'reports/UI-Consistency', SHOT = 'screenshots/ui-consistency';
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SHOT, { recursive: true });
 const log = [];
 const { browser, page } = await open({ log });

@@ -1,10 +1,10 @@
 // Helper (not a test): READ-ONLY - walks the ERP side menu (every group and sub-group) and lists every screen it opens
-// -> reports/ui-consistency/menu.json. Every save is BLOCKED.
+// -> reports/UI-Consistency/menu.json. Every save is BLOCKED.
 //   node scripts/probes/ui-menu-inventory.mjs
 import { open } from '../lib/probe-lib.mjs';
 import fs from 'fs';
 
-fs.mkdirSync('reports/ui-consistency', { recursive: true });
+fs.mkdirSync('reports/UI-Consistency', { recursive: true });
 const { browser, page } = await open({});
 page.setDefaultTimeout(20000);
 const clean = s => (s || '').replace(/[\s​]+/g, ' ').trim();
@@ -34,7 +34,7 @@ async function walk(trail) {
 }
 await walk([]);
 const list = [...screens.values()].filter(s => s.path !== '/');
-fs.writeFileSync('reports/ui-consistency/menu.json', JSON.stringify(list, null, 1));
+fs.writeFileSync('reports/UI-Consistency/menu.json', JSON.stringify(list, null, 1));
 console.log(`${list.length} screens:`);
 console.log(list.map(i => `${i.menu} -> ${i.path}`).join('\n'));
 await browser.close();

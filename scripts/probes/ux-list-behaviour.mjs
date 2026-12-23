@@ -8,7 +8,7 @@
 import fs from 'fs';
 import { open } from '../lib/probe-lib.mjs';
 const OUT = 'reports/UX-Review'; fs.mkdirSync(OUT + '/shots', { recursive: true });
-const screens = JSON.parse(fs.readFileSync('reports/tooltip-map/screens.json', 'utf-8'));
+const screens = JSON.parse(fs.readFileSync('reports/Tooltip-Map/screens.json', 'utf-8'));
 const from = Number(process.argv[2] || 0), to = Number(process.argv[3] || 999);
 const prev = fs.existsSync(OUT + '/lists.json') ? JSON.parse(fs.readFileSync(OUT + '/lists.json', 'utf-8')) : {};
 const log = []; const { browser, page } = await open({ log });

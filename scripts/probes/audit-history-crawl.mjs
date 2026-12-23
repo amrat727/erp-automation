@@ -1,4 +1,4 @@
-// 14 Dec 2026 (READ-ONLY, DMC): open EVERY screen of reports/tooltip-map/screens.json (+ record pages), find every "Audit history" button
+// 14 Dec 2026 (READ-ONLY, DMC): open EVERY screen of reports/Tooltip-Map/screens.json (+ record pages), find every "Audit history" button
 // (list toolbar, record header, row menus), open it and record: entry count, tabs, who / when / what, old -> new values, raw JSON / ids /
 // "undefined" / "Invalid Date", and layout problems (text spilling out, horizontal scroll, cut-off cells). Saves are BLOCKED (probe-lib).
 // Output: reports/Audit-History/crawl.json + screenshots in reports/Audit-History/shots/.
@@ -6,7 +6,7 @@
 import fs from 'fs';
 import { open, text } from '../lib/probe-lib.mjs';
 const OUT = 'reports/Audit-History'; fs.mkdirSync(OUT + '/shots', { recursive: true });
-const screens = JSON.parse(fs.readFileSync('reports/tooltip-map/screens.json', 'utf-8'));
+const screens = JSON.parse(fs.readFileSync('reports/Tooltip-Map/screens.json', 'utf-8'));
 // record pages (audit of ONE record): the ones with an audit icon in their header
 const records = [
   { group: 'Record', name: 'Supplier 548 Arabian Oryx', url: '/suppliers/548/overview' },

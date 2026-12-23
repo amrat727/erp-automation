@@ -1,4 +1,4 @@
-// Prints pass/fail counts and one line per failing test from a Playwright JSON report.   node scripts/summarize-pw.cjs file.json
+// Prints pass/fail counts and one line per failing test from a Playwright JSON report.   node scripts/run/summarize-pw.cjs file.json
 const r = JSON.parse(require('fs').readFileSync(process.argv[2], 'utf8'));
 let p = 0, f = 0, sk = 0;
 const walk = s => {

@@ -1,4 +1,4 @@
-// 15 Dec 2026 (READ-ONLY, DMC): "real user" UX review. Opens every screen of reports/tooltip-map/screens.json at a laptop (1366x768)
+// 15 Dec 2026 (READ-ONLY, DMC): "real user" UX review. Opens every screen of reports/Tooltip-Map/screens.json at a laptop (1366x768)
 // and a desktop (1920x1080) size, takes a screenshot, and records: page title, column headers, buttons, horizontal scroll,
 // text cut off / spilling, elements covering each other, empty states, "undefined"/"null"/NaN on screen, console errors and failed API calls.
 // Saves are BLOCKED (probe-lib). Output: reports/UX-Review/crawl.json + reports/UX-Review/shots/.
@@ -6,7 +6,7 @@
 import fs from 'fs';
 import { open } from '../lib/probe-lib.mjs';
 const OUT = 'reports/UX-Review'; fs.mkdirSync(OUT + '/shots', { recursive: true });
-const screens = JSON.parse(fs.readFileSync('reports/tooltip-map/screens.json', 'utf-8'));
+const screens = JSON.parse(fs.readFileSync('reports/Tooltip-Map/screens.json', 'utf-8'));
 const from = Number(process.argv[2] || 0), to = Number(process.argv[3] || 999);
 const prev = fs.existsSync(OUT + '/crawl.json') ? JSON.parse(fs.readFileSync(OUT + '/crawl.json', 'utf-8')) : {};
 const log = []; const { browser, page } = await open({ log });

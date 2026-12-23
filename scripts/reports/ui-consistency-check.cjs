@@ -1,13 +1,13 @@
 /*
  * ERP UI/UX consistency - compares every screen read by scripts/probes/ui-consistency-crawl.mjs with the Core standard
  * (a Core list screen such as States). One row per screen x rule.
- *   node scripts/reports/ui-consistency-check.cjs  ->  reports/UI-Consistency/ERP-UI-Consistency.xlsx (+ console summary)
+ *   node scripts/reports/UI-Consistency-check.cjs  ->  reports/UI-Consistency/ERP-UI-Consistency.xlsx (+ console summary)
  * Known by design (product owner): Airport has no Add / Edit (KAN-21).
  */
 const fs = require('fs'), path = require('path');
 const ExcelJS = require('exceljs');
 const F = {};
-for (const f of fs.readdirSync('reports/ui-consistency').filter(f => /^facts-.*\.json$/.test(f))) Object.assign(F, JSON.parse(fs.readFileSync(path.join('reports/ui-consistency', f), 'utf8')));
+for (const f of fs.readdirSync('reports/UI-Consistency').filter(f => /^facts-.*\.json$/.test(f))) Object.assign(F, JSON.parse(fs.readFileSync(path.join('reports/UI-Consistency', f), 'utf8')));
 
 const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'vs', 'via', 'per']);
 const titleCase = t => t.split(/\s+/).filter(Boolean).every((w, i) => !/^[a-z]/.test(w) || (i > 0 && SMALL.has(w)));

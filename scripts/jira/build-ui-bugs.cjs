@@ -1,6 +1,6 @@
 /*
  * Builds the Jira plan for the ERP UI/UX consistency differences (one bug per type of difference, every screen listed)
- * from reports/UI-Consistency/rows.json (scripts/reports/ui-consistency-check.cjs).
+ * from reports/UI-Consistency/rows.json (scripts/reports/UI-Consistency-check.cjs).
  *   node scripts/jira/build-ui-bugs.cjs  ->  reports/Jira/ui-consistency-bugs.json  (then: node scripts/jira/revalidate.mjs <plan>)
  * Screens / points already in an open Jira issue are left out and named under "Already reported".
  */
