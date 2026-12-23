@@ -14,6 +14,8 @@ Results of every validation run. Each module folder has the same shape where pos
 | `Reservation-Validation/` | Reservations: travellers, confirm, documents, money, cancel, agent portal | 23 Dec |
 | `Package-Validation/` | Packages: build Static / Contracted / bundle, rules, booking + quote from a package, missing-fields list | 23 Dec |
 | `Agent-Validation/` | Agents: create Blue Lagoon (AG-00832) through every tab, wrong inputs, audit, booking 000833 + invoice, portal on-behalf, list, tooltips, missing-fields Excel | 23 Dec |
+| `Supplier-Validation/` | Supplier: create Al Wasl Desert Adventures (DXB-195) through every tab, wrong inputs, VAT, currencies, payables / invoice / statement, content photos, retests, missing-fields Excel | 23 Dec |
+| `Contract-Validation/` | Contracts: safari + transfer products, contracts with priority, route grid (KAN-249), group rates (KAN-250), roll-over, list, audit, blocking a supplier in use, missing-fields Excel | 23 Dec |
 | `Operations/` | Operations BRD test cases, live module checks, Operations API bugs | 17–23 Dec |
 | `Extranet/` | Supplier extranet test cases + API run | 20 Dec |
 | `Package/` | Package module bugs | 16–19 Dec |

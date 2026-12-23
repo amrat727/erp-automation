@@ -1,0 +1,78 @@
+{
+ "note": "Contracts module validation on DMC, 23 Dec 2026, as a real contracting user: product 'Evening Desert Safari with BBQ Dinner' (228) on supplier DXB-195 Al Wasl Desert Adventures LLC, contracts 232 'Al Wasl Evening Desert Safari 2027' (01 Jan-31 Dec 2027, adult 150 / child 115 AED) and 233 'Al Wasl Evening Desert Safari - Festive 2027' (20-31 Dec 2027, adult 195 / child 140 AED). Prices read in ERP Product Search as agent Blue Lagoon Travels (USD, rate 0.2722940776).",
+ "bugs": [
+  {
+   "id": "CON-01",
+   "priority": "High",
+   "epic": "KAN-9",
+   "labels": [
+    "contracts",
+    "pricing",
+    "priority"
+   ],
+   "summary": "Contract priority is ignored when pricing: on 24 Dec 2027 the year-round contract (priority 2) prices the safari instead of the festive contract (priority 1 / 0) - peak rates are never sold",
+   "description": "Set-up (supplier Al Wasl Desert Adventures LLC, product Evening Desert Safari with BBQ Dinner, both contracts Approved, All markets, AED):\n- 232 'Al Wasl Evening Desert Safari 2027', 01 Jan-31 Dec 2027, adult 150 / child 115\n- 233 'Al Wasl Evening Desert Safari - Festive 2027', 20-31 Dec 2027, adult 195 / child 140\nHelp text on Priority: 'When two contracts could price the same service, the lower number wins.'\nSteps: Product Search > Activity > Dubai, 24 Dec 2027, 2 adults + 1 child (8), agent Blue Lagoon Travels.\nActual:\n1. Festive priority 0, year-round priority 1 -> USD 113.00 (= AED 415 = 2 x 150 + 115, the year-round contract).\n2. Festive priority 1, year-round priority 2 -> still USD 113.00.\n3. Year-round contract switched off -> USD 144.32 (= AED 530 = 2 x 195 + 140), so the festive contract itself is fine.\nSo whatever the priority, the cheaper year-round contract wins; a DMC can never charge its festive / peak rates while a yearly contract exists.\nExpected: the contract with the lower priority number prices the dates it covers (festive 20-31 Dec), the other one the rest of the year. The approval check for equal priorities (owner rule) already works.",
+   "shots": [
+    "reports/Contract-Validation/shots/p5-dec27b-results.png",
+    "reports/Contract-Validation/shots/p5-dec27-festonly-results.png"
+   ]
+  },
+  {
+   "id": "CON-02",
+   "priority": "Medium",
+   "epic": "KAN-9",
+   "labels": [
+    "contracts",
+    "validation",
+    "dates"
+   ],
+   "summary": "New contract: 'Valid to' before 'Valid from' shows 'Earliest is 01 Jan 2027' but Save still goes through - and the contract is saved with the OLD Valid to date (22 Dec 2027), not the date on the screen",
+   "description": "Steps: Supplier > Products > Desert Safari > Contract > Add Contract. Valid from 01 Jan 2027, type Valid to 31 Dec 2026 (and Sell to 31 Dec 2026), fill the rest, Save.\nActual: the Valid to field shows 31 Dec 2026 with the red message 'Earliest is 01 Jan 2027', but Save is not stopped; the request sends validTo 2027-12-22 (the default that was in the field before) and the cancellation band also gets 2027-12-22. The user sees one date and a different one is saved.\n(Checked with saving blocked, so nothing was created.)\nExpected: Save is blocked while a date field shows an error, and whatever is saved is what the screen shows.",
+   "shots": [
+    "reports/Contract-Validation/shots/p2-valid-to-before-from.png"
+   ]
+  },
+  {
+   "id": "CON-03",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": [
+    "contracts",
+    "validation",
+    "messages"
+   ],
+   "summary": "Contract form lets a negative price and a negative 'Book before' through; the server's answer is shown as 'Something went wrong' with the technical text 'Book Before' must be greater than or equal to '0'",
+   "description": "Steps: approved contract 232 > Edit > adult price -150 and Book before -3 > Save > 'Save and return to Draft?' > Save.\nActual: the form does not check; the server refuses with the toast 'Something went wrong - 'Book Before' must be greater than or equal to '0'. Prices cannot be negative.' The same 'Something went wrong' title is used for the business message when approving a second contract with the same priority ('... is already approved with priority 1 for overlapping dates and markets. Give this contract a different priority.').\nThe form already stops priority -1, Sell to after Valid to, Sell from after Sell to, a rate outside the contract dates and a 150% cancellation charge.\nExpected: negative price / book-before refused on the form next to the field; server validation messages shown as a warning with plain wording, not as 'Something went wrong'.",
+   "shots": [
+    "reports/Contract-Validation/shots/p4-edit-dialog.png"
+   ]
+  },
+  {
+   "id": "CON-04",
+   "priority": "Low",
+   "epic": "KAN-7",
+   "labels": [
+    "contracts",
+    "audit-history"
+   ],
+   "summary": "Contract Audit History: raw 'CurrencyId 179', 'ServiceTypeId 73', ISO time 'ApprovedAtUtc 2026-12-23T14:20:50.05+00:00', rate and cancellation rows without a name, commission fields logged on a contract without commission",
+   "description": "Contract 232 'Al Wasl Evening Desert Safari 2027' > History.\nActual: Created entry lists CurrencyId 179 (next to CurrencyCode AED), ServiceTypeId 73, CommissionDue 'On check out' and CommissionType 'Percentage' (the contract has no commission); approvals show ApprovedAtUtc '2026-12-23T14:20:50.0537407+00:00'; the pax-rate and cancellation-policy rows have no label (shown as 'this record').\nEverything that changed is captured (create, rates, cancellation bands, approve, back to Draft, child price 110 -> 115, priority 1 -> 2, deactivate, reactivate) - only the wording is wrong.\nExpected: names instead of ids, dates in the screen format, rows named (e.g. 'Rate 01 Jan-31 Dec 2027, 1-9999 pax', 'Cancellation within 0-1 days'), no default fields that do not apply. Same family as KAN-273 / KAN-436.",
+   "shots": []
+  },
+  {
+   "id": "CON-05",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": [
+    "supplier",
+    "products",
+    "ui"
+   ],
+   "summary": "Add Desert Safari (supplier product): the form says 'Unsaved changes' as soon as it opens, before anything is typed",
+   "description": "Steps: Supplier DXB-195 > Products > Desert Safari > Add Desert Safari.\nActual: the save bar immediately shows 'Unsaved changes  Cancel  Create Product' on the empty form. (The Add Contract form correctly says 'New contract, not saved yet.')\nExpected: no 'Unsaved changes' until the user changes something.",
+   "shots": [
+    "reports/Contract-Validation/shots/p0-add-desert-safari.png"
+   ]
+  }
+ ]
+}

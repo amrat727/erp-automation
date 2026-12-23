@@ -1,0 +1,59 @@
+{
+ "note": "Supplier module validation on DMC, 23 Dec 2026, as a real contracting / accounts user: new supplier DXB-195 Al Wasl Desert Adventures LLC (id 602) created and filled through the screens; Bastakiya Courtyard Hotel (547) bookings, invoices and payments read. Results: reports/Supplier-Validation/RESULT.md.",
+ "bugs": [
+  {
+   "id": "SUP-01",
+   "priority": "High",
+   "epic": "KAN-9",
+   "labels": ["supplier", "financials", "vat", "regression"],
+   "summary": "Supplier Financials: VAT number and Default tax can't be saved while 'Supplier pays a brochure fee' is No - server answers 'Choose Percentage or Amount.' / 'Choose how often the fee is billed.', the screen shows nothing and the changes are lost",
+   "description": "Steps: Supplier DXB-195 Al Wasl Desert Adventures LLC > Financials > Edit > Tax and documents: VAT number 100384726500003, Default tax 'UAE VAT 5% (Standard Rated)', Stock No, Supplier pays a brochure fee No > Done.\nActual: PUT /supplier/suppliers/602/documents answers 400 INVALID_BROCHURE_TYPE 'Choose Percentage or Amount.' (field brochureType) although the brochure fee is switched off. The screen shows no message at all and stays on 'Unsaved changes'. After reload the VAT number and default tax are empty.\nWorkaround tried: switch the brochure fee on, pick Percentage, switch it off again, Done -> 400 INVALID_BROCHURE_FREQUENCY 'Choose how often the fee is billed.'.\nSo no supplier without a brochure fee (almost every supplier) can get its VAT number or default tax from the screen. Probably caused by the PAPI-53 fix (brochure values are now checked even when the fee is off).\nExpected: brochure type / fee / frequency are checked only when 'Supplier pays a brochure fee' is Yes; VAT and default tax save; any server error is shown to the user.",
+   "shots": ["reports/Supplier-Validation/shots/p6-after.png", "reports/Supplier-Validation/shots/p6b-try1-brochure-off.png", "reports/Supplier-Validation/shots/p6b-brochure-on.png"]
+  },
+  {
+   "id": "SUP-02",
+   "priority": "Medium",
+   "epic": "KAN-14",
+   "labels": ["supplier", "accounts", "supplier-invoice", "currency"],
+   "summary": "Enter Supplier Invoice: currency is not taken from the supplier and every company currency is offered - Bastakiya deals only in AED but PI-2026-00009 was posted in USD",
+   "description": "Steps: Finance > Supplier Invoices > Enter Supplier Invoice > Supplier 'DXB-142 Bastakiya Courtyard Hotel'.\nActual: Currency stays empty; the list offers GBP, EUR, INR, SAR, AED and USD. Bastakiya has only one currency on its Financials tab (AED, 30 days after invoice). PI-2026-00009 (BCH/INV/2026/1188, booking 000820) was posted in USD 228.73 for this AED-only hotel, and Payables now shows Bastakiya under an AED and a USD tab.\nExpected: the supplier's default currency is filled in and only the supplier's own currencies are offered (owner, 16 Nov: 'A supplier can deal in several currencies' - the ones on its Financials tab). Due date also stays empty on the form until posting (same as KAN-394 for agent invoices).",
+   "shots": ["reports/Supplier-Validation/shots/p8-supinv-bastakiya.png", "reports/Supplier-Validation/shots/p8-payables-bastakiya.png"]
+  },
+  {
+   "id": "SUP-03",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": ["supplier", "financials", "accounts"],
+   "summary": "Supplier 'Cost account' picker (Add Supplier, Add Currency) lists all 57 accounts - Share Capital, Retained Earnings, Hotel Sales, bank and VAT accounts can be chosen as a supplier's cost account",
+   "description": "Steps: Supplier > Add Supplier > Financial > Cost account (also Financials > Add Currency > Cost account).\nActual: the list has every ledger account: 1010 Petty Cash, 1110 Emirates NBD, 1400 VAT Recoverable, 2300 VAT Payable, 3000 Share Capital, 3100 Retained Earnings, 4100 Hotel Sales, 4120 Tours & Activities Sales ... 6900 Trade Licence & Government Fees.\nWhy it matters: a supplier's cost posted to Share Capital or a sales account breaks the P&L and the booking profit.\nExpected: only cost / expense accounts (5xxx, and 6xxx if allowed) are offered.",
+   "shots": ["reports/Supplier-Validation/shots/p6-usd-filled.png"]
+  },
+  {
+   "id": "SUP-04",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": ["supplier", "validation"],
+   "summary": "Supplier Overview: airport distance '-5' km and Nearest airport 'DUBAI AIRPORT TERMINAL 3' (field says IATA code) are saved; a 151-character name is not stopped on the form",
+   "description": "Supplier DXB-195 > Overview > Edit:\n1. Airport distance (km) -5 > Save -> 'Supplier saved.' (History: Airport distance km -> -5).\n2. Nearest airport (placeholder 'IATA code') 'DUBAI AIRPORT TERMINAL 3' > Save -> saved. An IATA code is 3 letters (DXB).\n3. Name of 151 characters: the form lets it through and the server answers 'Something went wrong - Name can't be longer than 150 characters.' The form should stop at 150 like Legal name (stops at 200).\nThe form already blocks website without http, bad email, latitude 200, longitude -500 and a phone over 47 characters.\nExpected: distances 0 or more; airport 3 letters; name limited to 150 on the form. Values put back to DXB / 18 km after the test.",
+   "shots": ["reports/Supplier-Validation/shots/p4-airport-km-minus.png", "reports/Supplier-Validation/shots/p4-iata-bad.png", "reports/Supplier-Validation/shots/p4-name-151.png"]
+  },
+  {
+   "id": "SUP-05",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": ["supplier", "validation", "payment-terms"],
+   "summary": "Advance due accepts 1000 days (Add Supplier) while Payment due days are limited to 0-365",
+   "description": "Steps: Supplier > Add Supplier > Financial: Days 30, Advance 0 %, Advance due 1000 days > Save.\nActual: no message, the form sends the save. Payment due 'Days' refuses 400 ('Enter a number of days from 0 to 365'), -5 and 7.5; Advance due refuses only negative numbers.\nExpected: the same 0-365 limit on Advance due (Add Supplier and Financials > Add Currency).",
+   "shots": ["reports/Supplier-Validation/shots/p1-advdue-1000.png", "reports/Supplier-Validation/shots/p1-days-400.png"]
+  },
+  {
+   "id": "SUP-06",
+   "priority": "Low",
+   "epic": "KAN-14",
+   "labels": ["supplier", "accounts", "payables", "ui-text"],
+   "summary": "Payables > Supplier: unapplied advances show the code 'ReservationMoney' as their kind",
+   "description": "Steps: Finance > Payables > Supplier > Bastakiya Courtyard Hotel.\nActual: Unapplied advances and credits: 'ENBD-OUT-20261223-1134 ReservationMoney 000828 ... 1,134.00' and 'ENBD-OUT-20261223-0829C ReservationMoney 000829 ... 945.00'.\nExpected: a word a user understands, e.g. 'Advance for booking' / 'Payment for booking'.",
+   "shots": ["reports/Supplier-Validation/shots/p8-payables-bastakiya.png"]
+  }
+ ]
+}

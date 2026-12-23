@@ -1,0 +1,68 @@
+{
+ "note": "Contracts module validation on DMC, 23 Dec 2026 (part 2): roll-over, Contracts list, route grid audit, blocking a supplier that has live contracts. Supplier DXB-195 Al Wasl Desert Adventures LLC (602), contracts 232-235.",
+ "bugs": [
+  {
+   "id": "CON-06",
+   "priority": "Medium",
+   "epic": "KAN-9",
+   "labels": ["supplier", "contracts", "blocked", "owner-rule"],
+   "summary": "Blocked supplier: its contracts can still be edited and saved ('Contract saved.') - only approval is refused",
+   "description": "Owner rule (Supplier questions, 16 Nov): Blocked = deactivated, no new detail can be saved on a blocked supplier.\nSteps: Supplier DXB-195 Al Wasl Desert Adventures LLC > Overview > Status Blocked > Save (the supplier screen then says 'This supplier is blocked. Its details, contacts, currencies and bank accounts can't be changed'). Products > Desert Safari > Contract > 'Al Wasl Evening Desert Safari 2028' (Draft) > Edit > Book before 1 -> 2 > Save.\nActual: 'Success - Contract saved.' (PUT /suppliers/services/contracts/235 204). Approving it is refused correctly: 'This supplier is Blocked. Approve the supplier before approving its contracts or promotions.'\nExpected: contracts (and products, rates, allotments, promotions) of a blocked supplier are read-only, same as its details, contacts and currencies.",
+   "shots": ["reports/Supplier-Validation/shots/p7-Blocked-after.png"]
+  },
+  {
+   "id": "CON-07",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": ["supplier", "contracts", "blocked", "warning"],
+   "summary": "Blocking a supplier that has approved, current contracts gives no warning - its products silently stop selling",
+   "description": "Steps: Supplier DXB-195 Al Wasl (3 approved contracts for 2027: desert safari, festive safari, private transfers) > Overview > Edit > Status Blocked > Save.\nActual: saved straight away, no confirmation. Right after, Product Search no longer lists the Al Wasl safari (PX228) or its private transfer; nothing told the user that live contracts / bookings are affected.\nExpected: a confirmation such as 'This supplier has 3 approved contracts and N upcoming bookings. Blocking it stops them being sold. Block anyway?' - like the owner's rule for removing a currency used by a contract (popup).",
+   "shots": []
+  },
+  {
+   "id": "CON-08",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": ["contracts", "list", "data"],
+   "summary": "Contracts list: Desert Falcon contract names keep growing with product names ('... 2026-27 - DXB Airport to Dubai Hotel - Private Sedan - DXB Airport to Dubai Hotel - Private Van')",
+   "description": "Screen: Contracts (sidebar).\nActual rows (supplier Desert Falcon Chauffeur Services, Private Transfer):\n- 'Desert Falcon Private Transfers 2026-27 - DXB Airport to Dubai Hotel - Private Sedan'\n- 'Desert Falcon Private Transfers 2026-27 - DXB Airport to Dubai Hotel - Private Sedan - DXB Airport to Dubai Hotel - Private Van' (rolled over)\n- 'Desert Falcon Private Transfers 2026-27 - DXB Airport to Dubai Hotel - Private Sedan - AUH Airport to Abu Dhabi Hotel - Private Sedan' (rolled over)\nThe Van and Abu Dhabi contracts carry the Sedan product's name too, so the name says the wrong vehicle / city. A manual 'Copy or roll over' (checked on 'Al Wasl Evening Desert Safari 2027' -> '... 2028') keeps the typed name, so the chaining comes from whatever split these contracts per product.\nExpected: each contract named after its own product only; existing names cleaned up.",
+   "shots": ["reports/Contract-Validation/shots/p13-contracts-list.png"]
+  },
+  {
+   "id": "CON-09",
+   "priority": "Low",
+   "epic": "KAN-7",
+   "labels": ["contracts", "audit-history", "transfers"],
+   "summary": "Audit History of transfer route prices: 'Added #19, #20 ... #36' and 18 x 'updated route price - To date' entries without saying which route",
+   "description": "Contract 'Al Wasl Private Transfers Dubai 2027' > Route prices: Edit Season 'Contract period' to 01 Jan-31 May 2027, Add Season 'Summer', Copy grid, DXB -> Burj Khalifa 120, Save.\nContracts > Audit History shows: 'Amrat updated route price - Added #19, #20, #21 ... #36' and 18 separate entries 'Amrat updated route price - To date 31 Dec 2027 -> 31 May 2027', none naming the route, vehicle or price.\nExpected: e.g. 'Summer: DXB -> Burj Khalifa 120 AED added', 'Contract period now 01 Jan-31 May 2027' (one entry for the season change). Same family as KAN-452.",
+   "shots": ["reports/Contract-Validation/shots/p13b-audit-history.png"]
+  },
+  {
+   "id": "CON-10",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": ["contracts", "list", "sort"],
+   "summary": "Contracts list cannot be sorted, and the default order is mixed (Creekside 2027 first, then A-Z, newest contracts at the bottom)",
+   "description": "Screen: Contracts (sidebar), 28 rows.\nActual: clicking a column heading (Contract, Supplier, Valid) only opens its filter; there is no sort. Default order: Creekside Heritage 2027 (3 rows), Address Downtown, Al Bahar, Arabian Dunes ... W Abu Dhabi, then Al Wasl 2027 contracts and Bastakiya 2027-28 at the bottom - neither by name, supplier nor date.\nExpected: sortable columns (at least Contract, Supplier, Valid, Status) and a clear default order (e.g. supplier then valid from).",
+   "shots": ["reports/Contract-Validation/shots/p13b-header-click.png"]
+  },
+  {
+   "id": "CON-11",
+   "priority": "Low",
+   "epic": "KAN-9",
+   "labels": ["contracts", "roll-over"],
+   "summary": "Copy or roll over: the copy loses the contract code (AWDS-2027 -> empty) and the dialog has no field for it",
+   "description": "Steps: contract 'Al Wasl Evening Desert Safari 2027' (code AWDS-2027) > Copy or roll over > 1 year, +5 %, name 'Al Wasl Evening Desert Safari 2028' > Create Copy.\nActual: copy created correctly (01 Jan-31 Dec 2028, adult 157.50, child 120.75, Draft) but its Code is empty. The name is offered with the year moved on (2027 -> 2028), the code is not.\nExpected: code offered in the dialog, moved on the same way (AWDS-2028), or at least copied.",
+   "shots": ["reports/Contract-Validation/shots/ro-dialog.png"]
+  },
+  {
+   "id": "CON-12",
+   "priority": "Low",
+   "epic": "KAN-12",
+   "labels": ["product-search", "activities"],
+   "summary": "Product Search activity results don't show the supplier - two 'Evening Desert Safari with BBQ Dinner' cards (Arabian Dunes and Al Wasl) can't be told apart",
+   "description": "Steps: Product Search > agent Blue Lagoon Travels > Activity > Dubai, 15 Mar 2027, 2 adults.\nActual: two cards named 'Evening Desert Safari with BBQ Dinner' (Arabian Dunes Tours, PX100, and Al Wasl Desert Adventures, PX228) with different prices; the card shows the description but not the supplier, so the reservation team can't see whose safari it is. Transfer results do show the supplier.\nExpected: supplier name on the ERP activity card (it's the internal booking screen).",
+   "shots": ["reports/Contract-Validation/shots/p5-mar27-results.png"]
+  }
+ ]
+}
