@@ -1,0 +1,4923 @@
+{
+ "/companies": {
+  "group": "Company",
+  "name": "Company",
+  "url": "/companies",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Destin",
+    "rowsBefore": 1,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Email",
+    "word": "amratc",
+    "rowsBefore": 1,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "openRow": true,
+    "url": "/companies/3"
+   }
+  ],
+  "rows": 1,
+  "headers": [
+   "Name",
+   "Email",
+   "Active",
+   ""
+  ],
+  "pager": "1–1 of 1"
+ },
+ "/currency": {
+  "group": "Core > Application",
+  "name": "Currency",
+  "url": "/currency",
+  "issues": [
+   "sort \"Symbol\" (1st click) not in order: ₹ | $ | £ | € | SAR"
+  ],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Dollar",
+    "rowsBefore": 6,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Symbol",
+    "word": "SAR",
+    "rowsBefore": 6,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "British Pound",
+     "Euro",
+     "Indian Rupee",
+     "Saudi Riyal"
+    ],
+    "second": [
+     "US Dollar",
+     "UAE Dirham",
+     "Saudi Riyal",
+     "Indian Rupee"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Symbol",
+    "first": [
+     "₹",
+     "$",
+     "£",
+     "€"
+    ],
+    "second": [
+     "د.إ",
+     "SAR",
+     "€",
+     "£"
+    ],
+    "ok1": false,
+    "ok2": false
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/currency"
+   }
+  ],
+  "rows": 6,
+  "headers": [
+   "Name",
+   "Symbol",
+   "Active",
+   ""
+  ],
+  "pager": "1–6 of 6"
+ },
+ "/roles": {
+  "group": "Core > Application",
+  "name": "Role",
+  "url": "/roles",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Reserv",
+    "rowsBefore": 10,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Accounts",
+     "Contracting Manager",
+     "Front Office",
+     "General Manager"
+    ],
+    "second": [
+     "Senior Transport Coordinator",
+     "Sales",
+     "Revenue Manager",
+     "Reservations Manager"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–12 of 12",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/roles"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 12"
+ },
+ "/languages": {
+  "group": "Core > Application",
+  "name": "Language",
+  "url": "/languages",
+  "issues": [
+   "next page shows the same rows"
+  ],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Arabic",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Arabic",
+     "Chinese (Mandarin)",
+     "English",
+     "French"
+    ],
+    "second": [
+     "Urdu",
+     "Tagalog",
+     "Russian",
+     "Persian (Farsi)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–12 of 12",
+    "sameRows": true
+   },
+   {
+    "openRow": true,
+    "url": "/languages"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 12"
+ },
+ "/themes": {
+  "group": "Core > Application",
+  "name": "Theme",
+  "url": "/themes",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "All",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Adventure",
+     "All Inclusive",
+     "Beach",
+     "Boutique"
+    ],
+    "second": [
+     "Wildlife",
+     "Wellness",
+     "Ski",
+     "Shopping"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 24",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/themes"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 24"
+ },
+ "/feedback-questions": {
+  "group": "Core > Application",
+  "name": "Feedback Question",
+  "url": "/feedback-questions",
+  "issues": [
+   "sort \"Group\" (1st click) not in order: Overall Trip | Overall Trip | Overall Trip | Overall Trip | Hotel Stay"
+  ],
+  "checks": [
+   {
+    "col": "Group",
+    "word": "Overal",
+    "rowsBefore": 6,
+    "rowsAfter": 4,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Question",
+    "word": "Would",
+    "rowsBefore": 6,
+    "rowsAfter": 3,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Group",
+    "first": [
+     "Overall Trip",
+     "Overall Trip",
+     "Overall Trip",
+     "Overall Trip"
+    ],
+    "second": [
+     "Tours & Activities",
+     "Tours & Activities",
+     "Transfers",
+     "Transfers"
+    ],
+    "ok1": false,
+    "ok2": false
+   },
+   {
+    "sort": "Question",
+    "first": [
+     "Anything we could have done better?",
+     "Did the tour start on time?",
+     "How clean and comfortable was the vehicle?",
+     "How clean and comfortable was your room?*"
+    ],
+    "second": [
+     "Would you book with us again?*",
+     "Was your room ready at check-in time?",
+     "Was your driver on time?*",
+     "How would you rate your trip overall?*"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–11 of 11",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/feedback-questions"
+   }
+  ],
+  "rows": 6,
+  "headers": [
+   "Group",
+   "Order",
+   "Question",
+   "Asks about",
+   "Answer",
+   "Languages",
+   "Answers",
+   "Active"
+  ],
+  "pager": "1–10 of 11"
+ },
+ "/status": {
+  "group": "Core > Application",
+  "name": "Status",
+  "url": "/status",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/sales-channels": {
+  "group": "Core > Application",
+  "name": "Sales Channel",
+  "url": "/sales-channels",
+  "issues": [],
+  "checks": [
+   {
+    "sort": "Name",
+    "first": [
+     "B2B",
+     "B2C",
+     "Hotel Concierge Partners"
+    ],
+    "second": [
+     "Hotel Concierge Partners",
+     "B2C",
+     "B2B"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/sales-channels"
+   }
+  ],
+  "rows": 6,
+  "headers": [
+   "Name",
+   "Description",
+   "Agent",
+   "Active",
+   ""
+  ],
+  "pager": "0–0 of 0"
+ },
+ "/dashboard": {
+  "group": "Core > Application",
+  "name": "Flex",
+  "url": "/dashboard",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/countries": {
+  "group": "Core > Region",
+  "name": "Country",
+  "url": "/countries",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "India",
+    "rowsBefore": 6,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Atlantis",
+     "India",
+     "Oman",
+     "Saudi Arabia"
+    ],
+    "second": [
+     "United Kingdom",
+     "United Arab Emirates",
+     "Saudi Arabia",
+     "Oman"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/countries"
+   }
+  ],
+  "rows": 6,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–6 of 6"
+ },
+ "/states": {
+  "group": "Core > Region",
+  "name": "State",
+  "url": "/states",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Dubai",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Abu Dhabi",
+     "Ajman",
+     "Delhi",
+     "Dubai"
+    ],
+    "second": [
+     "Umm Al Quwain Emirate",
+     "Sharjah",
+     "Riyadh Province",
+     "Ras Al Khaimah"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–15 of 15",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/states"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Country",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 15"
+ },
+ "/cities": {
+  "group": "Core > Region",
+  "name": "City",
+  "url": "/cities",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Dubai",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Abu Dhabi",
+     "Bengaluru",
+     "Dibba Al Fujairah",
+     "Dubai"
+    ],
+    "second": [
+     "Sharjah",
+     "Riyadh",
+     "Ras Al Khaimah",
+     "New Delhi"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–15 of 15",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/cities"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Country",
+   "State",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 15"
+ },
+ "/markets": {
+  "group": "Core > Region",
+  "name": "Market",
+  "url": "/markets",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Indian",
+    "rowsBefore": 7,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Africa",
+     "Far East",
+     "GCC",
+     "Indian Subcontinent"
+    ],
+    "second": [
+     "UK & Europe",
+     "South East Asia & Pacific",
+     "Levant",
+     "Indian Subcontinent"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/markets"
+   }
+  ],
+  "rows": 7,
+  "headers": [
+   "Name",
+   "Countries",
+   "Active",
+   ""
+  ],
+  "pager": "1–7 of 7"
+ },
+ "/desk-locations": {
+  "group": "Core > Region",
+  "name": "Desk Location",
+  "url": "/desk-locations",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Busine",
+    "rowsBefore": 8,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Partner hotels",
+    "word": "Rove",
+    "rowsBefore": 8,
+    "rowsAfter": 3,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Abu Dhabi Corniche Hospitality Desk",
+     "Business Bay Hospitality Desk",
+     "Deira Hospitality Desk",
+     "Downtown Dubai Hospitality Desk"
+    ],
+    "second": [
+     "Yas & Saadiyat Hospitality Desk",
+     "Palm Jumeirah Hospitality Desk",
+     "Jumeirah Beach Guest Desk",
+     "Dubai Marina Hospitality Desk"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/desk-locations"
+   }
+  ],
+  "rows": 8,
+  "headers": [
+   "Name",
+   "Partner hotels",
+   "Agents",
+   "Active"
+  ],
+  "pager": "1–8 of 8"
+ },
+ "/landmarks": {
+  "group": "Core > Region",
+  "name": "Landmark",
+  "url": "/landmarks",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Ferrar",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Description",
+    "word": "Indoor",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Al Bidyah Mosque",
+     "Burj Khalifa",
+     "Corniche Abu Dhabi",
+     "Dubai Creek Harbour"
+    ],
+    "second": [
+     "Zayed International Airport (AUH)",
+     "Yas Marina Circuit",
+     "The Dubai Mall",
+     "Sheikh Zayed Grand Mosque"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Description",
+    "first": [
+     "Art museum on Saadiyat Island.",
+     "Flower garden in Al Barsha South",
+     "Formula 1 circuit on Yas Island, host of the Abu Dhabi Grand Prix.",
+     "Indoor theme park on Yas Island."
+    ],
+    "second": [
+     "World's tallest building, Downtown Dubai.",
+     "Waterfront promenade and public beach.",
+     "Waterfront district with the Marina Walk.",
+     "Waterfront district on Dubai Creek"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–16 of 16",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/landmarks"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Description",
+   "City",
+   "Latitude",
+   "Longitude",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 16"
+ },
+ "/provinces": {
+  "group": "Core > Region",
+  "name": "Province",
+  "url": "/provinces",
+  "issues": [
+   "sort \"Country\" (1st click) not in order: United Arab Emirates | United Arab Emirates | United Arab Emirates | United Arab Emirates | India",
+   "sort \"City\" (1st click) not in order: Abu Dhabi | Dubai, Sharjah, Ras Al Khaimah, Fujairah | New Delhi | Mumbai | Bengaluru, Kochi",
+   "sort \"City\" 2nd click does not change the order"
+  ],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Dubai",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Abu Dhabi Emirate",
+     "Al Dhafra Region",
+     "Central Region",
+     "Dubai & Northern Emirates"
+    ],
+    "second": [
+     "West India",
+     "South India",
+     "North India",
+     "Muscat Region"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Country",
+    "first": [
+     "United Arab Emirates",
+     "United Arab Emirates",
+     "United Arab Emirates",
+     "United Arab Emirates"
+    ],
+    "second": [
+     "Oman",
+     "Saudi Arabia",
+     "United Kingdom",
+     "India"
+    ],
+    "ok1": false,
+    "ok2": false
+   },
+   {
+    "sort": "City",
+    "first": [
+     "Abu Dhabi",
+     "Dubai, Sharjah, Ras Al Khaimah, Fujairah",
+     "New Delhi",
+     "Mumbai"
+    ],
+    "second": [
+     "Abu Dhabi",
+     "Dubai, Sharjah, Ras Al Khaimah, Fujairah",
+     "New Delhi",
+     "Mumbai"
+    ],
+    "ok1": false,
+    "ok2": false
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/provinces"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Country",
+   "City",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 10"
+ },
+ "/airports": {
+  "group": "Core > Region",
+  "name": "Airport",
+  "url": "/airports",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Coruña",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "City",
+    "word": "Coruna",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Country",
+    "word": "Spain",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "Zyryanka Airport",
+     "Zweibrücken Airport",
+     "Zvartnots International Airport",
+     "Zürich Airport"
+    ],
+    "ok1": null,
+    "ok2": true
+   },
+   {
+    "sort": "City",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "Zyryanka",
+     "Zweibruecken",
+     "Zurich",
+     "Zunyi"
+    ],
+    "ok1": null,
+    "ok2": true
+   },
+   {
+    "sort": "Country",
+    "first": [
+     "Afghanistan",
+     "Afghanistan",
+     "Afghanistan",
+     "Afghanistan"
+    ],
+    "second": [
+     "Zimbabwe",
+     "Zimbabwe",
+     "Zimbabwe",
+     "Zimbabwe"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": false,
+    "url": "/airports"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "City",
+   "Country",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 6,071"
+ },
+ "/producttype": {
+  "group": "Core > Product",
+  "name": "Product Type",
+  "url": "/producttype",
+  "issues": [
+   "next page shows the same rows"
+  ],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Resort",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Description",
+    "word": "Resort",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Attraction Ticket",
+     "Camel Trekking",
+     "Chauffeur Driven",
+     "City Tour"
+    ],
+    "second": [
+     "Yacht Charter",
+     "Water Activity",
+     "UAE Tourist Visa",
+     "Travel Insurance"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Description",
+    "first": [
+     "Attraction Ticket (Excursion)",
+     "Chauffeur Driven (Car Rental)",
+     "City Tour (Excursion)",
+     "Created automatically from the company's Flight access."
+    ],
+    "second": [
+     "Yacht Charter (Cruise)",
+     "Water Activity (Excursion)",
+     "UAE Tourist Visa (Visa)",
+     "Travel Insurance (Insurance)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 24",
+    "sameRows": true
+   },
+   {
+    "openRow": true,
+    "url": "/producttype"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "",
+   "Name",
+   "Description",
+   "Product",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 24"
+ },
+ "/productclass": {
+  "group": "Core > Product",
+  "name": "Product Class",
+  "url": "/productclass",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Star",
+    "rowsBefore": 10,
+    "rowsAfter": 6,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Description",
+    "word": "Hotel",
+    "rowsBefore": 10,
+    "rowsAfter": 9,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "1 Star",
+     "2 Star",
+     "3 Star",
+     "30 Days Multiple Entry"
+    ],
+    "second": [
+     "Van (7 seats)",
+     "SUV",
+     "Sunset Camel Trek",
+     "Standard"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Description",
+    "first": [
+     "Basic hotel",
+     "Budget hotel",
+     "Camel ride at sunset with photo stop",
+     "City Tour - Private"
+    ],
+    "second": [
+     "UAE Tourist Visa - 60 Days Single Entry",
+     "UAE Tourist Visa - 30 Days Single Entry",
+     "UAE Tourist Visa - 30 Days Multiple Entry",
+     "Theme Park - Express"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 25",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/productclass"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Description",
+   "Product Type",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 25"
+ },
+ "/roomtypes": {
+  "group": "Core > Product",
+  "name": "Room Type",
+  "url": "/roomtypes",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Double",
+    "rowsBefore": 10,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Double",
+     "Double for Single Use",
+     "Family (2 Adults + 2 Children)",
+     "Quadruple"
+    ],
+    "second": [
+     "Twin Sharing with Extra Bed",
+     "Twin",
+     "Triple",
+     "Single"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/roomtypes"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Default",
+   "Adults",
+   "Children",
+   "Infants",
+   "Total",
+   "Ex-bed",
+   "Roll bed",
+   "Ad chk",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 10"
+ },
+ "/viewtypes": {
+  "group": "Core > Product",
+  "name": "View Type",
+  "url": "/viewtypes",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "City",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "",
+     "Burj Khalifa View",
+     "City View",
+     "Creek View"
+    ],
+    "second": [
+     "Sea View",
+     "Pool View",
+     "Partial Sea View",
+     "Partial Lagoon View"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–14 of 14",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/viewtypes"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 14"
+ },
+ "/roomcategories": {
+  "group": "Core > Product",
+  "name": "Room Category",
+  "url": "/roomcategories",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Deluxe",
+    "rowsBefore": 10,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "",
+     "Club",
+     "Deluxe",
+     "Executive"
+    ],
+    "second": [
+     "Villa",
+     "Superior",
+     "Suite",
+     "Studio"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–15 of 15",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/roomcategories"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 15"
+ },
+ "/supplements": {
+  "group": "Core > Product",
+  "name": "Supplement",
+  "url": "/supplements",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Gala",
+    "rowsBefore": 10,
+    "rowsAfter": 3,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Airport Lounge Access",
+     "All inclusive",
+     "Bed and breakfast",
+     "Bedouin Dinner"
+    ],
+    "second": [
+     "Room only",
+     "Romantic Turndown",
+     "Late Check-out",
+     "Iftar Buffet - Ramadan Iftar Buffet - Ramadan Iftar Buffet - Ramadan Iftar Buffet - Ramadan Iftar Buffet - Ramadan Iftar Buffet - Ramadan Iftar Buffet"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–17 of 17",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/supplements"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Product Type",
+   "Sequence",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 17"
+ },
+ "/allotments": {
+  "group": "Core > Product",
+  "name": "Allotment",
+  "url": "/allotments",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Guaran",
+    "rowsBefore": 5,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Excursion Seats",
+     "Group Block (10+ rooms)",
+     "Guaranteed Room Block",
+     "Hotel Room Allotmentkk"
+    ],
+    "second": [
+     "Shared Transfer Seats",
+     "Hotel Room Allotmentkk",
+     "Guaranteed Room Block",
+     "Group Block (10+ rooms)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/allotments"
+   }
+  ],
+  "rows": 5,
+  "headers": [
+   "Name",
+   "Configuration",
+   "Active",
+   ""
+  ],
+  "pager": "1–5 of 5"
+ },
+ "/addons": {
+  "group": "Core > Product",
+  "name": "Addon",
+  "url": "/addons",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Spa",
+    "rowsBefore": 9,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Airport Meet & Greet",
+     "Camel Ride",
+     "Falcon Photo Session",
+     "Fast Pass"
+    ],
+    "second": [
+     "Spa Treatment (60 min)",
+     "Sandboarding",
+     "Romantic Room Decoration",
+     "Quad Bike (30 min)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/addons"
+   }
+  ],
+  "rows": 9,
+  "headers": [
+   "Name",
+   "Product Type",
+   "Image",
+   "Active",
+   ""
+  ],
+  "pager": "1–9 of 9"
+ },
+ "/excursion-setup": {
+  "group": "Core > Product",
+  "name": "Excursion Setup",
+  "url": "/excursion-setup",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/amenities": {
+  "group": "Core > Product",
+  "name": "Amenity",
+  "url": "/amenities",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Airpor",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Air Conditioning",
+     "Airport Shuttle",
+     "Balcony",
+     "Bar / Lounge"
+    ],
+    "second": [
+     "Wheelchair Accessible",
+     "Television",
+     "Swimming Pool",
+     "Spa"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 35",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/amenities"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 35"
+ },
+ "/resourcetypes": {
+  "group": "Core > Resource",
+  "name": "Resource Type",
+  "url": "/resourcetypes",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Guide",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Boat",
+     "Caretaker",
+     "Desert Safari 4x4 (Land Cruiser)",
+     "Desert Safari Marshal"
+    ],
+    "second": [
+     "Vehicle",
+     "Photographer",
+     "Interpreter",
+     "Guide"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/resourcetypes"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Resource Class",
+   "Active",
+   "Actions",
+   ""
+  ],
+  "pager": "1–10 of 10"
+ },
+ "/resources/personnel": {
+  "group": "Core > Resource",
+  "name": "Personnel",
+  "url": "/resources/personnel",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Suresh",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Amina Yusuf",
+     "Bilal Ahmed Khan",
+     "Elena Petrova",
+     "Hessa Al Ketbi"
+    ],
+    "second": [
+     "Suresh Kumar Nair",
+     "Rohit Sharma",
+     "Ramesh Thapa",
+     "Khalid Rahman"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/resources/personnel"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Type",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 10"
+ },
+ "/resources/assets": {
+  "group": "Core > Resource",
+  "name": "Asset",
+  "url": "/resources/assets",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Lexus",
+    "rowsBefore": 8,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "GMC Yukon - Abu Dhabi 16 39087",
+     "Land Cruiser DXB 41207",
+     "Land Cruiser DXB 41208",
+     "Lexus ES 300h - Dubai P 17520"
+    ],
+    "second": [
+     "Toyota HiAce - Dubai L 60294",
+     "Toyota Coaster - Dubai K 21746",
+     "Toyota Camry - Dubai N 48213",
+     "Nissan Patrol - Dubai T 55810"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/resources/assets"
+   }
+  ],
+  "rows": 8,
+  "headers": [
+   "Name",
+   "Type",
+   "Active",
+   ""
+  ],
+  "pager": "1–8 of 8"
+ },
+ "/resourcemapping": {
+  "group": "Core > Resource",
+  "name": "Resource Mapping",
+  "url": "/resourcemapping",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Source Resource",
+    "word": "Suresh",
+    "rowsBefore": 5,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Target Resource",
+    "word": "Lexus",
+    "rowsBefore": 5,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Source Resource",
+    "first": [
+     "Bilal Ahmed Khan Personnel Driver",
+     "Imran Qureshi Personnel Driver",
+     "Joseph Mwangi Personnel Driver",
+     "Khalid Rahman Personnel Caretaker"
+    ],
+    "second": [
+     "Suresh Kumar Nair Personnel Driver",
+     "Khalid Rahman Personnel Caretaker",
+     "Joseph Mwangi Personnel Driver",
+     "Imran Qureshi Personnel Driver"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Target Resource",
+    "first": [
+     "GMC Yukon - Abu Dhabi 16 39087 Asset Vehicle",
+     "Lexus ES 300h - Dubai P 17520 Asset Vehicle",
+     "Nissan Patrol - Dubai T 55810 Asset Boat",
+     "Toyota Camry - Dubai N 48213 Asset Vehicle"
+    ],
+    "second": [
+     "Toyota HiAce - Dubai L 60294 Asset Vehicle",
+     "Toyota Camry - Dubai N 48213 Asset Vehicle",
+     "Nissan Patrol - Dubai T 55810 Asset Boat",
+     "Lexus ES 300h - Dubai P 17520 Asset Vehicle"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Primary",
+    "first": [
+     "",
+     "Primary",
+     "Primary",
+     "Primary"
+    ],
+    "second": [
+     "Primary",
+     "Primary",
+     "Primary",
+     "Primary"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/resourcemapping"
+   }
+  ],
+  "rows": 5,
+  "headers": [
+   "Source Resource",
+   "Target Resource",
+   "Primary",
+   "Active",
+   ""
+  ],
+  "pager": "1–5 of 5"
+ },
+ "/organization/branches": {
+  "group": "Core > Organization",
+  "name": "Branch",
+  "url": "/organization/branches",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Abu",
+    "rowsBefore": 7,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "City",
+    "word": "Abu",
+    "rowsBefore": 7,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Abu Dhabi Branch",
+     "Al Quoz Transport Depot",
+     "Deira Visa Counter",
+     "Dubai Head Office"
+    ],
+    "second": [
+     "New Delhi Sales Office",
+     "Jumeirah Lakes Towers Office",
+     "Dubai Marina Sales Office",
+     "Dubai Head Office"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "City",
+    "first": [
+     "Abu Dhabi",
+     "Dubai",
+     "Dubai",
+     "Dubai"
+    ],
+    "second": [
+     "New Delhi",
+     "Dubai",
+     "Dubai",
+     "Dubai"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/organization/branches"
+   }
+  ],
+  "rows": 7,
+  "headers": [
+   "Name",
+   "City",
+   "Active",
+   ""
+  ],
+  "pager": "1–7 of 7"
+ },
+ "/organization/departments": {
+  "group": "Core > Organization",
+  "name": "Department",
+  "url": "/organization/departments",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Financ",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Airport Meet & Greet",
+     "Corporate Events & Incentives",
+     "Customer Support",
+     "Finance & Accounts"
+    ],
+    "second": [
+     "Visa Services",
+     "Sales & Business Development",
+     "Reservations",
+     "Product & Contracting"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–15 of 15",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/organization/departments"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 15"
+ },
+ "/suppliers": {
+  "group": "Supplier",
+  "name": "Supplier",
+  "url": "/suppliers",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Code",
+    "word": "DXB-14",
+    "rowsBefore": 10,
+    "rowsAfter": 4,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Name",
+    "word": "Bastak",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "City",
+    "word": "Dubai",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Code",
+    "first": [
+     "AUH-001",
+     "AUH-002",
+     "AUH-003",
+     "AUH-004"
+    ],
+    "second": [
+     "DXB-143",
+     "DXB-142",
+     "DXB-141",
+     "DXB-140"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "100% Arabia Tours LLC",
+     "100% Arabia Tours LLC",
+     "100% Arabia Tours LLC",
+     "Address Downtown"
+    ],
+    "second": [
+     "مخيم الخيمة الصحراوي ذ.م.م",
+     "مخيم الخيمة الصحراوي ذ.م.م",
+     "مخيم الخيمة الصحراوي ذ.م.م",
+     "W Abu Dhabi - Yas Island"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "City",
+    "first": [
+     "Abu Dhabi",
+     "Abu Dhabi",
+     "Abu Dhabi",
+     "Abu Dhabi"
+    ],
+    "second": [
+     "Dubai",
+     "Dubai",
+     "Dubai",
+     "Dubai"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Status",
+    "first": [
+     "Approved",
+     "Approved",
+     "Approved",
+     "Approved"
+    ],
+    "second": [
+     "Blocked",
+     "Blocked",
+     "Blocked",
+     "Blocked"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 147",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/suppliers/548/overview"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Code",
+   "Name",
+   "City",
+   "Product types",
+   "Status",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 147"
+ },
+ "/packages": {
+  "group": "Package",
+  "name": "Package",
+  "url": "/packages",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Old",
+    "rowsBefore": 9,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Dubai & Abu Dhabi Highlights 4 Nights - Spring 2027 Dubai · 4N / 5D",
+     "Dubai & Abu Dhabi Highlights 4 Nights - Summer 2027 Dubai · 4N / 5D",
+     "Dubai Explorer 4 Nights - Summer 2027 (Premium) Dubai · 4N / 5D",
+     "Dubai Family Fun 4 Nights - Winter 2027-28 (Premium) Dubai · 4N / 5D"
+    ],
+    "second": [
+     "Old Dubai Souk Trail 4 Nights - Summer 2027 Dubai · 4N / 5D",
+     "Emirates Coast & Dunes 4 Nights - Summer 2028 Dubai · 4N / 5D",
+     "Dubai Skyline Break 4 Nights - Eid Holidays 2027 Dubai · 4N / 5D",
+     "Dubai Marina Getaway 4 Nights - Summer 2028 Dubai · 4N / 5D"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/packages/80"
+   }
+  ],
+  "rows": 9,
+  "headers": [
+   "Name",
+   "Type",
+   "From",
+   "To",
+   "Currency",
+   "Pax Min",
+   "Pax Max",
+   "Book Before",
+   "Published",
+   "Active",
+   ""
+  ],
+  "pager": "1–9 of 9"
+ },
+ "/agents": {
+  "group": "Agent",
+  "name": "Agent",
+  "url": "/agents",
+  "issues": [
+   "sort \"Country\" (1st click) not in order: United Arab Emirates | United Arab Emirates | Saudi Arabia | Oman | India",
+   "sort \"Country\" 2nd click does not change the order"
+  ],
+  "checks": [
+   {
+    "col": "Code",
+    "word": "AG-007",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Name",
+    "word": "Cornic",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Email",
+    "word": "amratc",
+    "rowsBefore": 10,
+    "rowsAfter": 7,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Code",
+    "first": [
+     "AG-00761",
+     "AG-00762",
+     "AG-00763",
+     "AG-00764"
+    ],
+    "second": [
+     "AG-00819",
+     "AG-00818",
+     "AG-00817",
+     "AG-00816"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "A Arabian Gulf Holidays LLC",
+     "A Aravalli Heritage Tours Pvt Ltd",
+     "A Ashoka Leisure Pvt Ltd, Coimbatore",
+     "B Blue Lagoon Travels Pvt Ltd"
+    ],
+    "second": [
+     "V Vindhya Valley Tours Pvt Ltd",
+     "U Utsav Travel House, Kochi",
+     "U Utsav Holidays Pvt Ltd, Mumbai",
+     "T Thames & Dunes Travel Ltd"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Email",
+    "first": [
+     "6856sahil@gmail.com",
+     "amratchoudhary727+agent.corniche-corporate@gmail.com",
+     "amratchoudhary727+agent.desert-pearl@gmail.com",
+     "amratchoudhary727+agent.monsoon-trails@gmail.com"
+    ],
+    "second": [
+     "rahul.iyer@example.invalid",
+     "rahul.iyer@example.invalid",
+     "rahul.iyer@example.invalid",
+     "rahul.iyer@example.invalid"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Country",
+    "first": [
+     "United Arab Emirates",
+     "United Arab Emirates",
+     "Saudi Arabia",
+     "Oman"
+    ],
+    "second": [
+     "United Arab Emirates",
+     "United Arab Emirates",
+     "Saudi Arabia",
+     "Oman"
+    ],
+    "ok1": false,
+    "ok2": false
+   },
+   {
+    "sort": "Status",
+    "first": [
+     "Approved",
+     "Approved",
+     "Approved",
+     "Approved"
+    ],
+    "second": [
+     "Blocked",
+     "Blocked",
+     "Blocked",
+     "Blocked"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "page2": "11–20 of 59",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/agents/761/overview"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Code",
+   "Name",
+   "Email",
+   "Country",
+   "Sales channel",
+   "Status",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 59"
+ },
+ "/quotes": {
+  "group": "Quotes",
+  "name": "Quotes",
+  "url": "/quotes",
+  "issues": [
+   "sort \"Name\" (1st click) not in order: Al Suwaidi family - Dubai, 4 nights | Fernandes family - Dubai, 22-25 Mar 2027 | Fernandes family - Dubai, 22-25 Mar 2027 | Fernandes family - Dubai, 22-25 Mar 2027 | Fernandes family - Dubai, 4 nights(V2)"
+  ],
+  "checks": [
+   {
+    "col": "Ref",
+    "word": "QT-000",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Name",
+    "word": "Fernan",
+    "rowsBefore": 10,
+    "rowsAfter": 6,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Ref",
+    "first": [
+     "QT-000148",
+     "QT-000149",
+     "QT-000150",
+     "QT-000151"
+    ],
+    "second": [
+     "QT-000189",
+     "QT-000188",
+     "QT-000187",
+     "QT-000186"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Al Suwaidi family - Dubai, 4 nights",
+     "Fernandes family - Dubai, 22-25 Mar 2027",
+     "Fernandes family - Dubai, 22-25 Mar 2027",
+     "Fernandes family - Dubai, 22-25 Mar 2027"
+    ],
+    "second": [
+     "Siddiqui family - Dubai, 4 nights (revised)(V1)",
+     "Siddiqui family - Dubai, 4 nights(V1)",
+     "Siddiqui family - Dubai, 4 nights",
+     "Siddiqui family - Dubai, 4 nights"
+    ],
+    "ok1": false,
+    "ok2": false
+   },
+   {
+    "sort": "Progress",
+    "first": [
+     "Draft",
+     "Draft",
+     "Draft",
+     "Draft"
+    ],
+    "second": [
+     "Booked",
+     "Booked",
+     "Published",
+     "Published"
+    ],
+    "ok1": true,
+    "ok2": false
+   },
+   {
+    "sort": "Status",
+    "first": [
+     "Accepted",
+     "Accepted",
+     "Cancelled",
+     "Cancelled"
+    ],
+    "second": [
+     "Quoted",
+     "Quoted",
+     "Quoted",
+     "Quoted"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Date",
+    "first": [
+     "01 Dec 2026",
+     "01 Dec 2026",
+     "01 Dec 2026",
+     "01 Dec 2026"
+    ],
+    "second": [
+     "14 Dec 2026",
+     "14 Dec 2026",
+     "14 Dec 2026",
+     "14 Dec 2026"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Agent",
+    "first": [
+     "Arabian Gulf Holidays LLC",
+     "Arabian Gulf Holidays LLC",
+     "Arabian Gulf Holidays LLC",
+     "Blue Lagoon Travels Pvt Ltd"
+    ],
+    "second": [
+     "Gulf Horizon Tours LLC",
+     "Gulf Horizon Tours LLC",
+     "Gulf Horizon Tours LLC",
+     "Gulf Horizon Tours LLC"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Currency",
+    "first": [
+     "UAE Dirham",
+     "UAE Dirham",
+     "UAE Dirham",
+     "UAE Dirham"
+    ],
+    "second": [
+     "UAE Dirham",
+     "UAE Dirham",
+     "UAE Dirham",
+     "UAE Dirham"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Source",
+    "first": [
+     "Build Now",
+     "Build Now",
+     "Build Now",
+     "Build Now"
+    ],
+    "second": [
+     "Build Now",
+     "Build Now",
+     "Build Now",
+     "Build Now"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "SIC",
+    "first": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "second": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 42",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/quotes/189"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Ref",
+   "Name",
+   "Progress",
+   "Status",
+   "Date",
+   "Agent",
+   "Next follow-up",
+   "Currency",
+   "Source",
+   "SIC",
+   "Created",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 42"
+ },
+ "/reservations": {
+  "group": "Reservation",
+  "name": "Reservation",
+  "url": "/reservations",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Ref",
+    "word": "000689",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Name",
+    "word": "amrat",
+    "rowsBefore": 10,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Ref",
+    "first": [
+     "000451",
+     "000452",
+     "000453",
+     "000454"
+    ],
+    "second": [
+     "000690",
+     "000689",
+     "000688",
+     "000687"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Al Balushi couple - Dubai shopping festival",
+     "Al Mansoori group - Dubai, 15-17 Mar 2027",
+     "Al Mansoori group - Dubai, 15-17 Mar 2027",
+     "Al Mansoori group - Dubai, 15-17 Mar 2027"
+    ],
+    "second": [
+     "Yusuf Kapoor",
+     "Vikram Rao",
+     "Vikram Kapoor",
+     "Vikram Farouk"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Status",
+    "first": [
+     "Pending",
+     "On Request",
+     "Confirmed",
+     "Confirmed"
+    ],
+    "second": [
+     "Cancelled",
+     "Cancelled",
+     "Cancelled",
+     "Cancelled"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Arrival",
+    "first": [
+     "10 Dec 2026",
+     "11 Dec 2026",
+     "12 Dec 2026",
+     "12 Dec 2026"
+    ],
+    "second": [
+     "21 Apr 2027",
+     "21 Apr 2027",
+     "20 Apr 2027",
+     "04 Apr 2027"
+    ],
+    "ok1": true,
+    "ok2": false
+   },
+   {
+    "sort": "Departure",
+    "first": [
+     "13 Dec 2026",
+     "13 Dec 2026",
+     "13 Dec 2026",
+     "14 Dec 2026"
+    ],
+    "second": [
+     "22 Apr 2027",
+     "22 Apr 2027",
+     "21 Apr 2027",
+     "10 Apr 2027"
+    ],
+    "ok1": true,
+    "ok2": false
+   },
+   {
+    "sort": "Agent",
+    "first": [
+     "Arabian Gulf Holidays LLC",
+     "Arabian Gulf Holidays LLC",
+     "Arabian Gulf Holidays LLC",
+     "Arabian Gulf Holidays LLC"
+    ],
+    "second": [
+     "Thames & Dunes Travel Ltd",
+     "Thames & Dunes Travel Ltd",
+     "Sahil Chauhan",
+     "Sahil Chauhan"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Type",
+    "first": [
+     "Private",
+     "Private",
+     "Private",
+     "Private"
+    ],
+    "second": [
+     "Private",
+     "Private",
+     "Private",
+     "Private"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Currency",
+    "first": [
+     "UAE Dirham",
+     "UAE Dirham",
+     "UAE Dirham",
+     "UAE Dirham"
+    ],
+    "second": [
+     "Saudi Riyal",
+     "Saudi Riyal",
+     "Indian Rupee",
+     "Indian Rupee"
+    ],
+    "ok1": true,
+    "ok2": false
+   },
+   {
+    "page2": "11–20 of 239",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/reservations/690"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Ref",
+   "Name",
+   "Status",
+   "Products",
+   "Arrival",
+   "Departure",
+   "Agent",
+   "Type",
+   "Currency",
+   ""
+  ],
+  "pager": "1–10 of 239"
+ },
+ "/journals": {
+  "group": "Finance > Transactions",
+  "name": "Journals",
+  "url": "/journals",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Number",
+    "word": "JV-202",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Narration",
+    "word": "Bank",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Reference",
+    "word": "258085",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "page2": "11–20 of 225",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/journals"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Number",
+   "Date",
+   "Source",
+   "Narration",
+   "Reference",
+   "Amount (base)",
+   "Status"
+  ],
+  "pager": "1–10 of 225"
+ },
+ "/contravouchers": {
+  "group": "Finance > Transactions",
+  "name": "Contra Vouchers",
+  "url": "/contravouchers",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Number",
+   "Date",
+   "Source",
+   "Narration",
+   "Reference",
+   "Amount (base)",
+   "Status"
+  ]
+ },
+ "/paymentvouchers": {
+  "group": "Finance > Transactions",
+  "name": "Payment Vouchers",
+  "url": "/paymentvouchers",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Number",
+   "Date",
+   "Paid to",
+   "Narration",
+   "Reference",
+   "Amount (base)",
+   "Status"
+  ]
+ },
+ "/receiptvouchers": {
+  "group": "Finance > Transactions",
+  "name": "Receipt Vouchers",
+  "url": "/receiptvouchers",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Number",
+   "Date",
+   "Received from",
+   "Narration",
+   "Reference",
+   "Amount (base)",
+   "Status"
+  ]
+ },
+ "/recurringjournals": {
+  "group": "Finance > Transactions",
+  "name": "Recurring Journals",
+  "url": "/recurringjournals",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Monthl",
+    "rowsBefore": 3,
+    "rowsAfter": 3,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Narration",
+    "word": "Bank",
+    "rowsBefore": 3,
+    "rowsAfter": 3,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "openRow": true,
+    "url": "/recurringjournals"
+   }
+  ],
+  "rows": 3,
+  "headers": [
+   "Name",
+   "Narration",
+   "Schedule",
+   "Next run",
+   "Last posted",
+   "Amount",
+   "Status",
+   "Active"
+  ],
+  "pager": "1–3 of 3"
+ },
+ "/bankreconciliation": {
+  "group": "Finance > Transactions",
+  "name": "Bank Reconciliation",
+  "url": "/bankreconciliation",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/bankreconaccounts": {
+  "group": "Finance > Transactions",
+  "name": "Recon Accounts",
+  "url": "/bankreconaccounts",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Name",
+   "Currency",
+   "GL accounts",
+   "Realization modes",
+   "Bank charges",
+   "Last statement",
+   "Active"
+  ]
+ },
+ "/agentinvoices": {
+  "group": "Finance > Transactions",
+  "name": "Agent Invoices",
+  "url": "/agentinvoices",
+  "issues": [
+   "next page shows the same rows"
+  ],
+  "checks": [
+   {
+    "col": "Number",
+    "word": "CN-202",
+    "rowsBefore": 10,
+    "rowsAfter": 9,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Agent",
+    "word": "Arabia",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Reservation",
+    "word": "000682",
+    "rowsBefore": 10,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "page2": "11–20 of 30",
+    "sameRows": true
+   },
+   {
+    "openRow": true,
+    "url": "/agentinvoices"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "",
+   "Number",
+   "Type",
+   "Date",
+   "Due",
+   "Agent",
+   "Reservation",
+   "Total",
+   "Status"
+  ],
+  "pager": "1–10 of 30"
+ },
+ "/supplierinvoices": {
+  "group": "Finance > Transactions",
+  "name": "Supplier Invoices",
+  "url": "/supplierinvoices",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Number",
+    "word": "PI-202",
+    "rowsBefore": 6,
+    "rowsAfter": 6,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Supplier",
+    "word": "Desert",
+    "rowsBefore": 6,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Supplier ref",
+    "word": "INV-40",
+    "rowsBefore": 6,
+    "rowsAfter": 5,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Reservation",
+    "word": "000453",
+    "rowsBefore": 6,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "openRow": true,
+    "url": "/supplierinvoices"
+   }
+  ],
+  "rows": 6,
+  "headers": [
+   "",
+   "Number",
+   "Type",
+   "Date",
+   "Due",
+   "Supplier",
+   "Supplier ref",
+   "Reservation",
+   "Total",
+   "Status"
+  ],
+  "pager": "1–6 of 6"
+ },
+ "/receivables": {
+  "group": "Finance > Transactions",
+  "name": "Receivables",
+  "url": "/receivables",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/walletposting": {
+  "group": "Finance > Transactions",
+  "name": "Agent Wallet vs GL",
+  "url": "/walletposting",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/payables": {
+  "group": "Finance > Transactions",
+  "name": "Payables",
+  "url": "/payables",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Supplier",
+   "Booking",
+   "Arrival",
+   "Due",
+   "Advance",
+   "Paid",
+   "Outstanding"
+  ]
+ },
+ "/payablesaccrual": {
+  "group": "Finance > Transactions",
+  "name": "Payables Accrual",
+  "url": "/payablesaccrual",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Supplier",
+   "Services",
+   "To accrue",
+   "Status",
+   "Accrual",
+   "Supplier",
+   "Amount",
+   "Reversal",
+   "Status",
+   ""
+  ]
+ },
+ "/supplierstatements": {
+  "group": "Finance > Transactions",
+  "name": "Supplier Statements",
+  "url": "/supplierstatements",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/refundpayouts": {
+  "group": "Finance > Transactions",
+  "name": "Refund Payouts",
+  "url": "/refundpayouts",
+  "issues": [],
+  "checks": [
+   {
+    "openRow": false,
+    "url": "/refundpayouts"
+   }
+  ],
+  "rows": 6,
+  "headers": [
+   "Requested",
+   "Checkout",
+   "Agent",
+   "Amount",
+   "Refund to",
+   "Status",
+   "Action"
+  ],
+  "pager": ""
+ },
+ "/accountgroup": {
+  "group": "Finance > Configuration",
+  "name": "Account Group",
+  "url": "/accountgroup",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Fixed",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Current Assets",
+     "Current Liabilities",
+     "Direct Costs",
+     "Equity"
+    ],
+    "second": [
+     "Staff Advances - Sharjah",
+     "Security Deposits - Dubai",
+     "Prepaid Expenses (UAE)",
+     "Prepaid Expenses - Dubai (UAE)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Group Class",
+    "first": [
+     "Assets",
+     "Assets",
+     "Assets",
+     "Assets"
+    ],
+    "second": [
+     "Revenue",
+     "Revenue",
+     "Liability",
+     "Liability"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Group Priority",
+    "first": [
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    "second": [
+     "9",
+     "8",
+     "7",
+     "6"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–13 of 13",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/accountgroup"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Parent Group",
+   "Group Class",
+   "Group Priority",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 13"
+ },
+ "/chartofaccounts": {
+  "group": "Finance > Configuration",
+  "name": "Chart of Accounts",
+  "url": "/chartofaccounts",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Code",
+    "word": "1020",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Name",
+    "word": "Petty",
+    "rowsBefore": 10,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Code",
+    "first": [
+     "1010",
+     "1020",
+     "1110",
+     "1120"
+    ],
+    "second": [
+     "6900",
+     "6800",
+     "6700",
+     "6600"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Accrued Expenses",
+     "Accrued Supplier Costs",
+     "Accumulated Depreciation",
+     "Agent Commission Expense"
+    ],
+    "second": [
+     "Visa Service Fees",
+     "Visa Costs",
+     "VAT Recoverable (Input VAT)",
+     "VAT Payable (Output VAT)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Classification",
+    "first": [
+     "Assets",
+     "Assets",
+     "Assets",
+     "Assets"
+    ],
+    "second": [
+     "Revenue",
+     "Revenue",
+     "Revenue",
+     "Revenue"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Group",
+    "first": [
+     "Current Assets",
+     "Current Assets",
+     "Current Assets",
+     "Current Assets"
+    ],
+    "second": [
+     "Operating Expenses",
+     "Operating Expenses",
+     "Operating Expenses",
+     "Operating Expenses"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Control Account",
+    "first": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "second": [
+     "Yes",
+     "Yes",
+     "No",
+     "No"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Bank Account",
+    "first": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "second": [
+     "Yes",
+     "Yes",
+     "Yes",
+     "Yes"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "IC Account",
+    "first": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "second": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 59",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/chartofaccounts"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Code",
+   "Name",
+   "Classification",
+   "Branch",
+   "Department",
+   "Currency",
+   "Group",
+   "Control Account",
+   "Bank Account",
+   "IC Account",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 59"
+ },
+ "/exchangetypes": {
+  "group": "Finance > Configuration",
+  "name": "Exchange Type",
+  "url": "/exchangetypes",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Suppli",
+    "rowsBefore": 7,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Agent Selling Rate",
+     "Agent Selling Rate - Hotels",
+     "Agent Selling Rate - Transfers",
+     "Bank Buying Rate"
+    ],
+    "second": [
+     "Supplier Contract Rate (Revised)",
+     "Supplier Contract Rate - Hotels (Revised)",
+     "Corporate Rate",
+     "Bank Buying Rate"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/exchangetypes"
+   }
+  ],
+  "rows": 7,
+  "headers": [
+   "Name",
+   "Active",
+   ""
+  ],
+  "pager": "1–7 of 7"
+ },
+ "/exchangerates": {
+  "group": "Finance > Configuration",
+  "name": "Exchange Rate",
+  "url": "/exchangerates",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Exchange Type",
+    "word": "Agent",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "From",
+    "word": "AED",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "To",
+    "word": "USD",
+    "rowsBefore": 10,
+    "rowsAfter": 9,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 26",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/exchangerates"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Exchange Type",
+   "From",
+   "To",
+   "Rate",
+   "Effective Date",
+   "To Date",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 26"
+ },
+ "/accountingsettings": {
+  "group": "Finance > Configuration",
+  "name": "Accounting Settings",
+  "url": "/accountingsettings",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/financialperiods": {
+  "group": "Finance > Configuration",
+  "name": "Financial Periods",
+  "url": "/financialperiods",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Period",
+    "word": "Februa",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "page2": "11–12 of 12",
+    "sameRows": false
+   },
+   {
+    "openRow": false,
+    "url": "/financialperiods"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Period",
+   "Dates",
+   "Receivable",
+   "Payable",
+   "General ledger",
+   "Name",
+   "Type",
+   "From",
+   "To",
+   "Months closed",
+   "Active"
+  ],
+  "pager": "1–10 of 12"
+ },
+ "/servicetypeaccounts": {
+  "group": "Finance > Configuration",
+  "name": "Service Accounts",
+  "url": "/servicetypeaccounts",
+  "issues": [],
+  "checks": [
+   {
+    "openRow": false,
+    "url": "/servicetypeaccounts"
+   }
+  ],
+  "rows": 22,
+  "headers": [
+   "Product",
+   "Service type",
+   "Cost account",
+   "Revenue account"
+  ],
+  "pager": ""
+ },
+ "/tax": {
+  "group": "Finance > Configuration",
+  "name": "Tax",
+  "url": "/tax",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "UAE",
+    "rowsBefore": 8,
+    "rowsAfter": 2,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Tax Type",
+    "word": "VAT",
+    "rowsBefore": 8,
+    "rowsAfter": 6,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "India GST 18% (Services)",
+     "India GST 5% (Tour Operator)",
+     "UAE VAT 0% (Zero Rated)",
+     "UAE VAT 5% (Standard Rated)"
+    ],
+    "second": [
+     "VAT 5% - Visa Services",
+     "VAT 5% - Transfers - Abu Dhabi",
+     "VAT 5% - Hotel Services (Standard)",
+     "VAT 5% - Hotel Services - Dubai (Standard)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Factor",
+    "first": [
+     "Perc",
+     "Perc",
+     "Perc",
+     "Perc"
+    ],
+    "second": [
+     "Perc",
+     "Perc",
+     "Perc",
+     "Perc"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Applied",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "sort": "Tax-In Account",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "GST Input Tax Credit",
+     "GST Input Tax Credit",
+     "VAT Recoverable (Input VAT)",
+     "VAT Recoverable (Input VAT)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Tax-Out Account",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "GST Payable",
+     "GST Payable",
+     "VAT Payable (Output VAT)",
+     "VAT Payable (Output VAT)"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "With Hold",
+    "first": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "second": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Central",
+    "first": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "second": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Include",
+    "first": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "second": [
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Tax Seq",
+    "first": [
+     "",
+     "",
+     "1",
+     "1"
+    ],
+    "second": [
+     "4",
+     "3",
+     "2",
+     "1"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Tax Type",
+    "first": [
+     "GST",
+     "GST",
+     "VAT",
+     "VAT"
+    ],
+    "second": [
+     "VAT",
+     "VAT",
+     "VAT",
+     "VAT"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/tax"
+   }
+  ],
+  "rows": 8,
+  "headers": [
+   "Name",
+   "Factor",
+   "Applied",
+   "Tax-In Account",
+   "Tax-Out Account",
+   "With Hold",
+   "Central",
+   "Include",
+   "Tax Seq",
+   "Tax Type",
+   "Active",
+   ""
+  ],
+  "pager": "1–8 of 8"
+ },
+ "/taxdetail": {
+  "group": "Finance > Configuration",
+  "name": "Tax Detail",
+  "url": "/taxdetail",
+  "issues": [
+   "search \"From Date\" = \"Jan\" (taken from the list) returns NO rows",
+   "sort \"Service Type\" (1st click) not in order: Hotel | Hotel | Hotel | Hotel | Hotel"
+  ],
+  "checks": [
+   {
+    "col": "From Date",
+    "word": "Jan",
+    "rowsBefore": 10,
+    "rowsAfter": 0,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Range To",
+    "word": "999999",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Tax",
+    "first": [
+     "UAE VAT 5% (Standard Rated)",
+     "UAE VAT 5% (Standard Rated)",
+     "UAE VAT 5% (Standard Rated)",
+     "UAE VAT 5% (Standard Rated)"
+    ],
+    "second": [
+     "VAT 5% - Visa Services",
+     "VAT 5% - Transfers - Abu Dhabi",
+     "India GST 18% (Services)",
+     "India GST 18% (Services)"
+    ],
+    "ok1": true,
+    "ok2": false
+   },
+   {
+    "sort": "State",
+    "first": [
+     "Abu Dhabi",
+     "Abu Dhabi",
+     "Abu Dhabi",
+     "Abu Dhabi"
+    ],
+    "second": [
+     "Maharashtra",
+     "Maharashtra",
+     "Maharashtra",
+     "Delhi"
+    ],
+    "ok1": true,
+    "ok2": false
+   },
+   {
+    "sort": "Service Type",
+    "first": [
+     "Hotel",
+     "Hotel",
+     "Hotel",
+     "Hotel"
+    ],
+    "second": [
+     "Yacht Charter",
+     "Yacht Charter",
+     "Dhow Cruise",
+     "Dhow Cruise"
+    ],
+    "ok1": false,
+    "ok2": false
+   },
+   {
+    "sort": "Type",
+    "first": [
+     "Both",
+     "Both",
+     "Both",
+     "Both"
+    ],
+    "second": [
+     "Both",
+     "Both",
+     "Both",
+     "Both"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "From Date",
+    "first": [
+     "01 Jan 2026",
+     "01 Jan 2026",
+     "01 Jan 2026",
+     "01 Jan 2026"
+    ],
+    "second": [
+     "01 Jan 2027",
+     "01 Jan 2027",
+     "01 Jan 2026",
+     "01 Jan 2026"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Range From",
+    "first": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "second": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Range To",
+    "first": [
+     "100",
+     "100",
+     "99999999",
+     "99999999"
+    ],
+    "second": [
+     "99999999",
+     "99999999",
+     "99999999",
+     "99999999"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Value",
+    "first": [
+     "0",
+     "0",
+     "0",
+     "0"
+    ],
+    "second": [
+     "5",
+     "5",
+     "5",
+     "5"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–20 of 50",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/taxdetail"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Tax",
+   "State",
+   "Service Type",
+   "Type",
+   "From Date",
+   "Range From",
+   "Range To",
+   "Value",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 50"
+ },
+ "/price-rules": {
+  "group": "Finance > Configuration",
+  "name": "Price Rules",
+  "url": "/price-rules",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Code",
+   "Description",
+   "Type",
+   "Priority",
+   "Applies to",
+   "Current value",
+   "Active",
+   "Actions"
+  ]
+ },
+ "/users": {
+  "group": "System",
+  "name": "User",
+  "url": "/users",
+  "issues": [
+   "search \"Designation\" = \"N/A\" (taken from the list) returns NO rows"
+  ],
+  "checks": [
+   {
+    "col": "Username",
+    "word": "Sahil",
+    "rowsBefore": 2,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Name",
+    "word": "Sahil",
+    "rowsBefore": 2,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Email",
+    "word": "sahilc",
+    "rowsBefore": 2,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "col": "Designation",
+    "word": "N/A",
+    "rowsBefore": 2,
+    "rowsAfter": 0,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Username",
+    "first": [
+     "Amrat",
+     "Sahil"
+    ],
+    "second": [
+     "Sahil",
+     "Amrat"
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Amrat",
+     "Sahil"
+    ],
+    "second": [
+     "Sahil",
+     "Amrat"
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "sort": "Email",
+    "first": [
+     "",
+     "sahilchauhan6856ro@gmail.com"
+    ],
+    "second": [
+     "sahilchauhan6856ro@gmail.com",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "openRow": true,
+    "url": "/users/33"
+   }
+  ],
+  "rows": 2,
+  "headers": [
+   "Username",
+   "Name",
+   "Email",
+   "Role",
+   "Designation",
+   "Active",
+   ""
+  ],
+  "pager": "1–2 of 2"
+ },
+ "/restrictions": {
+  "group": "System",
+  "name": "Restriction Group",
+  "url": "/restrictions",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Name",
+    "word": "Financ",
+    "rowsBefore": 10,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "sort": "Name",
+    "first": [
+     "Accountant",
+     "Accounts Clerk Limited",
+     "Administrator",
+     "Customer Support"
+    ],
+    "second": [
+     "Sales Manager",
+     "Sales Executive Sell only",
+     "Sales Executive",
+     "Reservations Manager"
+    ],
+    "ok1": true,
+    "ok2": true
+   },
+   {
+    "sort": "Active",
+    "first": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "second": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "ok1": null,
+    "ok2": null
+   },
+   {
+    "page2": "11–12 of 12",
+    "sameRows": false
+   },
+   {
+    "openRow": true,
+    "url": "/restrictions/28"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Name",
+   "Modules",
+   "Active",
+   ""
+  ],
+  "pager": "1–10 of 12"
+ },
+ "/system/configurations": {
+  "group": "System",
+  "name": "Configurations",
+  "url": "/system/configurations",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/system/help": {
+  "group": "System",
+  "name": "Help Center",
+  "url": "/system/help",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/system/data-retention": {
+  "group": "System",
+  "name": "Data Retention",
+  "url": "/system/data-retention",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "When",
+   "Record",
+   "Removed",
+   "By",
+   "Message"
+  ]
+ },
+ "/portal-cms/overview": {
+  "group": "Content Studio",
+  "name": "Overview",
+  "url": "/portal-cms/overview",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/offers": {
+  "group": "Content Studio",
+  "name": "Sponsored Offers",
+  "url": "/portal-cms/offers",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/deals": {
+  "group": "Content Studio",
+  "name": "Deal Cards",
+  "url": "/portal-cms/deals",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/slider": {
+  "group": "Content Studio",
+  "name": "Login Slider",
+  "url": "/portal-cms/slider",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/branding": {
+  "group": "Content Studio",
+  "name": "Branding",
+  "url": "/portal-cms/branding",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/listing": {
+  "group": "Content Studio",
+  "name": "Listing Layout",
+  "url": "/portal-cms/listing",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/packages": {
+  "group": "Content Studio",
+  "name": "Package Options",
+  "url": "/portal-cms/packages",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/documents": {
+  "group": "Content Studio",
+  "name": "Documents",
+  "url": "/portal-cms/documents",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Template",
+    "word": "Built-",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": false
+   },
+   {
+    "col": "Header",
+    "word": "Built-",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": false
+   },
+   {
+    "col": "Footer",
+    "word": "Built-",
+    "rowsBefore": 10,
+    "rowsAfter": 10,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": false
+   },
+   {
+    "openRow": false,
+    "url": "/portal-cms/documents"
+   }
+  ],
+  "rows": 10,
+  "headers": [
+   "Document",
+   "Template",
+   "Language",
+   "Header",
+   "Footer",
+   "Status"
+  ],
+  "pager": ""
+ },
+ "/portal-cms/checkout": {
+  "group": "Content Studio > Checkout Fields",
+  "name": "Self drive",
+  "url": "/portal-cms/checkout",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/portal-cms/emails": {
+  "group": "Content Studio",
+  "name": "Email Templates",
+  "url": "/portal-cms/emails",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Email",
+    "word": "Bookin",
+    "rowsBefore": 15,
+    "rowsAfter": 3,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": false
+   },
+   {
+    "col": "Subject",
+    "word": "Update",
+    "rowsBefore": 15,
+    "rowsAfter": 1,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": false
+   },
+   {
+    "openRow": false,
+    "url": "/portal-cms/emails"
+   }
+  ],
+  "rows": 15,
+  "headers": [
+   "Email",
+   "Recipient",
+   "Subject",
+   "Active",
+   "Status"
+  ],
+  "pager": ""
+ },
+ "/portal-cms/scheduler": {
+  "group": "Content Studio",
+  "name": "Scheduler",
+  "url": "/portal-cms/scheduler",
+  "issues": [],
+  "checks": [
+   {
+    "openRow": false,
+    "url": "/portal-cms/scheduler"
+   }
+  ],
+  "rows": 8,
+  "headers": [
+   "On",
+   "Rule",
+   "When",
+   "To",
+   "Email",
+   "Last sent",
+   ""
+  ],
+  "pager": ""
+ },
+ "/portal-cms/storefront": {
+  "group": "Content Studio",
+  "name": "Storefront",
+  "url": "/portal-cms/storefront",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/product-search": {
+  "group": "Product Search",
+  "name": "Product Search",
+  "url": "/product-search",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/contracts": {
+  "group": "Contracts",
+  "name": "Contracts",
+  "url": "/contracts",
+  "issues": [],
+  "checks": [
+   {
+    "col": "Contract",
+    "word": "Creeks",
+    "rowsBefore": 21,
+    "rowsAfter": 3,
+    "notMatching": [],
+    "junkRows": 0,
+    "emptyMessage": true
+   },
+   {
+    "openRow": true,
+    "url": "/suppliers/408/products"
+   }
+  ],
+  "rows": 21,
+  "headers": [
+   "",
+   "Contract",
+   "Supplier",
+   "Service",
+   "Valid",
+   "Status",
+   "Active",
+   "Rates",
+   ""
+  ],
+  "pager": "1–21 of 21"
+ },
+ "/enquiries": {
+  "group": "Enquiries",
+  "name": "Enquiries",
+  "url": "/enquiries",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Ref",
+   "Received",
+   "Customer",
+   "Source",
+   "About",
+   "Travellers",
+   "Priority",
+   "Assigned to",
+   "Follow-up",
+   "Status",
+   "Actions"
+  ]
+ },
+ "/amendments": {
+  "group": "Amendment Requests",
+  "name": "Amendment Requests",
+  "url": "/amendments",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/feedback": {
+  "group": "Feedback",
+  "name": "Feedback",
+  "url": "/feedback",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": [
+   "Latest",
+   "Booking",
+   "Agent",
+   "Rating",
+   "From"
+  ]
+ },
+ "/playground": {
+  "group": "Playground",
+  "name": "Playground",
+  "url": "/playground",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ },
+ "/reports": {
+  "group": "Reports",
+  "name": "Reports",
+  "url": "/reports",
+  "issues": [],
+  "checks": [
+   "no table rows - not a list (or empty)"
+  ],
+  "rows": 0,
+  "headers": []
+ }
+}

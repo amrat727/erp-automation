@@ -1,0 +1,565 @@
+
+Running 39 tests using 1 worker
+
+[1/39] [api] › tests\api\resource\api-resource-validation.spec.ts:61:3 › Resource API - own records read back › driver 76 and vehicle 77 exist, are active, and their primary mapping 17 is active
+[2/39] [api] › tests\api\resource\api-resource-validation.spec.ts:69:3 › Resource API - own records read back › a no-change save keeps every value (control)
+[3/39] [api] › tests\api\resource\api-resource-validation.spec.ts:75:3 › Resource API - own records read back › a good edit is stored: licence number changed and put back
+[4/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-180 empty name
+  1) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-180 empty name 
+
+    Error: BUG if saved - PAPI-180 empty name: HTTP 200 {"id":76,"companyCode":null,"name":"","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueDate":"1988-06-14T00:00:0
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+        at Error: BUG if saved - PAPI-180 empty name: HTTP 200 {"id":76,"companyCode":null,"name":"","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueDate":"1988-06-14T00:0:0
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-c33ca-refused-PAPI-180-empty-name-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-c33ca-refused-PAPI-180-empty-name-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-c33ca-refused-PAPI-180-empty-name-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-c33ca-refused-PAPI-180-empty-name-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[5/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-180 name of spaces only
+  2) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-180 name of spaces only 
+
+    Error: BUG if saved - PAPI-180 name of spaces only: HTTP 200 {"id":76,"companyCode":null,"name":"","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueDate":"1988-06-1
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-48bef-API-180-name-of-spaces-only-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-48bef-API-180-name-of-spaces-only-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-48bef-API-180-name-of-spaces-only-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-48bef-API-180-name-of-spaces-only-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[6/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: name of 300 characters
+[7/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-182 same name as own driver Khalid Rahman
+  3) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-182 same name as own driver Khalid Rahman 
+
+    Error: BUG if saved - PAPI-182 same name as own driver Khalid Rahman: HTTP 200 {"id":76,"companyCode":null,"name":"Khalid Rahman","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumb
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-5801c-as-own-driver-Khalid-Rahman-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-5801c-as-own-driver-Khalid-Rahman-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-5801c-as-own-driver-Khalid-Rahman-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-5801c-as-own-driver-Khalid-Rahman-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[8/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-306 date of birth in the future (2030)
+  4) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-306 date of birth in the future (2030) 
+
+    Error: BUG if saved - KAN-306 date of birth in the future (2030): HTTP 200 {"id":76,"companyCode":null,"name":"Farhan Siddiqui","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-15b20-f-birth-in-the-future-2030--api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-15b20-f-birth-in-the-future-2030--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-15b20-f-birth-in-the-future-2030--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-15b20-f-birth-in-the-future-2030--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[9/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: date of birth 1850
+  5) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: date of birth 1850 
+
+    Error: BUG if saved - date of birth 1850: HTTP 200 {"id":76,"companyCode":null,"name":"Farhan Siddiqui","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueDate":"1850
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-058f9--refused-date-of-birth-1850-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-058f9--refused-date-of-birth-1850-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-058f9--refused-date-of-birth-1850-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-058f9--refused-date-of-birth-1850-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: mandatory date of birth removed
+[11/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: mandatory licence number left out
+[12/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 operating day "FUNDAY"
+  6) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 operating day "FUNDAY" 
+
+    Error: BUG if saved - PAPI-181 operating day "FUNDAY": HTTP 200 {"id":76,"companyCode":null,"name":"Farhan Siddiqui","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"val
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-26caf-I-181-operating-day-FUNDAY--api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-26caf-I-181-operating-day-FUNDAY--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-26caf-I-181-operating-day-FUNDAY--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-26caf-I-181-operating-day-FUNDAY--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[13/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 operating days not a list ("MON,TUE")
+  7) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 operating days not a list ("MON,TUE") 
+
+    Error: BUG if saved - PAPI-181 operating days not a list ("MON,TUE"): HTTP 200 {"id":76,"companyCode":null,"name":"Farhan Siddiqui","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNu
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-6e571-ng-days-not-a-list-MON-TUE--api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-6e571-ng-days-not-a-list-MON-TUE--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-6e571-ng-days-not-a-list-MON-TUE--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-6e571-ng-days-not-a-list-MON-TUE--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[14/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 time slot "NIGHT"
+  8) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 time slot "NIGHT" 
+
+    Error: BUG if saved - PAPI-181 time slot "NIGHT": HTTP 200 {"id":76,"companyCode":null,"name":"Farhan Siddiqui","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueDat
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-b95b3-d-PAPI-181-time-slot-NIGHT--api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-b95b3-d-PAPI-181-time-slot-NIGHT--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-b95b3-d-PAPI-181-time-slot-NIGHT--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-b95b3-d-PAPI-181-time-slot-NIGHT--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[15/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 city 999999
+  9) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 city 999999 
+
+    Error: BUG if saved - PAPI-181 city 999999: HTTP 200 {"id":76,"companyCode":null,"name":"Farhan Siddiqui","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueDate":"19
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-99d09-efused-PAPI-181-city-999999-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-99d09-efused-PAPI-181-city-999999-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-99d09-efused-PAPI-181-city-999999-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-99d09-efused-PAPI-181-city-999999-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[16/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: a vehicle field (capacity) on a driver
+[17/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: unknown field 9999
+[18/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: unknown resource type 999999
+[19/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity 0
+  10) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity 0 
+
+    Error: BUG if saved - KAN-305 passenger capacity 0: HTTP 200 {"id":77,"companyCode":null,"name":"Toyota Fortuner - Dubai R 30562","resourceTypeId":55,"resourceTypeName":"Vehicle","resourceClass":2,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":9,"label":"Category","dataType":5,"valueText":"SUV","valueNumber"
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-23d52-AN-305-passenger-capacity-0-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-23d52-AN-305-passenger-capacity-0-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-23d52-AN-305-passenger-capacity-0-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-23d52-AN-305-passenger-capacity-0-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[20/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity -3
+  11) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity -3 
+
+    Error: BUG if saved - KAN-305 passenger capacity -3: HTTP 200 {"id":77,"companyCode":null,"name":"Toyota Fortuner - Dubai R 30562","resourceTypeId":55,"resourceTypeName":"Vehicle","resourceClass":2,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":9,"label":"Category","dataType":5,"valueText":"SUV","valueNumber
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-23c61-N-305-passenger-capacity--3-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-23c61-N-305-passenger-capacity--3-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-23c61-N-305-passenger-capacity--3-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-23c61-N-305-passenger-capacity--3-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[21/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity 4.5
+  12) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity 4.5 
+
+    Error: BUG if saved - KAN-305 passenger capacity 4.5: HTTP 200 {"id":77,"companyCode":null,"name":"Toyota Fortuner - Dubai R 30562","resourceTypeId":55,"resourceTypeName":"Vehicle","resourceClass":2,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":9,"label":"Category","dataType":5,"valueText":"SUV","valueNumbe
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-bd3df--305-passenger-capacity-4-5-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-bd3df--305-passenger-capacity-4-5-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-bd3df--305-passenger-capacity-4-5-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-bd3df--305-passenger-capacity-4-5-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[22/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: passenger capacity 10,000
+  13) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: passenger capacity 10,000 
+
+    Error: BUG if saved - passenger capacity 10,000: HTTP 200 {"id":77,"companyCode":null,"name":"Toyota Fortuner - Dubai R 30562","resourceTypeId":55,"resourceTypeName":"Vehicle","resourceClass":2,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":9,"label":"Category","dataType":5,"valueText":"SUV","valueNumber":nu
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-a8bdb-d-passenger-capacity-10-000-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-a8bdb-d-passenger-capacity-10-000-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-a8bdb-d-passenger-capacity-10-000-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-a8bdb-d-passenger-capacity-10-000-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[23/39] [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 vehicle category "PLANE"
+  14) [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 vehicle category "PLANE" 
+
+    Error: BUG if saved - PAPI-181 vehicle category "PLANE": HTTP 200 {"id":77,"companyCode":null,"name":"Toyota Fortuner - Dubai R 30562","resourceTypeId":55,"resourceTypeName":"Vehicle","resourceClass":2,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":9,"label":"Category","dataType":5,"valueText":"PLANE","value
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:114:7
+
+    Error Context: test-results\resource-api-resource-vali-67c88-181-vehicle-category-PLANE--api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-67c88-181-vehicle-category-PLANE--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-67c88-181-vehicle-category-PLANE--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-67c88-181-vehicle-category-PLANE--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[24/39] [api] › tests\api\resource\api-resource-validation.spec.ts:117:3 › Resource API - bad edits are refused (record put back each time) › edit of a resource that does not exist answers 404
+[25/39] [api] › tests\api\resource\api-resource-validation.spec.ts:130:3 › Resource API - bad new resources are refused › PAPI-180 create with an empty name
+  15) [api] › tests\api\resource\api-resource-validation.spec.ts:130:3 › Resource API - bad new resources are refused › PAPI-180 create with an empty name 
+
+    Error: BUG if saved - create empty name: HTTP 201 {"id":78,"companyCode":null,"name":"","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueDate":"1988-06-14T00:00:00"
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:132:5
+
+    Error Context: test-results\resource-api-resource-vali-65814-0-create-with-an-empty-name-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-65814-0-create-with-an-empty-name-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-65814-0-create-with-an-empty-name-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-65814-0-create-with-an-empty-name-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[26/39] [api] › tests\api\resource\api-resource-validation.spec.ts:134:3 › Resource API - bad new resources are refused › PAPI-182 create a second driver called Farhan Siddiqui
+  16) [api] › tests\api\resource\api-resource-validation.spec.ts:134:3 › Resource API - bad new resources are refused › PAPI-182 create a second driver called Farhan Siddiqui 
+
+    Error: BUG if saved - create duplicate driver name: HTTP 201 {"id":79,"companyCode":null,"name":"Farhan Siddiqui","resourceTypeId":51,"resourceTypeName":"Driver","resourceClass":1,"isActive":true,"fieldValues":[{"resourceFieldDefinitionId":1,"label":"Date of Birth","dataType":3,"valueText":null,"valueNumber":null,"valueD
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {
+      50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);
+    > 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);
+         |                                             ^
+      52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);
+      53 | };
+      54 |
+        at refused (C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:51:45)
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\resource\api-resource-validation.spec.ts:136:5
+
+    Error Context: test-results\resource-api-resource-vali-b55bf-iver-called-Farhan-Siddiqui-api\error-context.md
+
+    Error Context: test-results\resource-api-resource-vali-b55bf-iver-called-Farhan-Siddiqui-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\resource-api-resource-vali-b55bf-iver-called-Farhan-Siddiqui-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\resource-api-resource-vali-b55bf-iver-called-Farhan-Siddiqui-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[27/39] [api] › tests\api\resource\api-resource-validation.spec.ts:138:3 › Resource API - bad new resources are refused › create a vehicle with the same name as own vehicle 77
+[28/39] [api] › tests\api\resource\api-resource-validation.spec.ts:142:3 › Resource API - bad new resources are refused › create with no fields at all (mandatory fields missing)
+[29/39] [api] › tests\api\resource\api-resource-validation.spec.ts:146:3 › Resource API - bad new resources are refused › empty body is refused with 400
+[30/39] [api] › tests\api\resource\api-resource-validation.spec.ts:152:3 › Resource API - mappings › PAPI-178 second PRIMARY vehicle for the same driver
+[31/39] [api] › tests\api\resource\api-resource-validation.spec.ts:155:3 › Resource API - mappings › PAPI-179 same pair in the other direction (vehicle -> driver)
+[32/39] [api] › tests\api\resource\api-resource-validation.spec.ts:158:3 › Resource API - mappings › same pair again
+[33/39] [api] › tests\api\resource\api-resource-validation.spec.ts:161:3 › Resource API - mappings › person to person
+[34/39] [api] › tests\api\resource\api-resource-validation.spec.ts:164:3 › Resource API - mappings › vehicle to vehicle
+[35/39] [api] › tests\api\resource\api-resource-validation.spec.ts:167:3 › Resource API - mappings › resource mapped to itself
+[36/39] [api] › tests\api\resource\api-resource-validation.spec.ts:170:3 › Resource API - mappings › unknown vehicle 99999999
+[37/39] [api] › tests\api\resource\api-resource-validation.spec.ts:173:3 › Resource API - mappings › negative ids
+[38/39] [api] › tests\api\resource\api-resource-validation.spec.ts:176:3 › Resource API - mappings › mapping list filtered by driver only holds that driver
+[39/39] [api] › tests\api\resource\api-resource-validation.spec.ts:179:3 › Resource API - mappings › no token: resources and mappings are refused (401)
+  16 failed
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-180 empty name 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-180 name of spaces only 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-182 same name as own driver Khalid Rahman 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-306 date of birth in the future (2030) 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: date of birth 1850 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 operating day "FUNDAY" 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 operating days not a list ("MON,TUE") 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 time slot "NIGHT" 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 city 999999 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity 0 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity -3 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: KAN-305 passenger capacity 4.5 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: passenger capacity 10,000 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:110:5 › Resource API - bad edits are refused (record put back each time) › refused: PAPI-181 vehicle category "PLANE" 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:130:3 › Resource API - bad new resources are refused › PAPI-180 create with an empty name 
+    [api] › tests\api\resource\api-resource-validation.spec.ts:134:3 › Resource API - bad new resources are refused › PAPI-182 create a second driver called Farhan Siddiqui 
+  23 passed (1.1m)

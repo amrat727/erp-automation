@@ -1,0 +1,54 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [api] › tests\api\core\api-core-company.spec.ts:35:3 › Core API: Company (own company) › mine: has the company details and the right code
+[2/14] [api] › tests\api\core\api-core-company.spec.ts:41:3 › Core API: Company (own company) › licenses add up: available = total - consumed, never negative
+[3/14] [api] › tests\api\core\api-core-company.spec.ts:46:3 › Core API: Company (own company) › licenses consumed = the number of ACTIVE users of the company
+[4/14] [api] › tests\api\core\api-core-company.spec.ts:51:3 › Core API: Company (own company) › get by id returns the same company as "mine"
+[5/14] [api] › tests\api\core\api-core-company.spec.ts:58:3 › Core API: Company (own company) › the settings pages answer 200: providers, payment settings, portal, agent credit, supplier connections
+[6/14] [api] › tests\api\core\api-core-company.spec.ts:66:3 › Core API: Company (own company) › another company cannot be read or changed (403/404, no data)
+[7/14] [api] › tests\api\core\api-core-company.spec.ts:79:3 › Core API: Company (own company) › the company admin cannot list, create or delete companies
+[8/14] [api] › tests\api\core\api-core-company.spec.ts:86:3 › Core API: Company (own company) › saving the company with its own unchanged values works and changes nothing
+[9/14] [api] › tests\api\core\api-core-company.spec.ts:94:3 › Core API: Company (own company) › edit: the description changes and is restored afterwards
+[10/14] [api] › tests\api\core\api-core-company.spec.ts:113:5 › Core API: Company - values that must be refused (BUG if it saves) › an email that is not an email is refused
+[11/14] [api] › tests\api\core\api-core-company.spec.ts:113:5 › Core API: Company - values that must be refused (BUG if it saves) › an empty company name is refused
+[12/14] [api] › tests\api\core\api-core-company.spec.ts:113:5 › Core API: Company - values that must be refused (BUG if it saves) › fewer licenses than are in use is refused
+[13/14] [api] › tests\api\core\api-core-company.spec.ts:113:5 › Core API: Company - values that must be refused (BUG if it saves) › a negative number of licenses is refused
+[14/14] [api] › tests\api\core\api-core-company.spec.ts:113:5 › Core API: Company - values that must be refused (BUG if it saves) › a company name over 150 characters is refused
+  1) [api] › tests\api\core\api-core-company.spec.ts:113:5 › Core API: Company - values that must be refused (BUG if it saves) › a company name over 150 characters is refused 
+
+    Error: a company name over 150 characters: HTTP 200 - saved fields: name
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "name",
+    + ]
+
+      120 |       const changed = UPDATE_KEYS.filter(k => k !== 'permissionOverrides' && JSON.stringify(now[k] ?? null) !== JSON.stringify(original[k]));
+      121 |       if (changed.length) await api.send('PUT', `${BASE}/${mine.id}`, original);     // put everything back
+    > 122 |       expect(changed, `${label}: HTTP ${res.status()} - saved fields: ${changed.join(', ')}`).toEqual([]);
+          |                                                                                               ^
+      123 |     });
+      124 |   }
+      125 | });
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\core\api-core-company.spec.ts:122:95
+
+    Error Context: test-results\core-api-core-company-Core-ec4d6-r-150-characters-is-refused-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\core-api-core-company-Core-ec4d6-r-150-characters-is-refused-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\core-api-core-company-Core-ec4d6-r-150-characters-is-refused-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [api] › tests\api\core\api-core-company.spec.ts:113:5 › Core API: Company - values that must be refused (BUG if it saves) › a company name over 150 characters is refused 
+  13 passed (14.5s)

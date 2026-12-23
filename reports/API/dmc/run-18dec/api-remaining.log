@@ -1,0 +1,76 @@
+
+Running 71 tests using 1 worker
+
+[1/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › page 0 -> no server error, valid JSON
+[2/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › negative page -> no server error, valid JSON
+[3/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › text page -> no server error, valid JSON
+[4/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › page size 0 -> no server error, valid JSON
+[5/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › negative page size -> no server error, valid JSON
+[6/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › page size 100000 -> no server error, valid JSON
+[7/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › no paging -> no server error, valid JSON
+[8/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › unknown sort -> no server error, valid JSON
+[9/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › IsActive text -> no server error, valid JSON
+[10/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › Filters garbage -> no server error, valid JSON
+[11/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › search 5000 chars -> no server error, valid JSON
+[12/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › search sql -> no server error, valid JSON
+[13/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › search null byte -> no server error, valid JSON
+[14/71] [api] › tests\api\other\api-remaining.spec.ts:45:33 › Packages edge: list › search unicode -> no server error, valid JSON
+[15/71] [api] › tests\api\other\api-remaining.spec.ts:49:3 › Packages edge: list › paging adds up to the total without overlap
+[16/71] [api] › tests\api\other\api-remaining.spec.ts:54:3 › Packages edge: list › unknown ids -> 404 on every single-package call; odd ids never 500
+[17/71] [api] › tests\api\other\api-remaining.spec.ts:62:3 › Packages edge: list › service options with odd filters never give a 500
+[18/71] [api] › tests\api\other\api-remaining.spec.ts:72:3 › Packages: own package create, edit, switch off › create, read back, never published by create
+[19/71] [api] › tests\api\other\api-remaining.spec.ts:78:3 › Packages: own package create, edit, switch off › edit of the package that create accepted (no hotel yet) is saved
+[20/71] [api] › tests\api\other\api-remaining.spec.ts:83:3 › Packages: own package create, edit, switch off › highlights and policies are saved
+[21/71] [api] › tests\api\other\api-remaining.spec.ts:87:3 › Packages: own package create, edit, switch off › publishing a package with no service is refused
+[22/71] [api] › tests\api\other\api-remaining.spec.ts:93:3 › Packages: own package create, edit, switch off › switch off with DELETE
+[23/71] [api] › tests\api\other\api-remaining.spec.ts:99:3 › Packages: create keeps isActive (stand-alone) › a package that create accepts can also be edited (create and edit apply the same rules)
+[24/71] [api] › tests\api\other\api-remaining.spec.ts:107:3 › Packages: create keeps isActive (stand-alone) › a package created with isActive=false stays inactive
+[25/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: empty name
+[26/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: name of only spaces
+[27/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: name of 300 characters
+[28/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: to date before from date
+[29/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: from date not a date
+[30/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: pax min 0
+[31/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: pax min -1
+[32/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: pax max below pax min
+[33/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: pax max 100000
+[34/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: nights 0
+[35/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: nights -1
+[36/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: nights 1000
+[37/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: book before -1
+[38/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: base price -1
+[39/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: base price 1e15
+[40/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: currency that does not exist
+[41/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: pricing type 99
+[42/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: package type 99
+[43/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: kind 99
+[44/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: price basis 99
+[45/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: city that does not exist
+[46/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: no city
+[47/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: theme that does not exist
+[48/71] [api] › tests\api\other\api-remaining.spec.ts:122:38 › Packages: input that must be refused › package create refused: description of 100000 characters
+[49/71] [api] › tests\api\other\api-remaining.spec.ts:126:3 › Packages: input that must be refused › a body that is not a package never gives a 500
+[50/71] [api] › tests\api\other\api-remaining.spec.ts:129:3 › Packages: input that must be refused › package image upload: a program, an html file and no file are refused
+[51/71] [api] › tests\api\other\api-remaining.spec.ts:143:3 › Tasks: create, edit, status, delete (own tasks for the logged-in user only) › create for the logged-in user, listed
+[52/71] [api] › tests\api\other\api-remaining.spec.ts:148:3 › Tasks: create, edit, status, delete (own tasks for the logged-in user only) › edit and status change are saved
+[53/71] [api] › tests\api\other\api-remaining.spec.ts:153:3 › Tasks: create, edit, status, delete (own tasks for the logged-in user only) › delete removes it
+[54/71] [api] › tests\api\other\api-remaining.spec.ts:159:3 › Tasks: status values (stand-alone, own task) › status values that do not exist are refused
+[55/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: empty title
+[56/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: title of only spaces
+[57/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: title of 1000 characters
+[58/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: due date not a date
+[59/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: due date in 1990
+[60/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: priority 99
+[61/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: priority -1
+[62/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: user that does not exist
+[63/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: company that does not exist
+[64/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: department that does not exist
+[65/71] [api] › tests\api\other\api-remaining.spec.ts:171:38 › Tasks: input that must be refused › task create refused: 500 assignees
+[66/71] [api] › tests\api\other\api-remaining.spec.ts:175:3 › Tasks: input that must be refused › unknown task id -> 404 on edit, status, delete; reorder with unknown ids never 500
+[67/71] [api] › tests\api\other\api-remaining.spec.ts:181:3 › Tasks: input that must be refused › task calendar with odd dates never gives a 500
+[68/71] [api] › tests\api\other\api-remaining.spec.ts:188:3 › Disruptions, notifications, calendar, activity: read and invalid input only › disruption list odd filters, unknown ids -> 404, nothing created
+[69/71] [api] › tests\api\other\api-remaining.spec.ts:210:3 › Disruptions, notifications, calendar, activity: read and invalid input only › notifications: list paging odd values, unknown id read -> 404, unread count answers
+[70/71] [api] › tests\api\other\api-remaining.spec.ts:216:3 › Disruptions, notifications, calendar, activity: read and invalid input only › calendar events with odd dates never give a 500
+[71/71] [api] › tests\api\other\api-remaining.spec.ts:219:3 › Disruptions, notifications, calendar, activity: read and invalid input only › activity search / detail / book with an empty or invalid body are refused before any supplier call
+  1 skipped
+  70 passed (49.1s)

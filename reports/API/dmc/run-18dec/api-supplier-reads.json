@@ -1,0 +1,1399 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/supplier/api-supplier-reads.spec.ts",
+      "--project=api",
+      "--workers=2",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\supplier\\api-supplier-reads.spec.ts",
+      "file": "api/supplier/api-supplier-reads.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Supplier API: list, detail, summary",
+          "file": "api/supplier/api-supplier-reads.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "list rows have the standard fields and a known status",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1545,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:10.901Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-c97d4ba7a08ce680aa2f",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 13,
+              "column": 3
+            },
+            {
+              "title": "supplier codes are unique and filled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 707,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:13.105Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-f710813875e072e981ad",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "ids are unique, and the total count matches the rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 814,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:13.860Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-77c23f54a9085a5aa659",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "summary adds up: approved + on hold + blocked = active, active <= total",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 302,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:14.695Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-b064a44570ea6fd15643",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "summary numbers match the list (status counts of ACTIVE suppliers, total = all rows)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 800,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:15.022Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-77d33a872f73e9d0702c",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 44,
+              "column": 3
+            },
+            {
+              "title": "detail (/supplier/suppliers/{id}) agrees with the list row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3685,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:15.846Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-f300ce0460c2bd030931",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "the second detail (/suppliers/{id}) agrees with the first on id, code, name, status, active",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3686,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:19.559Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-25cef891a61627758386",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "the supplier lookup (/suppliers) respects take and activeOnly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 537,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:23.261Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-4f9e5ab0a14f1c508c0b",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 71,
+              "column": 3
+            },
+            {
+              "title": "the supplier lookup search finds a supplier by part of its name, in any capitals",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 751,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:23.831Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-fda205741fa1e4b3f4ac",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "approved suppliers have a default currency, a city and at least one service type",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 97745,
+                      "error": {
+                        "message": "SyntaxError: Unexpected end of JSON input",
+                        "stack": "SyntaxError: Unexpected end of JSON input\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-reads.spec.ts:91:17",
+                        "location": {
+                          "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-reads.spec.ts",
+                          "column": 17,
+                          "line": 91
+                        },
+                        "snippet": " \u001b[90m 89 |\u001b[39m       \u001b[36mconst\u001b[39m cur \u001b[33m=\u001b[39m rows(\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(\u001b[32m`/supplier/suppliers/${s.id}/currencies`\u001b[39m))\u001b[33m.\u001b[39mjson())\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39mcur\u001b[33m.\u001b[39msome((c\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39misDefault)) problems\u001b[33m.\u001b[39mpush(\u001b[32m`${s.name}: no default currency`\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 91 |\u001b[39m       \u001b[36mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(\u001b[32m`/suppliers/${s.id}`\u001b[39m))\u001b[33m.\u001b[39mjson()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 92 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39md\u001b[33m.\u001b[39mcityId) problems\u001b[33m.\u001b[39mpush(\u001b[32m`${s.name}: no city`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 93 |\u001b[39m       \u001b[36mif\u001b[39m (\u001b[33m!\u001b[39m\u001b[33mString\u001b[39m(d\u001b[33m.\u001b[39msupplierProducts \u001b[33m??\u001b[39m \u001b[32m''\u001b[39m)\u001b[33m.\u001b[39mtrim()) problems\u001b[33m.\u001b[39mpush(\u001b[32m`${s.name}: no service type`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 94 |\u001b[39m     }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-reads.spec.ts",
+                            "column": 17,
+                            "line": 91
+                          },
+                          "message": "SyntaxError: Unexpected end of JSON input\n\n  89 |       const cur = rows(await (await api.get(`/supplier/suppliers/${s.id}/currencies`)).json());\n  90 |       if (!cur.some((c: any) => c.isDefault)) problems.push(`${s.name}: no default currency`);\n> 91 |       const d = await (await api.get(`/suppliers/${s.id}`)).json();\n     |                 ^\n  92 |       if (!d.cityId) problems.push(`${s.name}: no city`);\n  93 |       if (!String(d.supplierProducts ?? '').trim()) problems.push(`${s.name}: no service type`);\n  94 |     }\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-reads.spec.ts:91:17"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:04:24.616Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\supplier-api-supplier-read-44225-d-at-least-one-service-type-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\supplier-api-supplier-read-44225-d-at-least-one-service-type-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-reads.spec.ts",
+                        "column": 17,
+                        "line": 91
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-1af3a5d95d052301f71b",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 85,
+              "column": 3
+            },
+            {
+              "title": "the Active filter works and the Blocked ones are the inactive-or-blocked rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16065,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:06:03.232Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-afb80b8639941741ace3",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 98,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Supplier API: every supplier answers every sub-resource without a server error",
+          "file": "api/supplier/api-supplier-reads.spec.ts",
+          "line": 104,
+          "column": 6,
+          "specs": [
+            {
+              "title": "GET /supplier/suppliers/{id}/addresses for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10170,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:06:20.471Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-7b1fc40126fdc65a5c81",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /supplier/suppliers/{id}/contacts?page=1&pageSize=50 for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8493,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:06:30.667Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-cde20eee60f8bdd357eb",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/{id}/contacts for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8594,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:06:39.177Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-92fcee80674965ededed",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /supplier/suppliers/{id}/currencies for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8761,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:06:47.788Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-3722da9e4d14d58222d5",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /supplier/suppliers/{id}/documents for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7984,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:06:56.572Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-b56768bc31bbed5375ee",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/{id}/content for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8333,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:07:04.578Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-1efc8eff8342b49d3333",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/{id}/products for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:07:12.944Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-2b4d5732351451f6210c",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/{id}/service-categories for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8200,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:07:21.204Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-ac6a9cb2c7c6a8ae6ca9",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/service-catalog?supplierId={id} for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8182,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:07:29.419Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-430b3b70af467209e2be",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/{id}/change-requests for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7934,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:07:37.621Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-7c6548a35e16af1060c2",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/{id}/invoice-submissions for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8340,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:07:45.569Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-e2f498a8b6a5205a5e47",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            },
+            {
+              "title": "GET /suppliers/{id}/redemptions?take=5 for all suppliers: 200 and valid JSON",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8167,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:07:53.930Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-26c7bc8f5951adc56f15",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 112,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Supplier API: rules that must hold on the existing data",
+          "file": "api/supplier/api-supplier-reads.spec.ts",
+          "line": 126,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every supplier with currencies has exactly ONE default currency, and no currency twice",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:08:02.111Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-ad3d6bedb1b9f772672b",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 128,
+              "column": 3
+            },
+            {
+              "title": "payment term days are between 0 and 365",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8499,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:08:10.389Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-60727ca803a962423e50",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 140,
+              "column": 3
+            },
+            {
+              "title": "contact emails are filled and not repeated inside one supplier",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:08:18.909Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-497c76ca9950a7ca70ac",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 147,
+              "column": 3
+            },
+            {
+              "title": "names have no leading or trailing spaces",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 534,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:08:27.193Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-4b6d389887ba2e8f13bf",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 158,
+              "column": 3
+            },
+            {
+              "title": "only one primary contact per supplier",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8591,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:08:27.744Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f6dabd5966d15565e6b-5a5b19504e54fd8803ba",
+              "file": "api/supplier/api-supplier-reads.spec.ts",
+              "line": 162,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:04:10.077Z",
+    "duration": 266459.784,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

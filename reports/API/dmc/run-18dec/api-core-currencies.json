@@ -1,0 +1,974 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/core/api-core-currencies.spec.ts",
+      "--project=api",
+      "--workers=2",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\core\\api-core-currencies.spec.ts",
+      "file": "api/core/api-core-currencies.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Core API: Currencies",
+          "file": "api/core/api-core-currencies.spec.ts",
+          "line": 19,
+          "column": 15,
+          "specs": [
+            {
+              "title": "every company currency exists in the reference list with the same code and name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 19,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:35.826Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 19,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-f75abbf743fce48237d8",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "the company currency AED is listed, active, and readable by id",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 19,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 309,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:37.428Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 19,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-4ef9e7e3ae238e4def9a",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "add a currency (created or re-activated)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 19,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "DMC: adding / editing / deactivating a real currency would touch accounting data - only reads and refused input run here",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 37,
+                        "column": 71
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:37.788Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 19,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "DMC: adding / editing / deactivating a real currency would touch accounting data - only reads and refused input run here",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 37,
+                            "column": 71
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-58cd991acdb692dd51b3",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "the same currency (code) as an existing one is refused and not saved twice",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 19,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1120,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:37.806Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 19,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-0982a1e66472eac7f1ff",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 38,
+              "column": 3
+            },
+            {
+              "title": "search by code and by name finds it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 19,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 611,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:38.945Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 19,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-c613fe35fa432262003d",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "deactivate (DELETE): inactive, record stays, filters follow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 19,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "DMC: adding / editing / deactivating a real currency would touch accounting data - only reads and refused input run here",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 51,
+                        "column": 90
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:39.584Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 19,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "DMC: adding / editing / deactivating a real currency would touch accounting data - only reads and refused input run here",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 51,
+                            "column": 90
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-746201060a3079cbc2b8",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "unknown id gives 404 on get, edit and delete",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                        "line": 19,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 800,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:39.604Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\core\\api-core-currencies.spec.ts",
+                            "line": 19,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-82ff48e241e32c88266d",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 52,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Core API: Currencies - values that must be refused (BUG if it saves)",
+          "file": "api/core/api-core-currencies.spec.ts",
+          "line": 59,
+          "column": 6,
+          "specs": [
+            {
+              "title": "an empty code is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 792,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:40.427Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-dec9b750c8007bd1ec58",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 69,
+              "column": 5
+            },
+            {
+              "title": "an empty name is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 758,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:41.240Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-f5cfae9c1602b0e96cb1",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 69,
+              "column": 5
+            },
+            {
+              "title": "a currency that is not in the reference list is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:42.024Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-e65b2870b94a2d0392eb",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 69,
+              "column": 5
+            },
+            {
+              "title": "a code of 2 letters is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 838,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:42.832Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-ffac4e9cc36fa54db89a",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 69,
+              "column": 5
+            },
+            {
+              "title": "a code of 10 letters is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 751,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T04:33:43.689Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e777f1d54125bd14a1ea-d05642c1dffb927bbd4f",
+              "file": "api/core/api-core-currencies.spec.ts",
+              "line": 69,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T04:33:35.013Z",
+    "duration": 9543.765,
+    "expected": 10,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

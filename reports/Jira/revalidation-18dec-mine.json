@@ -1,0 +1,166 @@
+[
+ {
+  "key": "KAN-220",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own reservation 000810 (Kapoor family, 22-25 Mar 2027): the hotel line was moved to 23-25 Mar (2 nights) and saved: the API answered 200, cost 1,323.00 became 982.80. It was then moved back to 22-25 Mar. On screen, the hotel date field in the itinerary grid opens a check-in / check-out calendar.",
+  "shots": [
+   "reports/Jira/rt18/KAN-288-2.png"
+  ]
+ },
+ {
+  "key": "KAN-288",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810 > Itinerary > hotel calendar. The hint says \"3 nights - pick check-in, then check-out\". 1st click on 23 Mar: the title changes to \"Select check-out\". 2nd click on 26 Mar: the line shows \"23 Mar - 26 Mar\" and \"Save 1 change\" appears. The change was not saved.",
+  "shots": [
+   "reports/Jira/rt18/KAN-288-0.png",
+   "reports/Jira/rt18/KAN-288-2.png"
+  ]
+ },
+ {
+  "key": "KAN-289",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own quote QT-000222 published (stage Published), then the Evening Desert Safari line was deleted: the stage went back to Draft at once. History shows \"Stage Published -> Draft\".",
+  "shots": []
+ },
+ {
+  "key": "KAN-291",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): QT-000222 > Document > Print / PDF: the last line now shows the company contact from Content Studio > Branding (support e-mail and +971 4 555 0100). \"ops@agency.example\" and \"+91 98200 11223\" are gone.",
+  "shots": [
+   "reports/Jira/rt18/KAN-291-1.png"
+  ]
+ },
+ {
+  "key": "KAN-292",
+  "result": "reopen",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Dates are fixed: one format everywhere (\"15 - 18 Mar 2027\", \"Day 1 - 15 Mar 2027\", \"16 Mar 2027\"). Still missing: the hotel line has no meal plan. \"Courtyard Room - 1 x Double - Bastakiya Courtyard Hotel 15 - 18 Mar 2027 - 3 nights - 2 guests AED 1,134.00\", although the line is Room Only (price breakdown mealPlanCode RO). Expected: the meal plan (Room Only) is printed on the hotel line.",
+  "shots": [
+   "reports/Jira/rt18/KAN-291-1.png"
+  ]
+ },
+ {
+  "key": "KAN-293",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): QT-000222 published at 12:36 PM, changed, and published again at 12:59 PM (IST). History > Published at: \"18 Dec 2026, 12:36 PM -> 18 Dec 2026, 12:59 PM\". Both values are local time now.",
+  "shots": [
+   "reports/Jira/rt18/KAN-293-1.png"
+  ]
+ },
+ {
+  "key": "KAN-294",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Window 1500 px, reservation 000810 > Itinerary: COST and SELL columns are both visible and nothing lies under the header icons; the agent name ends in \"Ar...\". After changing a price on quote QT-000224 the button reads \"Save all Ctrl+S\" (no more Mac sign). Not part of this ticket, raised separately: the header TOTAL is now cut to \"AED 2,...\" at 1500 px.",
+  "shots": [
+   "reports/Jira/rt18/KAN-294-1.png",
+   "reports/Jira/rt18/KAN-294-2.png"
+  ]
+ },
+ {
+  "key": "KAN-295",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 (4 nights): Dubai hotel set to 9 nights is refused with 400 INVALID_STAY_NIGHTS, \"Service 1: Courtyard Room is 9 nights from day 1, past the package's 4 nights - from day 1 it can be 4 nights at most.\" Nothing saved.",
+  "shots": []
+ },
+ {
+  "key": "KAN-296",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own reservation 000810 (2 adults + 1 child) changed to 3 adults. \"to check\" now lists \"Check the travellers on the products - 4 products are booked for fewer people than the reservation (3 adults, 1 child)\". Set back to 2 adults afterwards.",
+  "shots": [
+   "reports/Jira/rt18/KAN-296-1.png"
+  ]
+ },
+ {
+  "key": "KAN-297",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810: Sell \"-50\" on the City Tour line stays \"-50\" with the message \"The price cannot be negative\" and no Save button. Travellers > Add Traveller, birth date 14 May 2030: the date stays and shows \"Birth date cannot be in the future\". Nothing saved.",
+  "shots": [
+   "reports/Jira/rt18/KAN-297-1.png",
+   "reports/Jira/rt18/KAN-297-2.png"
+  ]
+ },
+ {
+  "key": "KAN-298",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Package 90 added to new own quote QT-000222 (2 adults, 15 Mar 2027): hotel line \"Courtyard Room - 1 x Double\", AED 1,134.00, which matches the Double rate. Before, it was 2 x Single, AED 2,041.20.",
+  "shots": []
+ },
+ {
+  "key": "KAN-299",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Static package 89 (base price AED 1,325.50 per person) added to own quote QT-000224 (2 adults, 10 Mar 2027): the line is sold at AED 2,651.00 (= 2 x 1,325.50), with cost 1,134.00.",
+  "shots": []
+ },
+ {
+  "key": "KAN-300",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Package preview and package list now warn. Package 89 with 1 adult: \"is for 2 to 4 guests - this trip has 1\". Package 90 for 10 Jul 2027: \"is sold for travel from 1 Mar 2027 to 31 Mar 2027 - this trip starts 10 Jul 2027\". Package 90 for today: also \"is booked at least 3 days before travel - 18 Dec 2026 is 0 days away\". The list for a 2-night stay adds \"is 3 nights - this stay is 2 nights\". The add call takes a startDate.",
+  "shots": []
+ },
+ {
+  "key": "KAN-302",
+  "result": "reopen",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): The hotel part is fixed: new own reservation 000810 from package 90, 22-25 Mar 2027, 2 adults + 1 child. The hotel is added as \"Courtyard Room - 1 x Triple\" AED 1,323.00 and all 4 services are for 2 adults + 1 child. BUT the new \"to check\" item is wrong: on every package reservation it says \"Add the hotel - The reservation came from a package, but no hotel is on its itinerary\", although the hotel IS on the itinerary. Seen on 000810 (Courtyard Room), 000693 (Courtyard Room) and 000695 (Courtyard Room + Wonderful Room). Expected: this item shows only when no hotel line exists.",
+  "shots": [
+   "reports/Jira/rt18/NEW-tocheck-hotel.png"
+  ]
+ },
+ {
+  "key": "KAN-303",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 > Services > Edit > Add Services > Excursion > Day 4 > Dubai > Dhow Cruise Dinner - Dubai Marina > Next. Start time 25:99 shows \"Enter a time like 2:30 PM\" and \"Add 1\" stays disabled. Nothing saved.",
+  "shots": [
+   "reports/Jira/rt18/KAN-303-1.png"
+  ]
+ },
+ {
+  "key": "KAN-304",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810, transfer line 534 > Service voucher > View: VCH-000810-534 now prints \"Start time 14:30\", \"Pick-up DXB\" and \"Drop-off Bastakiya Courtyard Hotel\".",
+  "shots": [
+   "reports/Jira/rt18/KAN-304-1.png"
+  ]
+ },
+ {
+  "key": "KAN-308",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810 > Itinerary > open the transfer line, window 1500 px: the start time shows \"02:30 PM\" in full, not cut.",
+  "shots": [
+   "reports/Jira/rt18/KAN-308-1.png"
+  ]
+ },
+ {
+  "key": "KAN-309",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Package 93 added to own quote QT-000225 and package 90 to own reservation 000810: the transfer lines now have startTime (11:00 / 14:30), pickupPoint and dropoffPoint filled, e.g. \"Bastakiya Courtyard Hotel\" -> \"W Abu Dhabi - Yas Island\". The service details show them too.",
+  "shots": []
+ },
+ {
+  "key": "KAN-310",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93: Dubai hotel 3 nights from day 1 plus Abu Dhabi hotel from day 3 is refused with 400 INVALID_STAY_NIGHTS, \"Services 1 and 2: Courtyard Room and Wonderful Room both take night 3 - a guest sleeps in one hotel a night.\" Nothing saved.",
+  "shots": []
+ },
+ {
+  "key": "KAN-311",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 > remove Abu Dhabi from Cities: refused with 400 CITY_IN_USE, \"Abu Dhabi still has Wonderful Room, Abu Dhabi City Tour ... in the package - remove them on the Services tab first, or keep the city.\" Package unchanged.",
+  "shots": []
+ },
+ {
+  "key": "KAN-312",
+  "result": "fixed",
+  "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 > Services > Edit, Dubai hotel set to 1 night: the screen shows \"Night 2 has no hotel - guests then book it themselves.\" Saving is still allowed, as the ticket said a full block may not be wanted. Not saved. Note: the API itself (PUT services / publish) returns no warning, only the screen.",
+  "shots": [
+   "reports/Jira/rt18/KAN-312-1.png"
+  ]
+ },
+ {
+  "key": null,
+  "result": "new",
+  "summary": "BUG-437: Reservation header at 1500 px: TOTAL is cut to \"AED 2,...\" and the agent to \"Ar...\" - neither can be read",
+  "description": "Screen: Reservation > header | Severity: Low\nSteps: window 1500 px wide (Windows, side menu open). Open a reservation, e.g. 000810 (total AED 2,167.73, agent Arabian Gulf Holidays LLC).\nActual: the header shows TOTAL \"AED 2,...\" and AGENT \"Ar...\". The total of the booking cannot be read without opening Pricing, and the agent name is only 2 letters. There is free space in the header row (the title area is wide).\nExpected: the total is always shown in full (it is the most important figure), and the agent name is readable (wrap or use the free space). Seen after the KAN-294 fix, build d6d347b6, company DMC, 18 Dec 2026.",
+  "shots": [
+   "reports/Jira/rt18/KAN-294-1.png"
+  ]
+ }
+]

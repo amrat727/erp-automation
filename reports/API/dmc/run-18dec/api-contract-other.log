@@ -1,0 +1,112 @@
+
+Running 75 tests using 1 worker
+
+[1/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › page 0 -> no server error, valid JSON
+[2/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › negative page -> no server error, valid JSON
+[3/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › text page -> no server error, valid JSON
+[4/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › page size 0 -> no server error, valid JSON
+[5/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › negative page size -> no server error, valid JSON
+[6/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › page size 100000 -> no server error, valid JSON
+[7/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › no paging -> no server error, valid JSON
+[8/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › status text -> no server error, valid JSON
+[9/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › status 99 -> no server error, valid JSON
+[10/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › Active text -> no server error, valid JSON
+[11/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › supplier text -> no server error, valid JSON
+[12/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › supplier that does not exist -> no server error, valid JSON
+[13/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › service type 99 -> no server error, valid JSON
+[14/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › ValidToBefore garbage -> no server error, valid JSON
+[15/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › ExpiringInDays -5 -> no server error, valid JSON
+[16/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › ExpiringInDays huge -> no server error, valid JSON
+[17/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › ExpiringInDays 30 -> no server error, valid JSON
+[18/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › search 5000 chars -> no server error, valid JSON
+[19/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › search sql -> no server error, valid JSON
+[20/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › search percent -> no server error, valid JSON
+[21/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › search null byte -> no server error, valid JSON
+[22/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › search unicode -> no server error, valid JSON
+[23/75] [api] › tests\api\contract\api-contract-other.spec.ts:45:5 › Contract API edge: the contract list › search html -> no server error, valid JSON
+[24/75] [api] › tests\api\contract\api-contract-other.spec.ts:51:3 › Contract API edge: the contract list › paging: pages do not overlap and add up to the total
+[25/75] [api] › tests\api\contract\api-contract-other.spec.ts:57:3 › Contract API edge: the contract list › filters: Active and Status return only matching rows
+[26/75] [api] › tests\api\contract\api-contract-other.spec.ts:61:3 › Contract API edge: the contract list › filter by supplier returns only that supplier
+[27/75] [api] › tests\api\contract\api-contract-other.spec.ts:67:3 › Contract API edge: the contract list › search finds a contract by its name
+  1) [api] › tests\api\contract\api-contract-other.spec.ts:67:3 › Contract API edge: the contract list › search finds a contract by its name 
+
+    Error: Search by name
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      68 |     const m = await makeContract(api, 'findme', {}, made);
+      69 |     const l = rows(await (await api.get(`${CONTRACTS}?Page=1&PageSize=50&Search=${encodeURIComponent(m.body.contractName)}`)).json());
+    > 70 |     expect(l.some((c: any) => c.id === m.id), 'Search by name').toBe(true);
+         |                                                                 ^
+      71 |   });
+      72 | });
+      73 |
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\contract\api-contract-other.spec.ts:70:65
+
+    Error Context: test-results\contract-api-contract-othe-ec705-inds-a-contract-by-its-name-api\error-context.md
+
+    Error Context: test-results\contract-api-contract-othe-ec705-inds-a-contract-by-its-name-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contract-api-contract-othe-ec705-inds-a-contract-by-its-name-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contract-api-contract-othe-ec705-inds-a-contract-by-its-name-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[28/75] [api] › tests\api\contract\api-contract-other.spec.ts:77:5 › Contract API edge: unknown and malformed ids › GET /suppliers/services/contracts/{id}: an id that does not exist -> 404
+[29/75] [api] › tests\api\contract\api-contract-other.spec.ts:78:5 › Contract API edge: unknown and malformed ids › GET /suppliers/services/contracts/{id}: 0, -1, text, huge -> 4xx, never 500
+[30/75] [api] › tests\api\contract\api-contract-other.spec.ts:77:5 › Contract API edge: unknown and malformed ids › GET /suppliers/services/allotments/{id}: an id that does not exist -> 404
+[31/75] [api] › tests\api\contract\api-contract-other.spec.ts:78:5 › Contract API edge: unknown and malformed ids › GET /suppliers/services/allotments/{id}: 0, -1, text, huge -> 4xx, never 500
+[32/75] [api] › tests\api\contract\api-contract-other.spec.ts:77:5 › Contract API edge: unknown and malformed ids › GET /suppliers/services/promotions/{id}: an id that does not exist -> 404
+[33/75] [api] › tests\api\contract\api-contract-other.spec.ts:78:5 › Contract API edge: unknown and malformed ids › GET /suppliers/services/promotions/{id}: 0, -1, text, huge -> 4xx, never 500
+[34/75] [api] › tests\api\contract\api-contract-other.spec.ts:82:3 › Contract API edge: unknown and malformed ids › writes on ids that do not exist -> 404
+[35/75] [api] › tests\api\contract\api-contract-other.spec.ts:92:3 › Contract API edge: unknown and malformed ids › lists for a supplier / service type that does not exist
+[36/75] [api] › tests\api\contract\api-contract-other.spec.ts:99:3 › Contract API edge: unknown and malformed ids › upload template and operations dashboards answer without a 500
+[37/75] [api] › tests\api\contract\api-contract-other.spec.ts:104:3 › Contract API edge: unknown and malformed ids › contract upload: a text file and no file are refused
+[38/75] [api] › tests\api\contract\api-contract-other.spec.ts:110:3 › Contract API edge: unknown and malformed ids › bulk: preview with unknown ids and odd actions never gives a 500 and changes nothing
+[39/75] [api] › tests\api\contract\api-contract-other.spec.ts:115:3 › Contract API edge: unknown and malformed ids › rate quote: bad input is refused, never a 500
+[40/75] [api] › tests\api\contract\api-contract-other.spec.ts:132:3 › Contract API: allotments › create, list, read back
+[41/75] [api] › tests\api\contract\api-contract-other.spec.ts:140:3 › Contract API: allotments › edit is saved
+[42/75] [api] › tests\api\contract\api-contract-other.spec.ts:146:3 › Contract API: allotments › deactivate and activate, release answers without a 500
+[43/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: empty name
+[44/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: name of only spaces
+[45/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: name of 300 characters
+[46/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: valid to before valid from
+[47/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: valid from not a date
+[48/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: allotment type 99
+[49/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: pooled units -1
+[50/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: release days -1
+[51/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: release days 100000
+[52/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: product that does not exist
+[53/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: contract that does not exist
+[54/75] [api] › tests\api\contract\api-contract-other.spec.ts:163:5 › Contract API: allotment input that must be refused › allotment create refused: a block with -5 units
+[55/75] [api] › tests\api\contract\api-contract-other.spec.ts:180:3 › Contract API: promotions › create, list, read back, always saved as Draft
+[56/75] [api] › tests\api\contract\api-contract-other.spec.ts:190:3 › Contract API: promotions › edit is saved
+[57/75] [api] › tests\api\contract\api-contract-other.spec.ts:196:3 › Contract API: promotions › status: Approved is refused (supplier On hold), value 99 is refused, deactivate / activate work
+[58/75] [api] › tests\api\contract\api-contract-other.spec.ts:206:3 › Contract API: promotion status on create › a status sent on create (99, Approved) is never stored as sent
+[59/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: empty name
+[60/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: name of only spaces
+[61/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: name of 300 characters
+[62/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: sell to before sell from
+[63/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: sell from not a date
+[64/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: min nights above max nights
+[65/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: min nights -1
+[66/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: book before -1
+[67/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: currency that does not exist
+[68/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: rate for 99
+[69/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: contract that does not exist
+[70/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: product that does not exist
+[71/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: combinable with a promotion that does not exist
+[72/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: a discount of -10
+[73/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: a discount with dates the wrong way round
+[74/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: a discount for a product that does not exist
+[75/75] [api] › tests\api\contract\api-contract-other.spec.ts:223:5 › Contract API: promotion input that must be refused › promotion create refused: a discount of 150 percent
+  1 failed
+    [api] › tests\api\contract\api-contract-other.spec.ts:67:3 › Contract API edge: the contract list › search finds a contract by its name 
+  74 passed (54.8s)

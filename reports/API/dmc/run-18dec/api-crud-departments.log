@@ -1,0 +1,12 @@
+
+Running 8 tests using 1 worker
+
+[1/8] [api] › tests\api\core\api-crud-departments.spec.ts:24:3 › API CRUD: Departments › create (or switch our own inactive one back on) returns the department active
+[2/8] [api] › tests\api\core\api-crud-departments.spec.ts:36:3 › API CRUD: Departments › creating the same name again is refused
+[3/8] [api] › tests\api\core\api-crud-departments.spec.ts:42:3 › API CRUD: Departments › get by id returns the same department
+[4/8] [api] › tests\api\core\api-crud-departments.spec.ts:48:3 › API CRUD: Departments › edit changes the name
+[5/8] [api] › tests\api\core\api-crud-departments.spec.ts:54:3 › API CRUD: Departments › deactivate keeps the record but marks it inactive
+[6/8] [api] › tests\api\core\api-crud-departments.spec.ts:60:3 › API CRUD: Departments › unknown id gives 404, not a server error
+[7/8] [api] › tests\api\core\api-crud-departments.spec.ts:66:3 › API CRUD: Departments › delete deactivates it (204) and keeps the record
+[8/8] [api] › tests\api\core\api-crud-departments.spec.ts:77:1 › an empty or blank name is refused (BUG if it saves)
+  8 passed (7.5s)

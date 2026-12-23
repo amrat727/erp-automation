@@ -1,0 +1,34 @@
+
+Running 30 tests using 1 worker
+
+[1/30] [api] › tests\api\platform\api-platform-reads.spec.ts:36:3 › Platform security (reads): no token and bad tokens are refused with 401 › no token -> 401 on every platform GET endpoint
+[2/30] [api] › tests\api\platform\api-platform-reads.spec.ts:41:3 › Platform security (reads): no token and bad tokens are refused with 401 › garbage token, unsigned (alg none) token and a token with a broken signature -> 401
+[3/30] [api] › tests\api\platform\api-platform-reads.spec.ts:54:3 › Chat: reads › contacts: list of people of the own company, no secrets
+[4/30] [api] › tests\api\platform\api-platform-reads.spec.ts:61:3 › Chat: reads › contacts: only users of the own company (the platform "Pilot Support" user is recorded, not failed)
+[5/30] [api] › tests\api\platform\api-platform-reads.spec.ts:71:3 › Chat: reads › conversations (with and without archived), search and moderation answer with lists
+[6/30] [api] › tests\api\platform\api-platform-reads.spec.ts:76:3 › Chat: reads › search with odd values never gives a 500
+[7/30] [api] › tests\api\platform\api-platform-reads.spec.ts:83:3 › Chat: reads › conversations of other people / other companies cannot be read (ids 1..5 that are not ours)
+[8/30] [api] › tests\api\platform\api-platform-reads.spec.ts:94:3 › Chat: reads › unknown and odd ids (GET): 404 / 400, never 200 or 500
+[9/30] [api] › tests\api\platform\api-platform-reads.spec.ts:100:3 › Chat: reads › moderation messages of an unknown conversation -> 404
+[10/30] [api] › tests\api\platform\api-platform-reads.spec.ts:107:3 › Help: reads › help, manage and options answer with sections / articles / screens
+[11/30] [api] › tests\api\platform\api-platform-reads.spec.ts:113:3 › Help: reads › every article listed in help can be opened by id and matches the list
+[12/30] [api] › tests\api\platform\api-platform-reads.spec.ts:118:3 › Help: reads › the reader list only shows published articles
+[13/30] [api] › tests\api\platform\api-platform-reads.spec.ts:122:3 › Help: reads › unknown and odd article ids (GET) -> 404 / 400, never 500
+[14/30] [api] › tests\api\platform\api-platform-reads.spec.ts:132:3 › Intelligence: datasets (reads) › datasets list and one dataset: fields with types
+[15/30] [api] › tests\api\platform\api-platform-reads.spec.ts:138:3 › Intelligence: datasets (reads) › datasets do not offer system / security tables of the platform
+[16/30] [api] › tests\api\platform\api-platform-reads.spec.ts:144:3 › Intelligence: datasets (reads) › dataset values only contain the own company's data (agent names = own agent list)
+[17/30] [api] › tests\api\platform\api-platform-reads.spec.ts:149:3 › Intelligence: datasets (reads) › unknown dataset / field and odd values never give a 500
+[18/30] [api] › tests\api\platform\api-platform-reads.spec.ts:157:3 › Intelligence: datasets (reads) › search with SQL text in dataset values finds nothing (no injection)
+[19/30] [api] › tests\api\platform\api-platform-reads.spec.ts:165:3 › Data retention and system configuration: reads › retention catalog and policies: every module has a policy, anchors and fields come from the catalog
+[20/30] [api] › tests\api\platform\api-platform-reads.spec.ts:171:3 › Data retention and system configuration: reads › retention log and record reads: odd paging never 500, unknown records -> 4xx
+[21/30] [api] › tests\api\platform\api-platform-reads.spec.ts:177:3 › Data retention and system configuration: reads › configuration: every value belongs to a definition and is one of its options
+[22/30] [api] › tests\api\platform\api-platform-reads.spec.ts:184:3 › Data retention and system configuration: reads › environment settings: company admin is refused, or answered without secrets
+[23/30] [api] › tests\api\platform\api-platform-reads.spec.ts:194:3 › Company e-mail sending: reads › own company: settings readable, the SMTP password is never returned
+[24/30] [api] › tests\api\platform\api-platform-reads.spec.ts:200:3 › Company e-mail sending: reads › other / unknown company ids: GET is refused
+[25/30] [api] › tests\api\platform\api-platform-reads.spec.ts:209:3 › Notifications: reads › types: list of type + count
+[26/30] [api] › tests\api\platform\api-platform-reads.spec.ts:213:3 › Notifications: reads › types counts = notifications in the list per type
+[27/30] [api] › tests\api\platform\api-platform-reads.spec.ts:222:3 › Auth, health and CRM feedback: reads › me and userdetails: own user and company, no secrets
+[28/30] [api] › tests\api\platform\api-platform-reads.spec.ts:226:3 › Auth, health and CRM feedback: reads › submenu: unknown and odd parent ids never 500
+[29/30] [api] › tests\api\platform\api-platform-reads.spec.ts:231:3 › Auth, health and CRM feedback: reads › health: anonymous 200, no internal details
+[30/30] [api] › tests\api\platform\api-platform-reads.spec.ts:235:3 › Auth, health and CRM feedback: reads › crm feedback: summary adds up, odd filters never 500
+  30 passed (1.1m)

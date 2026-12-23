@@ -1,0 +1,177 @@
+
+Running 139 tests using 1 worker
+
+[1/139] [api] › tests\api\other\api-products-external.spec.ts:93:3 › Products API: hotel search (valid) and details › hotel search Dubai, 2 nights, 2 adults: offers with price > 0, currency, a session id; no 500
+[2/139] [api] › tests\api\other\api-products-external.spec.ts:116:3 › Products API: hotel search (valid) and details › hotel details and room detail with the session answer (no 500); a wrong hotel / room id is refused
+[3/139] [api] › tests\api\other\api-products-external.spec.ts:131:3 › Products API: hotel search (valid) and details › contracted images: unknown hotel / room / product never 500
+[4/139] [api] › tests\api\other\api-products-external.spec.ts:146:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: check-in in the past
+[5/139] [api] › tests\api\other\api-products-external.spec.ts:146:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: check-out before check-in
+[6/139] [api] › tests\api\other\api-products-external.spec.ts:146:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: check-out = check-in (0 nights)
+[7/139] [api] › tests\api\other\api-products-external.spec.ts:146:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: 0 adults in the room
+[8/139] [api] › tests\api\other\api-products-external.spec.ts:146:38 › Products API: hotel search input that must be refused (each is one search) › hotel search refused: -1 adults
+[9/139] [api] › tests\api\other\api-products-external.spec.ts:152:204 › Products API: hotel search input that must be refused (each is one search) › BUG PAPI-158 (rule 8 Dec): hotel search 99 adults in one room -> 400 validation error
+[10/139] [api] › tests\api\other\api-products-external.spec.ts:152:204 › Products API: hotel search input that must be refused (each is one search) › BUG PAPI-158 (rule 8 Dec): hotel search stay of 365 nights -> 400 validation error
+[11/139] [api] › tests\api\other\api-products-external.spec.ts:158:3 › Products API: hotel search input that must be refused (each is one search) › hotel search: unknown city code answers no hotels or 4xx, never 500
+[12/139] [api] › tests\api\other\api-products-external.spec.ts:164:3 › Products API: hotel search input that must be refused (each is one search) › hotel search: missing required fields / broken bodies are 400 (model validation, no search runs)
+[13/139] [api] › tests\api\other\api-products-external.spec.ts:179:3 › Products API: transfer search › transfer search Dubai arrival, 2 adults: offers with price > 0, currency, rate key; no 500
+[14/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: date in the past
+[15/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: 0 adults (min 1 in the API definition)
+[16/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: -1 adults
+[17/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: 21 adults (max 20)
+[18/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: 99 adults
+[19/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: infants -1
+[20/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: infants 10 (max 9)
+[21/139] [api] › tests\api\other\api-products-external.spec.ts:198:38 › Products API: transfer search › transfer search refused: child age 25
+[22/139] [api] › tests\api\other\api-products-external.spec.ts:204:3 › Products API: transfer search › transfer search: unknown city -> no offers or 4xx, never 500; missing city / 1 MB pickup -> 400
+[23/139] [api] › tests\api\other\api-products-external.spec.ts:223:3 › Products API: activity search and detail › activity search Dubai, 2 adults: excursions with price > 0, currency, rate keys; no 500
+[24/139] [api] › tests\api\other\api-products-external.spec.ts:240:3 › Products API: activity search and detail › activity detail with the session answers; unknown session / rate key is refused
+[25/139] [api] › tests\api\other\api-products-external.spec.ts:256:38 › Products API: activity search input that must be refused › activity search refused: date in the past
+[26/139] [api] › tests\api\other\api-products-external.spec.ts:256:38 › Products API: activity search input that must be refused › activity search refused: 0 adults and 0 children
+[27/139] [api] › tests\api\other\api-products-external.spec.ts:256:38 › Products API: activity search input that must be refused › activity search refused: -1 adults
+[28/139] [api] › tests\api\other\api-products-external.spec.ts:256:38 › Products API: activity search input that must be refused › activity search refused: 1 child but no child age
+[29/139] [api] › tests\api\other\api-products-external.spec.ts:262:3 › Products API: activity search input that must be refused › BUG PAPI-158 (rule 8 Dec): activity search with 99 adults -> 400 (max group size)
+[30/139] [api] › tests\api\other\api-products-external.spec.ts:267:3 › Products API: activity search input that must be refused › activity search: unknown city -> none or 4xx; empty body -> 400; never 500
+[31/139] [api] › tests\api\other\api-products-external.spec.ts:280:1 › BUG: flight search DXB->BOM one way, 1 adult, 40 days ahead gives HTTP 500 (no offers and no clear error)
+[32/139] [api] › tests\api\other\api-products-external.spec.ts:292:38 › Products API: flight search input that must be refused › flight search refused: departure in the past
+[33/139] [api] › tests\api\other\api-products-external.spec.ts:292:38 › Products API: flight search input that must be refused › flight search refused: round trip with return before departure
+[34/139] [api] › tests\api\other\api-products-external.spec.ts:292:38 › Products API: flight search input that must be refused › flight search refused: 0 adults
+[35/139] [api] › tests\api\other\api-products-external.spec.ts:292:38 › Products API: flight search input that must be refused › flight search refused: 99 adults
+[36/139] [api] › tests\api\other\api-products-external.spec.ts:292:38 › Products API: flight search input that must be refused › flight search refused: more infants than adults
+[37/139] [api] › tests\api\other\api-products-external.spec.ts:292:38 › Products API: flight search input that must be refused › flight search refused: origin = destination
+[38/139] [api] › tests\api\other\api-products-external.spec.ts:298:3 › Products API: flight search input that must be refused › flight search: missing required fields -> 400 naming them
+[39/139] [api] › tests\api\other\api-products-external.spec.ts:303:3 › Products API: flight search input that must be refused › fare rule / SSR with a session and offer that do not exist are refused (4xx, never 500)
+[40/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: empty body -> 4xx
+[41/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: session / offer that do not exist -> 4xx
+[42/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: no passengers -> 4xx
+[43/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight book: contact e-mail not valid -> 4xx
+[44/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight ticket: empty body -> 4xx
+[45/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › flight ticket: booking that does not exist -> 4xx
+[46/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › hotel book: empty body -> 4xx
+[47/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › hotel book: session / room that do not exist -> 4xx
+[48/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › hotel book: client reference of 101 characters (max 100) -> 4xx
+[49/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: empty body -> 4xx
+[50/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: unknown product, contract, session and rate key -> 4xx
+[51/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: search with 0 adults -> 4xx
+[52/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: luggage 51 (max 50) -> 4xx
+[53/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › transfer book: notes of 1001 characters (max 1000) -> 4xx
+[54/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › activity book: empty body -> 4xx
+[55/139] [api] › tests\api\other\api-products-external.spec.ts:337:44 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › activity book: session / rate key that do not exist -> 4xx
+[56/139] [api] › tests\api\other\api-products-external.spec.ts:343:3 › Products API: book and ticket calls with invalid input are refused (never a real booking, never 500) › broken JSON bodies on every book call never give a 500
+[57/139] [api] › tests\api\other\api-products-external.spec.ts:352:3 › Products API: no token -> 401 on every search / book / contracted / setup / commercial call › anonymous calls are all 401
+[58/139] [api] › tests\api\other\api-products-external.spec.ts:370:3 › Products API: contracted product options › hotel room 93: meal plans and room types with names, max adults > 0
+[59/139] [api] › tests\api\other\api-products-external.spec.ts:378:3 › Products API: contracted product options › excursion 111: no meal plans / room types (not a hotel); no date also answers
+[60/139] [api] › tests\api\other\api-products-external.spec.ts:382:3 › Products API: contracted product options › unknown product -> 404; bad date -> 400; 0 / -1 / text / huge ids never 500
+[61/139] [api] › tests\api\other\api-products-external.spec.ts:388:3 › Products API: contracted product options › options for a date with no contract (1990): noted, never 500
+[62/139] [api] › tests\api\other\api-products-external.spec.ts:396:3 › Products API: contracted price › excursion 111, 2 adults: available, sell = adults x unit sell, cost <= sell, currency, contract id
+[63/139] [api] › tests\api\other\api-products-external.spec.ts:405:3 › Products API: contracted price › excursion 111: 1 adult costs half of 2 adults (per person rate)
+[64/139] [api] › tests\api\other\api-products-external.spec.ts:411:3 › Products API: contracted price › hotel room 93, 2 nights (BB or its first meal plan), 1 adult: available, nights 2, end date = start + 2, price > 0
+[65/139] [api] › tests\api\other\api-products-external.spec.ts:417:3 › Products API: contracted price › a date with no approved contract (2031, after every contract) answers available=false with a reason, price 0
+[66/139] [api] › tests\api\other\api-products-external.spec.ts:421:3 › Products API: contracted price › a service date in the past is refused by the price check (400 "The service date is in the past" - seen 14 Dec)
+[67/139] [api] › tests\api\other\api-products-external.spec.ts:426:3 › Products API: contracted price › unknown product -> 404
+[68/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: 0 adults and no child
+[69/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: -1 adults
+[70/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: infants -1
+[71/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: child age -1
+[72/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: hotel with 0 nights
+[73/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: hotel with -1 nights
+[74/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: hotel with 0 rooms
+[75/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: quantity 0
+[76/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: quantity -1
+[77/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: service date not a date
+[78/139] [api] › tests\api\other\api-products-external.spec.ts:434:39 › Products API: contracted price › contracted price refused: product id 0
+[79/139] [api] › tests\api\other\api-products-external.spec.ts:447:40 › Products API: contracted price › contracted price extreme input: 100000 adults -> refused or not available, never 500
+[80/139] [api] › tests\api\other\api-products-external.spec.ts:447:40 › Products API: contracted price › contracted price extreme input: quantity 100000 -> refused or not available, never 500
+[81/139] [api] › tests\api\other\api-products-external.spec.ts:447:40 › Products API: contracted price › contracted price extreme input: hotel 400 nights -> refused or not available, never 500
+[82/139] [api] › tests\api\other\api-products-external.spec.ts:447:40 › Products API: contracted price › contracted price extreme input: hotel 99 adults in 1 room -> refused or not available, never 500
+[83/139] [api] › tests\api\other\api-products-external.spec.ts:447:40 › Products API: contracted price › contracted price extreme input: meal plan that does not exist -> refused or not available, never 500
+[84/139] [api] › tests\api\other\api-products-external.spec.ts:447:40 › Products API: contracted price › contracted price extreme input: contract that does not exist -> refused or not available, never 500
+[85/139] [api] › tests\api\other\api-products-external.spec.ts:447:40 › Products API: contracted price › contracted price extreme input: agent that does not exist -> refused or not available, never 500
+[86/139] [api] › tests\api\other\api-products-external.spec.ts:454:3 › Products API: contracted price › BUG PAPI-158 (rule 8 Dec): contracted price refuses child age 99 and 99 adults (400)
+  1) [api] › tests\api\other\api-products-external.spec.ts:454:3 › Products API: contracted price › BUG PAPI-158 (rule 8 Dec): contracted price refuses child age 99 and 99 adults (400) 
+
+    Error: 99 adults
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      456 |     const a = await api.raw('POST', '/contracted/price', { data: priceBody({ adults: 99 }) }); const at = await a.text();
+      457 |     note(`child age 99 -> ${c.status()} ${short(ct, 700)}`); note(`99 adults -> ${a.status()} sell=${JSON.parse(at).sell}`);
+    > 458 |     expect.soft(c.status(), 'child age 99').toBe(400); expect(a.status(), '99 adults').toBe(400);
+          |                                                                                        ^
+      459 |   });
+      460 |   test('broken bodies never 500; empty object is refused', async ({ api }) => {
+      461 |     const bad: string[] = [];
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\other\api-products-external.spec.ts:458:88
+
+    Error Context: test-results\other-api-products-externa-90d34-d-age-99-and-99-adults-400--api\error-context.md
+
+    Error Context: test-results\other-api-products-externa-90d34-d-age-99-and-99-adults-400--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\other-api-products-externa-90d34-d-age-99-and-99-adults-400--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\other-api-products-externa-90d34-d-age-99-and-99-adults-400--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[87/139] [api] › tests\api\other\api-products-external.spec.ts:460:3 › Products API: contracted price › broken bodies never 500; empty object is refused
+[88/139] [api] › tests\api\other\api-products-external.spec.ts:470:3 › Products API: contracted grid services (read-only search of contracted services) › Dubai excursions 40 days ahead: rows with a price block; available rows have sell > 0 and a currency
+[89/139] [api] › tests\api\other\api-products-external.spec.ts:481:3 › Products API: contracted grid services (read-only search of contracted services) › odd grid input never 500 (no service date, 0 pax, -1 pax, unknown city/type/supplier, bad date)
+[90/139] [api] › tests\api\other\api-products-external.spec.ts:496:3 › Products API: contracted rates and reprice on an own-agent quote › rates on the quote: hotel room 93 lists contracts with priced room rates (incl. room 93, same price as /contracted/price); excursion 111 lists its contract
+[91/139] [api] › tests\api\other\api-products-external.spec.ts:512:3 › Products API: contracted rates and reprice on an own-agent quote › rates refused: unknown quote 404, unknown product 404, 0 / -1 adults, bad date; never 500
+[92/139] [api] › tests\api\other\api-products-external.spec.ts:523:3 › Products API: contracted rates and reprice on an own-agent quote › add excursion 111 to the quote, reprice it (same price), then remove it again
+[93/139] [api] › tests\api\other\api-products-external.spec.ts:551:3 › Products API: reprice of an item that is not on the quote › reprice on quote A of a line id that does not belong to it is refused or ignored (no 500, no change)
+[94/139] [api] › tests\api\other\api-products-external.spec.ts:562:3 › Products API: contracted rates and reprice on an own-agent reservation (no service added) › rates for excursion 111 and hotel room 93 on the reservation answer with priced rates
+[95/139] [api] › tests\api\other\api-products-external.spec.ts:573:3 › Products API: contracted rates and reprice on an own-agent reservation (no service added) › rates / reprice refused: unknown reservation 404, unknown product 404, bad pax, reprice of unknown item; never 500
+[96/139] [api] › tests\api\other\api-products-external.spec.ts:590:3 › Products API: contracted rates and reprice on an own-agent reservation (no service added) › rates on a Cancelled reservation of the own agent: noted (should a cancelled booking still be priced?), never 500
+[97/139] [api] › tests\api\other\api-products-external.spec.ts:610:3 › Products API: excursion setup reads › product list: excursions only, id / name / supplier, counts >= 0; search narrows the list
+[98/139] [api] › tests\api\other\api-products-external.spec.ts:617:3 › Products API: excursion setup reads › product list odd search never 500
+[99/139] [api] › tests\api\other\api-products-external.spec.ts:620:3 › Products API: excursion setup reads › timeslot count in the list = number of timeslots of the product
+[100/139] [api] › tests\api\other\api-products-external.spec.ts:627:3 › Products API: excursion setup reads › availability: one row per active slot per day, seatsLeft = capacity - seatsBooked
+[101/139] [api] › tests\api\other\api-products-external.spec.ts:635:3 › Products API: excursion setup reads › availability odd ranges: bad date -> 400; 10 years / 1990 noted; never 500
+[102/139] [api] › tests\api\other\api-products-external.spec.ts:645:3 › Products API: excursion setup reads › BUG: availability with from AFTER to returns rows (should be 400 or empty)
+[103/139] [api] › tests\api\other\api-products-external.spec.ts:652:3 › Products API: excursion setup reads › BUG: availability without from / to returns rows dated 0001-01-01 (should be 400 or a default range)
+[104/139] [api] › tests\api\other\api-products-external.spec.ts:659:3 › Products API: excursion setup reads › bookings: list answers, filters by reference / dates never 500
+[105/139] [api] › tests\api\other\api-products-external.spec.ts:663:3 › Products API: excursion setup reads › unknown product -> 404 on timeslots, availability, bookings; odd ids never 500
+[106/139] [api] › tests\api\other\api-products-external.spec.ts:669:3 › Products API: excursion setup reads › a hotel room id (93) is not an excursion: timeslots -> 404 or empty, never 500
+[107/139] [api] › tests\api\other\api-products-external.spec.ts:678:3 › Products API: timeslot writes on the own product only › create a timeslot on the own product: id back, listed, count goes up, availability shows it
+[108/139] [api] › tests\api\other\api-products-external.spec.ts:687:3 › Products API: timeslot writes on the own product only › availability outside the slot validity (after validTo) does not show it
+[109/139] [api] › tests\api\other\api-products-external.spec.ts:691:3 › Products API: timeslot writes on the own product only › edit: capacity and times are saved
+[110/139] [api] › tests\api\other\api-products-external.spec.ts:695:3 › Products API: timeslot writes on the own product only › edit refused: capacity -1, end before start, valid-to before valid-from, time not a time; slot unchanged
+[111/139] [api] › tests\api\other\api-products-external.spec.ts:705:3 › Products API: timeslot writes on the own product only › delete: gone from the list; a second delete -> 404
+[112/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: capacity -1
+[113/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: capacity 0
+[114/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: end before start
+[115/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: valid-to before valid-from
+[116/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: start not a time
+[117/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: start 25:00
+[118/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: no day of the week
+[119/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: option (sub service) that does not exist
+[120/139] [api] › tests\api\other\api-products-external.spec.ts:725:38 › Products API: timeslot create input that must be refused › timeslot create refused on the own product: option of another (real) product
+[121/139] [api] › tests\api\other\api-products-external.spec.ts:733:3 › Products API: timeslot create input that must be refused › the same slot (same start, same days) twice on one product: noted (duplicate?)
+[122/139] [api] › tests\api\other\api-products-external.spec.ts:740:3 › Products API: timeslot create input that must be refused › timeslot writes on unknown ids: POST unknown product 404, PUT / DELETE unknown timeslot 404
+[123/139] [api] › tests\api\other\api-products-external.spec.ts:747:3 › Products API: timeslot create input that must be refused › a timeslot on a REAL product with invalid input only (capacity -1) is refused and the product is unchanged
+[124/139] [api] › tests\api\other\api-products-external.spec.ts:756:3 › Products API: timeslot create input that must be refused › broken bodies on timeslot create never 500
+[125/139] [api] › tests\api\other\api-products-external.spec.ts:771:3 › Products API: service commercial reads › hotel supplier of room 93: occupancies / meal plans / room categories / product options have the documented shape
+[126/139] [api] › tests\api\other\api-products-external.spec.ts:783:3 › Products API: service commercial reads › own supplier excursion: product options list the same products as the product list
+[127/139] [api] › tests\api\other\api-products-external.spec.ts:789:3 › Products API: service commercial reads › BUG: unknown supplier -> 404 on every commercial read (meal-plans answers 200 with the company list)
+[128/139] [api] › tests\api\other\api-products-external.spec.ts:794:3 › Products API: service commercial reads › BUG: unknown service type on a real supplier -> 404 (answers an empty 200)
+[129/139] [api] › tests\api\other\api-products-external.spec.ts:800:3 › Products API: service commercial reads › odd ids (0, -1, text, huge) never 500
+[130/139] [api] › tests\api\other\api-products-external.spec.ts:805:3 › Products API: service commercial reads › rate quote (read-only calculation) for hotel room 93, 2 nights, 1 adult: available, nights listed, total > 0
+[131/139] [api] › tests\api\other\api-products-external.spec.ts:812:3 › Products API: service commercial reads › rate quote refused: 0 nights, -1 adults, 0 rooms, unknown product, bad date; never 500
+[132/139] [api] › tests\api\other\api-products-external.spec.ts:822:3 › Products API: service commercial reads › commercial writes with invalid input only (own supplier / unknown supplier) are refused, nothing created
+[133/139] [api] › tests\api\other\api-products-external.spec.ts:862:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/bookings: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[134/139] [api] › tests\api\other\api-products-external.spec.ts:862:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/allotment-holds: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[135/139] [api] › tests\api\other\api-products-external.spec.ts:862:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/allotment-holds/NO-SUCH-HOLD/release: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[136/139] [api] › tests\api\other\api-products-external.spec.ts:862:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/reservations/999999999/amendments: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[137/139] [api] › tests\api\other\api-products-external.spec.ts:862:5 › Products API: internal endpoints are refused for anonymous and for the company admin › POST /internal/agents/999999999/image: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[138/139] [api] › tests\api\other\api-products-external.spec.ts:862:5 › Products API: internal endpoints are refused for anonymous and for the company admin › DELETE /internal/agents/999999999/image: anonymous -> 401, company admin -> 401/403 (never 2xx, never 500)
+[139/139] [api] › tests\api\other\api-products-external.spec.ts:871:3 › Products API: internal endpoints are refused for anonymous and for the company admin › a made-up internal key header does not open them
+  1 failed
+    [api] › tests\api\other\api-products-external.spec.ts:454:3 › Products API: contracted price › BUG PAPI-158 (rule 8 Dec): contracted price refuses child age 99 and 99 adults (400) 
+  4 skipped
+  134 passed (2.1m)

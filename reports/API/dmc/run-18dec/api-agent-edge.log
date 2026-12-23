@@ -1,0 +1,107 @@
+
+Running 102 tests using 1 worker
+
+[1/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › page 0 -> no server error, valid JSON
+[2/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › negative page -> no server error, valid JSON
+[3/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › text page -> no server error, valid JSON
+[4/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › huge page -> no server error, valid JSON
+[5/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › page size 0 -> no server error, valid JSON
+[6/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › negative page size -> no server error, valid JSON
+[7/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › page size 100000 -> no server error, valid JSON
+[8/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › no paging -> no server error, valid JSON
+[9/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › unknown sort -> no server error, valid JSON
+[10/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › sort by sql text -> no server error, valid JSON
+[11/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › sort descending text -> no server error, valid JSON
+[12/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › IsActive text -> no server error, valid JSON
+[13/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › Filters garbage -> no server error, valid JSON
+[14/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › Filters unknown key -> no server error, valid JSON
+[15/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › name filter 5000 chars -> no server error, valid JSON
+[16/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › name filter sql -> no server error, valid JSON
+[17/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › name filter percent -> no server error, valid JSON
+[18/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › name filter underscore -> no server error, valid JSON
+[19/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › name filter null byte -> no server error, valid JSON
+[20/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › name filter unicode -> no server error, valid JSON
+[21/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › name filter html -> no server error, valid JSON
+[22/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › status filter text -> no server error, valid JSON
+[23/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › sort by name -> no server error, valid JSON
+[24/102] [api] › tests\api\agent\api-agent-edge.spec.ts:32:5 › Agent API edge: the agent list › sort by status descending -> no server error, valid JSON
+[25/102] [api] › tests\api\agent\api-agent-edge.spec.ts:39:3 › Agent API edge: the agent list › paging: pages do not overlap and add up to the total
+[26/102] [api] › tests\api\agent\api-agent-edge.spec.ts:50:3 › Agent API edge: the agent list › IsActive filter: true shows only active, false only inactive
+[27/102] [api] › tests\api\agent\api-agent-edge.spec.ts:58:3 › Agent API edge: the agent list › summary adds up: approved + on hold + blocked = active
+[28/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}: an agent that does not exist -> 404
+[29/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}: ids 0, -1, text, huge -> 4xx, never 500
+[30/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/currencies: an agent that does not exist -> 404
+[31/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/currencies: ids 0, -1, text, huge -> 4xx, never 500
+[32/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/addresses: an agent that does not exist -> 404
+[33/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/addresses: ids 0, -1, text, huge -> 4xx, never 500
+[34/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/credit: an agent that does not exist -> 404
+[35/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/credit: ids 0, -1, text, huge -> 4xx, never 500
+[36/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/wallet: an agent that does not exist -> 404
+[37/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/wallet: ids 0, -1, text, huge -> 4xx, never 500
+[38/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/wallet/ledger: an agent that does not exist -> 404
+[39/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/wallet/ledger: ids 0, -1, text, huge -> 4xx, never 500
+[40/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/commercial: an agent that does not exist -> 404
+[41/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/commercial: ids 0, -1, text, huge -> 4xx, never 500
+[42/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/payment-settings: an agent that does not exist -> 404
+[43/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/payment-settings: ids 0, -1, text, huge -> 4xx, never 500
+[44/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/supplier-access: an agent that does not exist -> 404
+[45/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/supplier-access: ids 0, -1, text, huge -> 4xx, never 500
+[46/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/on-behalf: an agent that does not exist -> 404
+[47/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/on-behalf: ids 0, -1, text, huge -> 4xx, never 500
+[48/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/on-behalf/activity: an agent that does not exist -> 404
+[49/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/on-behalf/activity: ids 0, -1, text, huge -> 4xx, never 500
+[50/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/portal-users: an agent that does not exist -> 404
+[51/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/portal-users: ids 0, -1, text, huge -> 4xx, never 500
+[52/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/cart: an agent that does not exist -> 404
+[53/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/cart: ids 0, -1, text, huge -> 4xx, never 500
+[54/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/products: an agent that does not exist -> 404
+[55/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/products: ids 0, -1, text, huge -> 4xx, never 500
+[56/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/benefits/loyalty: an agent that does not exist -> 404
+[57/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/benefits/loyalty: ids 0, -1, text, huge -> 4xx, never 500
+[58/102] [api] › tests\api\agent\api-agent-edge.spec.ts:70:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/credit-requests: an agent that does not exist -> 404
+[59/102] [api] › tests\api\agent\api-agent-edge.spec.ts:75:5 › Agent API edge: unknown and malformed agent ids on every single-agent GET › GET /agent/agents/{id}/credit-requests: ids 0, -1, text, huge -> 4xx, never 500
+[60/102] [api] › tests\api\agent\api-agent-edge.spec.ts:83:3 › Agent API edge: unknown and malformed agent ids on every single-agent GET › PUT / DELETE on an agent that does not exist -> 404
+[61/102] [api] › tests\api\agent\api-agent-edge.spec.ts:89:3 › Agent API edge: unknown and malformed agent ids on every single-agent GET › writes on the sub-resources of an agent that does not exist -> 404
+[62/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with arabic (right to left) is saved and read back unchanged
+[63/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with hindi is saved and read back unchanged
+[64/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with chinese is saved and read back unchanged
+[65/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with emoji is saved and read back unchanged
+[66/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with accents is saved and read back unchanged
+[67/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with single quote is saved and read back unchanged
+[68/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with double quote is saved and read back unchanged
+[69/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with ampersand and entities is saved and read back unchanged
+[70/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with html tag is saved and read back unchanged
+[71/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with sql injection text is saved and read back unchanged
+[72/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with sql or-1=1 is saved and read back unchanged
+[73/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with percent and underscore is saved and read back unchanged
+[74/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with backslash and slashes is saved and read back unchanged
+[75/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with curly braces and brackets is saved and read back unchanged
+[76/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with tab and new line is saved and read back unchanged
+[77/102] [api] › tests\api\agent\api-agent-edge.spec.ts:110:5 › Agent API edge: unusual names › name with comma semicolon pipe is saved and read back unchanged
+[78/102] [api] › tests\api\agent\api-agent-edge.spec.ts:121:3 › Agent API edge: unusual names › a 100 character name is accepted and kept in full
+[79/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: empty name
+[80/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: name of only spaces
+[81/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: name of 300 characters
+[82/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: e-mail not valid
+[83/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: status 0
+[84/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: status 4
+[85/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: status 99
+[86/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: segment 9
+[87/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: client type 9
+[88/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: country that does not exist
+[89/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: account manager that does not exist
+[90/102] [api] › tests\api\agent\api-agent-edge.spec.ts:139:5 › Agent API edge: edit input that must be refused (PUT) › edit refused: sales channel that does not exist
+[91/102] [api] › tests\api\agent\api-agent-edge.spec.ts:145:3 › Agent API edge: edit input that must be refused (PUT) › a refused or invalid edit never leaves the agent changed
+[92/102] [api] › tests\api\agent\api-agent-edge.spec.ts:163:3 › Agent API edge: wallet money on this file's own agent › top-up of 10 raises the wallet balance and writes a ledger line
+[93/102] [api] › tests\api\agent\api-agent-edge.spec.ts:176:8 › Agent API edge: wallet money on this file's own agent › top-up with 3 decimals, a huge amount and text amounts never give a 500
+[94/102] [api] › tests\api\agent\api-agent-edge.spec.ts:182:3 › Agent API edge: wallet money on this file's own agent › a top-up with an unknown payment mode is refused
+[95/102] [api] › tests\api\agent\api-agent-edge.spec.ts:186:3 › Agent API edge: wallet money on this file's own agent › adjustment: a deduction may take the wallet below its balance (rule), every account 1-4 answers without 500
+[96/102] [api] › tests\api\agent\api-agent-edge.spec.ts:193:3 › Agent API edge: wallet money on this file's own agent › credit settlement and promotional grant answer without a 500
+[97/102] [api] › tests\api\agent\api-agent-edge.spec.ts:206:3 › Agent API edge: cart, credit requests, invoices (read and bad input) › cart of an agent: items with unknown ids are refused without 500, empty checkout is refused
+[98/102] [api] › tests\api\agent\api-agent-edge.spec.ts:215:3 › Agent API edge: cart, credit requests, invoices (read and bad input) › credit requests: odd filters never give a 500, an unknown request cannot be resolved
+[99/102] [api] › tests\api\agent\api-agent-edge.spec.ts:223:3 › Agent API edge: cart, credit requests, invoices (read and bad input) › agent invoices list: odd filters never give a 500
+[100/102] [api] › tests\api\agent\api-agent-edge.spec.ts:231:3 › Agent API edge: cart, credit requests, invoices (read and bad input) › agent tiers: create and delete a tier; bad input is refused
+[101/102] [api] › tests\api\agent\api-agent-edge.spec.ts:243:3 › Agent API edge: small volume › create 5 agents at the same time: every one gets its own id and the list shows them all
+[102/102] [api] › tests\api\agent\api-agent-edge.spec.ts:251:3 › Agent API edge: small volume › status of a new agent is On hold whatever the caller sends for an unknown "status" (never Approved by accident)
+  2 skipped
+  100 passed (1.6m)

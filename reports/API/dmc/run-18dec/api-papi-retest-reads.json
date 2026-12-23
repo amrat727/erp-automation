@@ -1,0 +1,871 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/other/api-papi-retest-reads.spec.ts",
+      "--project=api",
+      "--workers=2",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\other\\api-papi-retest-reads.spec.ts",
+      "file": "api/other/api-papi-retest-reads.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Open PAPI bugs - read-only retest",
+          "file": "api/other/api-papi-retest-reads.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PAPI-44: sub-resources of a supplier that does not exist answer 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "currencies 404, contacts 404, addresses 404, documents 404"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 980,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:28.049Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "currencies 404, contacts 404, addresses 404, documents 404"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-2fa080dd9082de04b9be",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "PAPI-137: meal plans of an unknown supplier, and an unknown service type on a real supplier, answer 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "unknown supplier meal-plans 404, supplier 403 unknown type occupancies 404, supplier 403 unknown type meal-plans 404, supplier 403 unknown type room-categories 404, supplier 403 unknown type product-options 404"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1313,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:32.454Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "unknown supplier meal-plans 404, supplier 403 unknown type occupancies 404, supplier 403 unknown type meal-plans 404, supplier 403 unknown type room-categories 404, supplier 403 unknown type product-options 404"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-92991d0408eb0c6a1170",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "PAPI-136: excursion availability with from after to, or with no dates, gives no rows dated 0001",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "product 111: from>to -> 400 ; no dates -> 200 [{\"timeslotId\":13,\"optionId\":null,\"startTime\":\"08:00:00\",\"endTime\":\"18:00:00\",\"serviceDate\":\"2026-12-18\",\"capacity\":40,\""
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1403,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:33.784Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "product 111: from>to -> 400 ; no dates -> 200 [{\"timeslotId\":13,\"optionId\":null,\"startTime\":\"08:00:00\",\"endTime\":\"18:00:00\",\"serviceDate\":\"2026-12-18\",\"capacity\":40,\""
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-c15961ea427a23f5231f",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 49,
+              "column": 3
+            },
+            {
+              "title": "PAPI-140: bank reconciliation and revaluation preview without a date never show 0001-01-01",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "bank reconciliation 200 {\"accountId\":10,\"accountLabel\":\"1110 · Emirates NBD - AED Current Account\",\"currencyId\":179,\"currencyCode\":\"AED\",\"statem | revaluation preview 200 {\"asOf\":\"2026-12-18\",\"baseCurrencyCode\":\"AED\",\"exchangeTypeId\":60,\"exchangeTypeName\":\"Corporate Rate\",\"items\":[{\"kind\":\""
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1906,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:35.209Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "bank reconciliation 200 {\"accountId\":10,\"accountLabel\":\"1110 · Emirates NBD - AED Current Account\",\"currencyId\":179,\"currencyCode\":\"AED\",\"statem | revaluation preview 200 {\"asOf\":\"2026-12-18\",\"baseCurrencyCode\":\"AED\",\"exchangeTypeId\":60,\"exchangeTypeName\":\"Corporate Rate\",\"items\":[{\"kind\":\""
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-e906483b3a7f47af4b4b",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 61,
+              "column": 3
+            },
+            {
+              "title": "PAPI-145: moderation messages of a conversation that does not exist answer 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "404 {\"title\":\"Not found\",\"status\":404,\"detail\":\"Conversation not found.\",\"errorCode\":\"CONVERSATION_NOT_FOUND\",\"field\":\"conve"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 354,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:37.132Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "404 {\"title\":\"Not found\",\"status\":404,\"detail\":\"Conversation not found.\",\"errorCode\":\"CONVERSATION_NOT_FOUND\",\"field\":\"conve"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-ea62c58c6a6cfce75fd5",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 72,
+              "column": 3
+            },
+            {
+              "title": "PAPI-157: the reverse exchange rate is the inverse of the main rate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "USD->AED {\"fromCurrencyCode\":\"USD\",\"toCurrencyCode\":\"AED\",\"onDate\":\"2026-12-18\",\"found\":true,\"rate\":3.6725,\"effectiveDate\":\"2026-12-01\",\"inverted\":false} | AED->USD {\"fromCurrencyCode\":\"AED\",\"toCurrencyCode\":\"USD\",\"onDate\":\"2026-12-18\",\"found\":true,\"rate\":0.2722940776,\"effectiveDate\":\"2026-12-01\",\"inverted\":true}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 849,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:37.521Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "USD->AED {\"fromCurrencyCode\":\"USD\",\"toCurrencyCode\":\"AED\",\"onDate\":\"2026-12-18\",\"found\":true,\"rate\":3.6725,\"effectiveDate\":\"2026-12-01\",\"inverted\":false} | AED->USD {\"fromCurrencyCode\":\"AED\",\"toCurrencyCode\":\"USD\",\"onDate\":\"2026-12-18\",\"found\":true,\"rate\":0.2722940776,\"effectiveDate\":\"2026-12-01\",\"inverted\":true}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-567daacad64556a9ba60",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "PAPI-134: contracted price refuses an agent that does not exist (calculation only)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "product 111: 404 {\"title\":\"Not found\",\"status\":404,\"detail\":\"Agent 999999999 was not found.\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:38.399Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "product 111: 404 {\"title\":\"Not found\",\"status\":404,\"detail\":\"Agent 999999999 was not found.\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-2bf7899e7aa24fc02cb1",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 85,
+              "column": 3
+            },
+            {
+              "title": "PAPI-135: contracted price refuses infants -1 and a hotel with 0 rooms (calculation only)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "infants -1 (product 111) -> 400; rooms 0 (product 93) -> 400"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 486,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:38.689Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "infants -1 (product 111) -> 400; rooms 0 (product 93) -> 400"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-244a9dcf328591f0e8eb",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 92,
+              "column": 3
+            },
+            {
+              "title": "PAPI-158: unrealistic input is refused - 99 adults, 365 nights, child age 99 (searches and calculations only)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "hotel 99 adults 400, hotel 365 nights 400, activity 99 adults 400, price child age 99 400, price 99 adults 200"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1365,
+                      "error": {
+                        "message": "Error: should all be 400\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"price 99 adults 200\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: should all be 400\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"price 99 adults 200\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\other\\api-papi-retest-reads.spec.ts:111:71",
+                        "location": {
+                          "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\other\\api-papi-retest-reads.spec.ts",
+                          "column": 71,
+                          "line": 111
+                        },
+                        "snippet": " \u001b[90m 109 |\u001b[39m     }\n \u001b[90m 110 |\u001b[39m     note(got\u001b[33m.\u001b[39mjoin(\u001b[32m', '\u001b[39m))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 111 |\u001b[39m     expect(got\u001b[33m.\u001b[39mfilter(g \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mg\u001b[33m.\u001b[39mendsWith(\u001b[32m' 400'\u001b[39m))\u001b[33m,\u001b[39m \u001b[32m'should all be 400'\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 112 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 113 |\u001b[39m\n \u001b[90m 114 |\u001b[39m   test(\u001b[32m'PAPI-23 (data only): who created the existing Flex rows'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\other\\api-papi-retest-reads.spec.ts",
+                            "column": 71,
+                            "line": 111
+                          },
+                          "message": "Error: should all be 400\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"price 99 adults 200\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  109 |     }\n  110 |     note(got.join(', '));\n> 111 |     expect(got.filter(g => !g.endsWith(' 400')), 'should all be 400').toEqual([]);\n      |                                                                       ^\n  112 |   });\n  113 |\n  114 |   test('PAPI-23 (data only): who created the existing Flex rows', async ({ api }) => {\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\other\\api-papi-retest-reads.spec.ts:111:71"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:39.191Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "hotel 99 adults 400, hotel 365 nights 400, activity 99 adults 400, price child age 99 400, price 99 adults 200"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\other-api-papi-retest-read-12384-ches-and-calculations-only--api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\other-api-papi-retest-read-12384-ches-and-calculations-only--api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\other\\api-papi-retest-reads.spec.ts",
+                        "column": 71,
+                        "line": 111
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-93a01c47272e00522c75",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 100,
+              "column": 3
+            },
+            {
+              "title": "PAPI-23 (data only): who created the existing Flex rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "flex1#30: createdBy 33, flex1#31: createdBy 33, flex1#32: createdBy 33"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2596,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:41.432Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "flex1#30: createdBy 33, flex1#31: createdBy 33, flex1#32: createdBy 33"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f5be226a40f5ae94876d-828f0a08e27c1432e556",
+              "file": "api/other/api-papi-retest-reads.spec.ts",
+              "line": 114,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:17:27.257Z",
+    "duration": 18978.429,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

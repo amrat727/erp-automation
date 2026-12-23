@@ -1,0 +1,90 @@
+
+Running 35 tests using 1 worker
+
+[1/35] [api] › tests\api\core\api-core-e2e.spec.ts:55:3 › Core E2E: geography chain (country > state > city > landmark, province) › build the chain: state in a country, city in the state, landmark in the city, province over the city
+[2/35] [api] › tests\api\core\api-core-e2e.spec.ts:66:3 › Core E2E: geography chain (country > state > city > landmark, province) › each child shows its parent by name and id
+[3/35] [api] › tests\api\core\api-core-e2e.spec.ts:76:3 › Core E2E: geography chain (country > state > city > landmark, province) › the lookups offer the new records (filtered by parent)
+[4/35] [api] › tests\api\core\api-core-e2e.spec.ts:82:3 › Core E2E: geography chain (country > state > city > landmark, province) › a state cannot be created in a country that does not exist
+[5/35] [api] › tests\api\core\api-core-e2e.spec.ts:90:3 › Core E2E: geography chain (country > state > city > landmark, province) › a city cannot be created with a state that belongs to another country
+[6/35] [api] › tests\api\core\api-core-e2e.spec.ts:96:3 › Core E2E: geography chain (country > state > city > landmark, province) › a landmark cannot be created in a city that does not exist
+[7/35] [api] › tests\api\core\api-core-e2e.spec.ts:102:3 › Core E2E: geography chain (country > state > city > landmark, province) › usage of the used state / city is reported (references endpoint)
+[8/35] [api] › tests\api\core\api-core-e2e.spec.ts:110:3 › Core E2E: geography chain (country > state > city > landmark, province) › the audit trail knows the new records (one audit read per entity, no server error)
+[9/35] [api] › tests\api\core\api-core-e2e.spec.ts:119:3 › Core E2E: geography chain (country > state > city > landmark, province) › deactivating the STATE while its city is active: refused, or the city follows - never an active child under an inactive parent
+[10/35] [api] › tests\api\core\api-core-e2e.spec.ts:128:3 › Core E2E: geography chain (country > state > city > landmark, province) › an inactive state is not offered when a new city is picked (lookup) and cannot get a new city
+[11/35] [api] › tests\api\core\api-core-e2e.spec.ts:151:3 › Core E2E: product chain (type > class, supplement, add-on) › build the chain
+[12/35] [api] › tests\api\core\api-core-e2e.spec.ts:166:3 › Core E2E: product chain (type > class, supplement, add-on) › children show the parent type name
+[13/35] [api] › tests\api\core\api-core-e2e.spec.ts:176:3 › Core E2E: product chain (type > class, supplement, add-on) › renaming the type is shown on every child
+[14/35] [api] › tests\api\core\api-core-e2e.spec.ts:182:3 › Core E2E: product chain (type > class, supplement, add-on) › a class / supplement / add-on cannot point at a type that does not exist
+[15/35] [api] › tests\api\core\api-core-e2e.spec.ts:191:3 › Core E2E: product chain (type > class, supplement, add-on) › the usage endpoint reports the type as used by its children
+[16/35] [api] › tests\api\core\api-core-e2e.spec.ts:197:3 › Core E2E: product chain (type > class, supplement, add-on) › deactivating the TYPE while a class is active: refused, or the child follows - never an active child under an inactive type
+[17/35] [api] › tests\api\core\api-core-e2e.spec.ts:213:3 › Core E2E: inactive records disappear from pick-lists and come back when switched on › an active amenity is in the lookup, an inactive one is not
+[18/35] [api] › tests\api\core\api-core-e2e.spec.ts:238:3 › Core E2E: resource chain (type > resource > mapping) › a new asset type, two assets of it, and a mapping between them
+[19/35] [api] › tests\api\core\api-core-e2e.spec.ts:257:3 › Core E2E: resource chain (type > resource > mapping) › the resource shows its type name and class
+[20/35] [api] › tests\api\core\api-core-e2e.spec.ts:264:3 › Core E2E: resource chain (type > resource > mapping) › an asset cannot be mapped to another asset (a mapping links a person to an asset)
+[21/35] [api] › tests\api\core\api-core-e2e.spec.ts:274:3 › Core E2E: resource chain (type > resource > mapping) › moving a resource to a type of the OTHER class (asset -> personnel) is refused
+[22/35] [api] › tests\api\core\api-core-e2e.spec.ts:283:3 › Core E2E: resource chain (type > resource > mapping) › deactivating the TYPE while resources of it are active is refused (rule: RESOURCETYPE_IN_USE)
+[23/35] [api] › tests\api\core\api-core-e2e.spec.ts:292:3 › Core E2E: resource chain (type > resource > mapping) › an inactive resource is not offered in the active lists / for new mappings
+[24/35] [api] › tests\api\core\api-core-e2e.spec.ts:301:3 › Core E2E: restriction groups and users stay consistent › every user's restriction group exists and its name matches
+[25/35] [api] › tests\api\core\api-core-e2e.spec.ts:309:3 › Core E2E: restriction groups and users stay consistent › the company restriction group id is set, and reading it never gives a server error
+[26/35] [api] › tests\api\core\api-core-e2e.spec.ts:317:3 › Core E2E: restriction groups and users stay consistent › every active user has a department / city that exists when set
+[27/35] [api] › tests\api\core\api-core-e2e.spec.ts:322:3 › Core E2E: restriction groups and users stay consistent › "reports to" never points at the user themself or at a missing user
+[28/35] [api] › tests\api\core\api-core-e2e.spec.ts:331:3 › Core E2E: existing data is consistent › every city belongs to a country (and state, when set) that exists
+[29/35] [api] › tests\api\core\api-core-e2e.spec.ts:339:3 › Core E2E: existing data is consistent › every state belongs to an existing country
+[30/35] [api] › tests\api\core\api-core-e2e.spec.ts:343:3 › Core E2E: existing data is consistent › every landmark belongs to an existing city
+[31/35] [api] › tests\api\core\api-core-e2e.spec.ts:347:3 › Core E2E: existing data is consistent › no ACTIVE child sits under an INACTIVE parent (state/city, type/class, type/supplement, type/add-on)
+  1) [api] › tests\api\core\api-core-e2e.spec.ts:347:3 › Core E2E: existing data is consistent › no ACTIVE child sits under an INACTIVE parent (state/city, type/class, type/supplement, type/add-on) 
+
+    Error: 19 active children under inactive parents
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   "supplement \"Gala Dinner - New Year's Eve\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Gala Dinner - Christmas Eve\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Early Check-in\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Late Check-out\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Room only\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Bed and breakfast\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Half board\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Full board\" is active under inactive \"Accommodation\"",
+    +   "supplement \"All inclusive\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Gala Dinner - Eid\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Airport Lounge Access\" is active under inactive \"Accommodation\"",
+    +   "supplement \"Romantic Turndown\" is active under inactive \"Accommodation\"",
+    +   "add-on \"Airport Meet & Greet\" is active under inactive \"Accommodation\"",
+    +   "add-on \"Spa Treatment (60 min)\" is active under inactive \"Accommodation\"",
+    +   "add-on \"Romantic Room Decoration\" is active under inactive \"Accommodation\"",
+    + ]
+
+      352 |       for (const c of await all(api, childPath, '&IsActive=true')) if (inactive.has(c[key])) problems.push(`${label} "${c.name}" is active under inactive "${inactive.get(c[key])}"`);
+      353 |     }
+    > 354 |     expect(problems.slice(0, 15), `${problems.length} active children under inactive parents`).toEqual([]);
+          |                                                                                                ^
+      355 |   });
+      356 |   test('the active status list only holds active statuses and every reservation status exists in it', async ({ api }) => {
+      357 |     for (const s of rows(await (await api.get('/core/application/statuses/active?scope=Reservation')).json())) expect(s.isActive ?? true).toBe(true);
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\core\api-core-e2e.spec.ts:354:96
+
+    Error Context: test-results\core-api-core-e2e-Core-E2E-accf4-ype-supplement-type-add-on--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\core-api-core-e2e-Core-E2E-accf4-ype-supplement-type-add-on--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\core-api-core-e2e-Core-E2E-accf4-ype-supplement-type-add-on--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[32/35] [api] › tests\api\core\api-core-e2e.spec.ts:356:3 › Core E2E: existing data is consistent › the active status list only holds active statuses and every reservation status exists in it
+[33/35] [api] › tests\api\core\api-core-e2e.spec.ts:359:3 › Core E2E: existing data is consistent › country / currency lists: every ACTIVE entry has a code (currencies 3 letters, countries 2 or 3 - DMC countries use ISO-2)
+[34/35] [api] › tests\api\core\api-core-e2e.spec.ts:366:1 › Core E2E: a province cannot list a city that does not exist (BUG: 500)
+[35/35] [api] › tests\api\core\api-core-e2e.spec.ts:376:1 › Core E2E: a resource type whose resources are ALL inactive can be deactivated (BUG: still "in use")
+  1 failed
+    [api] › tests\api\core\api-core-e2e.spec.ts:347:3 › Core E2E: existing data is consistent › no ACTIVE child sits under an INACTIVE parent (state/city, type/class, type/supplement, type/add-on) 
+  1 skipped
+  33 passed (46.6s)

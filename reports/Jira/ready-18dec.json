@@ -1,0 +1,573 @@
+[
+ {
+  "key": "KAN-190",
+  "type": "Bug",
+  "summary": "BUG-173: Sizes differ from the standard on 36 screens - dialog width, row / header height, button height",
+  "desc": "Module: Cross-module (all ERP screens) | Type: UI/UX consistency | Severity: LowStandard (product owner, 24 Nov 2026): the Core list screens, e.g. Core > Region > State / Add State.Expected: The same sizes as Add State / the States list: dialog 600 px wide, inputs 40 px, labels 13 px, Save 37 px / Cancel 31 px, list rows 43 px, header 46 px, toolbar Add 37 px, Audit History 31 px. (Wider dialogs for long forms may be intended - please confirm per screen.)Actual - 36 screen(s):- /chartofaccounts: Add dialog width 600 px -> shown \"900 px\"- /contracts: List row height 43 px -> shown \"55 px\"; List header height 46 px -> shown \"44 px\"- /enquiries: Add dialog width 600 px -> shown \"900 px\"- /exchangerates: List row height 43 px -> shown \"37 px\"; List header height 46 px -> shown \"44 px\"- /feedback-questions: Add dialog width 600 px -> shown \"900 px\"- /flex/1: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/10: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/2: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/3: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/4: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/5: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/6: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/7: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/8: Toolbar Add button height 37 px -> shown \"39 px\"- /flex/9: Toolbar Add button height 37 px -> shown \"39 px\"- /journals: Add dialog width 600 px -> shown \"1200 px\"- /landmarks: Add dialog width 600 px -> shown \"900 px\"- /organization/departments: Add dialog width 600 px -> shown \"444 px\"- /packages: List row height 43 px -> shown \"81 px\"- /portal-cms/checkout: Form button heights like Add State -> shown \"37 px\"- /portal-cms/deals: Form button heights like Ad",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Partly fixed and merged to stage (Pilot  d6d347b6 ): row, header and button heights now follow the standard on the listed screens. Left open: three popups are still 900 px wide — waiting on a decision whether they should go to the standard 600 px (they hold wide forms). Not moved to Ready for testing yet.",
+   "[Sahil Chauhan 2026-12-18T12:05] Merged to stage and main — Pilot  576bdabf . Ready for testing.Add/Edit Account (Chart of Accounts), Add/Edit Landmark and Add/Edit Resource Type now open at the standard 600 px with two fields to a row (a long picker takes the whole row). Row, header and button heights were done earlier. Popups with one or two fields open at 600 px automatically.Please re-measure the other dialogs listed in this ticket: popups with three or more fields to a row (and the 1200 px Journals / Content Studio editors) may still open wider than 600 px. Those weren't re-checked on screen here.Local check: type check passes; not looked at on screen."
+  ]
+ },
+ {
+  "key": "KAN-220",
+  "type": "Bug",
+  "summary": "BUG-306: The dates of a hotel on a reservation cannot be changed - Edit details has no date field and the API refuses (\"Only a contracted service can be changed here\")",
+  "desc": "Build v1.0.2 (7 Dec 2026), Sandbox company.Rule (product owner, 7 Dec 2026): the hotel dates on a reservation can be changed.Steps:1. Reservation (Pending, stay 4-8 Feb 2027, 2 adults) > Itinerary > Product Search > Hotel: Dubai 4-7 Feb 2027, own contracts > Marina Bay Hotel, Deluxe Room Marina View > Add to Itinerary (line Pending).2. Open the line > Edit details.3. Try to change the stay to 5-7 Feb 2027.Actual: Edit details only has Rooms, Check-in time, Note for the hotel, Cost / Sell and Add-ons - no check-in / check-out dates. Through the API, PUT /reservations/{id}/itinerary/{itemId}/contracted {supplierProductId: 11, serviceDate: \"2027-02-05\", nights: 2, pax, mealPlanCode: \"BB\"} -> 400 \"Only a contracted service can be changed here — this one came from a supplier search.\" The only way is to remove the line and book the hotel again.Expected: the hotel line's check-in / check-out can be changed on the reservation (while not confirmed, or through an amendment once confirmed); the price is worked out again for the new nights (5-7 Feb = AED 1,728.00 from the contract) and the totals follow.Automation: tests/e2e/booking-edit.spec.ts EDIT-06.",
+  "lastComments": [
+   "[amrat choudhary 2026-12-13T23:13] Retest 13 Dec 2026 (DMC): partly fixed. Back-office reservation 000491 (agent Sahil Chauhan, Mr Farhan Siddiqui, 2 adults), Product Search > Creekside Heritage Hotel, Heritage Deluxe Room BB, 10-13 Feb 2027, AED 1,732.50 (line 266, Pending).Good: the Date column now has a calendar icon and the dates of a hotel line can be moved.Still wrong:1. Wrong price after the move: moving to 13-16 Feb saved the line and the header TOTAL as AED 3,118.50. The contract (rate quote, Double, BB) and the hotel search both give AED 1,732.50 for 13-16 Feb.2. The number of nights cannot be changed: the picker says \"3 nights - pick check-in, then check-out\", but after the first click it still says \"Select check-i",
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (changing hotel dates saves the live reservation); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-241",
+  "type": "Bug",
+  "summary": "BUG-358: Contract check-in / check-out time can differ from the supplier's - Atlantis contract check-out 12:00 vs supplier 11:00, Rove contract check-in 15:00 vs supplier 14:00",
+  "desc": "Screen: \nSupplier > Contracts > Add/Edit contract  |  \nSeverity: \nMediumSteps to reproduceSupplier Atlantis The Palm: check-in 15:00, check-out 11:00Contract 180 'Atlantis The Palm 2026-27 Net': check-in 15:00, check-out 12:00Supplier Rove Downtown: check-in 14:00; contract 182: check-in 15:00Actual resultThe contract is saved with times different from the supplier. B2B shows the supplier's times, the contract says otherwise.Expected resultOwner rule (10 Dec): supplier and contract must have the same check-in / check-out time - take them from the supplier (read-only) or refuse a different value.Environment: \nERP https://erp.nexgenpilot.com company DMC (checked also on B2B https://b2b.nexgenpilot.com)  |  \nFound by: \nB2B deep validation 10 Dec 2026 (automation)  |  \nBug ID: \nBUG-358Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[amrat choudhary 2026-12-13T23:13] Retest 13 Dec 2026 (DMC): still not fixed. Atlantis contract 180 (check-out 12:00) shows no \"Supplier: 11:00\" hint, although the supplier check-out is 11:00 (check-in 15:00).Screenshot: contract180.png",
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a contract); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-249",
+  "type": "Feature",
+  "summary": "Transfer contracts: landmarks served and a landmark-to-landmark route price grid",
+  "desc": "WhatA transfer product names the \nlandmarks it serves\n, and its contract has a \nroute price grid\n that prices travel from one landmark to another.Product:\n Supplier › Products › (transfer product) › \nLandmarks served\n: pick the city's landmarks (airport, hotels, malls…). The city must be set first.Contract:\n Contract › \nRoute prices\n:\nChoose the product and the season.One tab per vehicle option (e.g. \"Private Sedan · 3 seats\").Rows are pickups and columns are drop-offs; the diagonal is disabled.Each cell is the \ncost of one vehicle\n for that route in that season.Typing A → B also fills B → A. Give the return its own price to override it; an overridden return shows \namber\n.Each season has its own grid, with \nCopy grid from season\n.An \nempty cell (—) means the route is not offered\n: search won't list it, with no fallback to flat rates.Margin comes from Commercial › Pricing rules, as for other non-hotel contracts.Pricing:\n cell × vehicles needed (passengers ÷ seats). Search returns one offer per vehicle priced for that route. Transfers without a grid price exactly as before.Not included yet:\n contract Excel import/export of route prices. Packages and itinerary lines can't use grid-priced transfers (they have no pickup/drop-off).How to test on STAGEEdit a Dubai transfer product: set Landmarks served (e.g. DXB, Burj Khalifa, Dubai Mall, Dubai Marina, Palm Jumeirah) and save.Open its contract › Route prices. Fill the Sedan tab, e.g. DXB → Burj Khalifa = 150. Check that Burj Khalifa → DXB fills with 150. Change the return to 175 and check it turns amber. Leave Dubai Mall → Palm Jumeirah empty. Save and approve.Agent portal › Transfers › Dubai:\nDXB → Burj Khalifa shows one offer per vehicle (Sedan priced from 150).Burj Khalifa → DXB uses 175.Dubai Mall → Palm Jumeirah shows \"No",
+  "lastComments": []
+ },
+ {
+  "key": "KAN-250",
+  "type": "Feature",
+  "summary": "Hotel contracts: group rates for bookings of \"Group from\" rooms or more",
+  "desc": "WhatA hotel contract can hold \ngroup rates\n that apply when one booking has at least a set number of rooms.Contract › Group rates\n (below Rates):\nGroup from (rooms)\n: the threshold. 0 means no group pricing. This replaces the old unused \"Group from (pax)\" field in Rules.Group rate rows are entered like normal rates (season / room category / occupancy / meal plan), using the same grid.Copy Normal Rates to Group Rates\n gives a starting point, then edit the prices.A warning shows when there are group rows but no Group from.Pricing:\n a booking with \nrooms ≥ Group from\n prices every room from the group rows. A room, night or occupancy with no group row uses its normal rate. Below the threshold the group rows are ignored. Child pricing and multi-room allotment work as before.Where it applies:\n agent portal hotel search and selection, ERP Rate Check (shows \"Group rates (from N rooms)\"), ERP contract pricing with a room list, and booked stays. Portal offers show the rate condition \"Group rate — for bookings of N rooms or more.\"Validation:\nGroup rows need Group from > 0, and Group from must be 0–100.Group rows may overlap normal rows but not each other, and must sit inside the contract validity.Group rows are refused on non-hotel contracts. Activities and transfers keep their passenger bands.Excel:\n a new \"Group rates\" sheet, plus a \"Group from (rooms)\" contract field.How to test on STAGEOpen a hotel contract › Group rates: set Group from = 5, click Copy Normal Rates to Group Rates, lower a few prices, save and approve.ERP Rate Check for that hotel: 1 room shows the normal price; 5 rooms shows the group price with \"Group rates (from 5 rooms)\".Agent portal hotel search: 4 rooms shows normal prices; 5 rooms shows group prices and the \"Group rate\" condition.Remove a group row for o",
+  "lastComments": []
+ },
+ {
+  "key": "KAN-251",
+  "type": "Feature",
+  "summary": "Search limits per company: max adults, children and rooms per search (System › Configurations)",
+  "desc": "WhatEach company sets its own \nsearch party limits\n under \nSystem › Configurations › Search limits\n. Every search is held to them in the ERP and the agent portal. A company that changes nothing keeps today's limits.SettingDefaultAllowedHotel adults per room101–20Hotel children per room60–10Hotel rooms91–9Activity adults201–20Activity children90–9Transfer adults201–20Transfer children90–9Rooms, activity and transfer can't go above today's numbers, because the supplier engine refuses more. Nights (60), child ages (0–17) and flight passengers (9) stay fixed.A search over a limit is refused with a message naming the company's number, e.g. \"At most 20 adults can be searched for an activity.\", \"At most 3 adults per room can be searched for a hotel.\"The ERP search panels and the portal traveller pickers stop at the company's numbers. The portal shows a note at the cap, e.g. \"Up to 3 adults and 6 children per room.\"Chauffeur searches use the transfer limits.Portal behaviour changes (decided): the hotel picker now allows the configured adults + children per room (was 9 people per room in total), the activity picker allows 20 adults + 9 children (was 20 in total), and the portal API now enforces hotel per-room limits.Not covered: the B2C storefront web (still enforced by the API) and the supplier rate quote.How to test on STAGESystem › Configurations › Search limits shows the defaults. Set Hotel adults per room = 3 and save. Entering 0 or 21 is refused with a range message.ERP hotel search: the adults stepper stops at 3.Agent portal hotel search: Rooms & guests stops at 3 adults per room and shows the note.Activity / transfer: lower a limit and check that the steppers stop and an over-limit request gets the message.Set the value back to the default.Commits (stage, pushed 2026-12-",
+  "lastComments": []
+ },
+ {
+  "key": "KAN-270",
+  "type": "Bug",
+  "summary": "BUG-385: Agent and Supplier \"History\" (inside the record) leaves out every child change - credit limit, currency, bank, addresses, contacts, products (agent 761: 9 of 26 shown, supplier 408: 2 of 14)",
+  "desc": "Module: Agent > record, Supplier > record | Type: Audit History | Severity: HighStepsOpen Agent > Sahil Chauhan (761) > click the \nHistory\n icon in the header.Open Supplier > Creekside Heritage Hotel (408) > click the \nHistory\n icon in the header.ActualRecordHistory showsChanges that exist for the record (API \n/core/audit?entityName=…&entityId=…&includeChildren=true\n)Agent 7619\n (only the agent's own fields)26\n: AgentCredit updated x5, AgentCurrency created/updated x5, AgentCurrencyBank x2, AgentAddress x2, AgentProduct, AgentMarket, AgentAllotmentSupplier 408214\n: SupplierProduct x4, SupplierCurrency x2, SupplierContent, Theme, SalesChannel, Landmark x2, AmenitySo a credit-limit change, a new bank account or a removed product of an agent cannot be seen from the agent itself (only by digging through the Agent list's Audit History, which mixes all agents).Expected:\n the record's History shows the record AND its child changes, like Reservation (record 688: 19 of 19) and Quote (History tab of QT-000189: 7 of 7) already do.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 15 Dec 2026 | read-only check, screenshots reports/Audit-History/shots/p5-agent-761.png, p5-supplier-408.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Agent 761 History now shows all 26 changes; supplier 408 shows 20."
+  ]
+ },
+ {
+  "key": "KAN-271",
+  "type": "Bug",
+  "summary": "BUG-386: Supplier Content - photo and description (EN / AR) changes are never recorded in Audit History",
+  "desc": "Module: Supplier > Content | Type: Audit History | Severity: MediumStepsSupplier > Arabian Oryx Tourism LLC (548, DXB-143) > Content: save the content with 12 photos and an English + Arabic description (14 Dec, 22:15 IST).Save the content again twice, each time with all 12 photos replaced (22:16 and 22:21 IST).Open Supplier > Audit History (or \nGET /core/audit?entityName=Supplier&entityId=548&includeChildren=true\n).ActualOnly ONE entry for content: \"SupplierContent created\" (14 Dec, 10:15 PM) with the text sections (policy, location, dining …).No entry for the 2nd and 3rd save although all 12 photos changed (the profile photo URL changed each time).Photos and descriptions do not appear at all, not even in the \"created\" entry.Expected:\n adding / removing / replacing photos and changing a description (per language) shows in Audit History with who, when and what (file name or caption, language).Environment: STAGE \n, API \n, company DMC, 14 Dec 2026",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen. Photo and description changes are recorded from now on; changes made before this fix were never recorded and can't be recovered."
+  ]
+ },
+ {
+  "key": "KAN-272",
+  "type": "Bug",
+  "summary": "BUG-387: Supplier Audit History is flooded - every Overview save logs unchanged amenities / themes / landmarks / sales channels as removed + added, and list entries never say WHICH item (\"8 added\")",
+  "desc": "Module: Supplier > Overview | Type: Audit History | Severity: MediumSteps:\n save a supplier's Overview several times without changing its amenities, themes, landmarks or sales channels (supplier 548 Arabian Oryx, 14 Dec), then open Supplier > Audit History.ActualEvery save adds entries for lists that did not change: \"Amrat updated amenity 6 rows\", \"updated theme 8 rows - 8 removed\", then \"8 added\", \"removed sales channel B2B\" + \"created sales channel B2B\". One new supplier already has \n180\n entries; the real changes are hard to find.List entries only give a count: \"updated theme \n8 rows\n · Theme \n8 added\n\", \"Landmark \n11 removed\n\" - not which theme / landmark / amenity was added or removed.Theme / landmark / amenity entries have an empty record id in the API (\nentityId: \"\"\n, label \"8 rows\").Expected:\n a list is logged only when it really changes, and the entry names the items (\"Theme added: Desert, Heritage · removed: Golf\").Related: the delete + re-create of unchanged rows is also mentioned in PAPI-176.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 14 Dec 2026 | screenshot reports/Audit-History/shots/sup548-contacts-audit-long.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen; build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-273",
+  "type": "Bug",
+  "summary": "BUG-388: Audit History shows raw values - internal ids (Approved by 33, Financial period 36, Service contract 217), file paths, image URLs, a base64 image blob and JSON - instead of names",
+  "desc": "Module: Cross-module | Type: Audit History readability | Severity: MediumFound by opening every Audit History on 87 screens (DMC, saves blocked). Each row = what the user sees today.ScreenFieldShownShould showContractsApproved by33AmratContractsService contract217contract nameAgent InvoicesCancelled by33AmratAgent Invoices (line)Agent invoice51invoice numberJournals / VouchersFinancial period36Dec 2026Journals / VouchersReversed by / Source532 / 207journal / source document numberQuotes (itinerary item)Service contract / Service promotion217 / 51contract / promotion nameSupplier > BankSupplierCurrency462UAE DirhamSupplier > Overview / DocumentsFactsheet, Fire / Health safety, Compliance, VAT file/uploads/suppliers/892c0c10….pdffile name / \"document uploaded\" with a linkSupplier > OverviewProfile imagethumbnail or \"photo changed\"UsersAvatarfull Cloudinary URL, and once a whole \ndata:image/jpeg;base64,/9j/4AAQ…\n blobthumbnail or \"photo changed\"AgentsPhotofull Cloudinary URLthumbnail or \"photo changed\"Recurring JournalsLines[{\"accountId\":10,\"debit\":1,\"credit\":0,\"description\":\"Bank interest - December 2026\",\"branchId\":null,…,\"partyId\":null}]account names with debit / credit amountsAgentsPortal menusbookings,trip,finance,reports,subagents,f…menu namesJournals / InvoicesCreated by nameAmrat (internal field listed as a change)leave out (the entry already shows who)Layout itself holds (long values are clamped to 4 lines with the full text on hover), but the content is not readable for a user.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 14-15 Dec 2026 | screenshots reports/Audit-History/shots/ (user-0.png, recurring-journals-0.png, contracts-0.png)",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Audit History shows names instead of ids (e.g. JV numbers, \"Dec 2026\"). One left: a journal's \"Source\" still shows a number."
+  ]
+ },
+ {
+  "key": "KAN-274",
+  "type": "Bug",
+  "summary": "BUG-389: Audit History entries don't say WHICH record changed - \"Amrat updated this record\" (Journals, Vouchers, Agent Invoices, Contracts, Resource Mapping) and \"updated address / currency\" without the type",
+  "desc": "Module: Cross-module | Type: Audit History readability | Severity: MediumActual\n (list Audit History, DMC 14-15 Dec):Journals / Contra / Payment / Receipt Vouchers: \"Amrat created \nthis record\n\", \"Amrat updated \nthis record\n · Reversed by 532\" - no journal / voucher number.Agent Invoices: \"Amrat updated \nthis record\n · Cancel reason …\" - no invoice number.Contracts: \"Amrat updated \nthis record\n · Status Pending approval → Approved\" - no contract name.Resource Mapping: \"Amrat inactivated \nthis record\n\".Supplier children: \"Amrat updated \naddress\n\" (Primary or Correspondence?), \"updated \ncurrency\n\", bank / content / documents entries have no label at all (API \nentityLabel: null\n).Since the list Audit History mixes all records of the screen, \"this record\" cannot be traced back.Expected:\n every entry names the record, e.g. \"updated journal JV-000412\", \"cancelled invoice INV-2026-00031\", \"approved contract Creekside Heritage 2026-27 BB\", \"updated correspondence address\".Masters (Role, Theme, Country …), Reservations, Quotes and Suppliers already do this correctly.Environment: STAGE \n (company DMC, Chrome), build v1.0.2 | crawl output reports/Audit-History/crawl.json",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Journals Audit History names which voucher changed (JV number)."
+  ]
+ },
+ {
+  "key": "KAN-275",
+  "type": "Bug",
+  "summary": "BUG-390: Audit History small issues - agent credit-limit change logged twice in two formats; Users field \"Theme bg patten\" (typo, internal name)",
+  "desc": "Module: Agent, System > Users | Type: Audit History | Severity: LowAgents\n - one credit-limit change appears as TWO entries at the same minute (14 Dec, 10:58 PM):\n\"Amrat updated \ncurrency\n · Credit limit 251000.00 → 26000\"\"Amrat updated \ncredit\n Credit line changed · Credit limit AED 251,000.00 → AED 26,000.00\"\nExpected: one entry, formatted as money (AED 26,000.00).Users\n - entry \"Sahil updated Sahil · \nTheme bg patten\n 5\" (8 Dec, 11:55 PM): typo (pattern) and an internal setting name with a number. Expected: a readable label (\"Background pattern: Waves\") or leave personal display settings out of the audit.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 14-15 Dec 2026 | screenshot reports/Audit-History/shots/user-0.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen; build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-276",
+  "type": "Bug",
+  "summary": "BUG-391: No \"Audit History\" on 5 screens where data is edited - Excursion Setup, Service Accounts, Amendment Requests, Configurations, Bank Reconciliation",
+  "desc": "Module: Cross-module | Type: Audit History / UI consistency | Severity: LowEvery screen was opened and waited for (20 s, slow stage); these have no Audit History button anywhere (toolbar, header or row menu):Core > Product > \nExcursion SetupFinance > \nService Accounts\n (/servicetypeaccounts) - GL account per service type, an accounting settingAmendment Requests\n (/amendments) - accept / decline of agent requestsSystem > \nConfigurationsFinance > \nBank Reconciliation\n - matching statement linesExpected: like the other screens that change data (KAN-183 added it to 18 lists), who changed what and when is visible here too - most important for Service Accounts and Configurations, which change accounting / system behaviour.Not included on purpose: Portal CMS screens (their history is under Portal CMS > Documents, as explained in KAN-183), Flex, reports (Receivables, Payables, Statements …), Product Search, Playground.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 15 Dec 2026 | screenshots reports/Audit-History/shots/p2-nobtn-*.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Audit History button present on Excursion Setup, Amendment Requests, Bank Reconciliation, Configurations and Service Accounts. Changes made before this fix weren't recorded."
+  ]
+ },
+ {
+  "key": "KAN-277",
+  "type": "Bug",
+  "summary": "BUG-392: Journals, Contra, Payment and Receipt Vouchers all show the SAME Audit History (405 entries) - not filtered by voucher type",
+  "desc": "Module: Finance > Journals / Contra Vouchers / Payment Vouchers / Receipt Vouchers | Type: Audit History | Severity: MediumSteps:\n open each of the 4 screens and click \nAudit History\n.Actual:\n all 4 drawers show exactly the same list - \n405 changes\n, the same first entries (\"Amrat created this record · 14 Dec 2026, 12:49 PM · Base total 36.73 · Financial period 36 …\", \"Amrat updated this record · Reversed by 532 · Status Posted → Reversed\"). Payment Vouchers therefore shows journal, contra and receipt changes too, and the count is the same on every screen.Expected:\n each screen shows only its own voucher type (Payment Vouchers → only payment vouchers, etc.), with its own count.Product owner confirmed on 15 Dec 2026: this is a bug, not by design.Related: KAN-274 (entries say \"this record\" without the voucher number), KAN-273 (raw ids in the values).Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 14-15 Dec 2026 | screenshots reports/Audit-History/shots/journals-0.png, contra-vouchers-0.png, payment-vouchers-0.png, receipt-vouchers-0.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Journals, Contra, Payment and Receipt each show only their own history."
+  ]
+ },
+ {
+  "key": "KAN-278",
+  "type": "Bug",
+  "summary": "BUG-393: Payment, Receipt and Contra Vouchers lists say \"There are no records in Journals\" when empty",
+  "desc": "Module: Finance > Transactions > Payment Vouchers / Receipt Vouchers / Contra Vouchers | Type: UI text | Severity: LowSteps:\n open Finance > Transactions > Payment Vouchers (no vouchers yet). Do the same for Receipt Vouchers and Contra Vouchers.Actual:\n the empty list on all three screens says \n\"There are no records in Journals\"\n. The user is on Payment Vouchers, not Journals, so the message looks as if the wrong screen opened.Expected:\n each screen names itself: \"There are no payment vouchers yet\", \"There are no receipt vouchers yet\", \"There are no contra vouchers yet\". Other screens already do this, for example Recon Accounts: \"There are no records in reconciliation accounts\".Related: KAN-277 (the same four screens also share one Audit History).Environment: STAGE \n (company DMC, Chrome, 1366x768), build v1.0.2, 15 Dec 2026 | screenshots reports/UX-Review/shots/finance-transactions-payment-vouchers-laptop.png, receipt-vouchers-laptop.png, contra-vouchers-laptop.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Empty Contra Vouchers list now says \"There are no records in Contra Vouchers\"."
+  ]
+ },
+ {
+  "key": "KAN-279",
+  "type": "Bug",
+  "summary": "BUG-394: On a normal laptop screen (1366 px) 20 lists are wider than the screen - Status, Total, Active and Actions columns are hidden off to the right",
+  "desc": "Module: all list screens | Type: UI layout | Severity: MediumSteps:\n open the lists below on a 1366x768 laptop (the most common office screen) with the side menu open.Actual:\n the table is wider than its card. The last columns are cut off at the right edge (for example Quotes shows \"21 Dec 2026 · Amra\" cut in half). The user can only see Status, Total, Active or Actions by scrolling the table sideways, and nothing shows that more columns exist.ScreenTable width / spaceColumns the user cannot seeQuotes2039 / 1118 pxCurrency, Source, SIC, Created, ActiveTax2000 / 1118 px (2000 px even on a 1920 screen)With Hold, Central, Include, Tax Seq, Tax Type, ActiveChart of Accounts1813 / 1118 pxControl Account, Bank Account, IC Account, ActiveEnquiries1770 / 1118 pxAssigned to, Follow-up, Status, ActionsRoom Type, Package1619 / 1118 pxRoll bed, Ad chk, Active / Book Before, Published, ActiveReservation1489 / 1118 pxType, CurrencySupplier Invoices1486 / 1118 pxReservation, Total, StatusTax Detail1459 / 1118 pxValue, ActivePrice Rules1270 / 1118 pxActive, ActionsAgent Invoices1266 / 1118 pxTotal (cut, \"AED 10,266\"), StatusRecurring Journals, Feedback Question, Agent, Documents, Payment / Receipt Vouchers, Exchange Rate, Contracts, Payables1120-1260 / 1118 pxlast column cut (Agent list: \"Acti...\" instead of Active)At the same time, key text columns are cut short while other columns have empty space: Package \"Dubai Fami...\", Contracts \"Creekside Heritage 2027 Ne...\", Room Type \"Family (2 Adults + 2 C...\", Tax \"UAE VAT 5% (Standar...\", Reservation \"Kapoor couple - Dub...\".Expected:\n at 1366 px the important columns (name, amount, status, active, actions) are visible without scrolling sideways. Options: narrower fixed columns, wrap long names to 2 lines, hide less used columns by default",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: 15 lists checked at 1366 px — all fit, no columns cut off."
+  ]
+ },
+ {
+  "key": "KAN-280",
+  "type": "Bug",
+  "summary": "BUG-395: Feedback Questions list - Languages column shows up to 10 orange \"<language> missing\" tags per row, so each row is very tall and only 2-3 questions fit on the screen",
+  "desc": "Module: Core > Application > Feedback Question | Type: UI layout | Severity: LowSteps:\n open Core > Application > Feedback Question on a laptop (1366x768).Actual:\n the Languages column lists every company language as its own tag: \"English\", \"Arabic\", then orange \"Chinese (Mandarin) m...\", \"French missing\", \"German missing\", \"Hindi missing\", \"Malayalam missing\", \"Persian (Farsi) missing\", \"Russian missing\", \"Tagalog missing\", \"Urdu missing\". Each row is about 10 tags high, so the screen shows only 2-3 of the 11 questions. The question text itself is cut (\"How would you rate yo...\"), and one tag is cut too (\"Chinese (Mandarin) m...\").Expected:\n a short summary in one line, for example \"2 of 11 languages\" with the missing ones on hover, so every row is one line high and the question text can be read.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 15 Dec 2026 | screenshot reports/UX-Review/shots/core-application-feedback-question-laptop.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Rows are 37 px; Languages shows e.g. \"2 of 11 languages\"."
+  ]
+ },
+ {
+  "key": "KAN-281",
+  "type": "Bug",
+  "summary": "BUG-396: Tax Detail list shows \"Range To 99999999\" - a filler number instead of \"No limit\"",
+  "desc": "Module: Finance > Configuration > Tax Detail | Type: UI text | Severity: LowSteps:\n open Finance > Configuration > Tax Detail.Actual:\n every row (UAE VAT 5% for Hotel, Resort, City Tour, Desert Safari ...) shows \nRange To = 99999999\n. To a user this looks like a real limit (AED 99,999,999) or a typing mistake.Expected:\n when there is no upper limit the list shows \"No limit\" (or \"—\"), and the form lets the user leave Range To empty instead of typing a large number.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 15 Dec 2026 | screenshot reports/UX-Review/shots/finance-configuration-tax-detail-laptop.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Tax Detail shows \"No limit\"."
+  ]
+ },
+ {
+  "key": "KAN-282",
+  "type": "Bug",
+  "summary": "BUG-397: Add Reconciliation Account - \"Bank charges cost centre\" dropdown is always empty (\"No matches\"): GET /accounts/cost-centres answers 403 for the Company Admin",
+  "desc": "Module: Finance > Transactions > Recon Accounts | Type: Functional / permissions | Severity: MediumSteps:\n sign in as the Company Admin (Amrat, DMC). Open Finance > Transactions > Recon Accounts, click \nAdd Reconciliation Account\n and open the \nBank charges cost centre\n dropdown.Actual:\n the dropdown says \n\"No matches\"\n. The screen calls GET /accounts/cost-centres, which answers \n403 Forbidden\n (seen in the browser console on every visit). The user cannot pick a cost centre for bank charges, and nothing tells them why.Expected:\n either the cost centres load (the Company Admin opened the screen, so it should be allowed to read the list it needs), or, if cost centres are not in the company's plan, the field is hidden or says \"Cost centres are not in your plan\".Nothing was saved in this check (the form was cancelled).Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 15 Dec 2026 | data reports/UX-Review/crawl.json (failedApi on Recon Accounts)",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a Company Admin login); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-283",
+  "type": "Bug",
+  "summary": "BUG-398: Supplier > Content tab opens already in edit mode - Publish online, Description, Images and all 15 text sections can be changed without clicking Edit",
+  "desc": "Module: Supplier > record > Content | Type: Edit mode / permissions | Severity: MediumRule (from the product owner, 15 Dec 2026):\n a record tab opens read-only; fields can change only after the user clicks \nEdit\n, so people with view access only are not affected. The same was already asked for Supplier Contacts and Supplier / Agent Financials. This ticket is the Content tab, which was not in that list.Steps:\n open any supplier (here 409 Al Bahar Yacht Charters LLC) > \nContent\n.Actual:\n there is no Edit button. As soon as the tab opens, everything is editable: the \nPublish online\n switch, the Description editor (bold / lists / font), \nUpload Image\n, the Active / Inactive switches, and all text sections (Amenities, Business amenities, Room, Dining, Recreation, Spa, Location, Attraction, What to expect, Policy, Instructions, Special instructions, Fees, Mandatory fees, Renovation). Only a \"Discard / Save Changes\" bar is shown. One wrong click on \nPublish online\n changes what agents see on the portal.Expected:\n same as the other tabs: read-only view with an \nEdit\n button at the top; Save / Cancel only appear after Edit; a user with view-only access never gets the Edit button.Also seen: this tab took about 18 seconds to show its content on 1366x768 (skeleton first).Nothing was changed or saved in this check.Environment: STAGE \n (company DMC, Chrome), build v1.0.2, 15 Dec 2026",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Supplier Content opens read-only with an Edit button."
+  ]
+ },
+ {
+  "key": "KAN-284",
+  "type": "Bug",
+  "summary": "BUG-399: Agent list - clicking \"Sort by Country\" does nothing (the order stays the same on the 1st and 2nd click)",
+  "desc": "Agent | Bug | LowStepsOpen Agent > Agent (/agents).Click the \"Country\" column header (Sort by Country).Click it again.Actual\nThe order does not change on either click. Page 1 stays: United Arab Emirates, United Arab Emirates, Saudi Arabia, Oman, India, India, United Kingdom, United Kingdom, India, India.Expected\n1st click sorts Country A-Z (India, Oman, Saudi Arabia, United Arab Emirates, United Kingdom); 2nd click sorts Z-A. If the column cannot be sorted, it should not show a sort button.Environment: DMC company, erp.nexgenpilot.com, Company Admin, 15 Dec 2026, laptop 1366x768.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Agent list Sort by Country works both ways."
+  ]
+ },
+ {
+  "key": "KAN-285",
+  "type": "Bug",
+  "summary": "BUG-400: Province list - \"Sort by Country\" is not alphabetical (UAE, India, UK, Saudi Arabia, Oman) and \"Sort by City\" does nothing",
+  "desc": "Core > Region > Province | Bug | LowStepsOpen Core > Region > Province (/provinces).Click the \"Country\" column header, then click it again.Click the \"City\" column header, then click it again.ActualCountry, 1st click: United Arab Emirates x4, India x3, United Kingdom, Saudi Arabia, Oman. 2nd click is the exact reverse. The order is not A-Z; it looks like it sorts by the country's internal ID, not its name.City: the order does not change on either click (Abu Dhabi | Dubai, Sharjah... | New Delhi | Mumbai | ...).Expected\nCountry sorts by name A-Z / Z-A (India, Oman, Saudi Arabia, United Arab Emirates, United Kingdom). City either sorts or does not show a sort button (it holds several cities per row).Environment: DMC company, erp.nexgenpilot.com, Company Admin, 15 Dec 2026, laptop 1366x768.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Province list sorts by Country and City alphabetically."
+  ]
+ },
+ {
+  "key": "KAN-286",
+  "type": "Bug",
+  "summary": "BUG-401: Tax Detail - searching \"From Date\" with the date exactly as shown in the list (\"01 Jan 2026\") finds nothing; only \"2026-01-01\" works",
+  "desc": "Finance > Configuration > Tax Detail | Bug | LowStepsOpen Finance > Configuration > Tax Detail (/taxdetail). Every row shows From Date \"01 Jan 2026\".Open the From Date column search and type 01 Jan 2026 (or just Jan).Clear it and type 2026-01-01.Actual\"01 Jan 2026\" and \"Jan\": 0 rows, \"There are no records in Tax Detail\".\"2026-01-01\": all 10 rows.\nThe user has to guess a hidden date format; nothing on screen tells them.Expected\nThe search accepts the format the list shows (01 Jan 2026), or the field is a date picker / shows the expected format as placeholder.Note: please check the other list screens with date columns that use the same column search.Environment: DMC company, erp.nexgenpilot.com, Company Admin, 15 Dec 2026.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Searching \"01 Jan 2026\" finds the rows."
+  ]
+ },
+ {
+  "key": "KAN-287",
+  "type": "Bug",
+  "summary": "BUG-403: Add Sponsored Offer and Add Deal Card start with currency USD although the company currency is AED",
+  "desc": "Screen: \nPortal CMS > Sponsored Offers / Deal Cards  |  \nSeverity: \nLowSteps to reproduceCompany DMC (currency AED)Sponsored Offers > Add Sponsored Offer: look at CurrencyDeal Cards > Add Deal Card: look at CurrencyActual resultCurrency is already filled with USD in both forms. If the user types only the price, the portal shows \"From USD 420\" instead of AED 420.Expected resultThe company currency (AED) is filled in by default.Environment: \nERP https://erp.nexgenpilot.com company DMC (checked also on B2B https://b2b.nexgenpilot.com)  |  \nFound by: \nUntested areas run 16 Dec 2026 (automation)  |  \nBug ID: \nBUG-403Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Add Sponsored Offer starts in AED."
+  ]
+ },
+ {
+  "key": "KAN-288",
+  "type": "Bug",
+  "summary": "BUG-404: Itinerary calendar cannot set the number of nights - every click is taken as check-in (quote and reservation)",
+  "desc": "Screen: \nQuotes / Reservation > Itinerary > hotel date  |  \nSeverity: \nHighSteps to reproduceOpen quote QT-000192 (or reservation 000691) > ItineraryClick the calendar icon of the hotel line. The hint says \"pick check-in, then check-out\"Click 10 Feb, then click 14 FebActual resultBoth clicks move the check-in and the number of nights stays as it was. Quote: after 10 Feb and 14 Feb the line is 14 - 15 Feb (1 night). Reservation: the line is 10 - 14 Feb, one click on 14 Feb gives 14 - 18 Feb. Nights can only be changed by typing \"10 Feb 2027 - 14 Feb 2027\" in the field.Expected resultFirst click = check-in, second click = check-out, as the hint says: 10 Feb then 14 Feb gives 10 - 14 Feb (4 nights).Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-404Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (the date picker saves the live reservation immediately); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-289",
+  "type": "Bug",
+  "summary": "BUG-405: Removing a service from a Published quote leaves it Published - the published proposal changes without a new publish",
+  "desc": "Screen: \nQuotes > Itinerary  |  \nSeverity: \nHighSteps to reproducePublish a quote with a hotel and a tour (QT-000192). The page says \"Changing it takes it back to Draft - publish and send it again\"Itinerary > delete the tour and confirmLook at the status stepsActual resultThe tour is gone and the total went from 3,089.10 to 2,721.60, but the quote is still Published. Changing a DATE on the same published quote does take it back to Draft, so the rule works for one change and not for the other.Expected resultEvery change of services or prices takes a published quote back to Draft, so it must be published and sent again.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-405Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a quote); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-291",
+  "type": "Bug",
+  "summary": "BUG-407: Printed quotation shows a SAMPLE contact to the customer: \"ops@agency.example · +91 98200 11223\"",
+  "desc": "Screen: \nQuotes > Document / Print; Content Studio > Documents > Portal Itinerary & Quote View  |  \nSeverity: \nHighSteps to reproduceOpen quote QT-000192 (agent Arabian Gulf Holidays LLC) > Document > printRead the last line of the pageContent Studio > Documents > Portal Itinerary & Quote View: look at the previewActual resultThe real quotation ends with \"ops@agency.example · +91 98200 11223\". The same sample contact is in the preview of the built-in template. The support e-mail and phone in Content Studio > Branding are filled in but not used here. A customer who answers writes to an address that does not exist.Expected resultThe document uses the contact of the company / agent, or leaves the line out when nothing is set. Sample values appear only in the template preview.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-407Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a quote); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-292",
+  "type": "Bug",
+  "summary": "BUG-408: Printed quotation: dates in three formats (\"10–Feb 14, 2027\", \"Feb 11, 2027\", \"10 Feb 2027\") and no meal plan for the hotel",
+  "desc": "Screen: \nQuotes > Document / Print  |  \nSeverity: \nLowSteps to reproduceOpen quote QT-000192 > Document > printCompare the dates in the header, the day title and the service linesLook for the meal plan of the hotelActual resultHeader and hotel line: \"10–Feb 14, 2027\" (month in the wrong place). Tour: \"Feb 11, 2027\". Day title: \"10 Feb 2027\". The hotel line has room, nights and guests, but not the meal plan (Room Only).Expected resultOne format everywhere, as in the rest of the app: \"10 – 14 Feb 2027\". The hotel line also names the meal plan.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-408Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[amrat choudhary 2026-12-16T13:16] The same wrong date format is on the screen too: Reservation 000691, Summary, Stay shows \"10–Feb 14, 2027\" instead of \"10 – 14 Feb 2027\". Checked 16 Dec 2026.",
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Printed dates now in one format, e.g. \"10 – 14 Feb 2027\"."
+  ]
+ },
+ {
+  "key": "KAN-293",
+  "type": "Bug",
+  "summary": "BUG-409: Quote History shows the old \"Published at\" value in UTC (05:58 AM) next to the new one in local time (11:31 AM)",
+  "desc": "Screen: \nQuotes > History  |  \nSeverity: \nLowSteps to reproducePublish quote QT-000192, change it, publish it againOpen the History tab and compare the two values of \"Published at\"Actual resultThe entry of 11:31 AM shows Published at: old value \"16 Dec 2026, 05:58 AM\", new value \"16 Dec 2026, 11:31 AM\". The old value is UTC, the new value is local time (5 h 30 min difference).Expected resultAll times in History are shown in the same (local) time zone.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-409Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a quote); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-294",
+  "type": "Bug",
+  "summary": "BUG-410: Quote / Reservation layout at 1500 px: Sell column hidden behind the action icons, agent name under the header icons; \"Save all\" shows the Mac shortcut ⌘S on Windows",
+  "desc": "Screen: \nQuotes / Reservation > header and Itinerary  |  \nSeverity: \nLowSteps to reproduceWindows, window 1500 px wideOpen reservation 000691 > Itinerary: look at the header and the right side of the gridOpen a quote, change a line and look at the Save all buttonActual resultThe agent name \"Arabian Gulf ...\" lies under the share and history icons. The Sell column is covered by the fixed action column, so the selling price of a line cannot be read without scrolling sideways. Save all shows ⌘S, which does not exist on a Windows keyboard.Expected resultNothing overlaps, Cost and Sell are both visible, and Windows users see Ctrl+S.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-410Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: At 1500 px Cost, Sell and Status stay visible and the agent name ends in \"…\" instead of running under the icons."
+  ]
+ },
+ {
+  "key": "KAN-295",
+  "type": "Bug",
+  "summary": "BUG-411: A 9-night hotel is accepted in a 3-night package and the package can be published",
+  "desc": "Screen: \nPackage > Services  |  \nSeverity: \nHighSteps to reproducePackage \"Dubai Creek Heritage Break 3 Nights - March 2027\" (3 nights / 4 days)Services > hotel: set 9 nights and savePublishActual resultSaved without a message, and the package is published as \"3N / 4D\" with a 9-night hotel inside. (Corrected to 3 nights and unpublished afterwards.)Expected resultThe hotel nights may not be more than the nights of the package: refuse on save, or at the latest on Publish, with a clear message.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-411Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: A 9-night hotel in a 3-night package is refused."
+  ]
+ },
+ {
+  "key": "KAN-296",
+  "type": "Bug",
+  "summary": "BUG-412: Reservation changed from 2 to 3 adults: the services stay priced for 2 and nothing warns about it",
+  "desc": "Screen: \nReservation > Summary > Edit  |  \nSeverity: \nMediumSteps to reproduceReservation 000691 (2 adults, hotel + city tour, both for 2 adults)Summary > Edit > Adult 3 > SaveLook at the \"to check\" list, the Itinerary and the totalActual resultSaved. Both services still have 2 adults and the total did not change. The \"to check\" list shows only the missing traveller name and the unconfirmed products. When the DATES no longer match, the same list does warn (\"Some products fall outside the stay\"). (Set back to 2 adults afterwards.)Expected resultThe \"to check\" list also says that services are booked for fewer people than the reservation, so that the third guest is not left without a room and a seat.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-412Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a live reservation); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-297",
+  "type": "Bug",
+  "summary": "BUG-413: Two fields change the typed value without a message: traveller birth date in the future disappears, Sell \"-50\" becomes \"50.00\"",
+  "desc": "Screen: \nReservation > Travellers; Reservation > Itinerary  |  \nSeverity: \nLowSteps to reproduceReservation 000691 > Travellers > Add Traveller: type birth date 14 May 2030, leave the field, then SaveItinerary: type -50 in the Sell field of a service and leave the fieldActual result1. The date is emptied without a message and the traveller is saved without a birth date. 2. The minus is dropped: the field shows 50.00 and can be saved as a price of 50.Expected resultA clear message under the field (\"Birth date cannot be in the future\", \"The price cannot be negative\") and nothing is changed silently.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-413Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a live reservation); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-298",
+  "type": "Bug",
+  "summary": "BUG-414: Package hotel for 2 adults is priced as two SINGLE rooms instead of one Double - AED 2,041.20 instead of 1,134.00",
+  "desc": "Screen: \nPackage > used in Reservation (From a Package) and Quote (Add Package)  |  \nSeverity: \nHighSteps to reproducePackage \"Dubai City & Desert Explorer 3 Nights - March 2027\" (id 90, Contracted) with Bastakiya Courtyard Hotel, Courtyard Room, 3 nights. Publish itReservation > Add Reservation > From a Package: 15-18 Mar 2027, Arabian Gulf Holidays LLC, 1 room with 2 adults > Save (reservation 000693)Compare the hotel line with Supplier > Bastakiya Courtyard Hotel > Products > Rate Check: Double, 15 Mar 2027, 3 nights, 1 room, 2 adultsActual resultReservation: hotel AED 2,041.20. That is 2 x the Single rate (360 - 10 % + 5 % VAT = 340.20 per night). Rate Check for a Double: AED 1,134.00 (400 - 10 % + 5 %). The couple pays AED 907.20 too much. The reservation itself was saved with room type Double. The same in quote QT-000194. For 6 adults the package answers \"Only 4 room(s) left\", because it wants 6 single rooms. The package has no field to choose the room occupancy.Expected resultThe hotel is priced with the room type of the reservation / quote (1 Double for 2 adults = AED 1,134.00), and 6 adults need 3 Double rooms. The line shows the room type used.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-414Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[amrat choudhary 2026-12-17T22:00] Dynamic packages have the same problem (checked 17 Dec 2026, stage v1.0.2, company DMC).Dynamic package 92 with \"Include Contracted Services\" on, added to quote QT-000195 for 2 adults, 12-15 Apr 2027: Courtyard Room, 3 nights, is priced AED 2,041.20 = 2 x 1,020.60 (the Single rate for 1 adult). Expected: one Double room, AED 1,134.00.Also seen in a package with two cities (package 93, QT-000196 and reservation 000695): Courtyard Room 2 nights AED 1,360.80 = 2 x 680.40, and Wonderful Room 2 nights AED 3,900.23 = 2 x the Single price.Please fix it for both Contracted and Dynamic packages.",
+   "[Sahil Chauhan 2026-12-18T11:35] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a package added to a quote/reservation); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-299",
+  "type": "Bug",
+  "summary": "BUG-415: Static package: the fixed price (AED 1,325.50 per person) is ignored when the package is added to a quote - it is sold at contract cost, margin 0, no message",
+  "desc": "Screen: \nPackage (Static) > Quote > Itinerary > Add Package  |  \nSeverity: \nHighSteps to reproduceStatic package \"Dubai Creek Heritage Break 3 Nights - March 2027\" (id 89): Base price 1,325.50, Per person. Publish itQuote QT-000194 with 2 adults, itinerary starting 10 Mar 2027 > Add Package > this packageActual resultThe quote gets the hotel only, with cost 2,041.20 and sell 2,041.20. The fixed package price (2 x 1,325.50 = AED 2,651.00) is not used and not mentioned anywhere.Expected resultA Static package is sold at its fixed price (AED 2,651.00 for 2 adults). If this is not supported here, Static packages are not offered, or the window says that the fixed price will not be used.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-415Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a package added to a quote); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-300",
+  "type": "Bug",
+  "summary": "BUG-416: Package rules are not checked when it is used: validity dates, \"Book before\" days and minimum guests",
+  "desc": "Screen: \nQuote > Add Package; Reservation > From a Package  |  \nSeverity: \nMediumSteps to reproducePackage id 90: valid 1-31 Mar 2027, book 3 days before travel. Package id 89: for 2 to 4 guestsNew quote dated 16 Dec 2026 with an empty itinerary > Add Package > package 90Quote with 1 adult > Add Package > package 89Add Reservation > From a Package with travel dates 10-12 Jul 2027 > open the package listActual result2. Added for 16-18 Dec 2026 (today, 3 months before the package is valid), without a warning. There is no field to choose the start date; the window always starts at the quote date or first service. The hotel was left out (\"Inventory ... was released back to the supplier\"), but the transfer and tours were added. 3. Added for 1 adult. 4. The March packages are offered for July, and 3-night packages for a 2-night stay.Expected resultThe user can choose the start date. Packages outside their validity, booking notice or guest numbers are not offered, or a clear warning is shown before adding.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-416Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Package list warns about validity, book-before and guest rules, with packages that fit listed first."
+  ]
+ },
+ {
+  "key": "KAN-301",
+  "type": "Bug",
+  "summary": "BUG-417: Package list: names are cut to \"Dubai ...\" - most packages look the same, even on a 1920 px screen with free space",
+  "desc": "Screen: \nPackage list  |  \nSeverity: \nMediumSteps to reproduceOpen Package at 1500 px and at 1920 px widthActual resultThe Name column is only 160 px wide and also holds an icon and the city text, so about 6 letters of the name are left. 8 of 10 rows read \"Dubai ...\". At 1920 px the other columns have a lot of free space, but Name stays narrow.Expected resultThe Name column is wide enough to tell the packages apart (full name, or two lines), and uses the free space.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-417Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Package names show in full in the list."
+  ]
+ },
+ {
+  "key": "KAN-302",
+  "type": "Bug",
+  "summary": "BUG-418: Reservation from a package for 2 adults + 1 child is saved WITHOUT the hotel - only a short pop-up says so, the \"to check\" list does not",
+  "desc": "Screen: \nReservation > Add Reservation > From a Package  |  \nSeverity: \nHighSteps to reproducePackage \"Dubai City & Desert Explorer 3 Nights - March 2027\" (id 90, hotel + transfer + 2 tours), publishedAdd Reservation > From a Package: 22-25 Mar 2027, Arabian Gulf Holidays LLC, 1 room with 2 adults and 1 child > SaveWait until the pop-up is gone and open \"2 to check\"Actual resultReservation 000694 is created with only the transfer and the two tours (AED 844.73); the hotel is missing. A short \"Heads up ... 1 not added\" message appears and disappears. After that nothing shows that the hotel is missing: \"to check\" lists only traveller names and unconfirmed products. The hotel does sell a room for this family: the Triple (3 nights, 2 adults + child of 6) costs AED 1,323.00. Related: PAPI-172, and the single-room bug KAN-298.Expected resultThe package takes a room type that fits the family. If a service really cannot be added, the user is asked before the reservation is saved, and \"to check\" keeps showing the missing hotel.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-418Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Preview for 2 adults + 1 child says the Double can't take them, before saving."
+  ]
+ },
+ {
+  "key": "KAN-303",
+  "type": "Bug",
+  "summary": "BUG-419: Package service: a wrong start time (\"25:99\") is marked in red, but \"Add 1\" still adds the service and drops the time without a message",
+  "desc": "Screen: \nPackage > Services > Edit > Add Services > Service Details  |  \nSeverity: \nLowSteps to reproduceAdd Services > Excursion > Day 4 > Dhow Cruise Dinner - Dubai Marina > NextStart time: type 25:99 and leave the fieldPress Add 1Actual resultThe hint \"Enter a time like 2:30 PM\" is shown, but \"Add 1\" stays active. The service is added without any start time.Expected result\"Add 1\" is blocked until the time is correct or empty.Environment: \nERP https://erp.nexgenpilot.com company DMC  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nBUG-419Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen; build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-304",
+  "type": "Bug",
+  "summary": "BUG-420: Service voucher does not print the start time, pick-up and drop-off that are saved on the service",
+  "desc": "Screen: Reservation > Itinerary > Service voucher | Severity: HighStepsReservation 000691 > Itinerary > line 422 (Abu Dhabi City Tour): start time 09:00, pick-up and drop-off \"Bastakiya Courtyard Hotel lobby\" are saved.Click the voucher of the line > Service voucher > View.ActualVoucher VCH-000691-422 shows only the date. Time, pick-up and drop-off are missing.ExpectedThey are printed, because the traveller shows this voucher at the pick-up.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-420",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a live reservation); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-305",
+  "type": "Bug",
+  "summary": "BUG-424: Asset: Passenger Capacity accepts 0, -3 and 4.5",
+  "desc": "Screen: Core > Resource > Asset | Severity: MediumStepsAsset > Toyota Fortuner > Passenger Capacity -3 (or 0, or 4.5) > Save.ActualThe screen sends it without a message and the API stores it.ExpectedOnly a whole number of 1 or more is accepted, on the screen and in the API.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-424",
+  "lastComments": [
+   "[amrat choudhary 2026-12-18T11:33] Re-checked 18 Dec 2026 (full API re-run on DMC, tests/api/resource/api-resource-validation.spec.ts):API still stores Passenger Capacity 0, -3 and 4.5 (200).NEW value: 10,000 seats is also accepted. Record put back each time.",
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Passenger capacity 0, -3 and 4.5 are refused."
+  ]
+ },
+ {
+  "key": "KAN-306",
+  "type": "Bug",
+  "summary": "BUG-425: Personnel: a Date of Birth in the future is accepted",
+  "desc": "Screen: Core > Resource > Personnel | Severity: MediumStepsPersonnel > Farhan Siddiqui > Date of Birth 14 Jun 2030 > Save.ActualNo message, and the date is stored.ExpectedA future date is refused, on the screen and in the API.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-425",
+  "lastComments": [
+   "[amrat choudhary 2026-12-18T11:33] Re-checked 18 Dec 2026 (full API re-run on DMC, tests/api/resource/api-resource-validation.spec.ts):API still stores a Date of Birth in the future (14 Jun 2030), 200.NEW value: 1 Jan 1850 is also accepted. Record put back each time.",
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: A future date of birth is refused."
+  ]
+ },
+ {
+  "key": "KAN-307",
+  "type": "Bug",
+  "summary": "BUG-427: Add Personnel / Add Asset show only one missing required field at a time",
+  "desc": "Screen: Core > Resource > Asset / Personnel | Severity: LowStepsAsset > Add Asset > type Vehicle.Save with everything empty.ActualOnly \"Name is required\". With a name: only \"Category is required\", and so on through all 7 required fields.ExpectedEvery missing required field is marked at once (same as KAN-180).Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-427",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen; build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-308",
+  "type": "Bug",
+  "summary": "BUG-428: Service details: the Start time is cut off (\"09...\") and cannot be read",
+  "desc": "Screen: Reservation > Itinerary > service details | Severity: LowStepsReservation 000691 > Itinerary > open line 422, window 1500 or 1920 px wide.ActualThe field shows \"09...\".ExpectedThe full time is visible.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-428",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would change a live reservation); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-309",
+  "type": "Bug",
+  "summary": "BUG-429: Reservation from a package: pick-up, drop-off and time of the transfer stay EMPTY in the service details",
+  "desc": "Screen: Package > Reservation from a package | Severity: HighStepsPackage 93, transfer \"Dubai Hotel to Abu Dhabi Hotel - Private Sedan\": pick-up \"Bastakiya Courtyard Hotel\", drop-off \"W Abu Dhabi - Yas Island\", time 11:00 AM.Publish it. Reservation > New > From a Package > 12-16 Apr 2027 > Save (000695).Itinerary > line 432 > Edit details.ActualStart time, Pick-up and Drop-off are empty. The API returns startTime, pickupPoint, dropoffPoint and transfer as null. The values are only text inside the description. The API shows the same for quote QT-000196. KAN-246 is the same kind of gap for B2B bookings.ExpectedThe three fields are filled from the package.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-429",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a package added to a reservation); build and tests pass."
+  ]
+ },
+ {
+  "key": "KAN-310",
+  "type": "Bug",
+  "summary": "BUG-430: Package: two hotels can overlap on the same night and the package can still be published",
+  "desc": "Screen: Package > Services | Severity: MediumStepsPackage of 4 nights: Courtyard Room (Dubai) from day 1 for 3 nights, Wonderful Room (Abu Dhabi) from day 3 for 2 nights. Night 3 is in both cities.Save and publish.ActualThe API saves (200) and publishes (200) it. The Add Package screen sends it without a warning.ExpectedRefused, or a clear warning before saving or publishing.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-430",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Overlapping hotels in a package are refused."
+  ]
+ },
+ {
+  "key": "KAN-311",
+  "type": "Bug",
+  "summary": "BUG-431: Package: a city can be removed while its hotel and tour stay in the package",
+  "desc": "Screen: Package > Edit | Severity: MediumStepsPackage 93 (Dubai + Abu Dhabi) > Edit > remove Abu Dhabi from Cities > Save Changes.ActualSaved without a message. Cities shows only Dubai, but the Abu Dhabi hotel and tour are still in the package.ExpectedRefused, or a warning that services of this city are still in the package.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-431",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Removing a city that still has services is refused."
+  ]
+ },
+ {
+  "key": "KAN-312",
+  "type": "Bug",
+  "summary": "BUG-432: Package: a night without any hotel gives no warning",
+  "desc": "Screen: Package > Services | Severity: LowStepsPackage of 4 nights: Dubai hotel from day 1 for 1 night, Abu Dhabi hotel from day 3 for 2 nights. Night 2 has no hotel.Save and publish.ActualThe API saves and publishes it (200). The Add Package screen gives no warning.ExpectedAt least a warning. A full block may not be wanted, as guests can book a night themselves.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: BUG-432",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:37] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: A night with no hotel shows a \"Night N has no hotel\" warning."
+  ]
+ },
+ {
+  "key": "PB2B-23",
+  "type": "Bug",
+  "summary": "B2B-007: Buttons and menu items are not Title Case (\"Add user\", \"New booking\", \"Request higher limit\", \"Search & book\") and \"Add a user\" title vs \"Add user\" button",
+  "desc": "Module: \nCross-module  |  \nScreen: \nwhole portal  |  \nType: \nUI text  |  \nSeverity: \nLowSteps to reproduceOpen the menu and the list screens; read the buttonsActual resultSentence case on ~48 buttons / menu items, e.g. menu \"Search & book\", \"Trip builder\", \"My quotations\", \"Package builder\", \"AI assistant\", \"Wallet & credit\", \"Markup earnings\"; buttons \"New booking\", \"New quotation\", \"Build package\", \"Add sub-agent\", \"Add user\", \"Request higher limit\", \"Go to cart\", \"Modify search\", \"New search\", \"Start searching\". The Add user dialog is titled \"Add a user\" while its button says \"Add user\".Expected resultTitle Case for buttons and menu items (\"Search & Book\", \"New Booking\", \"Add User\", \"Request Higher Limit\") and the same wording in dialog title and button - the standard agreed for the ERP.Environment: \nB2B portal https://b2b.nexgenpilot.com (company \"sb\", QA agent AG-00035 \"QA Auto B2B Agent\", Chrome)  |  \nFound by: \nsweep: text audit  |  \nBug ID: \nB2B-007",
+  "lastComments": [
+   "[amrat choudhary 2026-12-17T23:07] Retest 17 Dec 2026 (stage v1.0.2, company DMC): partly fixed. Two labels are still not Title Case: \"Terms & details\" on a booking and \"All bookings\" on the Dashboard. The \"My Drafts\" and \"From Our Team\" tabs could not be checked, because the quotation builder is not in the test agent's plan.",
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Buttons and menus are Title Case (e.g. \"All Bookings\")."
+  ]
+ },
+ {
+  "key": "PB2B-52",
+  "type": "Bug",
+  "summary": "B2B-036: An infant chosen in the activity search becomes a 'Child' at checkout - booking and ERP reservation show 2 children, 0 infants",
+  "desc": "Screen: \nSearch > Activities > Checkout  |  \nSeverity: \nMediumSteps to reproduceActivities: Dubai, 11 Feb 2027, Participants 2 adults + 1 child (8) + 1 infantSearch shows '2 adults, 1 child, 1 infant'; Book Dubai City TourCheckout; pay; open booking #000468 and ERP reservation 000468Actual resultCheckout header says '2 adults, 2 children'; the infant is sent as Type 'Child', Age 0; booking shows 'Miss Myra Kapoor Child'; ERP: child 2, infant 0. (Price was right: AED 273, infant free.)Expected resultThe infant stays an Infant through checkout, booking and ERP (infant count 1) - needed for the supplier, seat count and documents.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nB2B deep validation 10 Dec 2026 (automation)  |  \nBug ID: \nB2B-036Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[amrat choudhary 2026-12-13T23:13] Retest 13 Dec 2026 (DMC): partly fixed. Activity booking #000489 (2 adults + child 8 + infant aged 0): the ERP saves the baby as an infant (traveller type 4). But B2B still treats the baby as a child: the bookings list says \"2 adults, 2 children, 1 infant\" for 4 people, and Modify Booking > Change date says \"2 adults, 2 children\" with Child 2 age 0 and sends childAges [8, 0], infants 0.",
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a new booking); build and tests pass."
+  ]
+ },
+ {
+  "key": "PB2B-57",
+  "type": "Story",
+  "summary": "Improvement: show a waiting quote (refund / charge) on the booking page - today it is only inside History",
+  "desc": "Type: \nImprovement (not a bug - everything works)  |  \nScreen: \nBookings > booking detailTodayAn agent requests a change or cancellation the supplier cannot do online (e.g. an On-request hotel). The ERP team sends a quote (refund or charge).The agent gets a notification \"Quote ready - booking #... Accept or decline it by ...\". Clicking it opens the booking page.The booking page only shows \"Cancellation requested\" on the service line. No amount, no expiry, no Accept / Decline. The only hint is the small \"1\" on the History button.The quote with Accept / Decline / Withdraw is only inside Booking > History (works fine: tested 13 Dec with booking #000492 / AMD-59, accepted on screen, completed, AED 577.50 refunded).SuggestionWhen a request has a quote waiting, show it on the booking page itself, e.g. a banner at the top: \"Quote ready for AMD-59: AED 577.50 back to you - valid until 16 Dec 2026 18:15. Accept / Decline / View\".On the service line, change \"Cancellation requested\" to \"Quote ready - AED 577.50 refund\" and make it open the quote.Optionally show waiting quotes on the Bookings list (a badge) and on the Dashboard, so agents do not miss the deadline.WhyA quote expires after 3 days. An agent who opens the booking from the notification sees no quote and no button, so the quote is easy to miss and lets the request run out.Found by: \nRetest 13 Dec 2026 (automation), B2B portal https://b2b.nexgenpilot.com, agent Sahil Chauhan, company DMC. Screenshots: the booking page while the quote was waiting, and the History dialog with the quote.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a booking with a waiting quote); build passes."
+  ]
+ },
+ {
+  "key": "PB2B-58",
+  "type": "Bug",
+  "summary": "B2B-041: Pages not in the agent's plan behave in 3 different ways - Flights and AI Assistant explain it, but Savings, Disruptions and Package Builder silently jump to Home with no message",
+  "desc": "Portal: B2B agent portal | Type: UX / access | Severity: LowSetup:\n agent 761 (Sahil Chauhan). In the ERP, Agent > Access > Portal menus shows \"My quotations, Package Builder, Savings, AI Assistant, Disruptions: Yes · hidden - Not in this agent's plan, so hidden in the portal\". Flights is not enabled for the agent.Steps:\n open each page by its direct address (bookmark, link in an e-mail or notification, browser history).Actual:PageWhat the agent sees/search/flightClear message: \"Flights isn't enabled for your account ... contact your account manager\" + Back to Home/assistantClear message: \"Not in your plan ... Ask your account manager to add it to your plan\"/savings, /disruptions, /packagesPage header (\"Savings\") flashes for 1-2 seconds with an empty body, then the agent is moved to Home with \nno message/quotations (My Quotations)about 7 s spinner with only one icon in the side menu before anything appearsAn agent who opens a link to Savings just lands on Home and does not know why.Expected:\n every page that is not in the plan shows the same \"Not in your plan - ask your account manager\" message as Flights / AI Assistant (no flash, no silent redirect).Checked: no Savings / Disruptions data was ever shown during the flash, so this is not a data leak.Environment: STAGE \n (agent 761, Chrome, 1366x768 and 1920x1080), 15 Dec 2026 | screenshots b2b-automation/reports/UX-Review/shots/b2b-savings-desktop.png, b2b-search-flight-laptop.png, b2b-assistant-laptop.png, b2b-quotations-laptop.png",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Savings, Disruptions, Package Builder, AI Assistant and Quotations now all show an \"isn't in your plan\" page instead of jumping to Home."
+  ]
+ },
+ {
+  "key": "PB2B-59",
+  "type": "Bug",
+  "summary": "B2B-042: Accounts > Settle - \"Pay Online\" and \"Pay from Wallet\" are greyed out with no message saying why; the agent cannot tell how to pay the AED 12,319 outstanding",
+  "desc": "B2B Finance / Accounts | Bug | LowStepsSign in to the B2B portal as agent AG-00761 Sahil Chauhan.Open Accounts (/finance). The \"To settle\" card shows AED 12,319.00 with a \"Settle\" button.Click Settle. The Bookings on Credit > Outstanding list opens.Tick one booking (e.g. #000488, AED 840.00).ActualThe footer shows \"1 selected · Total AED 840.00 · Wallet balance AED 0.00\" with the buttons \"Pay Online\" and \"Pay from Wallet\".Both buttons are greyed out (disabled). There is no tooltip or message explaining why.Reason found in ERP: Company > Payment Settings has Online payments, Pay balance online, Wallet payments and Wallet top-ups all set to \"No\". The wallet balance is also 0 and there is no top-up button.The agent sees a \"Settle\" button, follows it, and hits a dead end with no explanation and no other way to pay.Expected\nWhen a payment method is switched off for the company/agent, either:hide the button, orshow the reason on the disabled button, e.g. \"Online payment is not enabled for your account - contact your account manager\" or \"Wallet balance is AED 0.00\".The \"Settle\" button should not lead to a screen where every way to pay is disabled without telling the agent what to do (e.g. pay by bank transfer / contact us).Related (already reported by the team, not this ticket): the ERP Agent > Access screen shows these payment switches as \"Yes\" for the agent while the company has them \"No\".Environment: DMC company, b2b.nexgenpilot.com, agent AG-00761, 15 Dec 2026, laptop 1366x900. Checked read-only; no payment was made.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Settle bar explains why Pay Online / Pay from Wallet are off and how to reach the account manager."
+  ]
+ },
+ {
+  "key": "PB2B-60",
+  "type": "Bug",
+  "summary": "B2B-043: Trip Builder \"Move later / earlier\" changes the day on the screen only - checkout and the saved quotation keep the old date",
+  "desc": "Screen: \nTrip Builder  |  \nSeverity: \nHighSteps to reproduceAdd Dubai City Tour - Half Day (23 Dec 2026, 09:00) and Creekside Heritage Hotel (10-13 Feb 2027) to the tripOpen Trip Builder and click \"Move later\" (arrow down) on the city tourThe tour now stands under \"Day 2 · Thu 24 Dec 2026\"; it is still there after a reloadClick Save as Quotation, or open the same trip in another browserActual resultTrip Builder shows 24 Dec, but the quotation QT-000191 was saved with service date 23 Dec 2026, and a new browser session shows \"Day 1 · Wed 23 Dec\" again. No API call is made when the arrow is clicked: the move lives only in this browser. Checkout (opened from a new session) lists the tour on 23 Dec. The agent believes the tour is on the 24th, while the customer gets a quote for the 23rd.Expected resultMoving a dated service either really changes its date (with a new availability and price check) and is saved on the server, or is not offered for services with a fixed date.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nUntested areas run 16 Dec 2026 (automation)  |  \nBug ID: \nB2B-043Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Decision: the Move earlier/later arrows are removed for services with a fixed date (they could never change the real date). Checked: a dated excursion shows no arrows."
+  ]
+ },
+ {
+  "key": "PB2B-61",
+  "type": "Bug",
+  "summary": "B2B-044: Save as Quotation accepts a \"Valid until\" date in the past (1 Jan 2020)",
+  "desc": "Screen: \nTrip Builder > Save as Quotation  |  \nSeverity: \nMediumSteps to reproduceTrip Builder with 2 services > Save as QuotationCustomer name \"Priya Nair\", Valid until 01-01-2020Save QuotationActual resultSaved without a message: POST /business/quotes answered 200 with validUntil \"2020-01-01\" and quotation QT-000191 was created. The ERP history also says \"Valid until 1 Jan 2020\".Expected resultThe date must be today or later. The form shows a message and nothing is saved (also refused by the API).Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nUntested areas run 16 Dec 2026 (automation)  |  \nBug ID: \nB2B-044Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: A past \"Valid until\" date shows \"The date can't be in the past\" and Save Quotation stays disabled."
+  ]
+ },
+ {
+  "key": "PB2B-62",
+  "type": "Bug",
+  "summary": "B2B-045: Quotation: \"Valid until\" and \"Notes / terms\" typed by the agent are not shown on the quotation, on the PDF or on the ERP quote",
+  "desc": "Screen: \nTrip Builder > Save as Quotation; Quotations > QT-191; ERP Quotes > QT-000191  |  \nSeverity: \nMediumSteps to reproduceSave a trip as quotation with Valid until and Notes \"Hotel with breakfast and a half-day city tour. Valid for 7 days.\"Open the quotation on B2B, then Itinerary / PDFOpen QT-000191 in the ERP and look at every tabActual resultNeither value appears on the B2B quotation page or on the customer PDF (it prints a standard terms text instead). In the ERP they are only visible as text inside the History entry; Summary, Itinerary, Pricing and Follow-ups do not show them. The customer never learns how long the price is valid.Expected resultValid until and the notes are shown on the B2B quotation, on the customer PDF and in the ERP quote Summary.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nUntested areas run 16 Dec 2026 (automation)  |  \nBug ID: \nB2B-045Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (would create a quotation); build and tests pass. Adds Valid until and Notes to the quote (new nullable columns, migration PB2B62QuoteValidUntilNotes)."
+  ]
+ },
+ {
+  "key": "PB2B-63",
+  "type": "Bug",
+  "summary": "B2B-046: Quotation PDF: wrong day number (hotel on 10 Feb is \"Day 2\" of a trip that starts 23 Dec) and no check-out date or nights for the hotel",
+  "desc": "Screen: \nQuotations > QT-191 > Itinerary / PDF  |  \nSeverity: \nMediumSteps to reproduceQuotation with Dubai City Tour on 23 Dec 2026 and Creekside Heritage Hotel 10-13 Feb 2027Click Itinerary / PDFActual resultThe PDF numbers the services 1, 2 instead of the days: the hotel is \"Day 2\" although it is 49 days later. Trip Builder shows the same hotel as \"Day 50 · Wed 10 Feb 2027\". The hotel line shows only \"10 Feb 2027\": no check-out (13 Feb) and no \"3 nights\", which the quotation page does show.Expected resultDay number and date as in Trip Builder (Day 50 · Wed 10 Feb 2027), and hotels show check-in - check-out and nights.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nUntested areas run 16 Dec 2026 (automation)  |  \nBug ID: \nB2B-046Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Quote #191 PDF shows \"Day 50 · Wed 10 Feb 2027\" and the hotel as \"10 – 13 Feb 2027 · 3 nights\"."
+  ]
+ },
+ {
+  "key": "PB2B-64",
+  "type": "Bug",
+  "summary": "B2B-047: Sponsored offers never show on the search screens, although Content Studio says they appear \"Under the Hotels search tabs\"",
+  "desc": "Screen: \nB2B Search > Hotels / Activities / Transfers; ERP Content Studio > Sponsored Offers  |  \nSeverity: \nMediumSteps to reproduceERP Content Studio > Sponsored Offers: 3 offers are live for every agent (2 for Hotels, 1 for Activities). The Add form previews them on the home page and \"Under the Hotels search tabs\"B2B: open Search > Hotels, then Activities, and close the \"Work as Another Agent\" pop-upAlso tried with a new Hotels offer for agent Sahil Chauhan, published, waited 150 s (deleted afterwards)Actual resultNo sponsored offer on any search screen. The data is there: GET /business/portal/content contains the offers, including the new one. The home page works and rotates all 3 offers.Expected resultThe live offer of that product is shown under its search tabs, as in the Content Studio preview.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nUntested areas run 16 Dec 2026 (automation)  |  \nBug ID: \nB2B-047Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Sponsored offers strip shows under the Hotels search tabs."
+  ]
+ },
+ {
+  "key": "PB2B-65",
+  "type": "Bug",
+  "summary": "B2B-048: Checkout does not show Country, City and Address of the lead contact, although the ERP setting (Checkout Fields) has them switched on",
+  "desc": "Screen: \nB2B > Checkout; ERP > Content Studio > Checkout Fields > Lead contact  |  \nSeverity: \nMediumSteps to reproduceERP > Content Studio > Checkout Fields > Every order > Lead contact: Country, City and Address are \"Optional\" (not Hidden), and \"What agents see\" shows themB2B as agent Sahil Chauhan: Creekside Heritage Hotel, 10 - 13 Feb 2027, 2 adults > BookLook at Contact on the checkout, and open Service detailsThe same with Dubai City Tour - Half DayActual resultContact has only Email, Dial code and Mobile. Country, City and Address are nowhere on the hotel checkout or the activity checkout. All other fields follow the ERP setting (hotel: 6 shown, 1 hidden; activity: 6 shown, 2 hidden).Expected resultThe agent sees exactly the fields that the ERP setting shows, including Country, City and Address.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nB2B-048Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[amrat choudhary 2026-12-16T12:47] Also on the transfer checkout (DXB Airport to Dubai Hotel - Private Sedan, 18 Feb 2027): Country, City and Address are missing there too. All other transfer fields follow the ERP setting. Checked 16 Dec 2026.",
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Checkout shows Country, City and Address for the lead contact."
+  ]
+ },
+ {
+  "key": "PB2B-66",
+  "type": "Bug",
+  "summary": "B2B-049: Transfer checkout cuts off short texts: \"Child seat...\", \"Dubai M...\", \"Dubai Int...\" - the agent cannot read the pickup and drop-off place",
+  "desc": "Screen: \nB2B > Checkout > Details, and the Service details popup  |  \nSeverity: \nLowSteps to reproduceB2B as agent Sahil Chauhan, window 1500 px wideTransfers: Dubai International Airport (DXB) to Dubai Marina, 18 Feb 2027, 2 adults > DXB Airport to Dubai Hotel - Private Sedan > BookLook at the Details section, then click Service detailsActual resultDetails shows \"Dubai Int...\" (pickup), \"Dubai M...\" (drop-off) and \"Child seat...\". In the popup the pickup is still \"Dubai Internati...\" and the label \"Child seat need...\", although there is free space beside the fields.Expected resultThe pickup and drop-off place and the label \"Child seat needed\" are fully readable (wider fields, or the full text on hover).Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nB2B-049Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a transfer in the cart); build passes."
+  ]
+ },
+ {
+  "key": "PB2B-67",
+  "type": "Bug",
+  "summary": "B2B-050: Transfer checkout hides the cancellation charges - it says \"Terms on request\" although the contract charges 50 % and 100 %",
+  "desc": "Screen: \nB2B > Checkout > Terms & details  |  \nSeverity: \nHighSteps to reproduceB2B: transfer DXB to Dubai Marina, 18 Feb 2027, 2 adults > DXB Airport to Dubai Hotel - Private Sedan (AED 189) > BookOn the checkout click Terms & detailsCompare with the ERP: supplier Desert Falcon Chauffeur Services > Private Transfer > Rate Check (contract 183)Actual resultThe agent reads only \"Terms on request - confirmed by our team\", then accepts the terms and pays. The contract has fixed charges: 2-3 days before 50 %, 0-1 days before 100 %, no-show 100 %. The portal knows them: the answer of POST /business/transfers/search has cancellationTerms with these three lines and freeCancellationUntil 2027-02-14.Expected resultTerms & details shows the free cancellation date (14 Feb 2027) and the charges before the agent pays.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nB2B-050Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Not checked on screen (needs a transfer in the cart); build passes."
+  ]
+ },
+ {
+  "key": "PB2B-68",
+  "type": "Bug",
+  "summary": "B2B-051: Activity checkout shows two different free-cancellation dates (\"until 20 Dec 2026, 05:30\" and \"until 19 Dec 2026\") and leaves out the charges",
+  "desc": "Screen: \nB2B > Checkout > Terms & details  |  \nSeverity: \nMediumSteps to reproduceComputer in India time (UTC+5:30)B2B: Dubai City Tour - Half Day, 23 Dec 2026, 2 adults > BookOn the checkout click Terms & detailsActual result\"Free cancellation until 20 Dec 2026, 05:30\" and directly below \"Free until 19 Dec 2026\". The contract charges 50 % from 20 Dec, so the first line is wrong: 20 Dec 00:00 UTC is shown as local time. The charges are not shown (\"confirmed with the booking\"), although the search answer has them: AED 99.75 from 20 Dec, AED 199.50 from 22 Dec.Expected resultOne date (free until 19 Dec 2026), the same in every time zone, and the list of charges with dates and amounts.Environment: \nB2B portal https://b2b.nexgenpilot.com (agent \"Sahil Chauhan\", company DMC) + ERP https://erp.nexgenpilot.com  |  \nFound by: \nscreen test on DMC, 16 Dec 2026  |  \nBug ID: \nB2B-051Evidence: attached JSON with the exact request and the response.",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Activity checkout shows one free-cancellation date and the full charge table."
+  ]
+ },
+ {
+  "key": "PB2B-69",
+  "type": "Bug",
+  "summary": "B2B-052: Quote cancelled in the ERP still shows as an open quote on the agent portal (Quotations \"New\", Dashboard \"2 open\")",
+  "desc": "Screen: Dashboard, Quotations | Severity: MediumStepsB2B portal, agent AG-00761: Trip Builder with 2 services > Save as Quotation. The quote is created in the ERP (QT-000190; a second one, QT-000191, is published).ERP > Quotes: set the status of both quotes to Cancelled.B2B portal: open the Dashboard and then Quotations.ActualBoth quotes still read \"New\" in Quotations (190 Draft, 191 Published) and the Dashboard tile says \"Quotations 2, 2 open\". The ERP says Cancelled for both. GET /business/quotes returns only the stage (Draft / Published), not the Cancelled status.ExpectedA quote cancelled in the ERP reads Cancelled on the portal and is not counted as open.Environment: stage v1.0.2, company DMCFound by: Amrat, 17 Dec 2026Bug ID: B2B-052",
+  "lastComments": [
+   "[Sahil Chauhan 2026-12-18T11:36] Fixed and merged to stage — Pilot  d6d347b6  (stage and main), Pilot.Business  a12cfe3  (stage). Ready for testing. Local check: Quotes cancelled in the ERP show as Cancelled on Quotations and the Dashboard no longer counts them as open."
+  ]
+ }
+]

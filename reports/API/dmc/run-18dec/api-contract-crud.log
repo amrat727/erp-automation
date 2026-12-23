@@ -1,0 +1,48 @@
+
+Running 44 tests using 1 worker
+
+[1/44] [api] › tests\api\contract\api-contract-crud.spec.ts:23:3 › Contract API: create, edit, status, copy, deactivate › create: 201 with the new id, shown in the list and in the supplier list
+[2/44] [api] › tests\api\contract\api-contract-crud.spec.ts:33:3 › Contract API: create, edit, status, copy, deactivate › GET one: all the sent fields come back
+[3/44] [api] › tests\api\contract\api-contract-crud.spec.ts:38:3 › Contract API: create, edit, status, copy, deactivate › sell from before valid from is allowed (product owner rule)
+[4/44] [api] › tests\api\contract\api-contract-crud.spec.ts:44:3 › Contract API: create, edit, status, copy, deactivate › edit: name, remarks, commission, inclusion are saved
+[5/44] [api] › tests\api\contract\api-contract-crud.spec.ts:52:3 › Contract API: create, edit, status, copy, deactivate › stale row version: a save with the OLD version is refused (no silent overwrite)
+[6/44] [api] › tests\api\contract\api-contract-crud.spec.ts:58:3 › Contract API: create, edit, status, copy, deactivate › status: Draft -> 1 -> Draft works, Approved is refused (supplier On hold), 4 cannot be set directly
+[7/44] [api] › tests\api\contract\api-contract-crud.spec.ts:67:3 › Contract API: create, edit, status, copy, deactivate › status values that do not exist are refused
+[8/44] [api] › tests\api\contract\api-contract-crud.spec.ts:70:3 › Contract API: create, edit, status, copy, deactivate › copy: shift one year, the copy is Draft and keeps the source link
+[9/44] [api] › tests\api\contract\api-contract-crud.spec.ts:79:3 › Contract API: create, edit, status, copy, deactivate › copy with odd numbers never gives a 500
+[10/44] [api] › tests\api\contract\api-contract-crud.spec.ts:86:3 › Contract API: create, edit, status, copy, deactivate › deactivate (DELETE) then activate again, ends inactive
+[11/44] [api] › tests\api\contract\api-contract-crud.spec.ts:97:3 › Contract API: rates and policies › a contract with a valid rate and a cancellation policy is saved and read back
+[12/44] [api] › tests\api\contract\api-contract-crud.spec.ts:108:3 › Contract API: rates and policies › cancellation policy that must be refused: charge -5, days to before days from, percent over 100
+[13/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: empty name
+[14/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: name of only spaces
+[15/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: name of 300 characters
+[16/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: code of 100 characters
+[17/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: valid to before valid from
+[18/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: valid from not a date
+[19/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: valid to 2027-13-45
+[20/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: sell to before sell from
+[21/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: currency that does not exist
+[22/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: rate basis 99
+[23/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: commission value -5
+[24/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: commission 150 %
+[25/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: tax percentage -1
+[26/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: tax percentage 101
+[27/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: single multiplier -1
+[28/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: book before -1
+[29/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: group from -1
+[30/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: priority -1
+[31/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: meal price -1
+[32/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: tourism fee -1
+[33/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: check-in time 25:99
+[34/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: time based without times
+[35/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: rate with a negative cost
+[36/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: rate season ends before it starts
+[37/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: rate max pax below min pax
+[38/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: rate max nights below min nights
+[39/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: rate for a product that does not exist
+[40/44] [api] › tests\api\contract\api-contract-crud.spec.ts:139:5 › Contract API: input that must be refused (each check cleans up a stray contract) › create refused: market that does not exist
+[41/44] [api] › tests\api\contract\api-contract-crud.spec.ts:145:3 › Contract API: input that must be refused (each check cleans up a stray contract) › a status sent on create (Approved, 99) is ignored: the contract is always saved as Draft
+[42/44] [api] › tests\api\contract\api-contract-crud.spec.ts:149:3 › Contract API: input that must be refused (each check cleans up a stray contract) › supplier or service type that does not exist: create is refused
+[43/44] [api] › tests\api\contract\api-contract-crud.spec.ts:158:3 › Contract API: input that must be refused (each check cleans up a stray contract) › the same contract code twice for one supplier is refused
+[44/44] [api] › tests\api\contract\api-contract-crud.spec.ts:166:3 › Contract API: input that must be refused (each check cleans up a stray contract) › a body that is not a contract never gives a 500
+  44 passed (30.7s)

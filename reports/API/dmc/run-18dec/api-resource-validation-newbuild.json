@@ -1,0 +1,1826 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/resource/api-resource-validation.spec.ts",
+      "--project=api",
+      "--workers=1",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\resource\\api-resource-validation.spec.ts",
+      "file": "api/resource/api-resource-validation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Resource API - own records read back",
+          "file": "api/resource/api-resource-validation.spec.ts",
+          "line": 60,
+          "column": 6,
+          "specs": [
+            {
+              "title": "driver 76 and vehicle 77 exist, are active, and their primary mapping 17 is active",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 986,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:57:53.896Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-d8fb629ebf99b734d312",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 61,
+              "column": 3
+            },
+            {
+              "title": "a no-change save keeps every value (control)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1500,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:57:56.394Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-a6be212680075dffe71e",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 69,
+              "column": 3
+            },
+            {
+              "title": "a good edit is stored: licence number changed and put back",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1410,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:57:57.918Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-5c7429d42704418fcded",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 75,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Resource API - bad edits are refused (record put back each time)",
+          "file": "api/resource/api-resource-validation.spec.ts",
+          "line": 86,
+          "column": 6,
+          "specs": [
+            {
+              "title": "refused: PAPI-180 empty name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1013,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:57:59.350Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-b69ffcfa9067e518fbc9",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: PAPI-180 name of spaces only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 995,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:00.384Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-8f70559b826c0999be28",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: name of 300 characters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1040,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:01.404Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-2898eff4150b6ca4ab80",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: PAPI-182 same name as own driver Khalid Rahman",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 990,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:02.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-f971d69c4b00460108b4",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: KAN-306 date of birth in the future (2030)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1006,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:03.500Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-9b0cc4d06cbcb03b0649",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: date of birth 1850",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1337,
+                      "error": {
+                        "message": "Error: BUG if saved - date of birth 1850: HTTP 200 {\"id\":76,\"companyCode\":null,\"name\":\"Farhan Siddiqui\",\"resourceTypeId\":51,\"resourceTypeName\":\"Driver\",\"resourceClass\":1,\"isActive\":true,\"fieldValues\":[{\"resourceFieldDefinitionId\":1,\"label\":\"Date of Birth\",\"dataType\":3,\"valueText\":null,\"valueNumber\":null,\"valueDate\":\"1850\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m",
+                        "stack": "Error: BUG if saved - date of birth 1850: HTTP 200 {\"id\":76,\"companyCode\":null,\"name\":\"Farhan Siddiqui\",\"resourceTypeId\":51,\"resourceTypeName\":\"Driver\",\"resourceClass\":1,\"isActive\":true,\"fieldValues\":[{\"resourceFieldDefinitionId\":1,\"label\":\"Date of Birth\",\"dataType\":3,\"valueText\":null,\"valueNumber\":null,\"valueDate\":\"1850\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n    at refused (C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:51:45)\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:114:7",
+                        "location": {
+                          "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts",
+                          "column": 45,
+                          "line": 51
+                        },
+                        "snippet": " \u001b[90m 49 |\u001b[39m \u001b[36mconst\u001b[39m refused \u001b[33m=\u001b[39m (r\u001b[33m:\u001b[39m { status\u001b[33m:\u001b[39m number\u001b[33m;\u001b[39m text\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m string\u001b[33m;\u001b[39m body\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m any }\u001b[33m,\u001b[39m what\u001b[33m:\u001b[39m string) \u001b[33m=>\u001b[39m {\n \u001b[90m 50 |\u001b[39m   \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[32m`${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 51 |\u001b[39m   expect(r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'BUG if saved - '\u001b[39m \u001b[33m+\u001b[39m msg)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 52 |\u001b[39m   expect(r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'server error instead of a validation message - '\u001b[39m \u001b[33m+\u001b[39m msg)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m }\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts",
+                            "column": 45,
+                            "line": 51
+                          },
+                          "message": "Error: BUG if saved - date of birth 1850: HTTP 200 {\"id\":76,\"companyCode\":null,\"name\":\"Farhan Siddiqui\",\"resourceTypeId\":51,\"resourceTypeName\":\"Driver\",\"resourceClass\":1,\"isActive\":true,\"fieldValues\":[{\"resourceFieldDefinitionId\":1,\"label\":\"Date of Birth\",\"dataType\":3,\"valueText\":null,\"valueNumber\":null,\"valueDate\":\"1850\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n\n  49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {\n  50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);\n> 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);\n     |                                             ^\n  52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);\n  53 | };\n  54 |\n    at refused (C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:51:45)\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:114:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:04.535Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\resource-api-resource-vali-058f9--refused-date-of-birth-1850-api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\resource-api-resource-vali-058f9--refused-date-of-birth-1850-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\resource-api-resource-vali-058f9--refused-date-of-birth-1850-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts",
+                        "column": 45,
+                        "line": 51
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-3dda090b9d45864258c7",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: mandatory date of birth removed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:06.890Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-7f341174c9e8c8a60170",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: mandatory licence number left out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1053,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:08.578Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-ef0e51914efcd6ba38e2",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: PAPI-181 operating day \"FUNDAY\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1023,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:09.657Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-835e1fb060a7549801f8",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: PAPI-181 operating days not a list (\"MON,TUE\")",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1044,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:10.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-382d5cb1411298a91962",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: PAPI-181 time slot \"NIGHT\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1029,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:11.796Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-5e8b6cfd309483452408",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: PAPI-181 city 999999",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1001,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:12.852Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-7d55f136e3c067157ef4",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: a vehicle field (capacity) on a driver",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1056,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:13.882Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-7528c2da4c655d5506ef",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: unknown field 9999",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1030,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:14.964Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-9551cda016c0481d0834",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: unknown resource type 999999",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1006,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:16.028Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-a70b8c231bf00a6b2cb8",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: KAN-305 passenger capacity 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 991,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:17.052Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-f241ab9ea919b42712da",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: KAN-305 passenger capacity -3",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 996,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:18.059Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-3b5d05d80fcb251480d6",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: KAN-305 passenger capacity 4.5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1035,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:19.075Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-056be3d57093818f5f1b",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: passenger capacity 10,000",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1338,
+                      "error": {
+                        "message": "Error: BUG if saved - passenger capacity 10,000: HTTP 200 {\"id\":77,\"companyCode\":null,\"name\":\"Toyota Fortuner - Dubai R 30562\",\"resourceTypeId\":55,\"resourceTypeName\":\"Vehicle\",\"resourceClass\":2,\"isActive\":true,\"fieldValues\":[{\"resourceFieldDefinitionId\":9,\"label\":\"Category\",\"dataType\":5,\"valueText\":\"SUV\",\"valueNumber\":nu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m",
+                        "stack": "Error: BUG if saved - passenger capacity 10,000: HTTP 200 {\"id\":77,\"companyCode\":null,\"name\":\"Toyota Fortuner - Dubai R 30562\",\"resourceTypeId\":55,\"resourceTypeName\":\"Vehicle\",\"resourceClass\":2,\"isActive\":true,\"fieldValues\":[{\"resourceFieldDefinitionId\":9,\"label\":\"Category\",\"dataType\":5,\"valueText\":\"SUV\",\"valueNumber\":nu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n    at refused (C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:51:45)\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:114:7",
+                        "location": {
+                          "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts",
+                          "column": 45,
+                          "line": 51
+                        },
+                        "snippet": " \u001b[90m 49 |\u001b[39m \u001b[36mconst\u001b[39m refused \u001b[33m=\u001b[39m (r\u001b[33m:\u001b[39m { status\u001b[33m:\u001b[39m number\u001b[33m;\u001b[39m text\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m string\u001b[33m;\u001b[39m body\u001b[33m?\u001b[39m\u001b[33m:\u001b[39m any }\u001b[33m,\u001b[39m what\u001b[33m:\u001b[39m string) \u001b[33m=>\u001b[39m {\n \u001b[90m 50 |\u001b[39m   \u001b[36mconst\u001b[39m msg \u001b[33m=\u001b[39m \u001b[32m`${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`\u001b[39m\u001b[33m.\u001b[39mslice(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m \u001b[35m300\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 51 |\u001b[39m   expect(r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'BUG if saved - '\u001b[39m \u001b[33m+\u001b[39m msg)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 52 |\u001b[39m   expect(r\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'server error instead of a validation message - '\u001b[39m \u001b[33m+\u001b[39m msg)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m }\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts",
+                            "column": 45,
+                            "line": 51
+                          },
+                          "message": "Error: BUG if saved - passenger capacity 10,000: HTTP 200 {\"id\":77,\"companyCode\":null,\"name\":\"Toyota Fortuner - Dubai R 30562\",\"resourceTypeId\":55,\"resourceTypeName\":\"Vehicle\",\"resourceClass\":2,\"isActive\":true,\"fieldValues\":[{\"resourceFieldDefinitionId\":9,\"label\":\"Category\",\"dataType\":5,\"valueText\":\"SUV\",\"valueNumber\":nu\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m400\u001b[39m\nReceived:    \u001b[31m200\u001b[39m\n\n  49 | const refused = (r: { status: number; text?: string; body?: any }, what: string) => {\n  50 |   const msg = `${what}: HTTP ${r.status} ${r.text ?? JSON.stringify(r.body ?? '')}`.slice(0, 300);\n> 51 |   expect(r.status, 'BUG if saved - ' + msg).toBeGreaterThanOrEqual(400);\n     |                                             ^\n  52 |   expect(r.status, 'server error instead of a validation message - ' + msg).toBeLessThan(500);\n  53 | };\n  54 |\n    at refused (C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:51:45)\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts:114:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:20.135Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\resource-api-resource-vali-a8bdb-d-passenger-capacity-10-000-api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\resource-api-resource-vali-a8bdb-d-passenger-capacity-10-000-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\resource-api-resource-vali-a8bdb-d-passenger-capacity-10-000-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\resource\\api-resource-validation.spec.ts",
+                        "column": 45,
+                        "line": 51
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-6296f552e690584c0729",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "refused: PAPI-181 vehicle category \"PLANE\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1168,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:22.427Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-23adf9a774c2a8d499ef",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 110,
+              "column": 5
+            },
+            {
+              "title": "edit of a resource that does not exist answers 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 521,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:24.290Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-536363f26a6a1f082f2c",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 117,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Resource API - bad new resources are refused",
+          "file": "api/resource/api-resource-validation.spec.ts",
+          "line": 123,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PAPI-180 create with an empty name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 541,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:24.840Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-75135dff7a02410923b1",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 130,
+              "column": 3
+            },
+            {
+              "title": "PAPI-182 create a second driver called Farhan Siddiqui",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 520,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:25.400Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-16e663ff1b16f292c6bb",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 134,
+              "column": 3
+            },
+            {
+              "title": "create a vehicle with the same name as own vehicle 77",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 542,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:25.936Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-b01cfa0284b628e59107",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 138,
+              "column": 3
+            },
+            {
+              "title": "create with no fields at all (mandatory fields missing)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 535,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:26.496Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-60e1a6bce4f4158fad17",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 142,
+              "column": 3
+            },
+            {
+              "title": "empty body is refused with 400",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:27.050Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-c4cbc4f52e1cbfb5818c",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 146,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Resource API - mappings",
+          "file": "api/resource/api-resource-validation.spec.ts",
+          "line": 151,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PAPI-178 second PRIMARY vehicle for the same driver",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 361,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:27.324Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-26fd8d554706dbed181e",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 164,
+              "column": 3
+            },
+            {
+              "title": "PAPI-179 same pair in the other direction (vehicle -> driver)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 264,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:27.704Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-53fea20d10e9aab6d6d6",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "same pair again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 270,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:27.984Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-bbcca5c3b5888f163038",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 170,
+              "column": 3
+            },
+            {
+              "title": "person to person",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 259,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:28.271Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-4e83ac905aeda55544e3",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 173,
+              "column": 3
+            },
+            {
+              "title": "vehicle to vehicle",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:28.557Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-139e2b9b88011f2c03a0",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 176,
+              "column": 3
+            },
+            {
+              "title": "resource mapped to itself",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:28.831Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-488fc4ea2a20c7d1498d",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 179,
+              "column": 3
+            },
+            {
+              "title": "unknown vehicle 99999999",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:29.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-b6167da6572667068ef1",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 182,
+              "column": 3
+            },
+            {
+              "title": "negative ids",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:29.428Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-b594fcf83b42233f5cc4",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 185,
+              "column": 3
+            },
+            {
+              "title": "mapping list filtered by driver only holds that driver",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 260,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:29.699Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-278da67f280b39ff60dd",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 188,
+              "column": 3
+            },
+            {
+              "title": "no token: resources and mappings are refused (401)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 758,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T06:58:30.012Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e987ccb269db390cf192-e1d2b851b581598ef657",
+              "file": "api/resource/api-resource-validation.spec.ts",
+              "line": 191,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T06:57:53.101Z",
+    "duration": 37767.406,
+    "expected": 37,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

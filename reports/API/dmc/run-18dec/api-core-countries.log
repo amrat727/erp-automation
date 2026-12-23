@@ -1,0 +1,20 @@
+
+Running 15 tests using 1 worker
+
+[1/15] [api] › tests\api\core\api-core-countries.spec.ts:28:3 › Core API: Countries › reference list answers 200 with code, name for every country
+[2/15] [api] › tests\api\core\api-core-countries.spec.ts:37:3 › Core API: Countries › list is paged: totalCount, page and pageSize are returned
+[3/15] [api] › tests\api\core\api-core-countries.spec.ts:45:3 › Core API: Countries › every company country exists in the reference list (matched by name; a code difference is noted - PAPI question: DMC uses ISO-2, the reference ISO-3)
+[4/15] [api] › tests\api\core\api-core-countries.spec.ts:55:3 › Core API: Countries › the company country UAE is listed, active, and readable by id
+[5/15] [api] › tests\api\core\api-core-countries.spec.ts:60:3 › Core API: Countries › add the country: created (or re-activated) and active in the list
+[6/15] [api] › tests\api\core\api-core-countries.spec.ts:62:3 › Core API: Countries › the same country (code) as an existing one is refused and not saved twice
+[7/15] [api] › tests\api\core\api-core-countries.spec.ts:73:3 › Core API: Countries › search by name and by code finds it
+[8/15] [api] › tests\api\core\api-core-countries.spec.ts:80:3 › Core API: Countries › deactivate: inactive, record stays, Active filter follows
+[9/15] [api] › tests\api\core\api-core-countries.spec.ts:82:3 › Core API: Countries › delete is accepted and leaves it inactive
+[10/15] [api] › tests\api\core\api-core-countries.spec.ts:84:3 › Core API: Countries › unknown id gives 404 on get, edit and delete
+[11/15] [api] › tests\api\core\api-core-countries.spec.ts:102:5 › Core API: Countries - values that must be refused › empty code is refused (BUG if it saves)
+[12/15] [api] › tests\api\core\api-core-countries.spec.ts:102:5 › Core API: Countries - values that must be refused › empty name is refused (BUG if it saves)
+[13/15] [api] › tests\api\core\api-core-countries.spec.ts:102:5 › Core API: Countries - values that must be refused › a country that is not in the reference list is refused (BUG if it saves)
+[14/15] [api] › tests\api\core\api-core-countries.spec.ts:102:5 › Core API: Countries - values that must be refused › code of 2 letters is refused (BUG if it saves)
+[15/15] [api] › tests\api\core\api-core-countries.spec.ts:102:5 › Core API: Countries - values that must be refused › code of 10 letters is refused (BUG if it saves)
+  3 skipped
+  12 passed (10.4s)

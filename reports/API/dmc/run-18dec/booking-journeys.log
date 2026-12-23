@@ -1,0 +1,396 @@
+
+Running 64 tests using 1 worker
+
+[1/64] [api] › tests\api\journeys\booking-journeys.spec.ts:114:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-01 a 3-night Double, room only, books at the contract price: Winter AED 400 x 3, Early Bird 10% off (58 days ahead), + 5% VAT = AED 1,134
+[api] › tests\api\journeys\booking-journeys.spec.ts:114:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-01 a 3-night Double, room only, books at the contract price: Winter AED 400 x 3, Early Bird 10% off (58 days ahead), + 5% VAT = AED 1,134
+  · booked line 462: cost 1134, sell 1134, agent markup 0
+
+[2/64] [api] › tests\api\journeys\booking-journeys.spec.ts:132:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-02 a Pending line does not hold the allotment yet (owner rule 14 Dec)
+[api] › tests\api\journeys\booking-journeys.spec.ts:132:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-02 a Pending line does not hold the allotment yet (owner rule 14 Dec)
+  · Pending line - allotment used on 2027-02-10, 2027-02-11, 2027-02-12: 0, 0, 0 (before: 0 on the first night)
+
+[3/64] [api] › tests\api\journeys\booking-journeys.spec.ts:139:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-03 the hotel confirms: line Confirmed with the hotel confirmation number; the reservation follows
+[api] › tests\api\journeys\booking-journeys.spec.ts:139:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-03 the hotel confirms: line Confirmed with the hotel confirmation number; the reservation follows
+  · Confirmed line - allotment used on 2027-02-10: 0
+
+  ! BUG a CONFIRMED booking of 1 Courtyard Room for 10-13 Feb 2027 does not use the allotment (used 0 on 2027-02-10, expected 1): rooms can be oversold
+
+  · reservation status after all lines are confirmed: Confirmed
+
+[4/64] [api] › tests\api\journeys\booking-journeys.spec.ts:148:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-04 cancellation terms are shown from the contract (14-21 days one night / 7-13 days 50% / 0-6 days 100% / no-show 100%)
+[api] › tests\api\journeys\booking-journeys.spec.ts:148:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-04 cancellation terms are shown from the contract (14-21 days one night / 7-13 days 50% / 0-6 days 100% / no-show 100%)
+  · cancellation preview: {"id":462,"description":"Courtyard Room · Courtyard Room, Double, room only","portal":false,"currency":"AED","paid":1134,"charge":null,"basis":"Staff","chargeRequired":false,"refund":null,"estimate":null,"terms":[],"note":"Enter the charge, if any. The charge is billed to the agent as a line on the reservation.","failed":false,"cancelsWith":null,"offline":null,"bands":null,"supplierCharge":null}
+
+  ! BUG cancellation preview of a contracted hotel line shows no terms (terms [], bands null) although contract "Bastakiya Courtyard Hotel 2026-27 Net" has 4 cancellation rules
+
+  ! BUG cancellation preview says paid 1134 although nothing was received for this booking
+
+[5/64] [api] › tests\api\journeys\booking-journeys.spec.ts:154:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-05 the booking is offered for invoicing with the full sell price; raising the invoice posts it to the agent
+[api] › tests\api\journeys\booking-journeys.spec.ts:154:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-05 the booking is offered for invoicing with the full sell price; raising the invoice posts it to the agent
+  · invoice INV-2026-00022: total 1134, status 1, journal 541
+
+[6/64] [api] › tests\api\journeys\booking-journeys.spec.ts:169:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-06 the agent pays in full by bank transfer -> receipt posted, nothing due
+[api] › tests\api\journeys\booking-journeys.spec.ts:169:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-06 the agent pays in full by bank transfer -> receipt posted, nothing due
+  · statement after full receipt: {"reservationId":749,"postingEnabled":true,"documents":[{"kind":"AgentInvoice","id":52,"number":"INV-2026-00022","date":"2026-12-18","currencyCode":"AED","amount":1134,"party":"Arabian Gulf Holidays LLC","isCancelled":false}],"totals":[{"currencyCode":"AED","invoiced":1134,"credited":0,"received":1134,"refunded":0,"dueFromAgent":0,"supplierInvoiced":0,"supplierDebited":0,"paidToSuppliers":0,"refundedBySuppliers":0,"dueToSuppliers":0}]}
+
+[7/64] [api] › tests\api\journeys\booking-journeys.spec.ts:176:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-07 we pay the hotel its cost -> supplier payment posted against the hotel
+[8/64] [api] › tests\api\journeys\booking-journeys.spec.ts:182:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-08 documents: voucher, confirmation and agent invoice are real PDFs; the receipt can now be printed
+[9/64] [api] › tests\api\journeys\booking-journeys.spec.ts:192:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-09 the guest cancels 58 days before arrival (free): line Cancelled, no charge, room back in the allotment
+[10/64] [api] › tests\api\journeys\booking-journeys.spec.ts:198:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-10 credit note for the whole invoice, refund to the agent and refund from the hotel -> nobody owes anything
+[api] › tests\api\journeys\booking-journeys.spec.ts:198:3 › J1 Full booking: book -> confirm -> invoice -> agent pays -> hotel paid -> documents -> guest cancels free -> everybody refunded › J1-10 credit note for the whole invoice, refund to the agent and refund from the hotel -> nobody owes anything
+  · after the free cancellation: {"currencyCode":"AED","invoiced":1134,"credited":1134,"received":1134,"refunded":0,"dueFromAgent":-1134,"supplierInvoiced":0,"supplierDebited":0,"paidToSuppliers":1134,"refundedBySuppliers":0,"dueToSuppliers":-1134}; documents [["AgentCreditNote","CN-2026-00010",1134,false],["AgentInvoice","INV-2026-00022",1134,false]]
+
+  · the cancellation credited the invoice by itself (automatic credit note)
+
+  · credit note CN-2026-00010 journal 544: [["1200",0,1134],["4100",1134,0]]
+
+  · final statement: {"reservationId":749,"postingEnabled":true,"documents":[{"kind":"AgentCreditNote","id":53,"number":"CN-2026-00010","date":"2026-12-18","currencyCode":"AED","amount":1134,"party":"Arabian Gulf Holidays LLC","isCancelled":false},{"kind":"AgentInvoice","id":52,"number":"INV-2026-00022","date":"2026-12-18","currencyCode":"AED","amount":1134,"party":"Arabian Gulf Holidays LLC","isCancelled":false}],"totals":[{"currencyCode":"AED","invoiced":1134,"credited":1134,"received":1134,"refunded":1134,"dueFromAgent":0,"supplierInvoiced":0,"supplierDebited":0,"paidToSuppliers":1134,"refundedBySuppliers":1134
+
+[11/64] [api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 40 days before arrival: free
+[api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 40 days before arrival: free
+  · booking 756; policy says charge 0; preview: charge null, estimate null, supplierCharge null, terms 0
+
+  ! BUG 40 days before arrival: free: the cancellation screen does not work out the charge from the contract (policy says AED 0; preview basis "Staff", charge null)
+
+  · after cancel: lines [["Courtyard Room · Courtyard Roo","Cancelled",756,false]]
+
+  · to invoice after cancel: 
+
+[12/64] [api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 18 days before arrival: one night
+[api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 18 days before arrival: one night
+  · booking 1512; policy says charge 672; preview: charge null, estimate null, supplierCharge null, terms 0
+
+  ! BUG 18 days before arrival: one night: the cancellation screen does not work out the charge from the contract (policy says AED 672; preview basis "Staff", charge null)
+
+  · after cancel: lines [["Courtyard Room · Courtyard Roo","Cancelled",1512,false],["Cancellation charge — Courtyar","Confirmed",672,true]]
+
+  · to invoice after cancel: {"reservationId":751,"reservationRef":"000751","agentId":807,"agentName":"Arabian Gulf Holidays LLC","arrivalDate":"2027-01-05","departureDate":"2027-01-08","currencyCode":"AED","sell":672,"invoiced":0,"toInvoice":672}
+
+[13/64] [api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 10 days before arrival: 50%
+[api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 10 days before arrival: 50%
+  · booking 2016; policy says charge 1008; preview: charge null, estimate null, supplierCharge null, terms 0
+
+  ! BUG 10 days before arrival: 50%: the cancellation screen does not work out the charge from the contract (policy says AED 1008; preview basis "Staff", charge null)
+
+  · after cancel: lines [["Courtyard Room · Courtyard Roo","Cancelled",2016,false],["Cancellation charge — Courtyar","Confirmed",1008,true]]
+
+  · to invoice after cancel: {"reservationId":752,"reservationRef":"000752","agentId":807,"agentName":"Arabian Gulf Holidays LLC","arrivalDate":"2026-12-28","departureDate":"2026-12-31","currencyCode":"AED","sell":1008,"invoiced":0,"toInvoice":1008}
+
+[14/64] [api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 5 days before arrival: 100%
+[api] › tests\api\journeys\booking-journeys.spec.ts:228:55 › J2 Cancellation charges follow the contract policy › J2 5 days before arrival: 100%
+  · not bookable 2026-12-23 for 1 nights: Room 1: No approved contract can price this stay.
+
+[15/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Double 2 nights (Early Bird)
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Double 2 nights (Early Bird)
+  · Double 2 nights (Early Bird): available true, cost 756, sell 756, promo Early Bird 10% - book 30 days ahead, reason -; expected 756
+
+[16/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Single 2 nights = 90% of Double
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Single 2 nights = 90% of Double
+  · Single 2 nights = 90% of Double: available true, cost 680.4, sell 680.4, promo Early Bird 10% - book 30 days ahead, reason -; expected 680.4
+
+[17/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Triple 2 nights = 130% of Double
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Triple 2 nights = 130% of Double
+  · Triple 2 nights = 130% of Double: available true, cost 982.8, sell 982.8, promo Early Bird 10% - book 30 days ahead, reason -; expected 982.8
+
+[18/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Heritage Suite Double 2 nights
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Heritage Suite Double 2 nights
+  · Heritage Suite Double 2 nights: available true, cost 1417.5, sell 1417.5, promo Early Bird 10% - book 30 days ahead, reason -; expected 1417.5
+
+[19/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 1 night: Early Bird needs 2 nights, so no discount
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 1 night: Early Bird needs 2 nights, so no discount
+  · 1 night: Early Bird needs 2 nights, so no discount: available true, cost 420, sell 420, promo -, reason -; expected 420
+
+[20/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Bed and breakfast: + AED 60 per adult per night (owner rule: the promotion covers meals only when it is set on the meal plan; ours is not)
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Bed and breakfast: + AED 60 per adult per night (owner rule: the promotion covers meals only when it is set on the meal plan; ours is not)
+  · Bed and breakfast: + AED 60 per adult per night (owner rule: the promotion covers meals only when it is set on the meal plan; ours is not): available true, cost 1008, sell 1008, promo Early Bird 10% - book 30 days ahead, reason -; expected 1008
+
+[21/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Half board: + AED 130 per adult per night (Early Bird is on the room only)
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Half board: + AED 130 per adult per night (Early Bird is on the room only)
+  · Half board: + AED 130 per adult per night (Early Bird is on the room only): available true, cost 1302, sell 1302, promo Early Bird 10% - book 30 days ahead, reason -; expected 1302
+
+[22/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 2 rooms (Double + Twin) = 2 x Double price
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 2 rooms (Double + Twin) = 2 x Double price
+  · 2 rooms (Double + Twin) = 2 x Double price: available true, cost 1512, sell 1512, promo Early Bird 10% - book 30 days ahead, reason -; expected 1512
+
+[23/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Shoulder season (20 Apr, factor 0.8): no Early Bird outside its dates
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Shoulder season (20 Apr, factor 0.8): no Early Bird outside its dates
+  · Shoulder season (20 Apr, factor 0.8): no Early Bird outside its dates: available true, cost 672, sell 672, promo -, reason -; expected 672
+
+[24/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 stay across two seasons (14 Apr Winter + 15 Apr Winter + 16 Apr Shoulder)
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 stay across two seasons (14 Apr Winter + 15 Apr Winter + 16 Apr Shoulder)
+  · stay across two seasons (14 Apr Winter + 15 Apr Winter + 16 Apr Shoulder): available true, cost 1092, sell 1092, promo Early Bird 10% - book 30 days ahead, reason -; expected 1092
+
+[25/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Festive Peak needs 3 nights: 2 nights is not bookable
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Festive Peak needs 3 nights: 2 nights is not bookable
+  · Festive Peak needs 3 nights: 2 nights is not bookable: available false, cost 0, sell 0, promo -, reason Room 1: No approved contract can price this stay.; expected not bookable
+
+[26/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Festive Peak 3 nights = 640 x 3
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Festive Peak 3 nights = 640 x 3
+  · Festive Peak 3 nights = 640 x 3: available true, cost 2016, sell 2016, promo -, reason -; expected 2016
+
+[27/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 after the contract ends (5 Dec 2027): not bookable
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 after the contract ends (5 Dec 2027): not bookable
+  · after the contract ends (5 Dec 2027): not bookable: available undefined, cost undefined, sell undefined, promo -, reason -; expected not bookable
+
+[28/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Family occupancy in a Courtyard Room (not offered there): not bookable
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Family occupancy in a Courtyard Room (not offered there): not bookable
+  · Family occupancy in a Courtyard Room (not offered there): not bookable: available false, cost 0, sell 0, promo -, reason Room 1: Courtyard Room isn't sold in that occupancy.; expected not bookable
+
+[29/64] [api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 4 adults in a Double room: not bookable
+[api] › tests\api\journeys\booking-journeys.spec.ts:280:44 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 4 adults in a Double room: not bookable
+  · 4 adults in a Double room: not bookable: available false, cost 0, sell 0, promo -, reason Room 1: Courtyard Room (Double) sleeps at most 2 adults.; expected not bookable
+
+[30/64] [api] › tests\api\journeys\booking-journeys.spec.ts:287:3 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Double + adult extra bed (room set up with extra bed allowed; AED 120 a night)
+[api] › tests\api\journeys\booking-journeys.spec.ts:287:3 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Double + adult extra bed (room set up with extra bed allowed; AED 120 a night)
+  · 3 adults + 1 extra bed: Room 1: Courtyard Room (Double) sleeps at most 2 adults. | 2 adults + 1 extra bed: cost 1008
+
+[31/64] [api] › tests\api\journeys\booking-journeys.spec.ts:295:3 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Double + 1 child sharing the parents' bed (room: adult-child sharing yes; contract: one child up to 5 free)
+[api] › tests\api\journeys\booking-journeys.spec.ts:295:3 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 Double + 1 child sharing the parents' bed (room: adult-child sharing yes; contract: one child up to 5 free)
+  · 2 adults + 1 child: available false, cost 0, reason Room 1: Courtyard Room (Double) sleeps at most 2 guests.
+
+  ! BUG a child sharing the parents' Double room cannot be booked ("Room 1: Courtyard Room (Double) sleeps at most 2 guests.") although the room allows adult-child sharing and the contract's child policy gives 1 child up to 5 free - the same on the real Rove Downtown ("one child under 12 stays free")
+
+[32/64] [api] › tests\api\journeys\booking-journeys.spec.ts:301:3 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 child ages must be asked so the age bands can be priced (owner rule 14 Dec; PAPI-174)
+[api] › tests\api\journeys\booking-journeys.spec.ts:301:3 › J3 Contract pricing rules give the right price (rates only, nothing booked) › J3 child ages must be asked so the age bands can be priced (owner rule 14 Dec; PAPI-174)
+  · 2 children in a Double: cost 0, reason Room 1: Courtyard Room (Double) sleeps at most 2 guests.
+
+  ! BUG the contracted booking has no child ages, so the age bands (0-5 free / 6-11 AED 60) cannot be applied (PAPI-174)
+
+[33/64] [api] › tests\api\journeys\booking-journeys.spec.ts:314:3 › J4 Allotment: the hotel gives 4 Courtyard Rooms a night › J4-01 four rooms booked in one reservation use the whole allotment
+[api] › tests\api\journeys\booking-journeys.spec.ts:314:3 › J4 Allotment: the hotel gives 4 Courtyard Rooms a night › J4-01 four rooms booked in one reservation use the whole allotment
+  · used on 2027-03-15: 0 of 4
+
+  · allotment dashboard 15-16 Mar: used 2, active holds 6, ours [{"allotmentId":50,"supplierId":547,"supplierName":"Bastakiya Courtyard Hotel","roomName":"Courtyard Room","units":120,"used":0,"utilisationPercent":0,"soldOutDays":0,"stopSaleDays":0,"serviceTypeId":68},{"allotmentId":50,"supplierId":547,"supplierNa
+
+  ! BUG 4 rooms booked, allotment shows 0 used on 2027-03-15
+
+[34/64] [api] › tests\api\journeys\booking-journeys.spec.ts:324:3 › J4 Allotment: the hotel gives 4 Courtyard Rooms a night › J4-02 a 5th room the same night is not offered as available (sold out -> on request or refused)
+[api] › tests\api\journeys\booking-journeys.spec.ts:324:3 › J4 Allotment: the hotel gives 4 Courtyard Rooms a night › J4-02 a 5th room the same night is not offered as available (sold out -> on request or refused)
+  · 5th room: available true, reason null
+
+  ! BUG allotment of 4 is full, yet a 5th room is offered as available and books as "Pending" (expected On Request or refused)
+
+[35/64] [api] › tests\api\journeys\booking-journeys.spec.ts:334:3 › J4 Allotment: the hotel gives 4 Courtyard Rooms a night › J4-03 cancelling the rooms gives the allotment back
+[36/64] [api] › tests\api\journeys\booking-journeys.spec.ts:345:3 › J5 Amendments after booking › J5-01 book a Double for 2 nights
+[37/64] [api] › tests\api\journeys\booking-journeys.spec.ts:349:3 › J5 Amendments after booking › J5-02 extend to 3 nights -> re-priced to 3 nights
+[api] › tests\api\journeys\booking-journeys.spec.ts:349:3 › J5 Amendments after booking › J5-02 extend to 3 nights -> re-priced to 3 nights
+  · amend nights -> 200 {"itemId":473,"price":{"available":true,"reason":null,"supplierProductId":223,"title":"Courtyard Room","supplierName":"Bastakiya Courtyard Hotel","productCode":"AC","category":"Hotel","kind":2,"serviceDate":"2027-02-20","serviceEndDate":"2027-02-23","nights":3,"cost":1134,"sell":1134,"agentMarkup":0
+
+[38/64] [api] › tests\api\journeys\booking-journeys.spec.ts:357:3 › J5 Amendments after booking › J5-03 switch to bed and breakfast -> meal supplement added
+[api] › tests\api\journeys\booking-journeys.spec.ts:357:3 › J5 Amendments after booking › J5-03 switch to bed and breakfast -> meal supplement added
+  · amend meal -> 200 {"itemId":473,"price":{"available":true,"reason":null,"supplierProductId":223,"title":"Courtyard Room","supplierName":"Bastakiya Courtyard Hotel","productCode":"AC","category":"Hotel","kind":2,"serviceDate":"2027-02-20","serviceEndDate":"2027-02-23","nights":3,"cost":1512,"sell":1512,"agentMarkup":0
+
+[39/64] [api] › tests\api\journeys\booking-journeys.spec.ts:364:3 › J5 Amendments after booking › J5-04 once Confirmed, a change of dates needs the line to be re-confirmed (not silently kept Confirmed)
+[api] › tests\api\journeys\booking-journeys.spec.ts:364:3 › J5 Amendments after booking › J5-04 once Confirmed, a change of dates needs the line to be re-confirmed (not silently kept Confirmed)
+  · date change on a Confirmed line -> 400 {"title":"Invalid request","status":400,"detail":"This service is Confirmed with the supplier — cancel it and add another instead of changing it."}; line now Confirmed, 2027-02-20
+
+[40/64] [api] › tests\api\journeys\booking-journeys.spec.ts:376:3 › J6 Group: 3 rooms with different occupancy in one reservation › J6 Double + Twin + Triple, 2 nights, half board -> each room priced by its occupancy and meals per adult; totals add up
+[api] › tests\api\journeys\booking-journeys.spec.ts:376:3 › J6 Group: 3 rooms with different occupancy in one reservation › J6 Double + Twin + Triple, 2 nights, half board -> each room priced by its occupancy and meals per adult; totals add up
+  · priced 4405.8; room prices [{"index":0,"roomTypeId":49,"roomTypeName":"Double","cost":1302,"sell":1302,"available":true,"reason":null},{"index":1,"roomTypeId":50,"roomTypeName":"Twin","cost":1302,"sell":1302,"available":true,"reason":null},{"index":2,"roomTypeId":51,"roomTypeN; expected 4405.8
+
+  · reservation 000757: 7 adults recorded
+
+[41/64] [api] › tests\api\journeys\booking-journeys.spec.ts:395:3 › J7 Money rules on a live booking › J7-01 setup: one confirmed Double, 2 nights
+[42/64] [api] › tests\api\journeys\booking-journeys.spec.ts:401:3 › J7 Money rules on a live booking › J7-02 a part payment leaves the rest due; a second payment above what is due is refused
+[api] › tests\api\journeys\booking-journeys.spec.ts:401:3 › J7 Money rules on a live booking › J7-02 a part payment leaves the rest due; a second payment above what is due is refused
+  · overpayment of 1,000 above the balance -> 400 {"title":"Invalid request","status":400,"detail":"Amount cannot be more than the AED 256.00 due from the agent."}
+
+[43/64] [api] › tests\api\journeys\booking-journeys.spec.ts:407:3 › J7 Money rules on a live booking › J7-03 a refund above what was received is refused
+[api] › tests\api\journeys\booking-journeys.spec.ts:407:3 › J7 Money rules on a live booking › J7-03 a refund above what was received is refused
+  · refund 600 with 500 received -> 400 {"title":"Invalid request","status":400,"detail":"Amount cannot be more than the AED 500.00 received from the agent."}
+
+[44/64] [api] › tests\api\journeys\booking-journeys.spec.ts:413:3 › J7 Money rules on a live booking › J7-04 paying the hotel more than its cost is refused
+[api] › tests\api\journeys\booking-journeys.spec.ts:413:3 › J7 Money rules on a live booking › J7-04 paying the hotel more than its cost is refused
+  · supplier payment cost+500 -> 400 {"title":"Invalid request","status":400,"detail":"Amount cannot be more than the AED 756.00 due to this line's supplier."}
+
+[45/64] [api] › tests\api\journeys\booking-journeys.spec.ts:419:3 › J7 Money rules on a live booking › J7-05 a receipt in USD on an AED booking is refused (booking currency only)
+[46/64] [api] › tests\api\journeys\booking-journeys.spec.ts:423:3 › J7 Money rules on a live booking › J7-06 voiding the receipt puts the full amount back to due
+[47/64] [api] › tests\api\journeys\booking-journeys.spec.ts:434:3 › J8 Quote -> accepted -> reservation › J8 a quote with the hotel is accepted and becomes a reservation with the same hotel line and price
+[api] › tests\api\journeys\booking-journeys.spec.ts:434:3 › J8 Quote -> accepted -> reservation › J8 a quote with the hotel is accepted and becomes a reservation with the same hotel line and price
+  · quote 210 -> Accepted: 200 {"id":210,"companyCode":null,"ref":"QT-000210","agentName":"Arabian Gulf Holidays LLC","currencyName":"UAE Dirham","currencyCode":"AED","exchangeTypeName":"Corporate Rate","status":{"id":62,"name":"Ac
+
+  · reservation made by accepting the quote: none - converting with POST /reservations { quoteId }
+
+  · source 2 -> 201 {"id":759,"companyCode":null,"ref":"000759","status":{"id":54,"name":"Pending","colour":"#F59E0B","stage":1,"isChangeable":true},"channel":1,"sourceRe
+
+[48/64] [api] › tests\api\journeys\booking-journeys.spec.ts:468:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-01 book hotel 3 nights + private sedan on arrival + evening safari for 2 adults and 1 child; every line priced from its contract
+[api] › tests\api\journeys\booking-journeys.spec.ts:468:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-01 book hotel 3 nights + private sedan on arrival + evening safari for 2 adults and 1 child; every line priced from its contract
+  · hotel 1134; sedan 189 (contract 189); safari 382.73 (contract 425.25)
+
+  ! BUG safari for 2 adults + 1 child priced 382.73, contract says 425.25
+
+[49/64] [api] › tests\api\journeys\booking-journeys.spec.ts:485:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-02 all three suppliers confirm -> reservation Confirmed; voucher available for each service
+[api] › tests\api\journeys\booking-journeys.spec.ts:485:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-02 all three suppliers confirm -> reservation Confirmed; voucher available for each service
+  · reservation status: Confirmed
+
+[50/64] [api] › tests\api\journeys\booking-journeys.spec.ts:494:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-03 one invoice for the whole trip (3 lines); the agent credit is used by the invoice total
+[api] › tests\api\journeys\booking-journeys.spec.ts:494:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-03 one invoice for the whole trip (3 lines); the agent credit is used by the invoice total
+  · agent credit: available 10000 -> 8294.27, outstanding 0 -> 1705.73 (invoice 1705.73)
+
+[51/64] [api] › tests\api\journeys\booking-journeys.spec.ts:507:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-04 the family drops the safari (free, 2 months ahead): only the safari is cancelled and credited; hotel and transfer stay
+[api] › tests\api\journeys\booking-journeys.spec.ts:507:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-04 the family drops the safari (free, 2 months ahead): only the safari is cancelled and credited; hotel and transfer stay
+  · after cancelling the safari: {"currencyCode":"AED","invoiced":1705.73,"credited":382.73,"received":0,"refunded":0,"dueFromAgent":1323,"supplierInvoiced":0,"supplierDebited":0,"paidToSuppliers":0,"refundedBySuppliers":0,"dueToSuppliers":0}; documents [["AgentCreditNote","CN-2026-00011",382.73],["AgentInvoice","INV-2026-00023",1705.73]]
+
+[52/64] [api] › tests\api\journeys\booking-journeys.spec.ts:523:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-05 activity cancellation policy: a safari 2 days ahead falls in "48-72 hours: 50%" - the preview should offer that charge (same as PAPI-170 for hotels)
+[api] › tests\api\journeys\booking-journeys.spec.ts:523:3 › J9 Whole trip: own hotel + DXB arrival sedan + desert safari (real suppliers, no supplier money) -> invoice the trip -> cancel only the safari › J9-05 activity cancellation policy: a safari 2 days ahead falls in "48-72 hours: 50%" - the preview should offer that charge (same as PAPI-170 for hotels)
+  · safari 274.05 on 2026-12-20: preview charge null, terms 0, basis Staff
+
+  ! BUG PAPI-170 also on activities: safari on 2026-12-20 (48-72 h band = 50% = 137.03) - preview offers no charge and no terms
+
+[53/64] [api] › tests\api\journeys\booking-journeys.spec.ts:537:3 › J10 Agent credit limit (AED 10,000) › J10 an invoice above the available credit (3 rooms x 9 nights = AED 10,206) is refused - owner rule: the credit never goes below zero
+[api] › tests\api\journeys\booking-journeys.spec.ts:537:3 › J10 Agent credit limit (AED 10,000) › J10 an invoice above the available credit (3 rooms x 9 nights = AED 10,206) is refused - owner rule: the credit never goes below zero
+  · credit before: limit 10000, available 8677
+
+  · booking sell 10206
+
+  · invoice over the credit -> 200 {"id":56,"kind":1,"number":"INV-2026-00024","agentId":807,"agentName":"Arabian Gulf Holidays LLC","reservationId":761,"reservationRef":"000761","originalInvoiceId":null,"originalInvoiceNumber":null,"invoiceDate":"2026-12-18","dueDate":"2027-01-01","c
+
+  · credit after: available 0, outstanding 11529
+
+  ! BUG credit limit not enforced (owner rule: credit never goes below zero): an invoice of AED 10206 was raised with only AED 8677 available; outstanding is now 11529, above the limit 10000
+
+[54/64] [api] › tests\api\journeys\booking-journeys.spec.ts:562:3 › J11 USD agent books AED contract prices › J11 a USD-billing agent gets the AED hotel price converted at the Corporate Rate; the booking, invoice and receipt are in USD
+[api] › tests\api\journeys\booking-journeys.spec.ts:562:3 › J11 USD agent books AED contract prices › J11 a USD-billing agent gets the AED hotel price converted at the Corporate Rate; the booking, invoice and receipt are in USD
+  · AED->USD rate: {"fromCurrencyCode":"AED","toCurrencyCode":"USD","onDate":"2026-12-18","found":true,"rate":0.2722940776,"effectiveDate":"2026-12-01","inverted":true}
+
+  · price in reply: 756 AED / sell 756; line: amount 205.85 USD, cost 205.85; AED price 756
+
+  · USD receipt -> 200 {"id":222,"type":1,"mode":2,"amount":10,"currency":"USD","transactionDate":"2026-12-18","partyName":"Horizon Global Travels Pvt Ltd","serviceKey":null,"serviceLabel":null,"reference":"TT-USD-DESAI","n
+
+  · USD receipt journal: [["1120",10,0,36.73,0],["1200",0,10,0,36.73]]
+
+[55/64] [api] › tests\api\journeys\booking-journeys.spec.ts:628:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-01 a guest booked BEFORE the stop sale: Courtyard Room 6-8 Apr, Confirmed
+[api] › tests\api\journeys\booking-journeys.spec.ts:628:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-01 a guest booked BEFORE the stop sale: Courtyard Room 6-8 Apr, Confirmed
+  · allotment used on 2027-04-06: 0 -> 0
+
+[56/64] [api] › tests\api\journeys\booking-journeys.spec.ts:639:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-02 the hotel puts the Courtyard Room on stop sale for 6-7 Apr: only those nights and only that room are closed
+[57/64] [api] › tests\api\journeys\booking-journeys.spec.ts:647:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-03 the booking made before the stop sale is kept: still Confirmed, same price, room still counted
+[api] › tests\api\journeys\booking-journeys.spec.ts:647:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-03 the booking made before the stop sale is kept: still Confirmed, same price, room still counted
+  · allotment used on 2027-04-06 after the stop sale: 0
+
+  · the Confirmed room is not on the allotment count (PAPI-169: allotment never used)
+
+[58/64] [api] › tests\api\journeys\booking-journeys.spec.ts:656:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-04 a new booking for the closed nights (6-8 Apr) is not sold
+[api] › tests\api\journeys\booking-journeys.spec.ts:656:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-04 a new booking for the closed nights (6-8 Apr) is not sold
+  · Courtyard Room 6-8 Apr (both nights closed): rates available false, reason Room 1: Stop sale on 2027-04-06.
+
+  · Courtyard Room 6-8 Apr (both nights closed): refused HTTP 400 {"title":"Invalid request","status":400,"detail":"Room 1: Stop sale on 2027-04-06."}
+
+[59/64] [api] › tests\api\journeys\booking-journeys.spec.ts:661:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-05 a stay that only partly sleeps on a closed night is not sold either (5-7 Apr, and 7-9 Apr)
+[api] › tests\api\journeys\booking-journeys.spec.ts:661:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-05 a stay that only partly sleeps on a closed night is not sold either (5-7 Apr, and 7-9 Apr)
+  · Courtyard Room 5-7 Apr (night of 6 Apr closed): rates available false, reason Room 1: Stop sale on 2027-04-06.
+
+  · Courtyard Room 5-7 Apr (night of 6 Apr closed): refused HTTP 400 {"title":"Invalid request","status":400,"detail":"Room 1: Stop sale on 2027-04-06."}
+
+  · Courtyard Room 7-9 Apr (night of 7 Apr closed): rates available false, reason Room 1: Stop sale on 2027-04-07.
+
+  · Courtyard Room 7-9 Apr (night of 7 Apr closed): refused HTTP 400 {"title":"Invalid request","status":400,"detail":"Room 1: Stop sale on 2027-04-07."}
+
+  · Courtyard Room 4-9 Apr (long stay across the stop sale): rates available false, reason Room 1: Stop sale on 2027-04-06.
+
+  · Courtyard Room 4-9 Apr (long stay across the stop sale): refused HTTP 400 {"title":"Invalid request","status":400,"detail":"Room 1: Stop sale on 2027-04-06."}
+
+[60/64] [api] › tests\api\journeys\booking-journeys.spec.ts:668:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-06 the nights around the stop sale are still sold: check-out on 6 Apr, and check-in on 8 Apr
+[api] › tests\api\journeys\booking-journeys.spec.ts:668:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-06 the nights around the stop sale are still sold: check-out on 6 Apr, and check-in on 8 Apr
+  · Courtyard Room 4-6 Apr (leaves the morning the stop sale starts): available true, reason null
+
+  · Courtyard Room 8-10 Apr (arrives the day after): available true, reason null
+
+[61/64] [api] › tests\api\journeys\booking-journeys.spec.ts:679:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-07 the other room type is not on stop sale: Heritage Suite 6-8 Apr is sold
+[api] › tests\api\journeys\booking-journeys.spec.ts:679:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-07 the other room type is not on stop sale: Heritage Suite 6-8 Apr is sold
+  · Heritage Suite 6-8 Apr: available true, reason null
+
+[62/64] [api] › tests\api\journeys\booking-journeys.spec.ts:686:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-08 the hotel changes 6-7 Apr to "on request": a booking is taken as On Request, not confirmed straight away
+[api] › tests\api\journeys\booking-journeys.spec.ts:686:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-08 the hotel changes 6-7 Apr to "on request": a booking is taken as On Request, not confirmed straight away
+  · on request 6-8 Apr: rate answer {"supplierProductId":223,"title":"Courtyard Room","available":true,"reason":null,"cost":756,"sell":756,"currency":"AED","promotionName":"Early Bird 10% - book 30 days ahead","roomPrices":[{"index":0,"roomTypeId":49,"roomTypeName":"Double","cost":756,"sell":756,"available":true,"reason":null}]}
+
+  ! BUG the hotel is on request for 6-7 Apr, yet the line books as "Pending" (expected On Request; PAPI-175)
+
+[63/64] [api] › tests\api\journeys\booking-journeys.spec.ts:698:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-09 the hotel lifts the stop sale: 6-8 Apr is sold again
+[api] › tests\api\journeys\booking-journeys.spec.ts:698:3 › J12 Stop sale: the hotel closes the Courtyard Room on 6-7 Apr 2027 › J12-09 the hotel lifts the stop sale: 6-8 Apr is sold again
+  · after lifting: available true, reason null
+
+[64/64] [api] › tests\api\journeys\booking-journeys.spec.ts:710:1 › J99 every product bug seen in the journeys above (each is also logged on its step)
+[api] › tests\api\journeys\booking-journeys.spec.ts:710:1 › J99 every product bug seen in the journeys above (each is also logged on its step)
+
+BUGS SEEN IN THE JOURNEYS:
+ - J1-03: a CONFIRMED booking of 1 Courtyard Room for 10-13 Feb 2027 does not use the allotment (used 0 on 2027-02-10, expected 1): rooms can be oversold
+ - J1-04: cancellation preview of a contracted hotel line shows no terms (terms [], bands null) although contract "Bastakiya Courtyard Hotel 2026-27 Net" has 4 cancellation rules
+ - J1-04: cancellation preview says paid 1134 although nothing was received for this booking
+ - J2: 40 days before arrival: free: the cancellation screen does not work out the charge from the contract (policy says AED 0; preview basis "Staff", charge null)
+ - J2: 18 days before arrival: one night: the cancellation screen does not work out the charge from the contract (policy says AED 672; preview basis "Staff", charge null)
+ - J2: 10 days before arrival: 50%: the cancellation screen does not work out the charge from the contract (policy says AED 1008; preview basis "Staff", charge null)
+ - J3: a child sharing the parents' Double room cannot be booked ("Room 1: Courtyard Room (Double) sleeps at most 2 guests.") although the room allows adult-child sharing and the contract's child policy gives 1 child up to 5 free - the same on the real Rove Downtown ("one child under 12 stays free")
+ - J3: the contracted booking has no child ages, so the age bands (0-5 free / 6-11 AED 60) cannot be applied (PAPI-174)
+ - J4-01: 4 rooms booked, allotment shows 0 used on 2027-03-15
+ - J4-02: allotment of 4 is full, yet a 5th room is offered as available and books as "Pending" (expected On Request or refused)
+ - J9-01: safari for 2 adults + 1 child priced 382.73, contract says 425.25
+ - J9-05: PAPI-170 also on activities: safari on 2026-12-20 (48-72 h band = 50% = 137.03) - preview offers no charge and no terms
+ - J10: credit limit not enforced (owner rule: credit never goes below zero): an invoice of AED 10206 was raised with only AED 8677 available; outstanding is now 11529, above the limit 10000
+ - J12-08: the hotel is on request for 6-7 Apr, yet the line books as "Pending" (expected On Request; PAPI-175)
+
+  1) [api] › tests\api\journeys\booking-journeys.spec.ts:710:1 › J99 every product bug seen in the journeys above (each is also logged on its step) 
+
+    Error: J1-03: a CONFIRMED booking of 1 Courtyard Room for 10-13 Feb 2027 does not use the allotment (used 0 on 2027-02-10, expected 1): rooms can be oversold
+    J1-04: cancellation preview of a contracted hotel line shows no terms (terms [], bands null) although contract "Bastakiya Courtyard Hotel 2026-27 Net" has 4 cancellation rules
+    J1-04: cancellation preview says paid 1134 although nothing was received for this booking
+    J2: 40 days before arrival: free: the cancellation screen does not work out the charge from the contract (policy says AED 0; preview basis "Staff", charge null)
+    J2: 18 days before arrival: one night: the cancellation screen does not work out the charge from the contract (policy says AED 672; preview basis "Staff", charge null)
+    J2: 10 days before arrival: 50%: the cancellation screen does not work out the charge from the contract (policy says AED 1008; preview basis "Staff", charge null)
+    J3: a child sharing the parents' Double room cannot be booked ("Room 1: Courtyard Room (Double) sleeps at most 2 guests.") although the room allows adult-child sharing and the contract's child policy gives 1 child up to 5 free - the same on the real Rove Downtown ("one child under 12 stays free")
+    J3: the contracted booking has no child ages, so the age bands (0-5 free / 6-11 AED 60) cannot be applied (PAPI-174)
+    J4-01: 4 rooms booked, allotment shows 0 used on 2027-03-15
+    J4-02: allotment of 4 is full, yet a 5th room is offered as available and books as "Pending" (expected On Request or refused)
+    J9-01: safari for 2 adults + 1 child priced 382.73, contract says 425.25
+    J9-05: PAPI-170 also on activities: safari on 2026-12-20 (48-72 h band = 50% = 137.03) - preview offers no charge and no terms
+    J10: credit limit not enforced (owner rule: credit never goes below zero): an invoice of AED 10206 was raised with only AED 8677 available; outstanding is now 11529, above the limit 10000
+    J12-08: the hotel is on request for 6-7 Apr, yet the line books as "Pending" (expected On Request; PAPI-175)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 16
+
+    - Array []
+    + Array [
+    +   "J1-03: a CONFIRMED booking of 1 Courtyard Room for 10-13 Feb 2027 does not use the allotment (used 0 on 2027-02-10, expected 1): rooms can be oversold",
+    +   "J1-04: cancellation preview of a contracted hotel line shows no terms (terms [], bands null) although contract \"Bastakiya Courtyard Hotel 2026-27 Net\" has 4 cancellation rules",
+    +   "J1-04: cancellation preview says paid 1134 although nothing was received for this booking",
+    +   "J2: 40 days before arrival: free: the cancellation screen does not work out the charge from the contract (policy says AED 0; preview basis \"Staff\", charge null)",
+    +   "J2: 18 days before arrival: one night: the cancellation screen does not work out the charge from the contract (policy says AED 672; preview basis \"Staff\", charge null)",
+    +   "J2: 10 days before arrival: 50%: the cancellation screen does not work out the charge from the contract (policy says AED 1008; preview basis \"Staff\", charge null)",
+    +   "J3: a child sharing the parents' Double room cannot be booked (\"Room 1: Courtyard Room (Double) sleeps at most 2 guests.\") although the room allows adult-child sharing and the contract's child policy gives 1 child up to 5 free - the same on the real Rove Downtown (\"one child under 12 stays free\")",
+    +   "J3: the contracted booking has no child ages, so the age bands (0-5 free / 6-11 AED 60) cannot be applied (PAPI-174)",
+    +   "J4-01: 4 rooms booked, allotment shows 0 used on 2027-03-15",
+    +   "J4-02: allotment of 4 is full, yet a 5th room is offered as available and books as \"Pending\" (expected On Request or refused)",
+    +   "J9-01: safari for 2 adults + 1 child priced 382.73, contract says 425.25",
+    +   "J9-05: PAPI-170 also on activities: safari on 2026-12-20 (48-72 h band = 50% = 137.03) - preview offers no charge and no terms",
+    +   "J10: credit limit not enforced (owner rule: credit never goes below zero): an invoice of AED 10206 was raised with only AED 8677 available; outstanding is now 11529, above the limit 10000",
+    +   "J12-08: the hotel is on request for 6-7 Apr, yet the line books as \"Pending\" (expected On Request; PAPI-175)",
+    + ]
+
+      709 | // ================================================================================================ J99
+      710 | test('J99 every product bug seen in the journeys above (each is also logged on its step)', async () => {
+    > 711 |   expect(bugs, bugs.join('\n')).toEqual([]);
+          |                                 ^
+      712 | });
+      713 |
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\journeys\booking-journeys.spec.ts:711:33
+
+    Error Context: test-results\journeys-booking-journeys--f6dea-is-also-logged-on-its-step--api\error-context.md
+
+    Error Context: test-results\journeys-booking-journeys--f6dea-is-also-logged-on-its-step--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\journeys-booking-journeys--f6dea-is-also-logged-on-its-step--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\journeys-booking-journeys--f6dea-is-also-logged-on-its-step--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    [api] › tests\api\journeys\booking-journeys.spec.ts:710:1 › J99 every product bug seen in the journeys above (each is also logged on its step) 
+  1 skipped
+  62 passed (2.0m)

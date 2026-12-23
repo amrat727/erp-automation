@@ -1,0 +1,17 @@
+
+Running 13 tests using 1 worker
+
+[1/13] [api] › tests\api\core\api-core-resources.spec.ts:14:3 › Core API: Resource types and fields - reading › types are Personnel (1) or Asset (2) and have a schema
+[2/13] [api] › tests\api\core\api-core-resources.spec.ts:22:3 › Core API: Resource types and fields - reading › the "active types" list only holds active types of the asked class
+[3/13] [api] › tests\api\core\api-core-resources.spec.ts:30:3 › Core API: Resource types and fields - reading › field definitions have a label, a data type 1-8 and a class
+[4/13] [api] › tests\api\core\api-core-resources.spec.ts:41:3 › Core API: Resource types and fields - reading › resources can be filtered by class
+[5/13] [api] › tests\api\core\api-core-resources.spec.ts:45:3 › Core API: Resource types and fields - reading › unknown id gives 404 on resource, type, mapping
+[6/13] [api] › tests\api\core\api-core-resources.spec.ts:54:3 › Core API: Resource Fields - company admin cannot change them › create is forbidden (403) and saves nothing
+[7/13] [api] › tests\api\core\api-core-resources.spec.ts:62:3 › Core API: Resource Fields - company admin cannot change them › edit and delete are forbidden (403) - tried on an id that does not exist
+[8/13] [api] › tests\api\core\api-core-resources.spec.ts:96:3 › Core API: Resource Mappings - write › map a person to an asset (or switch last run's switched-off mapping back on)
+[9/13] [api] › tests\api\core\api-core-resources.spec.ts:106:3 › Core API: Resource Mappings - write › the same mapping again is refused
+[10/13] [api] › tests\api\core\api-core-resources.spec.ts:112:3 › Core API: Resource Mappings - write › edit: not primary any more
+[11/13] [api] › tests\api\core\api-core-resources.spec.ts:117:3 › Core API: Resource Mappings - write › deactivate: inactive and the record stays
+[12/13] [api] › tests\api\core\api-core-resources.spec.ts:123:3 › Core API: Resource Mappings - write › a resource cannot be mapped to itself (BUG if it saves)
+[13/13] [api] › tests\api\core\api-core-resources.spec.ts:129:3 › Core API: Resource Mappings - write › a mapping to a resource that does not exist is refused
+  13 passed (10.3s)

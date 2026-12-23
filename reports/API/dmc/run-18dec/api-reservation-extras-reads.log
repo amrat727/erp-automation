@@ -1,0 +1,15 @@
+
+Running 11 tests using 1 worker
+
+[1/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:19:3 › Reservation reads: existing reservations (GET only) › there are reservations to read
+[2/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:24:3 › Reservation reads: existing reservations (GET only) › detail, itinerary, transactions and statement answer 200 for every reservation
+[3/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:32:3 › Reservation reads: existing reservations (GET only) › transactions: known type 1-4, and every voided one has a reason
+[4/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:41:3 › Reservation reads: existing reservations (GET only) › documents list: every type has key / label / available, and an unavailable type gives its reason
+[5/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:53:3 › Reservation reads: existing reservations (GET only) › e-mail log: a list for every reservation (read only)
+[6/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:57:3 › Reservation reads: existing reservations (GET only) › payment link (GET only): amount is a number, never negative, and online payment is true/false
+[7/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:71:3 › Reservation reads: amendments (GET only) › list: shape, take is respected, odd take / status values never 500
+[8/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:78:3 › Reservation reads: amendments (GET only) › an existing amendment can be read and a closed one allows nothing
+[9/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:91:3 › Reservation reads: unknown ids and no token › unknown reservation / amendment ids: 404 on every GET
+[10/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:98:3 › Reservation reads: unknown ids and no token › odd ids never give a 500
+[11/11] [api] › tests\api\reservation\api-reservation-extras-reads.spec.ts:103:3 › Reservation reads: unknown ids and no token › no token: every reservation GET is 401
+  11 passed (25.0s)

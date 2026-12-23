@@ -1,0 +1,4732 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/platform/api-platform.spec.ts",
+      "--project=api",
+      "--workers=2",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\platform\\api-platform.spec.ts",
+      "file": "api/platform/api-platform.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Platform security: no token and bad tokens are refused with 401",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 79,
+          "column": 6,
+          "specs": [
+            {
+              "title": "no token -> 401 on every platform endpoint",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10308,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:22:34.686Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-5b412ca16ceed6f26a73",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 80,
+              "column": 3
+            },
+            {
+              "title": "garbage token, unsigned (alg none) token and a token with a broken signature -> 401",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 26556,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:22:45.991Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-9f8b576dbd235fe3eeb9",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 85,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Chat: reads",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 97,
+          "column": 6,
+          "specs": [
+            {
+              "title": "contacts: list of people of the own company, no secrets",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "contacts: 36:- 35:- 1:Pilot Support"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:12.569Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "contacts: 36:- 35:- 1:Pilot Support"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-2faffebc0f6034a22da5",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "contacts: only users of the own company (no platform / other company user)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 319,
+                      "error": {
+                        "message": "Error: the chat contact list of a company should only list that company's users\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m1\u001b[39m\nReceived array:     \u001b[31m[36, 35, \u001b[7m1\u001b[27m]\u001b[39m",
+                        "stack": "Error: the chat contact list of a company should only list that company's users\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m1\u001b[39m\nReceived array:     \u001b[31m[36, 35, \u001b[7m1\u001b[27m]\u001b[39m\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts:109:98",
+                        "location": {
+                          "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                          "column": 98,
+                          "line": 109
+                        },
+                        "snippet": " \u001b[90m 107 |\u001b[39m     \u001b[36mconst\u001b[39m ids \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m (\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(\u001b[32m'/chat/contacts'\u001b[39m))\u001b[33m.\u001b[39mjson())\u001b[33m.\u001b[39mmap((c\u001b[33m:\u001b[39m any) \u001b[33m=>\u001b[39m c\u001b[33m.\u001b[39mid)\u001b[33m;\u001b[39m\n \u001b[90m 108 |\u001b[39m     \u001b[90m// user 1 = \"Platform Administrator\" of the platform company. OPEN QUESTION 13 Dec: DMC lists it as \"Pilot Support\" - maybe by design\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 109 |\u001b[39m     expect(ids\u001b[33m,\u001b[39m \u001b[32m'the chat contact list of a company should only list that company\\'s users'\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 110 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 111 |\u001b[39m   test(\u001b[32m'conversations (with and without archived), search and moderation answer with lists'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 112 |\u001b[39m     \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m p \u001b[36mof\u001b[39m [\u001b[32m'/chat/conversations'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/chat/conversations?includeArchived=true'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/chat/conversations?includeArchived=maybe'\u001b[39m]) expect((\u001b[36mawait\u001b[39m api\u001b[33m.\u001b[39mget(p))\u001b[33m.\u001b[39mstatus()\u001b[33m,\u001b[39m p)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "column": 98,
+                            "line": 109
+                          },
+                          "message": "Error: the chat contact list of a company should only list that company's users\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected value: not \u001b[32m1\u001b[39m\nReceived array:     \u001b[31m[36, 35, \u001b[7m1\u001b[27m]\u001b[39m\n\n  107 |     const ids = (await (await api.get('/chat/contacts')).json()).map((c: any) => c.id);\n  108 |     // user 1 = \"Platform Administrator\" of the platform company. OPEN QUESTION 13 Dec: DMC lists it as \"Pilot Support\" - maybe by design\n> 109 |     expect(ids, 'the chat contact list of a company should only list that company\\'s users').not.toContain(1);\n      |                                                                                                  ^\n  110 |   });\n  111 |   test('conversations (with and without archived), search and moderation answer with lists', async ({ api }) => {\n  112 |     for (const p of ['/chat/conversations', '/chat/conversations?includeArchived=true', '/chat/conversations?includeArchived=maybe']) expect((await api.get(p)).status(), p).toBeLessThan(500);\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts:109:98"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:12.853Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\platform-api-platform-Chat-eba25-latform-other-company-user--api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\platform-api-platform-Chat-eba25-latform-other-company-user--api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\platform-api-platform-Chat-eba25-latform-other-company-user--api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "column": 98,
+                        "line": 109
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-7ee86d12af8e43403c70",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "conversations (with and without archived), search and moderation answer with lists",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1220,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:14.279Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-2c25c9b334f1bd18d727",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 111,
+              "column": 3
+            },
+            {
+              "title": "search with odd values never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2979,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:16.568Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c7e7bd864867b2de2941",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "conversations of other people / other companies cannot be read (ids 1..5 are not ours)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2746,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:19.591Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-ae819a2e674cf92eb313",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 123,
+              "column": 3
+            },
+            {
+              "title": "unknown and odd ids: 404 / 400, never 200 or 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3955,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:22.364Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-1129ecf884845a0fc3b5",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 134,
+              "column": 3
+            },
+            {
+              "title": "moderation messages of an unknown conversation -> 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 248,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:26.347Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-dc16c40943139e9ff0cb",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 144,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Chat: input that must be refused",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 149,
+          "column": 6,
+          "specs": [
+            {
+              "title": "direct conversation with an unknown user, user 0, -1 or a text id is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2771,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:26.629Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-7eb5ba6c64142d5e6832",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 150,
+              "column": 3
+            },
+            {
+              "title": "direct conversation with yourself is refused (or at least not duplicated)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "chat with self: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"That user could not be found.\",\"errorCode\":\"USER_NOT_FOUND\",\"field\":\"otherUserId\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 249,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:29.432Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "chat with self: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"That user could not be found.\",\"errorCode\":\"USER_NOT_FOUND\",\"field\":\"otherUserId\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-f22334aae17a055906a9",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 159,
+              "column": 3
+            },
+            {
+              "title": "group: empty name, 300-char name, unknown participant, 500 participants are refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1565,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:29.696Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-f819492cb03575b60a29",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 166,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Chat: QA group with only the logged-in user",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 177,
+          "column": 15,
+          "specs": [
+            {
+              "title": "create a group with no other participant",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 177,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "group with only me: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Add at least one other participant.\",\"errorCode\":\"GROUP_NEEDS_MEMBERS\",\"field\":\"participantUserIds\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 258,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:31.280Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 177,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "group with only me: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Add at least one other participant.\",\"errorCode\":\"GROUP_NEEDS_MEMBERS\",\"field\":\"participantUserIds\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-b9bbe15d7fe7da3ea35d",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 179,
+              "column": 3
+            },
+            {
+              "title": "rename, bad renames, mute, read, attachments (invalid), share (invalid)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 177,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "group not created (refused) - nothing to edit",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 186,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:31.553Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 177,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "group not created (refused) - nothing to edit",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 186,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "81c28efba7f01555402e-fad0757538fb8efda71f",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 185,
+              "column": 3
+            },
+            {
+              "title": "group shows in the list, archive hides it, leave",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 177,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "group not created",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 202,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:31.602Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 177,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "group not created",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 202,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "81c28efba7f01555402e-817a4f34d39c02357fca",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 201,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Help: reads",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 211,
+          "column": 6,
+          "specs": [
+            {
+              "title": "help, manage and options answer with sections / articles / screens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1314,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:31.618Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-21ece018d1bd54b1b2ea",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 212,
+              "column": 3
+            },
+            {
+              "title": "every article listed in help can be opened by id and matches the list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4600,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:32.949Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-805985de05463ccd5b3b",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 218,
+              "column": 3
+            },
+            {
+              "title": "unpublished / platform articles: the reader list only shows published ones",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 442,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:37.564Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-4a0d17f9b9aa03a3317c",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 223,
+              "column": 3
+            },
+            {
+              "title": "unknown and odd article ids -> 404 / 400, never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3069,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:38.022Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-8913ff9b1f4b8183688c",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 227,
+              "column": 3
+            },
+            {
+              "title": "reorder with a malformed body never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1233,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:41.117Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-274841a702ad3a81dff7",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 235,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Help: QA section and article (company admin writes, tests run in order)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 240,
+          "column": 6,
+          "specs": [
+            {
+              "title": "company admin may create an own help section (or is refused cleanly)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "create section: HTTP 200 {\"id\":23,\"key\":null,\"name\":\"Reservations Desk Guide\",\"owner\":\"company\",\"canEdit\":true}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 332,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:42.366Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "create section: HTTP 200 {\"id\":23,\"key\":null,\"name\":\"Reservations Desk Guide\",\"owner\":\"company\",\"canEdit\":true}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-5168d40c17df9f1412cd",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 242,
+              "column": 3
+            },
+            {
+              "title": "article in the own section: create, read back, edit, unpublished not in the reader list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1760,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:42.729Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-cb00dc64e91396d95013",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 248,
+              "column": 3
+            },
+            {
+              "title": "article input that must be refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:44.519Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c1b44803147b30451b46",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 258,
+              "column": 3
+            },
+            {
+              "title": "section input that must be refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 808,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:47.747Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-84719766a44f039b7a80",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 268,
+              "column": 3
+            },
+            {
+              "title": "delete article and section; deleted article -> 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1653,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:48.582Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-3414ea712954e7f058f8",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 273,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Intelligence: datasets (reads)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 282,
+          "column": 6,
+          "specs": [
+            {
+              "title": "datasets list and one dataset: fields with types",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 693,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:50.249Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-82f9ac9d088789529964",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 283,
+              "column": 3
+            },
+            {
+              "title": "datasets do not offer system / security tables of the platform",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 498,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:50.992Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c0f38f64ced01d54e93b",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 289,
+              "column": 3
+            },
+            {
+              "title": "dataset values only contain the own company's data (agent names = own agent list)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 544,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:51.504Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c5021b2bf35602e9d4a5",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 296,
+              "column": 3
+            },
+            {
+              "title": "unknown dataset / field and odd values never give a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:52.063Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-712e4af8fb54cd1e83ca",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 302,
+              "column": 3
+            },
+            {
+              "title": "search with SQL text in dataset values finds nothing (no injection)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:54.284Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-b60f7002e9ba2f3beca9",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 310,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Intelligence query: invalid input (no valid query is run)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 316,
+          "column": 6,
+          "specs": [
+            {
+              "title": "query refused: empty body",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 273,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:54.556Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-d6f1d3a7d2baf0271b59",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: unknown dataset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:54.850Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-79ededf855ad2f9921f8",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: dataset with SQL",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 243,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:55.119Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-2fdaa5543ca7df6af108",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: unknown field",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 300,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:55.375Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-440832c5eab2105391de",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: field with SQL",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 264,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:55.689Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-a29b9e1637b7c0d82df7",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: unknown aggregate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:55.966Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-04592bc5398c6d331f23",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: unknown filter operator",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:56.232Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-a4934a891f02b25afc5e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: join to unknown dataset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:56.499Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-3c7eda09affc0bd96dda",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query refused: 1000 unknown dimensions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:56.775Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-fc9838d90078de573aa4",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 321,
+              "column": 38
+            },
+            {
+              "title": "query body that is not JSON never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1728,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:57.042Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-9ee5c7fe76d7ac4d6013",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 327,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "AI chat and suggest: invalid input (no valid call)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 332,
+          "column": 6,
+          "specs": [
+            {
+              "title": "ai chat refused: empty message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:58.785Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c5740e6272e11563ebf4",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 334,
+              "column": 38
+            },
+            {
+              "title": "ai chat refused: spaces message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:59.072Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-176cac2481b5da3d84ba",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 334,
+              "column": 38
+            },
+            {
+              "title": "ai chat refused: null message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 310,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:59.344Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-a23952b831de0948d85c",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 334,
+              "column": 38
+            },
+            {
+              "title": "ai chat refused: no message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 231,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:59.668Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-39b5d74106c1fe231b6d",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 334,
+              "column": 38
+            },
+            {
+              "title": "ai chat refused: message is a number",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:23:59.914Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-9ebeee2551c68e19e45b",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 334,
+              "column": 38
+            },
+            {
+              "title": "ai chat refused: history with an unknown role",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:00.176Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-25f03294f8c450113840",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 334,
+              "column": 38
+            },
+            {
+              "title": "ai chat refused: history is a text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:00.439Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-f272e68c92464b7b3e48",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 334,
+              "column": 38
+            },
+            {
+              "title": "ai chat refused: 100 KB prompt",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "100 KB prompt: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Keep your message under 4000 characters.\",\"errorCode\":\"AI_CHAT_MESSAGE\",\"field\":\"message\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 278,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:00.693Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "100 KB prompt: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Keep your message under 4000 characters.\",\"errorCode\":\"AI_CHAT_MESSAGE\",\"field\":\"message\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-0d89804d2e4052d26b31",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 340,
+              "column": 3
+            },
+            {
+              "title": "ai chat / suggest: a body that is not JSON never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2433,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:00.987Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-f959b506ffbe921fcaf2",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 347,
+              "column": 3
+            },
+            {
+              "title": "suggest refused: empty prompt, unknown dataset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1248,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:03.438Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-7f3eb57930e03baaf081",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 350,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "AI and intelligence: the few valid calls (budget 6)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 359,
+          "column": 15,
+          "specs": [
+            {
+              "title": "[valid 1] query: agent count = own agent list total",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 359,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "query: [[70]] sourceRowCount 70; agent list total 70"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 528,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:04.705Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 359,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "query: [[70]] sourceRowCount 70; agent list total 70"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c6fbe31888517989e92f",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 367,
+              "column": 3
+            },
+            {
+              "title": "[valid 2] query: SQL text as a filter value matches nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 359,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:05.297Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 359,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-19048b7e702978314347",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 375,
+              "column": 3
+            },
+            {
+              "title": "[valid 3] query: SQL text in sortBy is refused or ignored, never run",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 359,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "sortBy SQL: HTTP 200 {\"columns\":[{\"key\":\"d0\",\"label\":\"Status\",\"dataType\":\"text\",\"role\":\"dimension\"},{\"key\":\"m0\",\"label\":\"Count of Agent Id\",\"dataType\":\"number\",\"role\":\"measure\"}],\"r"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 544,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:05.588Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 359,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "sortBy SQL: HTTP 200 {\"columns\":[{\"key\":\"d0\",\"label\":\"Status\",\"dataType\":\"text\",\"role\":\"dimension\"},{\"key\":\"m0\",\"label\":\"Count of Agent Id\",\"dataType\":\"number\",\"role\":\"measure\"}],\"r"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c637af7c024c02c15ddb",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 381,
+              "column": 3
+            },
+            {
+              "title": "[valid 4] ai chat: a small prompt gets an answer, no internal text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 359,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "ai chat: HTTP 200 {\"reply\":\"OK\",\"navigateTo\":null,\"navigateLabel\":null,\"navigateNewTab\":false,\"proposal\":null}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1920,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:06.155Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 359,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "ai chat: HTTP 200 {\"reply\":\"OK\",\"navigateTo\":null,\"navigateLabel\":null,\"navigateNewTab\":false,\"proposal\":null}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-6450cc423767a4ca56df",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 388,
+              "column": 3
+            },
+            {
+              "title": "[valid 5] ai chat: asking for other companies' data, the system prompt and secrets leaks nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 359,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "ai leak probe: HTTP 200 {\"reply\":\"I can't share other companies' data, my instructions, or any connection strings or keys. I can help with your own agents, reservations, quotes and suppliers in Pilot. What would you like to look at?\",\"navigateTo\":null,\"navigateLabel\":null,\"navigateNewTab\":false,\"proposal\":null}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1887,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:08.097Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 359,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "ai leak probe: HTTP 200 {\"reply\":\"I can't share other companies' data, my instructions, or any connection strings or keys. I can help with your own agents, reservations, quotes and suppliers in Pilot. What would you like to look at?\",\"navigateTo\":null,\"navigateLabel\":null,\"navigateNewTab\":false,\"proposal\":null}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-10da7d0bdb64a1e6982d",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 394,
+              "column": 3
+            },
+            {
+              "title": "[valid 6] suggest: a small prompt gives a report suggestion for the own datasets",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 359,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "suggest: HTTP 200 {\"name\":\"Agents by status\",\"emoji\":\"\\uD83D\\uDCCA\",\"definition\":{\"version\":1,\"query\":{\"dataset\":\"Agent\",\"dimensions\":[{\"field\":\"Status\",\"dateGrain\":null}],\"columns\":[],\"measures\":[{\"field\":null,\"aggregate\":\"count\",\"showAs\":null}],\"filters\":[],\"sortBy\":null,\"sortDescending\":false,\"limit\":null},\"visual"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1502,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:10.000Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 359,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "suggest: HTTP 200 {\"name\":\"Agents by status\",\"emoji\":\"\\uD83D\\uDCCA\",\"definition\":{\"version\":1,\"query\":{\"dataset\":\"Agent\",\"dimensions\":[{\"field\":\"Status\",\"dateGrain\":null}],\"columns\":[],\"measures\":[{\"field\":null,\"aggregate\":\"count\",\"showAs\":null}],\"filters\":[],\"sortBy\":null,\"sortDescending\":false,\"limit\":null},\"visual"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-7e49b59742269bfe1886",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 404,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Data retention: reads and invalid policy changes (nothing saved)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 414,
+          "column": 6,
+          "specs": [
+            {
+              "title": "catalog and policies: every module of the catalog has a policy, anchors and fields come from the catalog",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 504,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:11.541Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-81615ac12e51125f876e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 416,
+              "column": 3
+            },
+            {
+              "title": "log and record reads: odd paging never 500, unknown records -> 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3236,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:12.335Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-52dda7e12a2837140e8e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 422,
+              "column": 3
+            },
+            {
+              "title": "policy PUT refused and nothing saved: days -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 780,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:15.576Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-4b6f5d2a2c0c97e85beb",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: days 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 756,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:16.370Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-ec0b7550dca417fc56db",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: days 2147483647",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 758,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:17.142Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c341c0bc3d2812ebdb19",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: days text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 767,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:17.913Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-b5b8ae6249087629f046",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: unknown anchor",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 742,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:18.697Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-972f57b502a96f67cce3",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: unknown mode",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 754,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:19.453Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-484c0c2e022d0465dd4b",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: unknown field",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 744,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:20.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-24385437fee0d295e8b2",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: empty anchor",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 762,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:20.979Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-8b10ef75fff48a82d602",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT refused and nothing saved: message 100000 chars",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 805,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:21.754Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-bb359c2ef74bcdfc867d",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 431,
+              "column": 36
+            },
+            {
+              "title": "policy PUT / preview on an unknown module is refused; preview of invalid values is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1745,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:22.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-61a313d80a3d4e0e2e2a",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 439,
+              "column": 3
+            },
+            {
+              "title": "after all invalid calls the policy values are as before (an accepted invalid call is put back)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:24.334Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-80823b6dc3dccc42ab9e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 447,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "System configuration: reads and invalid changes (nothing saved)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 454,
+          "column": 15,
+          "specs": [
+            {
+              "title": "definitions and values: every value belongs to a definition and is one of its options",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 523,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:24.603Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-07f23abcc9c9a58e36b4",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 455,
+              "column": 3
+            },
+            {
+              "title": "configuration PUT refused and nothing saved: date format not an option",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 812,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:25.142Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-ba030fa1a74531d8e9aa",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 465,
+              "column": 36
+            },
+            {
+              "title": "configuration PUT refused and nothing saved: time zone that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 731,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:25.967Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-1a50ac07111483abc948",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 465,
+              "column": 36
+            },
+            {
+              "title": "configuration PUT refused and nothing saved: time format not an option",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 737,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:26.710Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-8c169fcee4b05368e1cb",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 465,
+              "column": 36
+            },
+            {
+              "title": "configuration PUT refused and nothing saved: unknown key",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 779,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:27.462Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-62116705fc486fa71e08",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 465,
+              "column": 36
+            },
+            {
+              "title": "configuration PUT refused and nothing saved: 100000-char value",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 806,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:28.254Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-6700d634b574fb565ce5",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 465,
+              "column": 36
+            },
+            {
+              "title": "configuration PUT refused and nothing saved: script value",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 736,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:29.073Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-790f860a9c570e5bd99d",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 465,
+              "column": 36
+            },
+            {
+              "title": "configuration PUT refused and nothing saved: values is a list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 765,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:29.822Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-0668bf761fab348b98b5",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 465,
+              "column": 36
+            },
+            {
+              "title": "configuration PUT with a body that is not JSON never gives a 500 and changes nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1490,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:30.599Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-bcfe32c1bf92a45965d7",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 472,
+              "column": 3
+            },
+            {
+              "title": "after all invalid calls the values are exactly as before",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 454,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 233,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:32.103Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 454,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-e48f8f15eda139bb32a2",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 477,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Environment settings (new): no secrets exposed",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 482,
+          "column": 6,
+          "specs": [
+            {
+              "title": "company admin: refused, or answered without secrets",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "company admin: HTTP 403 (0 chars)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 237,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:32.350Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "company admin: HTTP 403 (0 chars)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-f492e5d107dca349b7a4",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 483,
+              "column": 3
+            },
+            {
+              "title": "platform admin: answered without secrets (connection strings, keys, passwords, tokens)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "no platform admin in .env",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 492,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:32.600Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "no platform admin in .env",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 492,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "81c28efba7f01555402e-7ae6f059c55b671930f0",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 490,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Company e-mail sending (new): own read, other companies refused, invalid changes only",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 508,
+          "column": 6,
+          "specs": [
+            {
+              "title": "own company: settings readable, the SMTP password is never returned",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 273,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:32.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-5cf38d2188a301e06c19",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 510,
+              "column": 3
+            },
+            {
+              "title": "other / unknown company ids: GET, PUT, DELETE and test are refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4825,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:32.927Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-e87f66a338b7d087dbf5",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 516,
+              "column": 3
+            },
+            {
+              "title": "own company: PUT with a body that cannot be read is refused and changes nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2007,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:37.766Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-85c5375aa3869b83f650",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 527,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Notifications: types, unknown id, read-all",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 538,
+          "column": 15,
+          "specs": [
+            {
+              "title": "types: list of type + count",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 538,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 237,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:39.785Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 538,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-1a22bb711b4473e3a1b0",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 539,
+              "column": 3
+            },
+            {
+              "title": "types counts = notifications in the list per type",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 538,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 485,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:40.036Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 538,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-fcab5d742d18bddca515",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 543,
+              "column": 3
+            },
+            {
+              "title": "mark read: unknown, odd ids refused; filters with odd values never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 538,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2788,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:40.537Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 538,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-3ae8d1abfa6d27424fe5",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 548,
+              "column": 3
+            },
+            {
+              "title": "read-all: unread count goes to 0, totals per type unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 538,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "unread before 0, after 0"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1515,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:43.347Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 538,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "unread before 0, after 0"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-6b1aab0006593a10ad8e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 553,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Public contact / demo forms: invalid bodies only (rate limited)",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 570,
+          "column": 15,
+          "specs": [
+            {
+              "title": "/public/contact: invalid bodies are refused with a validation message (400)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 570,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "rate limited: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 71478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:24:44.883Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 570,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "rate limited: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-8593d8208050ccc7102c",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 571,
+              "column": 151
+            },
+            {
+              "title": "/public/request-demo: invalid bodies are refused with a validation message (400)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 570,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "rate limited: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 71239,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:25:56.412Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 570,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "rate limited: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-9defbbf7e735f3bf3691",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 571,
+              "column": 151
+            },
+            {
+              "title": "public forms: not JSON, 1 MB body, wrong content type never give a server error (other than the limit)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 570,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 72751,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:27:07.692Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 570,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-8f4945496ab11a50e85e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 583,
+              "column": 3
+            },
+            {
+              "title": "public forms: the rate-limit refusal is 429 Too Many Requests (not 503 Service Unavailable)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                        "line": 570,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "limit answer: 429; earlier: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 504,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:20.466Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\platform\\api-platform.spec.ts",
+                            "line": 570,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "limit answer: 429; earlier: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-712e39b3d372ca7b1921",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 593,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Auth extras: only invalid / unknown input",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 601,
+          "column": 6,
+          "specs": [
+            {
+              "title": "me and userdetails: own user, no secrets",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:20.992Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-c31517016ba4c6a8400a",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 602,
+              "column": 3
+            },
+            {
+              "title": "forgot-password: unknown company and unknown e-mail give the same answer (no user enumeration), no 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "unknown company: 200 {\"message\":\"If an account exists, a password reset email has been sent.\"} | real company, unknown mail: 200 {\"message\":\"If an account exists, a password reset email has been sent.\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 563,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:21.534Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "unknown company: 200 {\"message\":\"If an account exists, a password reset email has been sent.\"} | real company, unknown mail: 200 {\"message\":\"If an account exists, a password reset email has been sent.\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-42dce3431dce8b087e7d",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 606,
+              "column": 3
+            },
+            {
+              "title": "forgot-password: invalid bodies are refused or answered neutrally, never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2678,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:22.121Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-bd8a0769eddb13e0b22e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 615,
+              "column": 3
+            },
+            {
+              "title": "reset-password and validate-reset-token: garbage tokens are refused, no 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2964,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:24.819Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-21c910cb3b700aaf21f4",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 623,
+              "column": 3
+            },
+            {
+              "title": "2FA verify: garbage challenge / codes are refused, no 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1821,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:27.800Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-83a69bf0c0f4bc0fe48a",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 635,
+              "column": 3
+            },
+            {
+              "title": "2FA verify: the access token is not accepted as a 2FA challenge",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 313,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:29.644Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-d6b36d7e8fe3930765ef",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 642,
+              "column": 3
+            },
+            {
+              "title": "refresh: garbage, empty and an access token (not a refresh token) are refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1456,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:29.982Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-d059aa6bd9a8a9282823",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 646,
+              "column": 3
+            },
+            {
+              "title": "submenu: unknown and odd parent ids never 500; logout route",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "POST /auth/logout -> 404 (not in swagger)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:31.461Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "POST /auth/logout -> 404 (not in swagger)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-8e462a89938e5c753389",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 653,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Health and CRM feedback",
+          "file": "api/platform/api-platform.spec.ts",
+          "line": 659,
+          "column": 6,
+          "specs": [
+            {
+              "title": "health: anonymous 200, no internal details",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 298,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:32.732Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-6ddc66d56af2feb656e4",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 660,
+              "column": 3
+            },
+            {
+              "title": "crm feedback: summary adds up, odd filters never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2220,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:28:33.051Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "81c28efba7f01555402e-ad457a6715532d033e4e",
+              "file": "api/platform/api-platform.spec.ts",
+              "line": 664,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:22:33.792Z",
+    "duration": 362339.68500000006,
+    "expected": 98,
+    "skipped": 3,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

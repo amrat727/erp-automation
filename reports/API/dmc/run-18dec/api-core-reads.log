@@ -1,0 +1,36 @@
+
+Running 31 tests using 1 worker
+
+[1/31] [api] › tests\api\core\api-core-reads.spec.ts:18:3 › Core API: Audit trail › audit needs an entity name (400 without it, not a server error)
+[2/31] [api] › tests\api\core\api-core-reads.spec.ts:23:3 › Core API: Audit trail › creating and editing a record leaves audit entries with action, user and time
+[3/31] [api] › tests\api\core\api-core-reads.spec.ts:49:3 › Core API: Audit trail › audit by an unknown entity id is empty, not an error
+[4/31] [api] › tests\api\core\api-core-reads.spec.ts:55:3 › Core API: Audit trail › unknown audit id gives 404
+[5/31] [api] › tests\api\core\api-core-reads.spec.ts:62:5 › Core API: Platform-only areas are closed to the company admin › GET /core/errors?Page=1&PageSize=1 is forbidden (403)
+[6/31] [api] › tests\api\core\api-core-reads.spec.ts:62:5 › Core API: Platform-only areas are closed to the company admin › GET /core/errors/summary is forbidden (403)
+[7/31] [api] › tests\api\core\api-core-reads.spec.ts:62:5 › Core API: Platform-only areas are closed to the company admin › GET /core/errors/1 is forbidden (403)
+[8/31] [api] › tests\api\core\api-core-reads.spec.ts:62:5 › Core API: Platform-only areas are closed to the company admin › GET /core/leads?Page=1&PageSize=1 is forbidden (403)
+[9/31] [api] › tests\api\core\api-core-reads.spec.ts:62:5 › Core API: Platform-only areas are closed to the company admin › GET /core/repairs/cancelled-reservations is forbidden (403)
+[10/31] [api] › tests\api\core\api-core-reads.spec.ts:68:3 › Core API: Platform-only areas are closed to the company admin › leads close / reopen and repairs are forbidden (403) - tried on ids that do not exist
+[11/31] [api] › tests\api\core\api-core-reads.spec.ts:75:5 › Core API: Flex › flex list 1 answers 200 with paging fields
+[12/31] [api] › tests\api\core\api-core-reads.spec.ts:75:5 › Core API: Flex › flex list 2 answers 200 with paging fields
+[13/31] [api] › tests\api\core\api-core-reads.spec.ts:75:5 › Core API: Flex › flex list 3 answers 200 with paging fields
+[14/31] [api] › tests\api\core\api-core-reads.spec.ts:82:3 › Core API: Flex › an unknown flex row gives 404
+[15/31] [api] › tests\api\core\api-core-reads.spec.ts:88:3 › Core API: Templates (documents and messages) › document template catalog: every type has key, label, audience and tokens with a sample
+[16/31] [api] › tests\api\core\api-core-reads.spec.ts:98:3 › Core API: Templates (documents and messages) › message template catalog: every event has key, label, audience and tokens
+[17/31] [api] › tests\api\core\api-core-reads.spec.ts:105:3 › Core API: Templates (documents and messages) › reservations for the template preview can be listed and searched
+[18/31] [api] › tests\api\core\api-core-reads.spec.ts:114:3 › Core API: Notification schedules (read) › the schedule list answers 200
+[19/31] [api] › tests\api\core\api-core-reads.spec.ts:120:3 › Core API: Notification schedules (read) › the run history answers 200
+[20/31] [api] › tests\api\core\api-core-reads.spec.ts:126:3 › Core API: Notification schedules (read) › another company id is refused (403/404)
+[21/31] [api] › tests\api\core\api-core-reads.spec.ts:132:3 › Core API: Providers, supplier connectors, lookups, references › providers list answers 200 with paging
+[22/31] [api] › tests\api\core\api-core-reads.spec.ts:137:3 › Core API: Providers, supplier connectors, lookups, references › supplier connectors define their fields; secret fields are marked and carry no stored value
+[23/31] [api] › tests\api\core\api-core-reads.spec.ts:150:5 › Core API: Providers, supplier connectors, lookups, references › lookup "countries" honours take and returns id + name
+[24/31] [api] › tests\api\core\api-core-reads.spec.ts:150:5 › Core API: Providers, supplier connectors, lookups, references › lookup "currencies" honours take and returns id + name
+[25/31] [api] › tests\api\core\api-core-reads.spec.ts:150:5 › Core API: Providers, supplier connectors, lookups, references › lookup "agents" honours take and returns id + name
+[26/31] [api] › tests\api\core\api-core-reads.spec.ts:150:5 › Core API: Providers, supplier connectors, lookups, references › lookup "suppliers" honours take and returns id + name
+[27/31] [api] › tests\api\core\api-core-reads.spec.ts:159:3 › Core API: Providers, supplier connectors, lookups, references › an unknown lookup type is refused cleanly (4xx)
+[28/31] [api] › tests\api\core\api-core-reads.spec.ts:165:3 › Core API: Providers, supplier connectors, lookups, references › currency reference list has code, name, symbol and unique codes
+[29/31] [api] › tests\api\core\api-core-reads.spec.ts:172:3 › Core API: Providers, supplier connectors, lookups, references › active statuses can be listed per scope
+[30/31] [api] › tests\api\core\api-core-reads.spec.ts:180:3 › Core API: Providers, supplier connectors, lookups, references › a record that is in use shows its usage (reference check)
+[31/31] [api] › tests\api\core\api-core-reads.spec.ts:186:3 › Core API: Providers, supplier connectors, lookups, references › portal content agents list answers 200 with id and name
+  2 skipped
+  29 passed (21.0s)

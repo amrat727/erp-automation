@@ -1,0 +1,81 @@
+
+Running 76 tests using 1 worker
+
+[1/76] [api] › tests\api\contract\api-commercial.spec.ts:53:5 › Commercial: coupon create, edit, switch off › create, read back, listed (active)
+[2/76] [api] › tests\api\contract\api-commercial.spec.ts:58:5 › Commercial: coupon create, edit, switch off › edit is saved
+[3/76] [api] › tests\api\contract\api-commercial.spec.ts:64:5 › Commercial: coupon create, edit, switch off › switch off with DELETE, no longer in the active list
+[4/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: empty code
+[5/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: code of 300 characters
+[6/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: empty name
+[7/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: name of 300 characters
+[8/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: type 99
+[9/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: value 0
+[10/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: value -5
+[11/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: percentage 150
+[12/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: max discount -1
+[13/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: min spend -1
+[14/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: valid to before valid from
+[15/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: valid from not a date
+[16/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: usage limit -1
+[17/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: per agent limit -1
+[18/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: per agent limit above usage limit
+[19/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: agent that does not exist
+[20/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: tier that does not exist
+[21/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: currency that does not exist
+[22/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: coupon input that must be refused › coupon create refused: agent AND tier
+[23/76] [api] › tests\api\contract\api-commercial.spec.ts:76:5 › Commercial: coupon input that must be refused › coupon: a body that is not an object never gives a 500
+[24/76] [api] › tests\api\contract\api-commercial.spec.ts:79:5 › Commercial: coupon input that must be refused › coupon: unknown id -> 404 on edit and delete, odd ids never 500
+[25/76] [api] › tests\api\contract\api-commercial.spec.ts:84:5 › Commercial: coupon input that must be refused › coupon: list filter isActive text never gives a 500
+[26/76] [api] › tests\api\contract\api-commercial.spec.ts:53:5 › Commercial: discount offer create, edit, switch off › create, read back, listed (active)
+[27/76] [api] › tests\api\contract\api-commercial.spec.ts:58:5 › Commercial: discount offer create, edit, switch off › edit is saved
+[28/76] [api] › tests\api\contract\api-commercial.spec.ts:64:5 › Commercial: discount offer create, edit, switch off › switch off with DELETE, no longer in the active list
+[29/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: empty name
+[30/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: name of 300 characters
+[31/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: type 99
+[32/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: value 0
+[33/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: value -5
+[34/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: percentage 150
+[35/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: max discount -1
+[36/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: min booking -1
+[37/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: priority -1
+[38/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: sale to before sale from
+[39/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: travel to before travel from
+[40/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: sale from not a date
+[41/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: agent that does not exist
+[42/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: package that does not exist
+[43/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: product that does not exist
+[44/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: discount offer input that must be refused › discount offer create refused: badge of 300 characters
+[45/76] [api] › tests\api\contract\api-commercial.spec.ts:76:5 › Commercial: discount offer input that must be refused › discount offer: a body that is not an object never gives a 500
+[46/76] [api] › tests\api\contract\api-commercial.spec.ts:79:5 › Commercial: discount offer input that must be refused › discount offer: unknown id -> 404 on edit and delete, odd ids never 500
+[47/76] [api] › tests\api\contract\api-commercial.spec.ts:84:5 › Commercial: discount offer input that must be refused › discount offer: list filter isActive text never gives a 500
+[48/76] [api] › tests\api\contract\api-commercial.spec.ts:53:5 › Commercial: pricing rule create, edit, switch off › create, read back, listed (active)
+[49/76] [api] › tests\api\contract\api-commercial.spec.ts:58:5 › Commercial: pricing rule create, edit, switch off › edit is saved
+[50/76] [api] › tests\api\contract\api-commercial.spec.ts:64:5 › Commercial: pricing rule create, edit, switch off › switch off with DELETE, no longer in the active list
+[51/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: empty name
+[52/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: name of 300 characters
+[53/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: markup type 99
+[54/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: value -5
+[55/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: value 100000000
+[56/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: priority -1
+[57/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: min amount above max amount
+[58/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: min amount -1
+[59/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: sale to before sale from
+[60/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: travel to before travel from
+[61/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: agent that does not exist
+[62/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: currency that does not exist
+[63/76] [api] › tests\api\contract\api-commercial.spec.ts:72:40 › Commercial: pricing rule input that must be refused › pricing rule create refused: product that does not exist
+[64/76] [api] › tests\api\contract\api-commercial.spec.ts:76:5 › Commercial: pricing rule input that must be refused › pricing rule: a body that is not an object never gives a 500
+[65/76] [api] › tests\api\contract\api-commercial.spec.ts:79:5 › Commercial: pricing rule input that must be refused › pricing rule: unknown id -> 404 on edit and delete, odd ids never 500
+[66/76] [api] › tests\api\contract\api-commercial.spec.ts:84:5 › Commercial: pricing rule input that must be refused › pricing rule: list filter isActive text never gives a 500
+[67/76] [api] › tests\api\contract\api-commercial.spec.ts:91:3 › Commercial: coupon redemptions, offer simulate, pricing simulate (read-only maths) › redemptions of a coupon that does not exist -> 404
+[68/76] [api] › tests\api\contract\api-commercial.spec.ts:92:3 › Commercial: coupon redemptions, offer simulate, pricing simulate (read-only maths) › discount offer GET and active switch for an unknown id -> 404
+[69/76] [api] › tests\api\contract\api-commercial.spec.ts:97:3 › Commercial: coupon redemptions, offer simulate, pricing simulate (read-only maths) › pricing rule GET for an unknown id -> 404
+[70/76] [api] › tests\api\contract\api-commercial.spec.ts:98:3 › Commercial: coupon redemptions, offer simulate, pricing simulate (read-only maths) › simulate with odd input never gives a 500
+[71/76] [api] › tests\api\contract\api-commercial.spec.ts:102:3 › Commercial: coupon redemptions, offer simulate, pricing simulate (read-only maths) › a pricing rule changes the simulated price for its agent only (own agent rule, then switched off)
+[72/76] [api] › tests\api\contract\api-commercial.spec.ts:116:3 › Commercial: plans, loyalty, company plans (read-only and invalid input; nothing is saved) › plans need a scope: missing / wrong scope is refused, company and agent scope answer
+[73/76] [api] › tests\api\contract\api-commercial.spec.ts:121:3 › Commercial: plans, loyalty, company plans (read-only and invalid input; nothing is saved) › plan detail, company plans and assignable lists for unknown ids
+[74/76] [api] › tests\api\contract\api-commercial.spec.ts:126:3 › Commercial: plans, loyalty, company plans (read-only and invalid input; nothing is saved) › plan create / edit / delete with invalid input is refused and nothing is created
+[75/76] [api] › tests\api\contract\api-commercial.spec.ts:137:3 › Commercial: plans, loyalty, company plans (read-only and invalid input; nothing is saved) › loyalty: invalid values are refused and the settings do not change
+[76/76] [api] › tests\api\contract\api-commercial.spec.ts:149:3 › Commercial: plans, loyalty, company plans (read-only and invalid input; nothing is saved) › promotional supplier credit and company plan assignment: invalid input / unknown ids only
+  70 skipped
+  6 passed (20.2s)

@@ -1,0 +1,22 @@
+
+Running 18 tests using 1 worker
+
+[1/18] [api] › tests\api\core\api-core-users.spec.ts:23:3 › Core API: Users - reading › list: rows have the standard fields and a valid role
+[2/18] [api] › tests\api\core\api-core-users.spec.ts:33:3 › Core API: Users - reading › no password, hash, token or secret is ever returned
+[3/18] [api] › tests\api\core\api-core-users.spec.ts:39:3 › Core API: Users - reading › get by id returns the same user as the list
+[4/18] [api] › tests\api\core\api-core-users.spec.ts:46:3 › Core API: Users - reading › every user belongs to the logged-in company only
+[5/18] [api] › tests\api\core\api-core-users.spec.ts:51:3 › Core API: Users - reading › search by user name and the Active filter work
+[6/18] [api] › tests\api\core\api-core-users.spec.ts:58:3 › Core API: Users - reading › unknown id: get, delete and reset-2fa give 404
+[7/18] [api] › tests\api\core\api-core-users.spec.ts:66:3 › Core API: Users - reading › unknown id: set-active is refused (403/404), not a server error (BUG: 500)
+[8/18] [api] › tests\api\core\api-core-users.spec.ts:71:3 › Core API: Users - reading › unknown id: reset-password is refused with a "user not found" message
+[9/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › password "abc" (too short) is refused
+[10/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › password "abcdefgh" (letters only) is refused
+[11/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › password "12345678" (digits only) is refused
+[12/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › password "Password1" (no symbol) is refused
+[13/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › an empty user name is refused
+[14/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › an email that is not an email is refused
+[15/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › an empty name is refused
+[16/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › a missing restriction group is refused
+[17/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › a user name that already exists (Sahil) is refused
+[18/18] [api] › tests\api\core\api-core-users.spec.ts:98:5 › Core API: Users - create input that must be refused (BUG if it saves) › an invalid role (99) is refused
+  18 passed (17.9s)

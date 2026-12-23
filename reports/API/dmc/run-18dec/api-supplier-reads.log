@@ -1,0 +1,58 @@
+
+Running 28 tests using 1 worker
+
+[1/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:13:3 › Supplier API: list, detail, summary › list rows have the standard fields and a known status
+[2/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:23:3 › Supplier API: list, detail, summary › supplier codes are unique and filled
+[3/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:30:3 › Supplier API: list, detail, summary › ids are unique, and the total count matches the rows
+[4/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:37:3 › Supplier API: list, detail, summary › summary adds up: approved + on hold + blocked = active, active <= total
+[5/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:44:3 › Supplier API: list, detail, summary › summary numbers match the list (status counts of ACTIVE suppliers, total = all rows)
+[6/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:55:3 › Supplier API: list, detail, summary › detail (/supplier/suppliers/{id}) agrees with the list row
+[7/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:63:3 › Supplier API: list, detail, summary › the second detail (/suppliers/{id}) agrees with the first on id, code, name, status, active
+[8/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:71:3 › Supplier API: list, detail, summary › the supplier lookup (/suppliers) respects take and activeOnly
+[9/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:78:3 › Supplier API: list, detail, summary › the supplier lookup search finds a supplier by part of its name, in any capitals
+[10/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:85:3 › Supplier API: list, detail, summary › approved suppliers have a default currency, a city and at least one service type
+  1) [api] › tests\api\supplier\api-supplier-reads.spec.ts:85:3 › Supplier API: list, detail, summary › approved suppliers have a default currency, a city and at least one service type 
+
+    SyntaxError: Unexpected end of JSON input
+
+      89 |       const cur = rows(await (await api.get(`/supplier/suppliers/${s.id}/currencies`)).json());
+      90 |       if (!cur.some((c: any) => c.isDefault)) problems.push(`${s.name}: no default currency`);
+    > 91 |       const d = await (await api.get(`/suppliers/${s.id}`)).json();
+         |                 ^
+      92 |       if (!d.cityId) problems.push(`${s.name}: no city`);
+      93 |       if (!String(d.supplierProducts ?? '').trim()) problems.push(`${s.name}: no service type`);
+      94 |     }
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\supplier\api-supplier-reads.spec.ts:91:17
+
+    Error Context: test-results\supplier-api-supplier-read-44225-d-at-least-one-service-type-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-api-supplier-read-44225-d-at-least-one-service-type-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-api-supplier-read-44225-d-at-least-one-service-type-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[11/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:98:3 › Supplier API: list, detail, summary › the Active filter works and the Blocked ones are the inactive-or-blocked rows
+[12/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /supplier/suppliers/{id}/addresses for all suppliers: 200 and valid JSON
+[13/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /supplier/suppliers/{id}/contacts?page=1&pageSize=50 for all suppliers: 200 and valid JSON
+[14/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/{id}/contacts for all suppliers: 200 and valid JSON
+[15/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /supplier/suppliers/{id}/currencies for all suppliers: 200 and valid JSON
+[16/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /supplier/suppliers/{id}/documents for all suppliers: 200 and valid JSON
+[17/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/{id}/content for all suppliers: 200 and valid JSON
+[18/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/{id}/products for all suppliers: 200 and valid JSON
+[19/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/{id}/service-categories for all suppliers: 200 and valid JSON
+[20/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/service-catalog?supplierId={id} for all suppliers: 200 and valid JSON
+[21/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/{id}/change-requests for all suppliers: 200 and valid JSON
+[22/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/{id}/invoice-submissions for all suppliers: 200 and valid JSON
+[23/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:112:5 › Supplier API: every supplier answers every sub-resource without a server error › GET /suppliers/{id}/redemptions?take=5 for all suppliers: 200 and valid JSON
+[24/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:128:3 › Supplier API: rules that must hold on the existing data › every supplier with currencies has exactly ONE default currency, and no currency twice
+[25/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:140:3 › Supplier API: rules that must hold on the existing data › payment term days are between 0 and 365
+[26/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:147:3 › Supplier API: rules that must hold on the existing data › contact emails are filled and not repeated inside one supplier
+[27/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:158:3 › Supplier API: rules that must hold on the existing data › names have no leading or trailing spaces
+[28/28] [api] › tests\api\supplier\api-supplier-reads.spec.ts:162:3 › Supplier API: rules that must hold on the existing data › only one primary contact per supplier
+  1 failed
+    [api] › tests\api\supplier\api-supplier-reads.spec.ts:85:3 › Supplier API: list, detail, summary › approved suppliers have a default currency, a city and at least one service type 
+  27 passed (4.4m)

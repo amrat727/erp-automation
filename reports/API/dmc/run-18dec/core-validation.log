@@ -1,0 +1,727 @@
+
+Running 720 tests using 1 worker
+
+[1/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: branches › basic: the record is in the list, and the detail matches the list row
+[2/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: branches › basic: edit the name, read it back, and put it back
+[3/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: branches › basic: deactivate shows inactive, and an edit switches it on again
+[4/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: branches › basic: editing a record with its own unchanged name works (no false duplicate)
+[5/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: Arabic
+[6/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: Hindi
+[7/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: Russian
+[8/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: Chinese
+[9/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: accents and apostrophe
+[10/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: ampersand and slash
+[11/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: brackets and digits
+[12/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: script tag as text
+[13/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: branches › stored exactly: SQL text
+[14/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: branches › stored exactly: a name of exactly the limit (150 characters)
+[15/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: branches › refused: a name one character over the limit (151)
+[16/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: an empty name
+[17/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: a name of spaces only
+[18/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: a name of 5000 characters
+[19/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: a name that is a number
+[20/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: a name that is true
+[21/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: a name that is a list
+[22/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: a name that is an object
+[23/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: branches › refused: a null name
+[24/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: branches › refused: no name field at all
+[25/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: branches › refused: a 1 MB name, quickly and without a server error
+[26/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: branches › duplicate refused: the same name
+[27/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: branches › duplicate refused: the same name in capitals
+[28/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: branches › duplicate refused: the same name in small letters
+[29/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: branches › duplicate refused: the same name with spaces around it
+[30/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: branches › duplicate refused: the same name with a double space inside
+[31/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: branches › duplicate refused: editing B to the name of A
+[32/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: branches › duplicate refused: the name of an inactive record
+[33/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: branches › refused: isActive as text ("yes"), not a server error
+[34/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: branches › refused: no body
+[35/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: branches › refused: an empty object
+[36/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: branches › refused: a JSON list
+[37/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: branches › refused: broken JSON
+[38/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: branches › refused: plain text
+[39/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: branches › refused: a form post
+[40/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: branches › unknown extra fields are ignored (no error, not stored), on an edit of A
+[41/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: branches › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[42/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: branches › the id in the URL decides which record is edited (body id of B is ignored)
+[43/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: branches › a create that carries the id of A does not overwrite A
+[44/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: branches › deactivate twice: no server error, record stays inactive, then switched on again
+[45/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: branches › no token and a fake token: create, edit and delete are refused with 401
+[46/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: branches › companyId / companyCode in the body cannot move A to another company
+[47/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: branches › 8 identical creates at the same moment save at most ONE record
+[48/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: branches › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[49/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: departments › basic: the record is in the list, and the detail matches the list row
+[50/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: departments › basic: edit the name, read it back, and put it back
+[51/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: departments › basic: deactivate shows inactive, and an edit switches it on again
+[52/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: departments › basic: editing a record with its own unchanged name works (no false duplicate)
+[53/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: Arabic
+[54/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: Hindi
+[55/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: Russian
+[56/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: Chinese
+[57/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: accents and apostrophe
+[58/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: ampersand and slash
+[59/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: brackets and digits
+[60/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: script tag as text
+[61/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: departments › stored exactly: SQL text
+[62/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: departments › stored exactly: a name of exactly the limit (150 characters)
+[63/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: departments › refused: a name one character over the limit (151)
+[64/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: an empty name
+[65/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: a name of spaces only
+[66/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: a name of 5000 characters
+[67/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: a name that is a number
+[68/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: a name that is true
+[69/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: a name that is a list
+[70/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: a name that is an object
+[71/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: departments › refused: a null name
+[72/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: departments › refused: no name field at all
+[73/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: departments › refused: a 1 MB name, quickly and without a server error
+[74/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: departments › duplicate refused: the same name
+[75/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: departments › duplicate refused: the same name in capitals
+[76/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: departments › duplicate refused: the same name in small letters
+[77/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: departments › duplicate refused: the same name with spaces around it
+[78/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: departments › duplicate refused: the same name with a double space inside
+[79/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: departments › duplicate refused: editing B to the name of A
+[80/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: departments › duplicate refused: the name of an inactive record
+[81/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: departments › refused: isActive as text ("yes"), not a server error
+[82/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: departments › refused: no body
+[83/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: departments › refused: an empty object
+[84/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: departments › refused: a JSON list
+[85/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: departments › refused: broken JSON
+[86/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: departments › refused: plain text
+[87/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: departments › refused: a form post
+[88/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: departments › unknown extra fields are ignored (no error, not stored), on an edit of A
+[89/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: departments › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[90/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: departments › the id in the URL decides which record is edited (body id of B is ignored)
+[91/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: departments › a create that carries the id of A does not overwrite A
+[92/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: departments › deactivate twice: no server error, record stays inactive, then switched on again
+[93/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: departments › no token and a fake token: create, edit and delete are refused with 401
+[94/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: departments › companyId / companyCode in the body cannot move A to another company
+[95/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: departments › 8 identical creates at the same moment save at most ONE record
+[96/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: departments › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[97/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: roles › basic: the record is in the list, and the detail matches the list row
+[98/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: roles › basic: edit the name, read it back, and put it back
+[99/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: roles › basic: deactivate shows inactive, and an edit switches it on again
+[100/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: roles › basic: editing a record with its own unchanged name works (no false duplicate)
+[101/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: Arabic
+[102/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: Hindi
+[103/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: Russian
+[104/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: Chinese
+[105/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: accents and apostrophe
+[106/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: ampersand and slash
+[107/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: brackets and digits
+[108/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: script tag as text
+[109/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roles › stored exactly: SQL text
+[110/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: roles › stored exactly: a name of exactly the limit (150 characters)
+[111/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: roles › refused: a name one character over the limit (151)
+[112/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: an empty name
+[113/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: a name of spaces only
+[114/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: a name of 5000 characters
+[115/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: a name that is a number
+[116/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: a name that is true
+[117/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: a name that is a list
+[118/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: a name that is an object
+[119/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roles › refused: a null name
+[120/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: roles › refused: no name field at all
+[121/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: roles › refused: a 1 MB name, quickly and without a server error
+[122/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roles › duplicate refused: the same name
+[123/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roles › duplicate refused: the same name in capitals
+[124/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roles › duplicate refused: the same name in small letters
+[125/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roles › duplicate refused: the same name with spaces around it
+[126/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roles › duplicate refused: the same name with a double space inside
+[127/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: roles › duplicate refused: editing B to the name of A
+[128/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: roles › duplicate refused: the name of an inactive record
+[129/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: roles › refused: isActive as text ("yes"), not a server error
+[130/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roles › refused: no body
+[131/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roles › refused: an empty object
+[132/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roles › refused: a JSON list
+[133/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roles › refused: broken JSON
+[134/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roles › refused: plain text
+[135/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roles › refused: a form post
+[136/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: roles › unknown extra fields are ignored (no error, not stored), on an edit of A
+[137/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: roles › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[138/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: roles › the id in the URL decides which record is edited (body id of B is ignored)
+[139/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: roles › a create that carries the id of A does not overwrite A
+[140/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: roles › deactivate twice: no server error, record stays inactive, then switched on again
+[141/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: roles › no token and a fake token: create, edit and delete are refused with 401
+[142/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: roles › companyId / companyCode in the body cannot move A to another company
+[143/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: roles › 8 identical creates at the same moment save at most ONE record
+[144/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: roles › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[145/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: amenities › basic: the record is in the list, and the detail matches the list row
+[146/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: amenities › basic: edit the name, read it back, and put it back
+[147/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: amenities › basic: deactivate shows inactive, and an edit switches it on again
+[148/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: amenities › basic: editing a record with its own unchanged name works (no false duplicate)
+[149/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: Arabic
+[150/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: Hindi
+[151/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: Russian
+[152/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: Chinese
+[153/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: accents and apostrophe
+[154/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: ampersand and slash
+[155/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: brackets and digits
+[156/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: script tag as text
+[157/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: amenities › stored exactly: SQL text
+[158/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: amenities › stored exactly: a name of exactly the limit (150 characters)
+[159/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: amenities › refused: a name one character over the limit (151)
+[160/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: an empty name
+[161/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: a name of spaces only
+[162/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: a name of 5000 characters
+[163/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: a name that is a number
+[164/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: a name that is true
+[165/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: a name that is a list
+[166/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: a name that is an object
+[167/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: amenities › refused: a null name
+[168/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: amenities › refused: no name field at all
+[169/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: amenities › refused: a 1 MB name, quickly and without a server error
+[170/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: amenities › duplicate refused: the same name
+[171/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: amenities › duplicate refused: the same name in capitals
+[172/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: amenities › duplicate refused: the same name in small letters
+[173/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: amenities › duplicate refused: the same name with spaces around it
+[174/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: amenities › duplicate refused: the same name with a double space inside
+[175/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: amenities › duplicate refused: editing B to the name of A
+[176/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: amenities › duplicate refused: the name of an inactive record
+[177/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: amenities › refused: isActive as text ("yes"), not a server error
+[178/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: amenities › refused: no body
+[179/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: amenities › refused: an empty object
+[180/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: amenities › refused: a JSON list
+[181/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: amenities › refused: broken JSON
+[182/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: amenities › refused: plain text
+[183/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: amenities › refused: a form post
+[184/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: amenities › unknown extra fields are ignored (no error, not stored), on an edit of A
+[185/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: amenities › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[186/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: amenities › the id in the URL decides which record is edited (body id of B is ignored)
+[187/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: amenities › a create that carries the id of A does not overwrite A
+[188/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: amenities › deactivate twice: no server error, record stays inactive, then switched on again
+[189/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: amenities › no token and a fake token: create, edit and delete are refused with 401
+[190/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: amenities › companyId / companyCode in the body cannot move A to another company
+[191/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: amenities › 8 identical creates at the same moment save at most ONE record
+[192/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: amenities › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[193/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: themes › basic: the record is in the list, and the detail matches the list row
+[194/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: themes › basic: edit the name, read it back, and put it back
+[195/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: themes › basic: deactivate shows inactive, and an edit switches it on again
+[196/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: themes › basic: editing a record with its own unchanged name works (no false duplicate)
+[197/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: Arabic
+[198/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: Hindi
+[199/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: Russian
+[200/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: Chinese
+[201/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: accents and apostrophe
+[202/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: ampersand and slash
+[203/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: brackets and digits
+[204/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: script tag as text
+[205/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: themes › stored exactly: SQL text
+[206/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: themes › stored exactly: a name of exactly the limit (150 characters)
+[207/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: themes › refused: a name one character over the limit (151)
+[208/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: an empty name
+[209/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: a name of spaces only
+[210/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: a name of 5000 characters
+[211/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: a name that is a number
+[212/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: a name that is true
+[213/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: a name that is a list
+[214/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: a name that is an object
+[215/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: themes › refused: a null name
+[216/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: themes › refused: no name field at all
+[217/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: themes › refused: a 1 MB name, quickly and without a server error
+[218/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: themes › duplicate refused: the same name
+[219/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: themes › duplicate refused: the same name in capitals
+[220/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: themes › duplicate refused: the same name in small letters
+[221/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: themes › duplicate refused: the same name with spaces around it
+[222/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: themes › duplicate refused: the same name with a double space inside
+[223/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: themes › duplicate refused: editing B to the name of A
+[224/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: themes › duplicate refused: the name of an inactive record
+[225/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: themes › refused: isActive as text ("yes"), not a server error
+[226/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: themes › refused: no body
+[227/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: themes › refused: an empty object
+[228/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: themes › refused: a JSON list
+[229/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: themes › refused: broken JSON
+[230/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: themes › refused: plain text
+[231/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: themes › refused: a form post
+[232/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: themes › unknown extra fields are ignored (no error, not stored), on an edit of A
+[233/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: themes › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[234/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: themes › the id in the URL decides which record is edited (body id of B is ignored)
+[235/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: themes › a create that carries the id of A does not overwrite A
+[236/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: themes › deactivate twice: no server error, record stays inactive, then switched on again
+[237/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: themes › no token and a fake token: create, edit and delete are refused with 401
+[238/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: themes › companyId / companyCode in the body cannot move A to another company
+[239/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: themes › 8 identical creates at the same moment save at most ONE record
+[240/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: themes › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[241/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: languages › basic: the record is in the list, and the detail matches the list row
+[242/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: languages › basic: edit the name, read it back, and put it back
+[243/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: languages › basic: deactivate shows inactive, and an edit switches it on again
+[244/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: languages › basic: editing a record with its own unchanged name works (no false duplicate)
+[245/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: Arabic
+[246/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: Hindi
+[247/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: Russian
+[248/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: Chinese
+[249/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: accents and apostrophe
+[250/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: ampersand and slash
+[251/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: brackets and digits
+[252/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: script tag as text
+[253/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: languages › stored exactly: SQL text
+[254/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: languages › stored exactly: a name of exactly the limit (150 characters)
+[255/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: languages › refused: a name one character over the limit (151)
+[256/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: an empty name
+[257/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: a name of spaces only
+[258/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: a name of 5000 characters
+[259/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: a name that is a number
+[260/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: a name that is true
+[261/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: a name that is a list
+[262/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: a name that is an object
+[263/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: languages › refused: a null name
+[264/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: languages › refused: no name field at all
+[265/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: languages › refused: a 1 MB name, quickly and without a server error
+[266/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: languages › duplicate refused: the same name
+[267/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: languages › duplicate refused: the same name in capitals
+[268/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: languages › duplicate refused: the same name in small letters
+[269/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: languages › duplicate refused: the same name with spaces around it
+[270/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: languages › duplicate refused: the same name with a double space inside
+[271/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: languages › duplicate refused: editing B to the name of A
+[272/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: languages › duplicate refused: the name of an inactive record
+[273/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: languages › refused: isActive as text ("yes"), not a server error
+[274/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: languages › refused: no body
+[275/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: languages › refused: an empty object
+[276/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: languages › refused: a JSON list
+[277/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: languages › refused: broken JSON
+[278/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: languages › refused: plain text
+[279/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: languages › refused: a form post
+[280/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: languages › unknown extra fields are ignored (no error, not stored), on an edit of A
+[281/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: languages › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[282/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: languages › the id in the URL decides which record is edited (body id of B is ignored)
+[283/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: languages › a create that carries the id of A does not overwrite A
+[284/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: languages › deactivate twice: no server error, record stays inactive, then switched on again
+[285/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: languages › no token and a fake token: create, edit and delete are refused with 401
+[286/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: languages › companyId / companyCode in the body cannot move A to another company
+[287/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: languages › 8 identical creates at the same moment save at most ONE record
+[288/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: languages › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[289/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: markets › basic: the record is in the list, and the detail matches the list row
+[290/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: markets › basic: edit the name, read it back, and put it back
+[291/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: markets › basic: deactivate shows inactive, and an edit switches it on again
+[292/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: markets › basic: editing a record with its own unchanged name works (no false duplicate)
+[293/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: Arabic
+[294/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: Hindi
+[295/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: Russian
+[296/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: Chinese
+[297/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: accents and apostrophe
+[298/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: ampersand and slash
+[299/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: brackets and digits
+[300/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: script tag as text
+[301/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: markets › stored exactly: SQL text
+[302/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: markets › stored exactly: a name of exactly the limit (150 characters)
+[303/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: markets › refused: a name one character over the limit (151)
+[304/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: an empty name
+[305/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: a name of spaces only
+[306/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: a name of 5000 characters
+[307/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: a name that is a number
+[308/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: a name that is true
+[309/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: a name that is a list
+[310/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: a name that is an object
+[311/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: markets › refused: a null name
+[312/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: markets › refused: no name field at all
+[313/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: markets › refused: a 1 MB name, quickly and without a server error
+[314/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: markets › duplicate refused: the same name
+[315/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: markets › duplicate refused: the same name in capitals
+[316/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: markets › duplicate refused: the same name in small letters
+[317/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: markets › duplicate refused: the same name with spaces around it
+[318/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: markets › duplicate refused: the same name with a double space inside
+[319/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: markets › duplicate refused: editing B to the name of A
+[320/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: markets › duplicate refused: the name of an inactive record
+[321/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: markets › refused: isActive as text ("yes"), not a server error
+[322/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: markets › refused: no body
+[323/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: markets › refused: an empty object
+[324/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: markets › refused: a JSON list
+[325/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: markets › refused: broken JSON
+[326/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: markets › refused: plain text
+[327/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: markets › refused: a form post
+[328/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: markets › unknown extra fields are ignored (no error, not stored), on an edit of A
+[329/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: markets › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[330/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: markets › the id in the URL decides which record is edited (body id of B is ignored)
+[331/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: markets › a create that carries the id of A does not overwrite A
+[332/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: markets › deactivate twice: no server error, record stays inactive, then switched on again
+[333/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: markets › no token and a fake token: create, edit and delete are refused with 401
+[334/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: markets › companyId / companyCode in the body cannot move A to another company
+[335/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: markets › 8 identical creates at the same moment save at most ONE record
+[336/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: markets › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[337/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: landmarks › basic: the record is in the list, and the detail matches the list row
+[338/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: landmarks › basic: edit the name, read it back, and put it back
+[339/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: landmarks › basic: deactivate shows inactive, and an edit switches it on again
+[340/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: landmarks › basic: editing a record with its own unchanged name works (no false duplicate)
+[341/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: Arabic
+[342/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: Hindi
+[343/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: Russian
+[344/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: Chinese
+[345/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: accents and apostrophe
+[346/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: ampersand and slash
+[347/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: brackets and digits
+[348/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: script tag as text
+[349/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: landmarks › stored exactly: SQL text
+[350/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: landmarks › stored exactly: a name of exactly the limit (150 characters)
+[351/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: landmarks › refused: a name one character over the limit (151)
+[352/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: an empty name
+[353/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: a name of spaces only
+[354/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: a name of 5000 characters
+[355/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: a name that is a number
+[356/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: a name that is true
+[357/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: a name that is a list
+[358/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: a name that is an object
+[359/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: landmarks › refused: a null name
+[360/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: landmarks › refused: no name field at all
+[361/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: landmarks › refused: a 1 MB name, quickly and without a server error
+[362/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: landmarks › duplicate refused: the same name
+[363/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: landmarks › duplicate refused: the same name in capitals
+[364/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: landmarks › duplicate refused: the same name in small letters
+[365/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: landmarks › duplicate refused: the same name with spaces around it
+[366/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: landmarks › duplicate refused: the same name with a double space inside
+[367/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: landmarks › duplicate refused: editing B to the name of A
+[368/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: landmarks › duplicate refused: the name of an inactive record
+[369/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: landmarks › refused: isActive as text ("yes"), not a server error
+[370/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: landmarks › refused: no body
+[371/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: landmarks › refused: an empty object
+[372/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: landmarks › refused: a JSON list
+[373/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: landmarks › refused: broken JSON
+[374/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: landmarks › refused: plain text
+[375/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: landmarks › refused: a form post
+[376/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: landmarks › unknown extra fields are ignored (no error, not stored), on an edit of A
+[377/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: landmarks › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[378/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: landmarks › the id in the URL decides which record is edited (body id of B is ignored)
+[379/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: landmarks › a create that carries the id of A does not overwrite A
+[380/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: landmarks › deactivate twice: no server error, record stays inactive, then switched on again
+[381/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: landmarks › no token and a fake token: create, edit and delete are refused with 401
+[382/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: landmarks › companyId / companyCode in the body cannot move A to another company
+[383/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: landmarks › 8 identical creates at the same moment save at most ONE record
+[384/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: landmarks › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[385/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: desks › basic: the record is in the list, and the detail matches the list row
+[386/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: desks › basic: edit the name, read it back, and put it back
+[387/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: desks › basic: deactivate shows inactive, and an edit switches it on again
+[388/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: desks › basic: editing a record with its own unchanged name works (no false duplicate)
+[389/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: Arabic
+[390/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: Hindi
+[391/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: Russian
+[392/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: Chinese
+[393/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: accents and apostrophe
+[394/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: ampersand and slash
+[395/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: brackets and digits
+[396/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: script tag as text
+[397/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: desks › stored exactly: SQL text
+[398/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: desks › stored exactly: a name of exactly the limit (100 characters)
+[399/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: desks › refused: a name one character over the limit (101)
+[400/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: an empty name
+[401/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: a name of spaces only
+[402/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: a name of 5000 characters
+[403/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: a name that is a number
+[404/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: a name that is true
+[405/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: a name that is a list
+[406/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: a name that is an object
+[407/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: desks › refused: a null name
+[408/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: desks › refused: no name field at all
+[409/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: desks › refused: a 1 MB name, quickly and without a server error
+[410/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: desks › duplicate refused: the same name
+[411/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: desks › duplicate refused: the same name in capitals
+[412/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: desks › duplicate refused: the same name in small letters
+[413/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: desks › duplicate refused: the same name with spaces around it
+[414/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: desks › duplicate refused: the same name with a double space inside
+[415/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: desks › duplicate refused: editing B to the name of A
+[416/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: desks › duplicate refused: the name of an inactive record
+[417/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: desks › refused: isActive as text ("yes"), not a server error
+[418/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: desks › refused: no body
+[419/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: desks › refused: an empty object
+[420/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: desks › refused: a JSON list
+[421/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: desks › refused: broken JSON
+[422/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: desks › refused: plain text
+[423/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: desks › refused: a form post
+[424/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: desks › unknown extra fields are ignored (no error, not stored), on an edit of A
+[425/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: desks › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[426/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: desks › the id in the URL decides which record is edited (body id of B is ignored)
+[427/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: desks › a create that carries the id of A does not overwrite A
+[428/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: desks › deactivate twice: no server error, record stays inactive, then switched on again
+[429/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: desks › no token and a fake token: create, edit and delete are refused with 401
+[430/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: desks › companyId / companyCode in the body cannot move A to another company
+[431/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: desks › 8 identical creates at the same moment save at most ONE record
+[432/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: desks › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[433/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: roomtypes › basic: the record is in the list, and the detail matches the list row
+[434/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: roomtypes › basic: edit the name, read it back, and put it back
+[435/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: roomtypes › basic: deactivate shows inactive, and an edit switches it on again
+[436/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: roomtypes › basic: editing a record with its own unchanged name works (no false duplicate)
+[437/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: Arabic
+[438/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: Hindi
+[439/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: Russian
+[440/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: Chinese
+[441/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: accents and apostrophe
+[442/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: ampersand and slash
+[443/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: brackets and digits
+[444/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: script tag as text
+[445/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomtypes › stored exactly: SQL text
+[446/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: roomtypes › stored exactly: a name of exactly the limit (150 characters)
+[447/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: roomtypes › refused: a name one character over the limit (151)
+[448/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: an empty name
+[449/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: a name of spaces only
+[450/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: a name of 5000 characters
+[451/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: a name that is a number
+[452/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: a name that is true
+[453/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: a name that is a list
+[454/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: a name that is an object
+[455/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomtypes › refused: a null name
+[456/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: roomtypes › refused: no name field at all
+[457/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: roomtypes › refused: a 1 MB name, quickly and without a server error
+[458/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomtypes › duplicate refused: the same name
+[459/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomtypes › duplicate refused: the same name in capitals
+[460/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomtypes › duplicate refused: the same name in small letters
+[461/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomtypes › duplicate refused: the same name with spaces around it
+[462/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomtypes › duplicate refused: the same name with a double space inside
+[463/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: roomtypes › duplicate refused: editing B to the name of A
+[464/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: roomtypes › duplicate refused: the name of an inactive record
+[465/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: roomtypes › refused: isActive as text ("yes"), not a server error
+[466/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomtypes › refused: no body
+[467/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomtypes › refused: an empty object
+[468/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomtypes › refused: a JSON list
+[469/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomtypes › refused: broken JSON
+[470/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomtypes › refused: plain text
+[471/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomtypes › refused: a form post
+[472/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: roomtypes › unknown extra fields are ignored (no error, not stored), on an edit of A
+[473/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: roomtypes › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[474/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: roomtypes › the id in the URL decides which record is edited (body id of B is ignored)
+[475/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: roomtypes › a create that carries the id of A does not overwrite A
+[476/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: roomtypes › deactivate twice: no server error, record stays inactive, then switched on again
+[477/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: roomtypes › no token and a fake token: create, edit and delete are refused with 401
+[478/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: roomtypes › companyId / companyCode in the body cannot move A to another company
+[479/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: roomtypes › 8 identical creates at the same moment save at most ONE record
+[480/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: roomtypes › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[481/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: viewtypes › basic: the record is in the list, and the detail matches the list row
+[482/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: viewtypes › basic: edit the name, read it back, and put it back
+[483/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: viewtypes › basic: deactivate shows inactive, and an edit switches it on again
+[484/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: viewtypes › basic: editing a record with its own unchanged name works (no false duplicate)
+[485/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: Arabic
+[486/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: Hindi
+[487/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: Russian
+[488/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: Chinese
+[489/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: accents and apostrophe
+[490/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: ampersand and slash
+[491/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: brackets and digits
+[492/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: script tag as text
+[493/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: viewtypes › stored exactly: SQL text
+[494/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: viewtypes › stored exactly: a name of exactly the limit (150 characters)
+[495/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: viewtypes › refused: a name one character over the limit (151)
+[496/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: an empty name
+[497/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: a name of spaces only
+[498/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: a name of 5000 characters
+[499/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: a name that is a number
+[500/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: a name that is true
+[501/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: a name that is a list
+[502/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: a name that is an object
+[503/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: viewtypes › refused: a null name
+[504/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: viewtypes › refused: no name field at all
+[505/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: viewtypes › refused: a 1 MB name, quickly and without a server error
+[506/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: viewtypes › duplicate refused: the same name
+[507/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: viewtypes › duplicate refused: the same name in capitals
+[508/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: viewtypes › duplicate refused: the same name in small letters
+[509/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: viewtypes › duplicate refused: the same name with spaces around it
+[510/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: viewtypes › duplicate refused: the same name with a double space inside
+[511/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: viewtypes › duplicate refused: editing B to the name of A
+[512/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: viewtypes › duplicate refused: the name of an inactive record
+[513/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: viewtypes › refused: isActive as text ("yes"), not a server error
+[514/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: viewtypes › refused: no body
+[515/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: viewtypes › refused: an empty object
+[516/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: viewtypes › refused: a JSON list
+[517/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: viewtypes › refused: broken JSON
+[518/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: viewtypes › refused: plain text
+[519/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: viewtypes › refused: a form post
+[520/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: viewtypes › unknown extra fields are ignored (no error, not stored), on an edit of A
+[521/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: viewtypes › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[522/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: viewtypes › the id in the URL decides which record is edited (body id of B is ignored)
+[523/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: viewtypes › a create that carries the id of A does not overwrite A
+[524/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: viewtypes › deactivate twice: no server error, record stays inactive, then switched on again
+[525/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: viewtypes › no token and a fake token: create, edit and delete are refused with 401
+[526/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: viewtypes › companyId / companyCode in the body cannot move A to another company
+[527/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: viewtypes › 8 identical creates at the same moment save at most ONE record
+[528/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: viewtypes › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[529/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: roomcats › basic: the record is in the list, and the detail matches the list row
+[530/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: roomcats › basic: edit the name, read it back, and put it back
+[531/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: roomcats › basic: deactivate shows inactive, and an edit switches it on again
+[532/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: roomcats › basic: editing a record with its own unchanged name works (no false duplicate)
+[533/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: Arabic
+[534/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: Hindi
+[535/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: Russian
+[536/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: Chinese
+[537/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: accents and apostrophe
+[538/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: ampersand and slash
+[539/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: brackets and digits
+[540/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: script tag as text
+[541/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: roomcats › stored exactly: SQL text
+[542/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: roomcats › stored exactly: a name of exactly the limit (150 characters)
+[543/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: roomcats › refused: a name one character over the limit (151)
+[544/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: an empty name
+[545/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: a name of spaces only
+[546/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: a name of 5000 characters
+[547/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: a name that is a number
+[548/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: a name that is true
+[549/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: a name that is a list
+[550/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: a name that is an object
+[551/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: roomcats › refused: a null name
+[552/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: roomcats › refused: no name field at all
+[553/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: roomcats › refused: a 1 MB name, quickly and without a server error
+[554/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomcats › duplicate refused: the same name
+[555/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomcats › duplicate refused: the same name in capitals
+[556/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomcats › duplicate refused: the same name in small letters
+[557/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomcats › duplicate refused: the same name with spaces around it
+[558/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: roomcats › duplicate refused: the same name with a double space inside
+[559/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: roomcats › duplicate refused: editing B to the name of A
+[560/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: roomcats › duplicate refused: the name of an inactive record
+[561/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: roomcats › refused: isActive as text ("yes"), not a server error
+[562/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomcats › refused: no body
+[563/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomcats › refused: an empty object
+[564/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomcats › refused: a JSON list
+[565/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomcats › refused: broken JSON
+[566/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomcats › refused: plain text
+[567/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: roomcats › refused: a form post
+[568/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: roomcats › unknown extra fields are ignored (no error, not stored), on an edit of A
+[569/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: roomcats › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[570/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: roomcats › the id in the URL decides which record is edited (body id of B is ignored)
+[571/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: roomcats › a create that carries the id of A does not overwrite A
+[572/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: roomcats › deactivate twice: no server error, record stays inactive, then switched on again
+[573/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: roomcats › no token and a fake token: create, edit and delete are refused with 401
+[574/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: roomcats › companyId / companyCode in the body cannot move A to another company
+[575/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: roomcats › 8 identical creates at the same moment save at most ONE record
+[576/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: roomcats › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[577/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: supplements › basic: the record is in the list, and the detail matches the list row
+[578/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: supplements › basic: edit the name, read it back, and put it back
+[579/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: supplements › basic: deactivate shows inactive, and an edit switches it on again
+[580/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: supplements › basic: editing a record with its own unchanged name works (no false duplicate)
+[581/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: Arabic
+[582/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: Hindi
+[583/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: Russian
+[584/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: Chinese
+[585/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: accents and apostrophe
+[586/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: ampersand and slash
+[587/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: brackets and digits
+[588/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: script tag as text
+[589/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: supplements › stored exactly: SQL text
+[590/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: supplements › stored exactly: a name of exactly the limit (150 characters)
+[591/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: supplements › refused: a name one character over the limit (151)
+[592/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: an empty name
+[593/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: a name of spaces only
+[594/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: a name of 5000 characters
+[595/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: a name that is a number
+[596/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: a name that is true
+[597/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: a name that is a list
+[598/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: a name that is an object
+[599/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: supplements › refused: a null name
+[600/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: supplements › refused: no name field at all
+[601/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: supplements › refused: a 1 MB name, quickly and without a server error
+[602/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: supplements › duplicate refused: the same name
+[603/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: supplements › duplicate refused: the same name in capitals
+[604/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: supplements › duplicate refused: the same name in small letters
+[605/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: supplements › duplicate refused: the same name with spaces around it
+[606/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: supplements › duplicate refused: the same name with a double space inside
+[607/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: supplements › duplicate refused: editing B to the name of A
+[608/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: supplements › duplicate refused: the name of an inactive record
+[609/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: supplements › refused: isActive as text ("yes"), not a server error
+[610/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: supplements › refused: no body
+[611/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: supplements › refused: an empty object
+[612/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: supplements › refused: a JSON list
+[613/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: supplements › refused: broken JSON
+[614/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: supplements › refused: plain text
+[615/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: supplements › refused: a form post
+[616/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: supplements › unknown extra fields are ignored (no error, not stored), on an edit of A
+[617/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: supplements › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[618/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: supplements › the id in the URL decides which record is edited (body id of B is ignored)
+[619/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: supplements › a create that carries the id of A does not overwrite A
+[620/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: supplements › deactivate twice: no server error, record stays inactive, then switched on again
+[621/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: supplements › no token and a fake token: create, edit and delete are refused with 401
+[622/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: supplements › companyId / companyCode in the body cannot move A to another company
+[623/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: supplements › 8 identical creates at the same moment save at most ONE record
+[624/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: supplements › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[625/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: classes › basic: the record is in the list, and the detail matches the list row
+[626/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: classes › basic: edit the name, read it back, and put it back
+[627/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: classes › basic: deactivate shows inactive, and an edit switches it on again
+[628/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: classes › basic: editing a record with its own unchanged name works (no false duplicate)
+[629/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: Arabic
+[630/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: Hindi
+[631/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: Russian
+[632/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: Chinese
+[633/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: accents and apostrophe
+[634/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: ampersand and slash
+[635/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: brackets and digits
+[636/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: script tag as text
+[637/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: classes › stored exactly: SQL text
+[638/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: classes › stored exactly: a name of exactly the limit (150 characters)
+[639/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: classes › refused: a name one character over the limit (151)
+[640/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: an empty name
+[641/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: a name of spaces only
+[642/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: a name of 5000 characters
+[643/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: a name that is a number
+[644/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: a name that is true
+[645/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: a name that is a list
+[646/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: a name that is an object
+[647/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: classes › refused: a null name
+[648/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: classes › refused: no name field at all
+[649/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: classes › refused: a 1 MB name, quickly and without a server error
+[650/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: classes › duplicate refused: the same name
+[651/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: classes › duplicate refused: the same name in capitals
+[652/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: classes › duplicate refused: the same name in small letters
+[653/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: classes › duplicate refused: the same name with spaces around it
+[654/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: classes › duplicate refused: the same name with a double space inside
+[655/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: classes › duplicate refused: editing B to the name of A
+[656/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: classes › duplicate refused: the name of an inactive record
+[657/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: classes › refused: isActive as text ("yes"), not a server error
+[658/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: classes › refused: no body
+[659/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: classes › refused: an empty object
+[660/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: classes › refused: a JSON list
+[661/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: classes › refused: broken JSON
+[662/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: classes › refused: plain text
+[663/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: classes › refused: a form post
+[664/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: classes › unknown extra fields are ignored (no error, not stored), on an edit of A
+[665/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: classes › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[666/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: classes › the id in the URL decides which record is edited (body id of B is ignored)
+[667/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: classes › a create that carries the id of A does not overwrite A
+[668/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: classes › deactivate twice: no server error, record stays inactive, then switched on again
+[669/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: classes › no token and a fake token: create, edit and delete are refused with 401
+[670/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: classes › companyId / companyCode in the body cannot move A to another company
+[671/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: classes › 8 identical creates at the same moment save at most ONE record
+[672/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: classes › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+[673/720] [api] › tests\api\validation\core-validation.spec.ts:84:5 › Core validation: restypes › basic: the record is in the list, and the detail matches the list row
+[674/720] [api] › tests\api\validation\core-validation.spec.ts:89:5 › Core validation: restypes › basic: edit the name, read it back, and put it back
+[675/720] [api] › tests\api\validation\core-validation.spec.ts:95:5 › Core validation: restypes › basic: deactivate shows inactive, and an edit switches it on again
+[676/720] [api] › tests\api\validation\core-validation.spec.ts:103:5 › Core validation: restypes › basic: editing a record with its own unchanged name works (no false duplicate)
+[677/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: Arabic
+[678/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: Hindi
+[679/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: Russian
+[680/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: Chinese
+[681/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: accents and apostrophe
+[682/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: ampersand and slash
+[683/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: brackets and digits
+[684/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: script tag as text
+[685/720] [api] › tests\api\validation\core-validation.spec.ts:108:46 › Core validation: restypes › stored exactly: SQL text
+[686/720] [api] › tests\api\validation\core-validation.spec.ts:116:5 › Core validation: restypes › stored exactly: a name of exactly the limit (150 characters)
+[687/720] [api] › tests\api\validation\core-validation.spec.ts:122:5 › Core validation: restypes › refused: a name one character over the limit (151)
+[688/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: an empty name
+[689/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: a name of spaces only
+[690/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: a name of 5000 characters
+[691/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: a name that is a number
+[692/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: a name that is true
+[693/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: a name that is a list
+[694/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: a name that is an object
+[695/720] [api] › tests\api\validation\core-validation.spec.ts:128:46 › Core validation: restypes › refused: a null name
+[696/720] [api] › tests\api\validation\core-validation.spec.ts:134:5 › Core validation: restypes › refused: no name field at all
+[697/720] [api] › tests\api\validation\core-validation.spec.ts:138:5 › Core validation: restypes › refused: a 1 MB name, quickly and without a server error
+[698/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: restypes › duplicate refused: the same name
+[699/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: restypes › duplicate refused: the same name in capitals
+[700/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: restypes › duplicate refused: the same name in small letters
+[701/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: restypes › duplicate refused: the same name with spaces around it
+[702/720] [api] › tests\api\validation\core-validation.spec.ts:147:7 › Core validation: restypes › duplicate refused: the same name with a double space inside
+[703/720] [api] › tests\api\validation\core-validation.spec.ts:154:5 › Core validation: restypes › duplicate refused: editing B to the name of A
+[704/720] [api] › tests\api\validation\core-validation.spec.ts:160:5 › Core validation: restypes › duplicate refused: the name of an inactive record
+[705/720] [api] › tests\api\validation\core-validation.spec.ts:171:5 › Core validation: restypes › refused: isActive as text ("yes"), not a server error
+[706/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: restypes › refused: no body
+[707/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: restypes › refused: an empty object
+[708/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: restypes › refused: a JSON list
+[709/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: restypes › refused: broken JSON
+[710/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: restypes › refused: plain text
+[711/720] [api] › tests\api\validation\core-validation.spec.ts:177:7 › Core validation: restypes › refused: a form post
+[712/720] [api] › tests\api\validation\core-validation.spec.ts:181:5 › Core validation: restypes › unknown extra fields are ignored (no error, not stored), on an edit of A
+[713/720] [api] › tests\api\validation\core-validation.spec.ts:187:5 › Core validation: restypes › ids that do not exist or are malformed: 4xx on GET, PUT and DELETE, never 5xx
+[714/720] [api] › tests\api\validation\core-validation.spec.ts:194:5 › Core validation: restypes › the id in the URL decides which record is edited (body id of B is ignored)
+[715/720] [api] › tests\api\validation\core-validation.spec.ts:201:5 › Core validation: restypes › a create that carries the id of A does not overwrite A
+[716/720] [api] › tests\api\validation\core-validation.spec.ts:206:5 › Core validation: restypes › deactivate twice: no server error, record stays inactive, then switched on again
+[717/720] [api] › tests\api\validation\core-validation.spec.ts:214:5 › Core validation: restypes › no token and a fake token: create, edit and delete are refused with 401
+[718/720] [api] › tests\api\validation\core-validation.spec.ts:221:5 › Core validation: restypes › companyId / companyCode in the body cannot move A to another company
+[719/720] [api] › tests\api\validation\core-validation.spec.ts:227:5 › Core validation: restypes › 8 identical creates at the same moment save at most ONE record
+[720/720] [api] › tests\api\validation\core-validation.spec.ts:237:5 › Core validation: restypes › 8 different edits of A at the same moment leave one of the 8 names, then A is put back
+  Slow test file: [api] › tests\api\validation\core-validation.spec.ts (10.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  6 skipped
+  714 passed (11.3m)

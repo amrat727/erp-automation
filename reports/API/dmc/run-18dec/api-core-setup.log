@@ -1,0 +1,45 @@
+
+Running 41 tests using 1 worker
+
+[1/41] [api] › tests\api\core\api-core-setup.spec.ts:35:3 › Core API: Sales Channels › the built-in channels B2B and B2C exist and are marked built-in
+[2/41] [api] › tests\api\core\api-core-setup.spec.ts:39:3 › Core API: Sales Channels › create (or switch our own inactive one back on) saves an active channel
+[3/41] [api] › tests\api\core\api-core-setup.spec.ts:58:3 › Core API: Sales Channels › the same name again is refused
+[4/41] [api] › tests\api\core\api-core-setup.spec.ts:64:3 › Core API: Sales Channels › edit changes the description
+[5/41] [api] › tests\api\core\api-core-setup.spec.ts:69:3 › Core API: Sales Channels › switch off: inactive, record stays
+[6/41] [api] › tests\api\core\api-core-setup.spec.ts:74:3 › Core API: Sales Channels › unknown id gives 404 on edit and switch
+[7/41] [api] › tests\api\core\api-core-setup.spec.ts:84:5 › Core API: Sales Channels - input that must be refused (BUG if it saves) › an empty name is refused
+[8/41] [api] › tests\api\core\api-core-setup.spec.ts:84:5 › Core API: Sales Channels - input that must be refused (BUG if it saves) › a name of only spaces is refused
+[9/41] [api] › tests\api\core\api-core-setup.spec.ts:84:5 › Core API: Sales Channels - input that must be refused (BUG if it saves) › a name over 150 characters is refused
+[10/41] [api] › tests\api\core\api-core-setup.spec.ts:93:3 › Core API: Sales Channels - input that must be refused (BUG if it saves) › the built-in B2C channel is NOT switched here (storefront) - state is only read
+[11/41] [api] › tests\api\core\api-core-setup.spec.ts:116:3 › Core API: Desk Locations › create (or switch our own inactive one back on) saves an active desk location that shows in the list
+[12/41] [api] › tests\api\core\api-core-setup.spec.ts:126:3 › Core API: Desk Locations › the same name again is refused (also in other capitals)
+[13/41] [api] › tests\api\core\api-core-setup.spec.ts:134:3 › Core API: Desk Locations › edit changes the name
+[14/41] [api] › tests\api\core\api-core-setup.spec.ts:139:3 › Core API: Desk Locations › a partner supplier that does not exist is refused
+[15/41] [api] › tests\api\core\api-core-setup.spec.ts:144:3 › Core API: Desk Locations › deactivate (PUT) leaves it inactive and the isActive filter follows
+[16/41] [api] › tests\api\core\api-core-setup.spec.ts:150:3 › Core API: Desk Locations › a desk location with NO partner hotel is refused (rule: choose at least one)
+[17/41] [api] › tests\api\core\api-core-setup.spec.ts:155:3 › Core API: Desk Locations › delete is accepted
+[18/41] [api] › tests\api\core\api-core-setup.spec.ts:158:3 › Core API: Desk Locations › unknown id gives 404 on edit and delete
+[19/41] [api] › tests\api\core\api-core-setup.spec.ts:168:5 › Core API: Desk Locations - names that must be refused (BUG if it saves) › an empty name is refused
+[20/41] [api] › tests\api\core\api-core-setup.spec.ts:168:5 › Core API: Desk Locations - names that must be refused (BUG if it saves) › a name of only spaces is refused
+[21/41] [api] › tests\api\core\api-core-setup.spec.ts:168:5 › Core API: Desk Locations - names that must be refused (BUG if it saves) › a name over 150 characters is refused
+[22/41] [api] › tests\api\core\api-core-setup.spec.ts:203:3 › Core API: Feedback Questions (groups and questions) › the screen data lists languages, groups, questions and service types
+[23/41] [api] › tests\api\core\api-core-setup.spec.ts:208:3 › Core API: Feedback Questions (groups and questions) › create a group
+[24/41] [api] › tests\api\core\api-core-setup.spec.ts:215:3 › Core API: Feedback Questions (groups and questions) › create a question in the group for Hotel
+[25/41] [api] › tests\api\core\api-core-setup.spec.ts:223:3 › Core API: Feedback Questions (groups and questions) › edit the question text
+[26/41] [api] › tests\api\core\api-core-setup.spec.ts:228:3 › Core API: Feedback Questions (groups and questions) › switch the question off and on
+[27/41] [api] › tests\api\core\api-core-setup.spec.ts:235:3 › Core API: Feedback Questions (groups and questions) › a question for a service type that does not exist is refused
+[28/41] [api] › tests\api\core\api-core-setup.spec.ts:241:3 › Core API: Feedback Questions (groups and questions) › a question with an unknown group is refused
+[29/41] [api] › tests\api\core\api-core-setup.spec.ts:247:3 › Core API: Feedback Questions (groups and questions) › a question with no text is refused
+[30/41] [api] › tests\api\core\api-core-setup.spec.ts:254:3 › Core API: Feedback Questions (groups and questions) › an invalid question type (99) is refused
+[31/41] [api] › tests\api\core\api-core-setup.spec.ts:260:3 › Core API: Feedback Questions (groups and questions) › a group with no name is refused
+[32/41] [api] › tests\api\core\api-core-setup.spec.ts:267:3 › Core API: Feedback Questions (groups and questions) › delete the question, then the group
+[33/41] [api] › tests\api\core\api-core-setup.spec.ts:274:3 › Core API: Feedback Questions (groups and questions) › unknown id gives 404 on edit and delete
+[34/41] [api] › tests\api\core\api-core-setup.spec.ts:309:3 › Core API: Flex › create (or switch our own inactive one back on) a flex row and find it in the list
+[35/41] [api] › tests\api\core\api-core-setup.spec.ts:315:3 › Core API: Flex › edit changes the description
+[36/41] [api] › tests\api\core\api-core-setup.spec.ts:320:3 › Core API: Flex › delete is accepted (204) and the row is gone or inactive (it stays listed as inactive)
+[37/41] [api] › tests\api\core\api-core-setup.spec.ts:326:3 › Core API: Flex › an empty code is refused (BUG if it saves)
+[38/41] [api] › tests\api\core\api-core-setup.spec.ts:336:1 › a group that still has questions cannot be deleted (BUG: it is deleted)
+[39/41] [api] › tests\api\core\api-core-setup.spec.ts:357:1 › Flex: the same code twice is refused with a 4xx, not a server error (BUG: 500)
+[40/41] [api] › tests\api\core\api-core-setup.spec.ts:368:1 › Flex: bulk switch-off really switches the row off (BUG: nothing changes)
+[41/41] [api] › tests\api\core\api-core-setup.spec.ts:380:1 › Flex: a new row records WHO created it (createdBy is the user id, not 0)
+  41 passed (38.6s)

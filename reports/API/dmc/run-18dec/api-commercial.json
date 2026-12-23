@@ -1,0 +1,4630 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/contract/api-commercial.spec.ts",
+      "--project=api",
+      "--workers=2",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\contract\\api-commercial.spec.ts",
+      "file": "api/contract/api-commercial.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Commercial: coupon create, edit, switch off",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 50,
+          "column": 17,
+          "specs": [
+            {
+              "title": "create, read back, listed (active)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:30.903Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-299e08d1a4d710adee97",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "edit is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 3,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.359Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-baee864955949045fdc1",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "switch off with DELETE, no longer in the active list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 6,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.444Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-63d4e1de03ea47275aac",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 64,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Commercial: coupon input that must be refused",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 70,
+          "column": 8,
+          "specs": [
+            {
+              "title": "coupon create refused: empty code",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 4,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.489Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-2b8d2478d58fac076c2a",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: code of 300 characters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 3,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.531Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-c2294b70858eed46890c",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: empty name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 5,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.579Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-b82005a9aec22af35175",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: name of 300 characters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 3,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.624Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-73babde4e9a521b36a1c",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: type 99",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.677Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-afc9e8395136a80cba47",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: value 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 3,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.709Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-d2d1a9433e838efd1792",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: value -5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.743Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-16461c82999d27e645c7",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: percentage 150",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.792Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-19cf026d9f7bb3ecd740",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: max discount -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.826Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-271aa6e31298e9d363e6",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: min spend -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 2,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.873Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-4458abb48f6920be5167",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: valid to before valid from",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.930Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-5c48de132e5d2e55aabb",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: valid from not a date",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.955Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-a88f5114c4a09ced45c9",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: usage limit -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:32.978Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-75cd9d75032f0deb23b4",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: per agent limit -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.006Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-27e968a2c7fb113e188a",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: per agent limit above usage limit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.042Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-239344ef09c9db5d4720",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: agent that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.067Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-98179083a97715313bde",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: tier that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.104Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-bff70817d059b4dd2567",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: currency that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.125Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-05ca5f8626495a4be2b9",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon create refused: agent AND tier",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.161Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-f857f63ca97b56cbbf3f",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "coupon: a body that is not an object never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.185Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-0fb6b36a61619825d161",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 76,
+              "column": 5
+            },
+            {
+              "title": "coupon: unknown id -> 404 on edit and delete, odd ids never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.204Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-27a5ae19ce38a908eb8f",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 79,
+              "column": 5
+            },
+            {
+              "title": "coupon: list filter isActive text never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.238Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "coupons are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-c4dab29c3967c6856ed7",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 84,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Commercial: discount offer create, edit, switch off",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 50,
+          "column": 17,
+          "specs": [
+            {
+              "title": "create, read back, listed (active)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 268,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.263Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-adfef6953c095bf1a1b5",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "edit is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.595Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-55694bad1a1cb60f5848",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "switch off with DELETE, no longer in the active list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.616Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-b29941e75a8b02d58389",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 64,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Commercial: discount offer input that must be refused",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 70,
+          "column": 8,
+          "specs": [
+            {
+              "title": "discount offer create refused: empty name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.642Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-7066b48fea5fd42d5af8",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: name of 300 characters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.662Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-22968454de88f0394f53",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: type 99",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.685Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-43c113806eebee306e3c",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: value 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.703Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-a560f6488d4457cd9226",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: value -5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.720Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-23f47f5283e93f97cb5a",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: percentage 150",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.737Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-7509d3cdca1718a8896e",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: max discount -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.755Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-159346a11e115d04128c",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: min booking -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.777Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-6f61af9cbd8dd8fbb879",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: priority -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.796Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-4ffef82967911d296048",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: sale to before sale from",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.819Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-f7c16b21911b4310af35",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: travel to before travel from",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.838Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-fa4ea98c96abf394898e",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: sale from not a date",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.855Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-4d12f7c64514823cfd8e",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: agent that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.878Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-05e3f535699df2d7da74",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: package that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.900Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-72aacd237c513e25e2c7",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: product that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.918Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-a86c4a1bfa60891e72a6",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer create refused: badge of 300 characters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.937Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-530143efe7e330250755",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "discount offer: a body that is not an object never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.954Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-b22bdceabbb7e4f28a12",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 76,
+              "column": 5
+            },
+            {
+              "title": "discount offer: unknown id -> 404 on edit and delete, odd ids never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.972Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-0d1d3b3c68ad10483676",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 79,
+              "column": 5
+            },
+            {
+              "title": "discount offer: list filter isActive text never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:33.995Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "discount offers are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-f938eff63492e37396ea",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 84,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Commercial: pricing rule create, edit, switch off",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 50,
+          "column": 17,
+          "specs": [
+            {
+              "title": "create, read back, listed (active)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.014Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-5b6f34537273b6ec2012",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 53,
+              "column": 5
+            },
+            {
+              "title": "edit is saved",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.297Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-9939cc4d45d497a24548",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "switch off with DELETE, no longer in the active list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 50,
+                        "column": 17
+                      }
+                    },
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 52,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.318Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 50,
+                            "column": 17
+                          }
+                        },
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 52,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-599b7c8aad68185eb796",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 64,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Commercial: pricing rule input that must be refused",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 70,
+          "column": 8,
+          "specs": [
+            {
+              "title": "pricing rule create refused: empty name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.339Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-e87688eaf137bc801c3f",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: name of 300 characters",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.357Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-3a7f4a17316aee3e9f2f",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: markup type 99",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.373Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-5de3c084f08e62d7db98",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: value -5",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.391Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-efceedfe4a3fd8eee6f7",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: value 100000000",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.410Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-a4cc174222822f55c09f",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: priority -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.428Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-f05627034f73ed8b53e7",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: min amount above max amount",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.446Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-96f72de2fb3594ebaf2b",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: min amount -1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.465Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-2693e22388a924e98cf0",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: sale to before sale from",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.483Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-a47347905c2165fbc996",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: travel to before travel from",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.501Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-356ce2ec845000473ff5",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: agent that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.519Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-69715546bd0557c116c9",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: currency that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.538Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-c16f71b6e6173beb10f6",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule create refused: product that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.558Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-12b7da485f676ec4f13f",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 72,
+              "column": 40
+            },
+            {
+              "title": "pricing rule: a body that is not an object never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.576Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-a1af50d43477b8f9b0ad",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 76,
+              "column": 5
+            },
+            {
+              "title": "pricing rule: unknown id -> 404 on edit and delete, odd ids never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.599Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-2944ad6ad9d00e08b792",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 79,
+              "column": 5
+            },
+            {
+              "title": "pricing rule: list filter isActive text never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 71,
+                        "column": 47
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.616Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (plan 403 or endpoint 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 71,
+                            "column": 47
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-27d9653205dae6b9956a",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 84,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "Commercial: coupon redemptions, offer simulate, pricing simulate (read-only maths)",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 90,
+          "column": 6,
+          "specs": [
+            {
+              "title": "redemptions of a coupon that does not exist -> 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "DMC plan does not include coupons (403)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 91,
+                        "column": 88
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.636Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "DMC plan does not include coupons (403)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 91,
+                            "column": 88
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-f95a4e0980253abf9a73",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 91,
+              "column": 3
+            },
+            {
+              "title": "discount offer GET and active switch for an unknown id -> 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "DMC plan does not include discount offers (403)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 93,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.651Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "DMC plan does not include discount offers (403)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 93,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-cba1bb18f0f0da80d115",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 92,
+              "column": 3
+            },
+            {
+              "title": "pricing rule GET for an unknown id -> 404",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules endpoint not on this build",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 97,
+                        "column": 79
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.667Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules endpoint not on this build",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 97,
+                            "column": 79
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-35fa22b1a10306b2f3ae",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 97,
+              "column": 3
+            },
+            {
+              "title": "simulate with odd input never gives a 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3486,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:34.681Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-95d4e8bd98e3e193d9f5",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "a pricing rule changes the simulated price for its agent only (own agent rule, then switched off)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "pricing rules are not available on DMC (GET /commercial/pricing-rules -> 404)",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                        "line": 103,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:38.180Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "pricing rules are not available on DMC (GET /commercial/pricing-rules -> 404)",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\contract\\api-commercial.spec.ts",
+                            "line": 103,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-9b229902b698d0fdb706",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 102,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Commercial: plans, loyalty, company plans (read-only and invalid input; nothing is saved)",
+          "file": "api/contract/api-commercial.spec.ts",
+          "line": 115,
+          "column": 6,
+          "specs": [
+            {
+              "title": "plans need a scope: missing / wrong scope is refused, company and agent scope answer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "scope company: HTTP 400"
+                    },
+                    {
+                      "type": "note",
+                      "description": "scope agent: HTTP 200"
+                    },
+                    {
+                      "type": "note",
+                      "description": "scope Company: HTTP 400"
+                    },
+                    {
+                      "type": "note",
+                      "description": "scope Agent: HTTP 200"
+                    },
+                    {
+                      "type": "note",
+                      "description": "scope 0: HTTP 400"
+                    },
+                    {
+                      "type": "note",
+                      "description": "scope 1: HTTP 400"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2843,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:38.196Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "scope company: HTTP 400"
+                        },
+                        {
+                          "type": "note",
+                          "description": "scope agent: HTTP 200"
+                        },
+                        {
+                          "type": "note",
+                          "description": "scope Company: HTTP 400"
+                        },
+                        {
+                          "type": "note",
+                          "description": "scope Agent: HTTP 200"
+                        },
+                        {
+                          "type": "note",
+                          "description": "scope 0: HTTP 400"
+                        },
+                        {
+                          "type": "note",
+                          "description": "scope 1: HTTP 400"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-19d5f02f305c5924620f",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "plan detail, company plans and assignable lists for unknown ids",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2294,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:41.053Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-2aa1ca40a9b105338800",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 121,
+              "column": 3
+            },
+            {
+              "title": "plan create / edit / delete with invalid input is refused and nothing is created",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2820,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:43.364Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-984f88e818073120af92",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 126,
+              "column": 3
+            },
+            {
+              "title": "loyalty: invalid values are refused and the settings do not change",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2231,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:46.204Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-ddcaa27e93fbee91a980",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 137,
+              "column": 3
+            },
+            {
+              "title": "promotional supplier credit and company plan assignment: invalid input / unknown ids only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1695,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:15:48.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "69aa6abb0f89e1d8d1f4-45df7f5dffb0016fa5ac",
+              "file": "api/contract/api-commercial.spec.ts",
+              "line": 149,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:15:30.057Z",
+    "duration": 20181.093,
+    "expected": 6,
+    "skipped": 70,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

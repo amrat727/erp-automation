@@ -1,0 +1,32 @@
+
+Running 28 tests using 1 worker
+
+[1/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:26:3 › Supplier API: change requests › the list answers 200 with an array for every supplier
+[2/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:31:3 › Supplier API: change requests › resolve: an unknown request is 404, a bad status (99, -1, text) is refused, never a server error
+[3/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:39:3 › Supplier API: change requests › bad supplier / request ids never give a server error
+[4/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:47:3 › Supplier API: change requests › an unknown supplier id gives 404 (BUG family: sub-resources of unknown suppliers answer 200)
+[5/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:53:3 › Supplier API: invoice submissions (supplier portal) › the list answers 200 with an array for every supplier
+[6/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:58:3 › Supplier API: invoice submissions (supplier portal) › file, under-review, reject and book of an unknown submission: 404
+[7/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:65:3 › Supplier API: invoice submissions (supplier portal) › odd bodies and bad ids never give a server error
+[8/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:75:3 › Supplier API: invoice submissions (supplier portal) › an unknown supplier id gives 404 (same family as BUG 220)
+[9/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:82:3 › Supplier API: supplier invoices (Accounts) - reads › the list answers 200 with paging fields
+[10/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:86:3 › Supplier API: supplier invoices (Accounts) - reads › every documented filter, also with odd values, gives no server error
+[11/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:92:3 › Supplier API: supplier invoices (Accounts) - reads › a nonsense search finds nothing (the filter is honoured)
+[12/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:95:3 › Supplier API: supplier invoices (Accounts) - reads › the biggest page answers quickly
+[13/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:100:3 › Supplier API: supplier invoices (Accounts) - reads › an unknown invoice is 404 (get, cancel, debit note); bad ids never give a server error
+[14/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › no body is refused (4xx) and no invoice appears
+[15/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › an empty object is refused (4xx) and no invoice appears
+[16/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › an array is refused (4xx) and no invoice appears
+[17/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › a supplier that does not exist is refused (4xx) and no invoice appears
+[18/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › an own supplier but no lines is refused (4xx) and no invoice appears
+[19/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › an invoice date that is not a date is refused (4xx) and no invoice appears
+[20/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › a due date BEFORE the invoice date is refused (4xx) and no invoice appears
+[21/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › a reservation that does not exist is refused (4xx) and no invoice appears
+[22/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › a currency that does not exist is refused (4xx) and no invoice appears
+[23/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:124:5 › Supplier API: supplier invoices - bodies that must be refused (nothing may be created) › a note of 100 000 characters is refused (4xx) and no invoice appears
+[24/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:142:3 › Supplier API: supplier connections and redemptions › the connection list of the own company answers 200 with an array
+[25/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:147:3 › Supplier API: supplier connections and redemptions › another company cannot be read (403/404, no data)
+[26/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:155:3 › Supplier API: supplier connections and redemptions › every connector of the catalog can be opened for the own company (200/404, never 5xx) and shows no secret value
+[27/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:170:3 › Supplier API: supplier connections and redemptions › writes to an unknown provider are refused (4xx) - nothing is saved; unknown / bad company ids never give 5xx
+[28/28] [api] › tests\api\supplier\api-supplier-other.spec.ts:178:3 › Supplier API: supplier connections and redemptions › redemptions: odd take values never give a server error
+  28 passed (57.9s)

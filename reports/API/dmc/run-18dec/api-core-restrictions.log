@@ -1,0 +1,18 @@
+
+Running 14 tests using 1 worker
+
+[1/14] [api] › tests\api\core\api-core-restrictions.spec.ts:39:3 › Core API: Restriction Groups › module tree lists modules with key and label
+[2/14] [api] › tests\api\core\api-core-restrictions.spec.ts:47:3 › Core API: Restriction Groups › company ceiling: every entry has exactly view/add/modify/delete
+[3/14] [api] › tests\api\core\api-core-restrictions.spec.ts:56:3 › Core API: Restriction Groups › existing groups have a name, an active flag and valid permission flags
+[4/14] [api] › tests\api\core\api-core-restrictions.spec.ts:66:3 › Core API: Restriction Groups › create (or switch back on our own inactive group) saves it and the permissions come back exactly as sent
+[5/14] [api] › tests\api\core\api-core-restrictions.spec.ts:81:3 › Core API: Restriction Groups › the same name again is refused (also in other capitals)
+[6/14] [api] › tests\api\core\api-core-restrictions.spec.ts:90:3 › Core API: Restriction Groups › search finds it by name
+[7/14] [api] › tests\api\core\api-core-restrictions.spec.ts:95:3 › Core API: Restriction Groups › edit changes name and permissions
+[8/14] [api] › tests\api\core\api-core-restrictions.spec.ts:104:3 › Core API: Restriction Groups › deactivate: inactive, record stays, Active filter follows
+[9/14] [api] › tests\api\core\api-core-restrictions.spec.ts:112:3 › Core API: Restriction Groups › delete is accepted and leaves the group inactive (or gone)
+[10/14] [api] › tests\api\core\api-core-restrictions.spec.ts:119:3 › Core API: Restriction Groups › unknown id gives 404 on get, edit and delete
+[11/14] [api] › tests\api\core\api-core-restrictions.spec.ts:135:5 › Core API: Restriction Groups - input that must be refused › an empty name is refused (BUG if it saves)
+[12/14] [api] › tests\api\core\api-core-restrictions.spec.ts:135:5 › Core API: Restriction Groups - input that must be refused › a name of only spaces is refused (BUG if it saves)
+[13/14] [api] › tests\api\core\api-core-restrictions.spec.ts:135:5 › Core API: Restriction Groups - input that must be refused › a name over 150 characters is refused (BUG if it saves)
+[14/14] [api] › tests\api\core\api-core-restrictions.spec.ts:135:5 › Core API: Restriction Groups - input that must be refused › a module key that does not exist is refused (BUG if it saves)
+  14 passed (18.1s)

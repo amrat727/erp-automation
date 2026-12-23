@@ -1,0 +1,41 @@
+
+Running 37 tests using 1 worker
+
+[1/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:33:3 › Supplier API: approval flow (Approved / On hold / Blocked) › a new supplier is On hold (status 2), approvalStatus agrees
+[2/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:38:3 › Supplier API: approval flow (Approved / On hold / Blocked) › On hold -> Approved: saved, and the summary moves one from On hold to Approved
+[3/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:49:3 › Supplier API: approval flow (Approved / On hold / Blocked) › an Approved supplier shows in the active supplier lookup
+[4/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:56:3 › Supplier API: approval flow (Approved / On hold / Blocked) › Approved -> On hold is refused (INVALID_STATUS_CHANGE: On hold is only for new suppliers)
+[5/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:63:3 › Supplier API: approval flow (Approved / On hold / Blocked) › an Approved supplier can be edited (name, email, legal name) and stays Approved
+[6/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:69:3 › Supplier API: approval flow (Approved / On hold / Blocked) › Approved -> Blocked: the summary moves one from Approved to Blocked
+[7/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:78:3 › Supplier API: approval flow (Approved / On hold / Blocked) › a Blocked supplier cannot be edited (SUPPLIER_BLOCKED) but can be Approved again
+[8/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:87:3 › Supplier API: approval flow (Approved / On hold / Blocked) › the audit history shows the status changes (old and new value)
+[9/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:94:3 › Supplier API: approval flow (Approved / On hold / Blocked) › Blocked again and deactivated: the summary is back to where it started
+[10/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:111:5 › Supplier API: status values that must be refused on edit (BUG if they save) › edit to status 0 is refused and the supplier keeps its status
+[11/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:111:5 › Supplier API: status values that must be refused on edit (BUG if they save) › edit to status 4 is refused and the supplier keeps its status
+[12/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:111:5 › Supplier API: status values that must be refused on edit (BUG if they save) › edit to status 99 is refused and the supplier keeps its status
+[13/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:111:5 › Supplier API: status values that must be refused on edit (BUG if they save) › edit to status -1 is refused and the supplier keeps its status
+[14/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:130:3 › Supplier API: the second endpoint set (/suppliers/{id}) › detail PUT /suppliers/{id}: name, legal name, email, phone and external code are saved
+[15/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:136:3 › Supplier API: the second endpoint set (/suppliers/{id}) › the first endpoint shows the same values
+[16/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:139:3 › Supplier API: the second endpoint set (/suppliers/{id}) › the rowVersion changes after every edit
+[17/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:145:3 › Supplier API: the second endpoint set (/suppliers/{id}) › content, products and service categories answer for the new supplier
+[18/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:148:3 › Supplier API: the second endpoint set (/suppliers/{id}) › the service catalog marks the type selected at creation (Desert Safari) as selected
+[19/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:153:3 › Supplier API: the second endpoint set (/suppliers/{id}) › unknown supplier on the detail PUT gives 404
+[20/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:164:5 › Supplier API: detail PUT input that must be refused (BUG if it saves) › an empty name is refused
+[21/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:164:5 › Supplier API: detail PUT input that must be refused (BUG if it saves) › a name of 151 characters is refused
+[22/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:164:5 › Supplier API: detail PUT input that must be refused (BUG if it saves) › a name of only spaces is refused
+[23/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:164:5 › Supplier API: detail PUT input that must be refused (BUG if it saves) › an email that is not an email is refused
+[24/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:164:5 › Supplier API: detail PUT input that must be refused (BUG if it saves) › a legal name of 300 characters is refused
+[25/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:164:5 › Supplier API: detail PUT input that must be refused (BUG if it saves) › status 99 is refused
+[26/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:184:3 › Supplier API: POST /suppliers (the client sends the Code) › without a Code the create is accepted and the system gives the code
+[27/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:192:3 › Supplier API: POST /suppliers (the client sends the Code) › with a new unique Code the supplier is created On hold and shows in the list
+[28/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:203:3 › Supplier API: POST /suppliers (the client sends the Code) › an EXISTING Code is refused (rule: the code must be unique)
+[29/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:216:3 › Supplier API: POST /suppliers (the client sends the Code) › a Code that is sent is ignored - the system code is used (rule: code is system-generated)
+[30/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:227:3 › Supplier API: POST /suppliers (the client sends the Code) › a Code of 200 characters or with symbols is refused cleanly (never a server error)
+[31/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:249:3 › Supplier API: contacts through /suppliers/{id}/contacts › add a primary contact (through the first endpoint) and list it through the second
+[32/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:256:3 › Supplier API: contacts through /suppliers/{id}/contacts › the first endpoint lists the same contact
+[33/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:260:3 › Supplier API: contacts through /suppliers/{id}/contacts › edit the contact
+[34/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:266:3 › Supplier API: contacts through /suppliers/{id}/contacts › the activeOnly filter hides inactive contacts
+[35/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:273:3 › Supplier API: contacts through /suppliers/{id}/contacts › unknown contact id gives 404 on edit and delete
+[36/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:280:1 › Supplier API: a contact can be added through /suppliers/{id}/contacts with an ACTIVE role (BUG: always "Admin is deactivated")
+[37/37] [api] › tests\api\supplier\api-supplier-second.spec.ts:293:1 › Supplier API: the only primary contact cannot be made non-primary through /suppliers/{id}/contacts (BUG: 204)
+  37 passed (55.0s)

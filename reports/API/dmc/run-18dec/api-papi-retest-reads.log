@@ -1,0 +1,50 @@
+
+Running 10 tests using 1 worker
+
+[1/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:34:3 › Open PAPI bugs - read-only retest › PAPI-44: sub-resources of a supplier that does not exist answer 404
+[2/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:41:3 › Open PAPI bugs - read-only retest › PAPI-137: meal plans of an unknown supplier, and an unknown service type on a real supplier, answer 404
+[3/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:49:3 › Open PAPI bugs - read-only retest › PAPI-136: excursion availability with from after to, or with no dates, gives no rows dated 0001
+[4/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:61:3 › Open PAPI bugs - read-only retest › PAPI-140: bank reconciliation and revaluation preview without a date never show 0001-01-01
+[5/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:72:3 › Open PAPI bugs - read-only retest › PAPI-145: moderation messages of a conversation that does not exist answer 404
+[6/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:77:3 › Open PAPI bugs - read-only retest › PAPI-157: the reverse exchange rate is the inverse of the main rate
+[7/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:85:3 › Open PAPI bugs - read-only retest › PAPI-134: contracted price refuses an agent that does not exist (calculation only)
+[8/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:92:3 › Open PAPI bugs - read-only retest › PAPI-135: contracted price refuses infants -1 and a hotel with 0 rooms (calculation only)
+[9/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:100:3 › Open PAPI bugs - read-only retest › PAPI-158: unrealistic input is refused - 99 adults, 365 nights, child age 99 (searches and calculations only)
+  1) [api] › tests\api\other\api-papi-retest-reads.spec.ts:100:3 › Open PAPI bugs - read-only retest › PAPI-158: unrealistic input is refused - 99 adults, 365 nights, child age 99 (searches and calculations only) 
+
+    Error: should all be 400
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "price 99 adults 200",
+    + ]
+
+      109 |     }
+      110 |     note(got.join(', '));
+    > 111 |     expect(got.filter(g => !g.endsWith(' 400')), 'should all be 400').toEqual([]);
+          |                                                                       ^
+      112 |   });
+      113 |
+      114 |   test('PAPI-23 (data only): who created the existing Flex rows', async ({ api }) => {
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\other\api-papi-retest-reads.spec.ts:111:71
+
+    Error Context: test-results\other-api-papi-retest-read-12384-ches-and-calculations-only--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\other-api-papi-retest-read-12384-ches-and-calculations-only--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\other-api-papi-retest-read-12384-ches-and-calculations-only--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[10/10] [api] › tests\api\other\api-papi-retest-reads.spec.ts:114:3 › Open PAPI bugs - read-only retest › PAPI-23 (data only): who created the existing Flex rows
+  1 failed
+    [api] › tests\api\other\api-papi-retest-reads.spec.ts:100:3 › Open PAPI bugs - read-only retest › PAPI-158: unrealistic input is refused - 99 adults, 365 nights, child age 99 (searches and calculations only) 
+  9 passed (19.0s)

@@ -1,0 +1,1431 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/supplier/api-supplier-volume.spec.ts",
+      "--project=api",
+      "--workers=2",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\supplier\\api-supplier-volume.spec.ts",
+      "file": "api/supplier/api-supplier-volume.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Supplier API: 8 creates of DIFFERENT suppliers at the same moment are all saved (BUG: some answer DUPLICATE_KEY)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                  "location": {
+                    "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                    "line": 24,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T05:12:17.788Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "36236a5afdcd9015808b-e6a1afccd9a60fd72d9b",
+          "file": "api/supplier/api-supplier-volume.spec.ts",
+          "line": 168,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "Supplier API volume: 20 suppliers",
+          "file": "api/supplier/api-supplier-volume.spec.ts",
+          "line": 18,
+          "column": 15,
+          "specs": [
+            {
+              "title": "create 20 suppliers (4 at a time): all saved, On hold, each with its own code",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.784Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-a25a77c559bca2eb8138",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "the summary moved by exactly the number created (total, active, on hold)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.785Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-6599f1047513bbc90ca2",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "the name filter finds all of them, once each, with every page size",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.785Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-70f02df1820c00916a87",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "sorting by name, ascending and descending, is right across pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.786Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-13083ca414f930125651",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 60,
+              "column": 3
+            },
+            {
+              "title": "the supplier lookup (/suppliers) finds them by part of the name and respects take",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.786Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-189cce407571693a1062",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "read every supplier by id (8 at a time) on both detail endpoints: 200 and the same name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.786Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-225117eccb3cf771609c",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "every new supplier answers every sub-resource with 200 (contacts, currencies, ...)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.787Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-6065f56af96614913910",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "every new supplier has exactly one default currency",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.787Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-f8a965b583f686e5420b",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 94,
+              "column": 3
+            },
+            {
+              "title": "edit every supplier (4 at a time): all saved, names and emails readable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.787Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-ad3970a08bb5dce3c9f9",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 102,
+              "column": 3
+            },
+            {
+              "title": "mixed load: 30 reads and 6 edits at the same moment all answer correctly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.787Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-331e2f54a97a1bbcdd6a",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 110,
+              "column": 3
+            },
+            {
+              "title": "block half of them: the summary shows them as Blocked, the others still On hold",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.787Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-acb62865db1aaa9c2f95",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 119,
+              "column": 3
+            },
+            {
+              "title": "retire all (block + deactivate): the summary active / on hold / blocked are back to where they started",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.787Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-0d644ddf48647e32ba64",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "the list of all suppliers is still consistent: unique ids, unique codes, page walk = total",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.787Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-5ac70150dae4340f6830",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 144,
+              "column": 3
+            },
+            {
+              "title": "the biggest page (1000) answers in under 8 seconds and 20 reads at the same moment all agree",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                        "line": 24,
+                        "column": 8
+                      }
+                    },
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                        "line": 18,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": -1,
+                      "parallelIndex": -1,
+                      "status": "skipped",
+                      "duration": 0,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:12:17.788Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "Leaves many permanent test-named records - not run on DMC (real data). Set ALLOW_BULK_RECORDS=1 only on a throw-away company.",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\_helpers\\dmc-writes.ts",
+                            "line": 24,
+                            "column": 8
+                          }
+                        },
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\supplier\\api-supplier-volume.spec.ts",
+                            "line": 18,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "36236a5afdcd9015808b-f0b1b0c24476ffeb35bc",
+              "file": "api/supplier/api-supplier-volume.spec.ts",
+              "line": 153,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:12:17.699Z",
+    "duration": 90.06499999999994,
+    "expected": 0,
+    "skipped": 15,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,80 @@
+
+Running 76 tests using 1 worker
+
+[1/76] [api] › tests\api\core\api-core-volume.spec.ts:34:5 › Core API volume: Amenity x 60 › create 60 records (6 at a time): all saved, none refused
+[2/76] [api] › tests\api\core\api-core-volume.spec.ts:43:5 › Core API volume: Amenity x 60 › the filtered list total is exactly the number created (and the whole list grew by at least that)
+[3/76] [api] › tests\api\core\api-core-volume.spec.ts:50:5 › Core API volume: Amenity x 60 › search by the shared prefix finds all of them, once each
+[4/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 1 shows each of the rows exactly once
+[5/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 7 shows each of the rows exactly once
+[6/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 10 shows each of the rows exactly once
+[7/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 25 shows each of the rows exactly once
+[8/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 50 shows each of the rows exactly once
+[9/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 99 shows each of the rows exactly once
+[10/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 100 shows each of the rows exactly once
+[11/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Amenity x 60 › walking every page with page size 250 shows each of the rows exactly once
+[12/76] [api] › tests\api\core\api-core-volume.spec.ts:64:5 › Core API volume: Amenity x 60 › page size 1000 returns all of them in one call, quickly
+[13/76] [api] › tests\api\core\api-core-volume.spec.ts:71:5 › Core API volume: Amenity x 60 › sorting by name ascending and descending is correct across pages
+[14/76] [api] › tests\api\core\api-core-volume.spec.ts:78:5 › Core API volume: Amenity x 60 › the totalCount is the same on every page
+[15/76] [api] › tests\api\core\api-core-volume.spec.ts:84:5 › Core API volume: Amenity x 60 › search finds a single row by its full name, by a part of it, and in other capitals
+[16/76] [api] › tests\api\core\api-core-volume.spec.ts:93:5 › Core API volume: Amenity x 60 › a second create of every 5th name is refused - no doubled record appears
+[17/76] [api] › tests\api\core\api-core-volume.spec.ts:100:5 › Core API volume: Amenity x 60 › edit every record (6 at a time): all edits saved and readable
+[18/76] [api] › tests\api\core\api-core-volume.spec.ts:108:5 › Core API volume: Amenity x 60 › deactivate every second record: Active + Inactive filters add up to the total
+[19/76] [api] › tests\api\core\api-core-volume.spec.ts:122:5 › Core API volume: Amenity x 60 › mixed load: 30 reads and 10 edits at the same moment all answer correctly
+[20/76] [api] › tests\api\core\api-core-volume.spec.ts:131:5 › Core API volume: Amenity x 60 › every row can still be read by id
+[21/76] [api] › tests\api\core\api-core-volume.spec.ts:34:5 › Core API volume: Room Category x 60 › create 60 records (6 at a time): all saved, none refused
+[22/76] [api] › tests\api\core\api-core-volume.spec.ts:43:5 › Core API volume: Room Category x 60 › the filtered list total is exactly the number created (and the whole list grew by at least that)
+[23/76] [api] › tests\api\core\api-core-volume.spec.ts:50:5 › Core API volume: Room Category x 60 › search by the shared prefix finds all of them, once each
+[24/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 1 shows each of the rows exactly once
+[25/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 7 shows each of the rows exactly once
+[26/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 10 shows each of the rows exactly once
+[27/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 25 shows each of the rows exactly once
+[28/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 50 shows each of the rows exactly once
+[29/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 99 shows each of the rows exactly once
+[30/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 100 shows each of the rows exactly once
+[31/76] [api] › tests\api\core\api-core-volume.spec.ts:56:7 › Core API volume: Room Category x 60 › walking every page with page size 250 shows each of the rows exactly once
+[32/76] [api] › tests\api\core\api-core-volume.spec.ts:64:5 › Core API volume: Room Category x 60 › page size 1000 returns all of them in one call, quickly
+[33/76] [api] › tests\api\core\api-core-volume.spec.ts:71:5 › Core API volume: Room Category x 60 › sorting by name ascending and descending is correct across pages
+[34/76] [api] › tests\api\core\api-core-volume.spec.ts:78:5 › Core API volume: Room Category x 60 › the totalCount is the same on every page
+[35/76] [api] › tests\api\core\api-core-volume.spec.ts:84:5 › Core API volume: Room Category x 60 › search finds a single row by its full name, by a part of it, and in other capitals
+[36/76] [api] › tests\api\core\api-core-volume.spec.ts:93:5 › Core API volume: Room Category x 60 › a second create of every 5th name is refused - no doubled record appears
+[37/76] [api] › tests\api\core\api-core-volume.spec.ts:100:5 › Core API volume: Room Category x 60 › edit every record (6 at a time): all edits saved and readable
+[38/76] [api] › tests\api\core\api-core-volume.spec.ts:108:5 › Core API volume: Room Category x 60 › deactivate every second record: Active + Inactive filters add up to the total
+[39/76] [api] › tests\api\core\api-core-volume.spec.ts:122:5 › Core API volume: Room Category x 60 › mixed load: 30 reads and 10 edits at the same moment all answer correctly
+[40/76] [api] › tests\api\core\api-core-volume.spec.ts:131:5 › Core API volume: Room Category x 60 › every row can still be read by id
+[41/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Countries › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[42/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Countries › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[43/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Countries › 20 reads at the same moment all answer 200 with the same rows
+[44/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Cities › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[45/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Cities › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[46/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Cities › 20 reads at the same moment all answer 200 with the same rows
+[47/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Currencies › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[48/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Currencies › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[49/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Currencies › 20 reads at the same moment all answer 200 with the same rows
+[50/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Statuses › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[51/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Statuses › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[52/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Statuses › 20 reads at the same moment all answer 200 with the same rows
+[53/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Users › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[54/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Users › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[55/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Users › 20 reads at the same moment all answer 200 with the same rows
+[56/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Product Types › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[57/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Product Types › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[58/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Product Types › 20 reads at the same moment all answer 200 with the same rows
+[59/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Resource Types › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[60/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Resource Types › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[61/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Resource Types › 20 reads at the same moment all answer 200 with the same rows
+[62/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Resources › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[63/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Resources › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[64/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Resources › 20 reads at the same moment all answer 200 with the same rows
+[65/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Amenities › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[66/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Amenities › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[67/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Amenities › 20 reads at the same moment all answer 200 with the same rows
+[68/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Departments › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[69/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Departments › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[70/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Departments › 20 reads at the same moment all answer 200 with the same rows
+[71/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Restriction Groups › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[72/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Restriction Groups › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[73/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Restriction Groups › 20 reads at the same moment all answer 200 with the same rows
+[74/76] [api] › tests\api\core\api-core-volume.spec.ts:148:5 › Core API volume (existing data): Provinces › every page size gives the same set of rows, totalCount matches, and no id is doubled
+[75/76] [api] › tests\api\core\api-core-volume.spec.ts:158:5 › Core API volume (existing data): Provinces › the first page answers in under 3 seconds, a 1000 page in under 8 (10 tries, slowest counts)
+[76/76] [api] › tests\api\core\api-core-volume.spec.ts:164:5 › Core API volume (existing data): Provinces › 20 reads at the same moment all answer 200 with the same rows
+  76 skipped

@@ -1,0 +1,17 @@
+
+Running 12 tests using 1 worker
+
+[1/12] [api] › tests\api\core\api-core-currencies.spec.ts:28:3 › Core API: Currencies › every company currency exists in the reference list with the same code and name
+[2/12] [api] › tests\api\core\api-core-currencies.spec.ts:32:3 › Core API: Currencies › the company currency AED is listed, active, and readable by id
+[3/12] [api] › tests\api\core\api-core-currencies.spec.ts:37:3 › Core API: Currencies › add a currency (created or re-activated)
+[4/12] [api] › tests\api\core\api-core-currencies.spec.ts:38:3 › Core API: Currencies › the same currency (code) as an existing one is refused and not saved twice
+[5/12] [api] › tests\api\core\api-core-currencies.spec.ts:48:3 › Core API: Currencies › search by code and by name finds it
+[6/12] [api] › tests\api\core\api-core-currencies.spec.ts:51:3 › Core API: Currencies › deactivate (DELETE): inactive, record stays, filters follow
+[7/12] [api] › tests\api\core\api-core-currencies.spec.ts:52:3 › Core API: Currencies › unknown id gives 404 on get, edit and delete
+[8/12] [api] › tests\api\core\api-core-currencies.spec.ts:69:5 › Core API: Currencies - values that must be refused (BUG if it saves) › an empty code is refused
+[9/12] [api] › tests\api\core\api-core-currencies.spec.ts:69:5 › Core API: Currencies - values that must be refused (BUG if it saves) › an empty name is refused
+[10/12] [api] › tests\api\core\api-core-currencies.spec.ts:69:5 › Core API: Currencies - values that must be refused (BUG if it saves) › a currency that is not in the reference list is refused
+[11/12] [api] › tests\api\core\api-core-currencies.spec.ts:69:5 › Core API: Currencies - values that must be refused (BUG if it saves) › a code of 2 letters is refused
+[12/12] [api] › tests\api\core\api-core-currencies.spec.ts:69:5 › Core API: Currencies - values that must be refused (BUG if it saves) › a code of 10 letters is refused
+  2 skipped
+  10 passed (9.5s)

@@ -1,0 +1,63 @@
+
+Running 59 tests using 1 worker
+
+[1/59] [api] › tests\api\agent\api-agent-crud.spec.ts:23:3 › Agent API: create, edit, status flow, deactivate › create: 201, status On hold, shown in the list and in the summary
+[2/59] [api] › tests\api\agent\api-agent-crud.spec.ts:36:3 › Agent API: create, edit, status flow, deactivate › GET one: the same data as the list row
+[3/59] [api] › tests\api\agent\api-agent-crud.spec.ts:41:3 › Agent API: create, edit, status flow, deactivate › list filter by name finds the agent
+[4/59] [api] › tests\api\agent\api-agent-crud.spec.ts:49:3 › Agent API: create, edit, status flow, deactivate › edit: name, designation, e-mail and a second market are saved
+[5/59] [api] › tests\api\agent\api-agent-crud.spec.ts:58:3 › Agent API: create, edit, status flow, deactivate › currencies: default exists, a second can be added, the same one twice is refused
+[6/59] [api] › tests\api\agent\api-agent-crud.spec.ts:68:3 › Agent API: create, edit, status flow, deactivate › currencies: the default currency can be changed, a currency can NOT be removed
+[7/59] [api] › tests\api\agent\api-agent-crud.spec.ts:79:3 › Agent API: create, edit, status flow, deactivate › addresses: save and read back
+[8/59] [api] › tests\api\agent\api-agent-crud.spec.ts:87:3 › Agent API: create, edit, status flow, deactivate › credit: set a limit, read it back, add credit
+[9/59] [api] › tests\api\agent\api-agent-crud.spec.ts:97:3 › Agent API: create, edit, status flow, deactivate › payment settings: override, read back, remove the override
+[10/59] [api] › tests\api\agent\api-agent-crud.spec.ts:109:3 › Agent API: create, edit, status flow, deactivate › amendment approval flags are saved
+[11/59] [api] › tests\api\agent\api-agent-crud.spec.ts:116:3 › Agent API: create, edit, status flow, deactivate › wallet: a new agent has a zero balance and an empty ledger
+[12/59] [api] › tests\api\agent\api-agent-crud.spec.ts:123:3 › Agent API: create, edit, status flow, deactivate › status flow: On hold -> Approved -> On hold is refused -> Blocked -> Approved
+[13/59] [api] › tests\api\agent\api-agent-crud.spec.ts:142:3 › Agent API: create, edit, status flow, deactivate › deactivate (DELETE) and activate again, ends inactive and Blocked
+[14/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: empty name
+[15/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: name of only spaces
+[16/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: name of 300 characters
+[17/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: e-mail missing
+[18/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: e-mail not valid
+[19/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: status 0
+[20/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: status 4
+[21/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: status 99
+[22/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: segment 0
+[23/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: segment 3
+[24/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: client type 3
+[25/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: client type -1
+[26/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: country 0
+[27/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: country that does not exist
+[28/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: currency that does not exist
+[29/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: exchange type that does not exist
+[30/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: sales channel that does not exist
+[31/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: account manager that does not exist
+[32/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: credit limit -1
+[33/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: payment term days -1
+[34/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: payment term days 366
+[35/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: payment term type 0
+[36/59] [api] › tests\api\agent\api-agent-crud.spec.ts:182:5 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: payment term type 9
+[37/59] [api] › tests\api\agent\api-agent-crud.spec.ts:190:3 › Agent API: input that must be refused (each check cleans up a stray agent) › create refused: account manager missing (rule: it is required)
+[38/59] [api] › tests\api\agent\api-agent-crud.spec.ts:200:3 › Agent API: input that must be refused (each check cleans up a stray agent) › a body that is not an agent never gives a 500
+[39/59] [api] › tests\api\agent\api-agent-crud.spec.ts:207:3 › Agent API: input that must be refused (each check cleans up a stray agent) › the same agent name twice is allowed (rule), the same login id twice is refused
+[40/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: credit limit -1
+[41/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: credit addition of -5
+[42/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: credit addition of 0
+[43/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: credit addition in a currency the agent does not have
+[44/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: top-up of -5
+[45/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: top-up of 0
+[46/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: top-up in an unknown currency
+[47/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: adjustment of 0
+[48/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: credit settlement of -5
+[49/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: currency with credit limit -1
+[50/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: currency with payment days 366
+[51/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: currency that does not exist
+[52/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: address with a phone that is not a phone number
+[53/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: address with an invalid e-mail
+[54/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: address type 9
+[55/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: address in a country that does not exist
+[56/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: commercial: unknown plan
+[57/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: commercial: unknown tier
+[58/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: payment settings with an unknown gateway
+[59/59] [api] › tests\api\agent\api-agent-crud.spec.ts:254:5 › Agent API: sub-resource input that must be refused › refused: product types that do not exist
+  59 passed (36.2s)

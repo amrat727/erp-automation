@@ -1,0 +1,169 @@
+
+Running 131 tests using 1 worker
+
+[1/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:87:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › a manual line unblocks publishing; the line is listed
+[2/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:95:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › versions: a new quote has none; a version is created with its remarks, number 1 and the line count
+[3/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:103:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › restore: change the line price, restore version 1 (save current first) -> old price back, and the current state is kept as a new version
+[4/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:117:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › restore / versions with ids that do not exist: 404, never 500
+[5/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:124:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › version remarks: 5000 characters and a body that is not JSON never give a 500
+[6/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:129:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › publish: stage becomes Published with a publish time; a second publish is refused
+[7/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:136:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › stage: every stage value is recorded; stage values outside the list are refused
+[8/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:142:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › status: quote statuses Quoted / Accepted are saved; unknown and non-quote ids (Confirmed) are refused
+[9/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:153:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › status / publish / stage on a quote that does not exist: 404
+[10/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:160:3 › resextra: quote workflow (versions, restore, publish, stage, status) on a QA quote › no token: versions, publish, stage and status are refused with 401
+[11/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:165:1 › resextra: restore of a quote version with an empty body never gives a 500
+[12/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:174:3 › resextra: quote itinerary manual lines › every manual kind 1..5 can be added, read back and deleted
+[13/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:185:3 › resextra: quote itinerary manual lines › pricing: the saved sell and cost come back; a new line's cost defaults to its amount
+[14/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell amount -50
+[15/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: cost -10
+[16/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell amount 1e15
+[17/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: cost 1e15
+[18/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: currency that does not exist
+[19/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount type 9
+[20/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: markup type 9
+[21/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: tax scheme 9
+[22/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: commission due 9
+[23/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: FOC -1
+[24/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount amount bigger than the sell amount
+[25/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: discount 150 %
+[26/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: sell tax id that does not exist
+[27/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:197:43 › resextra: quote itinerary manual lines › quote line pricing refused: contract that does not exist
+[28/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:203:3 › resextra: quote itinerary manual lines › BUG PAPI-155 (rule 8 Dec: cost never above sell): quote line pricing sell 50 / cost 90 refused; sell 0 recorded
+[29/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: kind 0
+[30/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: kind 6
+[31/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: kind 99
+[32/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: amount -5
+[33/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: amount 1e15
+[34/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: end before start
+[35/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: service date not a date
+[36/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: adults -1
+[37/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: children -1
+[38/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: 0 people
+[39/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: currency that does not exist
+[40/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: description of 5000 characters
+[41/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:215:39 › resextra: quote itinerary manual lines › quote line add refused: option of a line that does not exist
+[42/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:221:3 › resextra: quote itinerary manual lines › quote line ids that do not exist: pricing / delete / add on unknown quote are 404
+[43/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:228:3 › resextra: quote itinerary manual lines › a line of quote A cannot be priced or deleted through quote B
+[44/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:237:1 › resextra BUG: quote itinerary add without "payload" gives HTTP 500 instead of saving or a 400
+[45/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:245:3 › resextra: reservation itinerary manual lines and totals › totals: two lines (100 + 50) -> payable 150; repricing to 175 -> 225; deleting the 50 line -> 175
+[46/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:260:3 › resextra: reservation itinerary manual lines and totals › every manual kind 1..5 can be added and deleted; new lines are Pending
+[47/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: kind 0
+[48/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: kind 99
+[49/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: amount -5
+[50/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: amount 1e15
+[51/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: end before start
+[52/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: adults -1
+[53/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: currency that does not exist
+[54/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: description of 5000 characters
+[55/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:275:39 › resextra: reservation itinerary manual lines and totals › reservation line add refused: source quote line that does not exist
+[56/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:281:3 › resextra: reservation itinerary manual lines and totals › rule questions (recorded): quote line in 1990, reservation line with 0 people / 50 people on a 2-person booking
+[57/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:289:3 › resextra: reservation itinerary manual lines and totals › reservation line dated outside the stay (before arrival / after departure) is recorded (rule question)
+[58/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:297:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: sell -50 (payable unchanged)
+[59/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:297:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: cost -10 (payable unchanged)
+[60/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:297:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: sell 1e15 (payable unchanged)
+[61/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:297:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: currency ZZZ (payable unchanged)
+[62/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:297:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: markup type 9 (payable unchanged)
+[63/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:297:43 › resextra: reservation itinerary manual lines and totals › reservation line pricing refused: discount bigger than the sell (payable unchanged)
+[64/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:305:3 › resextra: reservation itinerary manual lines and totals › BUG PAPI-155 (rule 8 Dec: cost never above sell): reservation line pricing sell 50 / cost 90 refused; sell 0 recorded
+[65/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:312:3 › resextra: reservation itinerary manual lines and totals › reservation line ids that do not exist: 404; a line of reservation A is not reachable through reservation B
+[66/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:324:1 › resextra BUG: reservation itinerary add without "payload" gives HTTP 500 instead of saving or a 400
+[67/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:330:1 › resextra BUG: reservation itinerary add with only {"kind":1} gives HTTP 500 instead of a 400
+[68/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:338:3 › resextra: travellers on a QA reservation › add lead + guest, edit one, delete one; the list follows
+[69/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: type 2 (not in the type list 1/3/4)
+[70/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: type 0
+[71/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: child (type 3) aged 40
+[72/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: infant (type 4) aged 10
+[73/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: last name empty
+[74/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: first name only spaces
+[75/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: e-mail not valid
+[76/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: phone with letters
+[77/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: date of birth not a date
+[78/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: age 2147483647
+[79/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:356:36 › resextra: travellers on a QA reservation › traveller refused: title of 300 characters
+[80/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:362:3 › resextra: travellers on a QA reservation › traveller: adult aged 3 refused (BUG PAPI-156, rule 8 Dec: adult 18+); html / digits first name recorded
+[81/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:372:3 › resextra: travellers on a QA reservation › traveller ids that do not exist: PUT / DELETE 404; a room of another reservation is not reachable
+[82/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:383:3 › resextra: travellers on a QA reservation › no token: travellers list and add are refused with 401
+[83/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:391:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › receipt 1 AED: posted to 1200 Bank / 1100 AR, statement and payable follow; the void reverses the journal and the totals
+[84/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:430:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › statement totals equal the sum of the live (not voided) transactions: 2 receipts of 1 and 2 AED, one voided
+[85/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount 0 (voided at once if accepted)
+[86/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount -1 (voided at once if accepted)
+[87/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount 0.001 (below the smallest coin) (voided at once if accepted)
+[88/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: currency that does not exist (ZZZ) (voided at once if accepted)
+[89/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: currency other than the booking currency (USD, rule: booking currency only) (voided at once if accepted)
+[90/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: mode 99 (voided at once if accepted)
+[91/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: mode 0 (voided at once if accepted)
+[92/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: type 99 (voided at once if accepted)
+[93/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: account that does not exist (voided at once if accepted)
+[94/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: account that is not a bank account (1200 agent receivables) (voided at once if accepted)
+[95/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: date not a date (voided at once if accepted)
+[96/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: amount as text (voided at once if accepted)
+[97/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: refund (type 2) with nothing received (rule: refund <= received) (voided at once if accepted)
+[98/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: supplier payment (type 3) to a supplier that does not exist (voided at once if accepted)
+[99/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:456:36 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction refused: withheld amount bigger than the amount (voided at once if accepted)
+[100/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:461:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transaction reference of 5000 characters is recorded (no max length in swagger) and voided
+[101/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:465:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › KAN-214 (known bug): a receipt above the amount due (150 on 100 due) is refused (rule: overpayment not allowed)
+[102/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:471:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › transactions on a reservation that does not exist: 404; a body that is not JSON never gives a 500
+[103/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:478:3 › resextra: money transactions on a QA reservation (every receipt voided in the same test) › statement of a reservation that does not exist is 404; no token is 401
+[104/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:490:3 › resextra: documents (render / download / e-mail log) - nothing is sent › documents list: every type has key / label / available, and an unavailable type gives its reason
+[105/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:498:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "itinerary": a real PDF, not empty
+[106/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:498:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "confirmation": a real PDF, not empty
+[107/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:498:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "statement": a real PDF, not empty
+[108/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:498:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "invoice-agent": a real PDF, not empty
+[109/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:498:103 › resextra: documents (render / download / e-mail log) - nothing is sent › render + download "invoice-customer": a real PDF, not empty
+[110/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:507:3 › resextra: documents (render / download / e-mail log) - nothing is sent › render: a type that does not exist / an unavailable type (receipt with no payment) / an empty list are refused
+[111/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:516:3 › resextra: documents (render / download / e-mail log) - nothing is sent › render / download / list on a reservation that does not exist: 404
+[112/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:521:3 › resextra: documents (render / download / e-mail log) - nothing is sent › NEW e-mail log: list is an array on the QA reservation (nothing sent) and on a real reservation (read only)
+[113/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:528:3 › resextra: documents (render / download / e-mail log) - nothing is sent › NEW e-mail retry / attachment / attachment pdf with unknown ids: 404 (400 for a malformed id), never 500, nothing sent
+[114/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:540:3 › resextra: documents (render / download / e-mail log) - nothing is sent › documents e-mail / e-mail draft only on an unknown reservation: refused (4xx), nothing sent
+[115/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:547:3 › resextra: documents (render / download / e-mail log) - nothing is sent › no token: documents, render, e-mail log, retry are refused with 401
+[116/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:554:3 › resextra: customer payment link › GET: payable = the reservation lines minus receipts, in the booking currency
+[117/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:559:3 › resextra: customer payment link › POST create link on a QA reservation: recorded (no payment gateway set up -> a clear 400 is expected), never 500
+[118/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:566:3 › resextra: customer payment link › POST create link when nothing is due (no lines, amount 0) is refused
+[119/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:572:3 › resextra: customer payment link › unknown ids: link on unknown reservation 404, e-mail of an unknown link 404 (nothing sent)
+  1) [api] › tests\api\reservation\api-reservation-extras.spec.ts:572:3 › resextra: customer payment link › unknown ids: link on unknown reservation 404, e-mail of an unknown link 404 (nothing sent) 
+
+    Error: {"title":"Invalid request","status":400,"detail":"Add who the email goes to."}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 400
+
+      574 |     expect((await api.get(`/reservations/${U}/payment-link`)).status()).toBe(404);
+      575 |     expect((await api.raw('POST', `/reservations/${U}/payment-link`)).status()).toBe(404);
+    > 576 |     const e = await api.raw('POST', `/reservations/${r}/payment-link/${U}/email`, { data: {} }); expect(e.status(), (await e.text()).slice(0, 150)).toBe(404);
+          |                                                                                                                                                     ^
+      577 |     expect((await api.raw('POST', `/reservations/${U}/payment-link/${U}/email`, { data: {} })).status()).toBe(404);
+      578 |   });
+      579 |   test('no token: payment link GET / POST / email are 401', async ({ api, anon }) => {
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\reservation\api-reservation-extras.spec.ts:576:149
+
+    Error Context: test-results\reservation-api-reservatio-d24d7-nown-link-404-nothing-sent--api\error-context.md
+
+    Error Context: test-results\reservation-api-reservatio-d24d7-nown-link-404-nothing-sent--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\reservation-api-reservatio-d24d7-nown-link-404-nothing-sent--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\reservation-api-reservatio-d24d7-nown-link-404-nothing-sent--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[120/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:579:3 › resextra: customer payment link › no token: payment link GET / POST / email are 401
+[121/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:587:3 › resextra: feedback form (read + invalid input only) › GET on a QA reservation answers (shape or a clear reason), never 500
+[122/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:594:3 › resextra: feedback form (read + invalid input only) › resextra QUESTION: feedback-form GET on a Pending QA reservation returns 200 (a read should not fail with "nothing was sent")
+[123/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:600:3 › resextra: feedback form (read + invalid input only) › unknown ids: GET / send / link on a reservation that does not exist are 404; link for a traveller that does not exist is refused
+[124/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:612:3 › resextra: reservation amendments (read + unknown ids) › list: shape, filter by a QA reservation gives none, odd take / status values never 500
+[125/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:621:3 › resextra: reservation amendments (read + unknown ids) › a real amendment can be read (GET only) and its can* flags match its status
+[126/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:627:3 › resextra: reservation amendments (read + unknown ids) › quote / reject / complete / GET on an amendment that does not exist: 404
+[127/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:634:3 › resextra: reservation amendments (read + unknown ids) › no token: amendments list / quote are 401
+[128/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:645:3 › resextra: reservation status transitions on a QA reservation with a manual line › walk Pending -> On Request -> Held -> Confirmed -> Ticketed -> Failed -> Pending and record each answer (DMC has no Vouchered)
+[129/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:651:3 › resextra: reservation status transitions on a QA reservation with a manual line › quote-only statuses (Quoted, Accepted) and an unknown id are refused on a reservation
+[130/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:656:3 › resextra: reservation status transitions on a QA reservation with a manual line › Cancelled -> Pending / Confirmed is recorded (Cancelled -> Pending is an open owner question)
+[131/131] [api] › tests\api\reservation\api-reservation-extras.spec.ts:666:3 › resextra: reservation status transitions on a QA reservation with a manual line › status on a reservation that does not exist is 404; no token is 401
+  1 failed
+    [api] › tests\api\reservation\api-reservation-extras.spec.ts:572:3 › resextra: customer payment link › unknown ids: link on unknown reservation 404, e-mail of an unknown link 404 (nothing sent) 
+  1 skipped
+  129 passed (2.7m)

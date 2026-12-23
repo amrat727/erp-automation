@@ -1,0 +1,92 @@
+[
+  {
+    "key": "PB2B-23",
+    "result": "keep",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): almost all fixed. Menu items, list buttons and tabs are Title Case (\"Search & Book\", \"New Booking\", \"Add Sub-Agent\", \"Add User\", \"Export CSV\", \"Start Searching\", \"Modify Search\", \"Search Hotels\"). Home now says \"All Bookings\". Checkout and booking page now say \"Terms & Details\". The Add User dialog title is now \"Add User\", the same as the button. Still not Title Case: (1) on a booking, Cancel Booking dialog, the button reads \"Accept charges and cancel\" (seen on booking #000811); (2) in Modify Booking the option button reads \"Change date, time or participants\"; (3) the Sub-Agents page heading reads \"Sub-agents\" while the menu and button say \"Sub-Agents\".",
+    "shots": ["rt18/PB2B-23-1.png", "rt18/PB2B-23-2.png", "rt18/PB2B-23-3.png"]
+  },
+  {
+    "key": "PB2B-52",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed on screen and in the ERP. Real booking #000811 (Dubai City Tour - Half Day, 11 Feb 2027, 2 adults + child 8 + infant, AED 273.00 on credit). Search: \"2 adults, 1 child, 1 infant\". Checkout header: \"2 adults, 1 child, 1 infant\", traveller rows Adult, Adult, \"Child · 8 yrs\", \"Infant\". Booking page and Bookings list: \"2 adults, 1 child, 1 infant\"; Travellers: Miss Layla Al Suwaidi \"Infant\". Modify Booking > Change date: Adults 2, Children 1, Infants 1, Child 1 age 8. ERP reservation 000811: adult 2, child 1, infant 1, Layla traveller type 4 (Infant); itinerary line infantCount 1. Note for the developer (no visible effect): the requests still carry the baby as a child - POST /checkout sends {\"Type\":\"Child\",\"Age\":0} for the infant and modify-service/departures sends childAges [8,0] with no infant count; the server maps it correctly. Booking cancelled at the end free of charge (refund AED 273.00).",
+    "shots": ["rt18/PB2B-52-1.png", "rt18/PB2B-52-2.png", "rt18/PB2B-52-4.png", "rt18/PB2B-52-5.png", "rt18/PB2B-52-6.png", "rt18/PB2B-52-7.png"]
+  },
+  {
+    "key": "PB2B-57",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): done. On booking #000811 I sent a Special Request (AMD-65, extra pick-up from the hotel lobby); the ERP team quote was sent through the ERP API (Charge AED 52.50, valid 2 days). The booking page now shows a banner \"Quote ready for AMD-65\" with \"Charge: AED 52.50\", the team note, \"Valid until 20 Dec 2026, 08:43\" and the buttons \"Accept & Pay AED 52.50\", \"Decline\", \"Withdraw\". The service line says \"Quote ready · AED 52.50 charge\" instead of \"Cancellation requested\". The optional extras are not there: the Bookings list row and the Dashboard show no badge for the waiting quote. Side note: \"Valid until 20 Dec 2026, 08:43\" and \"Requested ... 08:43\" are UTC times (12:43 in Dubai) - same issue as PB2B-39. I declined the quote (\"AMD-65 Declined by you\", ERP status Declined), nothing was charged.",
+    "shots": ["rt18/PB2B-57-1.png", "rt18/PB2B-57-2.png", "rt18/PB2B-57-3.png"]
+  },
+  {
+    "key": "PB2B-58",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Opened by direct address: /savings, /disruptions, /packages, /quotations, /assistant all stay on their address and show the same message, e.g. \"Savings isn't in your plan - Ask your account manager to add Savings to your plan.\" with \"Back to Home\" (\"Package Builder isn't in your plan\", \"My Quotations isn't in your plan\", \"AI Assistant isn't in your plan\"). No jump to Home. /search/flight still shows \"Flights isn't enabled for your account ... contact your account manager\".",
+    "shots": ["rt18/PB2B-58-1.png", "rt18/PB2B-58-2.png", "rt18/PB2B-58-3.png", "rt18/PB2B-58-4.png", "rt18/PB2B-58-5.png"]
+  },
+  {
+    "key": "PB2B-59",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Accounts > Settle > ticked #000697 (AED 157.50). The bar now says \"1 selected · Total AED 157.50 · Wallet balance AED 0.00\", then \"Online payment isn't available right now — please try again later.\" and \"Not enough in your AED wallet — the balance is AED 0.00. To settle these bookings another way (for example by bank transfer), contact your account manager.\" Pay Online and Pay from Wallet stay disabled, now with the reason. No payment made. (ERP: agent 761 has its own payment override with online payment allowed, company has it off.)",
+    "shots": ["rt18/PB2B-59-1.png", "rt18/PB2B-59-2.png"]
+  },
+  {
+    "key": "PB2B-60",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed as decided. Trip Builder with Dubai City Tour - Half Day (23 Jan 2027, 09:00) and Creekside Heritage Hotel (10-13 Feb 2027): there are no \"Move later\" / \"Move earlier\" arrows any more (0 found). Days read \"Day 1 · Sat 23 Jan 2027\" and \"Day 19 · Wed 10 Feb 2027\", the same after a reload, and the saved quotation QT-000226 keeps 23 Jan 2027 for the tour.",
+    "shots": ["rt18/PB2B-60-1.png", "rt18/PB2B-60-2.png"]
+  },
+  {
+    "key": "PB2B-61",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Save as Quotation: the Valid until date field has min = today (18 Dec 2026). Typing 01-01-2020 shows \"The date can't be in the past — pick today or a later date.\" and Save Quotation stays disabled. The API also refuses it: POST /business/quotes with validUntil 2020-01-01 answers 400 \"\\\"Valid until\\\" can't be in the past — pick today (18 Dec 2026) or a later date.\" (nothing created).",
+    "shots": ["rt18/PB2B-61-1.png"]
+  },
+  {
+    "key": "PB2B-62",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Saved QT-000226 \"Trip for Priya Nair\" with Valid until 28 Dec 2026 and notes \"Hotel with breakfast and a half-day city tour. Price valid until 28 Dec 2026.\". B2B quotation page shows \"Valid until 28 Dec 2026\" and \"NOTES / TERMS\" with the text. Itinerary / PDF shows \"Prepared for Priya Nair · Quoted 18 Dec 2026 · Valid until 28 Dec 2026\" and a NOTES block with the text (the standard TERMS & CONDITIONS follow below). ERP Quotes > QT-000226 > Summary shows \"Valid until 28 Dec 2026\" and \"Notes ...\".",
+    "shots": ["rt18/PB2B-62-1.png", "rt18/PB2B-62-2.png", "rt18/PB2B-62-4.png", "rt18/PB2B-63-1.png"]
+  },
+  {
+    "key": "PB2B-63",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. QT-000226 (tour 23 Jan 2027, hotel 10-13 Feb 2027) > Itinerary / PDF: \"Day 1 · Sat 23 Jan 2027\" for the tour and \"Day 19 · Wed 10 Feb 2027\" for the hotel, the same as Trip Builder. Hotel line: \"2 adults · 10 – 13 Feb 2027 · 3 nights\".",
+    "shots": ["rt18/PB2B-63-1.png"]
+  },
+  {
+    "key": "PB2B-64",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Search > Hotels shows a SPONSORED strip under the tabs (\"Atlantis The Palm - Early bird 20% ... From AED 1,390 / night\", dots \"1 of 2\" / \"2 of 2\"). Search > Activities shows \"SPONSORED Arabian Dunes Tours - Desert safari groups: 10% off for 6 guests or more\". Transfers shows none (no transfer offer is live).",
+    "shots": ["rt18/PB2B-64-1.png", "rt18/PB2B-64-2.png"]
+  },
+  {
+    "key": "PB2B-65",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Contact on the checkout now has Email, Dial code, Mobile, Country, City and Address on all three checkouts: hotel (Creekside Heritage Hotel 10-13 Feb 2027, 2 adults), activity (Dubai City Tour - Half Day 23 Jan 2027) and transfer (DXB Airport to Dubai Hotel - Private Sedan, 18 Feb 2027). Not paid; the cart was emptied.",
+    "shots": ["rt18/PB2B-65-1.png", "rt18/PB2B-65-2.png", "rt18/PB2B-65-3.png"]
+  },
+  {
+    "key": "PB2B-66",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761, window 1500 px): fixed. Transfer DXB to Dubai Marina, 18 Feb 2027, Private Sedan > checkout Details: \"Dubai International Airport (DXB)\" and \"Dubai Marina\" are shown in full (field 266 px, text 266 px, nothing cut), \"Child seat needed\" is fully readable; the same in the Service details popup. Only the service name in the narrow left column of Details is shortened (\"DXB Airport to Dubai ...\"), it is shown in full in the header and Itinerary.",
+    "shots": ["rt18/PB2B-66-1.png", "rt18/PB2B-66-2.png"]
+  },
+  {
+    "key": "PB2B-67",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Transfer DXB Airport to Dubai Hotel - Private Sedan (AED 189.00), 18 Feb 2027 > Terms & Details opens \"Cancellation & Details\" with a table: Booking - 14 Feb 2027 \"No charge\"; 15 - 16 Feb 2027 \"2–3 days before\" 50% (AED 94.50); 17 Feb 2027 \"0–1 days before\" 100% (AED 189.00); 18 Feb 2027 No-show 100% (AED 189.00). Matches the search answer (free until 2027-02-14, 50% / 100% / no-show 100%).",
+    "shots": ["rt18/PB2B-67-1.png"]
+  },
+  {
+    "key": "PB2B-68",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761, browser in India time UTC+5:30): fixed. Dubai City Tour - Half Day, 23 Jan 2027, 2 adults > Terms & Details: one table only - Booking - 19 Jan 2027 \"No charge\"; 20 - 21 Jan 2027 AED 99.75; 22 Jan 2027 - travel date / no-show AED 199.50. No second free-cancellation date and no shifted time. Same as the search answer (free until 2027-01-19, AED 99.75 from 20 Jan, AED 199.50 from 22 Jan).",
+    "shots": ["rt18/PB2B-68-1.png"]
+  },
+  {
+    "key": "PB2B-69",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. I saved QT-000226 from Trip Builder, then set it to Cancelled in the ERP (PUT /quotes/226/status 59, ERP shows Cancelled). Portal: menu Quotations (/quotes) lists #226, #190 and #191 with status \"Cancelled\"; the quote page #226 says \"Cancelled - Our team cancelled this quote — it can't be booked any more.\"; Home tile reads \"QUOTATIONS 3 · 0 open\". GET /business/quotes returns status {name: Cancelled} for all three. (Note: /quotations \"My Quotations\" is a different page and shows \"isn't in your plan\".)",
+    "shots": ["rt18/PB2B-69-1.png", "rt18/PB2B-69-2.png", "rt18/PB2B-69-4.png"]
+  }
+]

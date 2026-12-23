@@ -1,0 +1,92 @@
+
+Running 50 tests using 1 worker
+
+[1/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:31:3 › Supplier API: create, edit, status flow, deactivate › create: 201, the code is made by the system, status On hold, shown in the list
+[2/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:44:3 › Supplier API: create, edit, status flow, deactivate › the create answer and a later GET show the same supplier
+[3/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:52:3 › Supplier API: create, edit, status flow, deactivate › the default currency and service type were saved
+[4/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:59:3 › Supplier API: create, edit, status flow, deactivate › a second supplier cannot use an existing code
+[5/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:73:3 › Supplier API: create, edit, status flow, deactivate › edit On hold: name, legal name and email change and are saved
+[6/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:79:3 › Supplier API: create, edit, status flow, deactivate › the code does not change on edit
+[7/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:84:3 › Supplier API: create, edit, status flow, deactivate › the city is fixed after creation (an edit with another city keeps the old one)
+[8/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:90:3 › Supplier API: create, edit, status flow, deactivate › a stale rowVersion is refused (two people editing the same supplier)
+[9/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:100:3 › Supplier API: create, edit, status flow, deactivate › the audit history shows the edit with the old and the new value
+[10/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:109:3 › Supplier API: create, edit, status flow, deactivate › On hold -> Blocked works
+[11/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:115:3 › Supplier API: create, edit, status flow, deactivate › Blocked -> On hold is refused (SUPPLIER_BLOCKED)
+[12/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:122:3 › Supplier API: create, edit, status flow, deactivate › a Blocked supplier cannot be edited (name, email, legal name stay)
+[13/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:131:3 › Supplier API: create, edit, status flow, deactivate › deactivate (DELETE): 204, the supplier stays in the system as inactive - never removed
+[14/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:140:3 › Supplier API: create, edit, status flow, deactivate › delete twice: the second call is not a server error
+[15/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:144:3 › Supplier API: create, edit, status flow, deactivate › activate on a Blocked supplier: answered cleanly (record what happens)
+[16/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:156:5 › Supplier API: unknown and bad ids › GET detail of an unknown supplier: 404, not a server error
+[17/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:156:5 › Supplier API: unknown and bad ids › GET detail 2 of an unknown supplier: 404, not a server error
+[18/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:162:3 › Supplier API: unknown and bad ids › edit, activate and delete of an unknown supplier: 404
+[19/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:168:3 › Supplier API: unknown and bad ids › bad ids in the path give 4xx, never 5xx (get, edit, delete, activate)
+[20/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › an empty name is refused
+[21/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a name of only spaces is refused
+[22/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a name of 151 characters is refused
+[23/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a legal name of 300 characters is refused
+[24/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › an email that is not an email is refused
+[25/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a city that does not exist is refused
+[26/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › no city is refused
+[27/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › status 0 is refused
+[28/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › status 4 is refused
+[29/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › status 99 is refused
+[30/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › status -1 is refused
+[31/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › status as text is refused
+[32/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a service type that does not exist is refused
+[33/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › no default currency is refused
+[34/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a default currency that does not exist is refused
+[35/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › payment term of 366 days is refused
+[36/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › payment term of -1 days is refused
+[37/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a negative advance is refused
+[38/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › an advance of 101 percent is refused
+[39/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a default currency that is not marked default is refused
+  1) [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a default currency that is not marked default is refused 
+
+    Error: a default currency that is not marked default saved with HTTP 201
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "551 \"Hatta Mountain Adventures LLC\"",
+    + ]
+
+      213 |       for (const s of saved) await retire(api, s.id, l);
+      214 |       expect(res.status(), `HTTP ${res.status()}`).toBeLessThan(500);
+    > 215 |       expect(saved.map((s: any) => `${s.id} ${JSON.stringify(s.name)}`), `${label} saved with HTTP ${res.status()}`).toEqual([]);
+          |                                                                                                                      ^
+      216 |     });
+      217 |   }
+      218 |   test('a name with spaces around it is saved trimmed', async ({ api }) => {
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\supplier\api-supplier-crud.spec.ts:215:118
+
+    Error Context: test-results\supplier-api-supplier-crud-43d35-t-marked-default-is-refused-api\error-context.md
+
+    Error Context: test-results\supplier-api-supplier-crud-43d35-t-marked-default-is-refused-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-api-supplier-crud-43d35-t-marked-default-is-refused-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-api-supplier-crud-43d35-t-marked-default-is-refused-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[40/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:218:3 › Supplier API: create input that must be refused (BUG if it saves) › a name with spaces around it is saved trimmed
+[41/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:225:3 › Supplier API: create input that must be refused (BUG if it saves) › wrong JSON types are refused (name as number, isActive as text, status as array)
+[42/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:234:3 › Supplier API: create input that must be refused (BUG if it saves) › no body, empty object, broken JSON and other content types are refused (4xx)
+[43/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:245:1 › Supplier API: a second supplier with the same name is allowed and gets its own code (rule of 16 Nov; API: DUPLICATE_SUPPLIER_NAME)
+[44/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:260:3 › Supplier API: GET currencies of an unknown supplier is 404 (BUG: 200 empty)
+[45/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:260:3 › Supplier API: GET contacts (paged) of an unknown supplier is 404 (BUG: 200 empty)
+[46/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:260:3 › Supplier API: GET contacts of an unknown supplier is 404 (BUG: 200 empty)
+[47/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:260:3 › Supplier API: GET products of an unknown supplier is 404 (BUG: 200 empty)
+[48/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:260:3 › Supplier API: GET addresses of an unknown supplier is 404 (BUG: 200 empty)
+[49/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:260:3 › Supplier API: GET documents of an unknown supplier is 404 (BUG: 200 empty)
+[50/50] [api] › tests\api\supplier\api-supplier-crud.spec.ts:267:1 › Supplier API: nothing can be added to a Blocked supplier - a new contact is refused (BUG: saved)
+  1 failed
+    [api] › tests\api\supplier\api-supplier-crud.spec.ts:209:5 › Supplier API: create input that must be refused (BUG if it saves) › a default currency that is not marked default is refused 
+  49 passed (1.5m)

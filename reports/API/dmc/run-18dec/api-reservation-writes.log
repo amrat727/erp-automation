@@ -1,0 +1,86 @@
+
+Running 82 tests using 1 worker
+
+[1/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:78:3 › Reservation API: enquiries › create, read back, shown in the list as New
+[2/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:84:3 › Reservation API: enquiries › edit is saved
+[3/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:89:3 › Reservation API: enquiries › note and follow-up are saved, assign to a user works, unknown user is refused
+[4/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:97:3 › Reservation API: enquiries › status: a status that does not exist is refused; Lost needs a reason; Lost with a reason works
+[5/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:107:3 › Reservation API: enquiries › an enquiry that is Lost can be reopened (noted, not asserted)
+[6/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: source missing
+[7/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: source that does not exist
+[8/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: customer e-mail not valid
+[9/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: customer name of 300 characters
+[10/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: subject of 1000 characters
+[11/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: adults -1
+[12/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: children -1
+[13/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: infants -1
+[14/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: 0 travellers in total
+[15/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: travel to before travel from
+[16/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: travel from not a date
+[17/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: budget -5
+[18/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: budget currency that does not exist
+[19/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: agent that does not exist
+[20/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: assigned user that does not exist
+[21/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: priority that does not exist
+[22/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: phone that is not a phone number
+[23/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:122:38 › Reservation API: enquiry input that must be refused › enquiry create refused: message of 100000 characters
+[24/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:125:3 › Reservation API: enquiry input that must be refused › a body that is not an enquiry never gives a 500
+[25/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:136:3 › Reservation API: quotes › create: Draft, Pending status, listed; publish is blocked without a service
+[26/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:145:3 › Reservation API: quotes › edit is saved
+[27/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:151:3 › Reservation API: quotes › status: a status id that does not exist is refused
+[28/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:154:3 › Reservation API: quotes › version and follow-up: create and read back
+[29/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:162:3 › Reservation API: quotes › delete switches the quote off
+[30/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: agent missing
+[31/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: agent that does not exist
+[32/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: currency that does not exist
+[33/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: exchange type that does not exist
+[34/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: date not a date
+[35/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: source 99
+[36/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: name of 300 characters
+[37/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: contact person of 300 characters
+[38/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: a group with -2 people
+[39/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: a group with 100000 people
+[40/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: group type 99
+[41/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: copy of a quote that does not exist
+[42/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:175:38 › Reservation API: quote input that must be refused › quote create refused: SIC without a name
+[43/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:178:3 › Reservation API: quote input that must be refused › a body that is not a quote never gives a 500
+[44/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:191:3 › Reservation API: create, edit, travellers, status, cancel › create: 201, Pending, the reference is a running number, agent and dates come back
+[45/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:201:3 › Reservation API: create, edit, travellers, status, cancel › edit: remarks, client reference and name are saved
+[46/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:207:3 › Reservation API: create, edit, travellers, status, cancel › stale row version: a save with the OLD version is refused
+[47/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:213:3 › Reservation API: create, edit, travellers, status, cancel › travellers: add, edit, delete one; the lead cannot be removed without another lead
+[48/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:226:3 › Reservation API: create, edit, travellers, status, cancel › status values that do not exist are refused
+[49/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:229:3 › Reservation API: create, edit, travellers, status, cancel › status: a reservation without services cannot be Confirmed or Ticketed (v1.0.2 rule), and stays Pending
+[50/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:237:3 › Reservation API: create, edit, travellers, status, cancel › itinerary: an item with bad input is refused, status board and documents list answer
+[51/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:247:3 › Reservation API: create, edit, travellers, status, cancel › cancel: the reservation ends Cancelled and the summary list shows it
+[52/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:254:3 › Reservation API: traveller rules (stand-alone, own reservation) › transactions: bad input is refused, nothing is posted
+[53/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:271:3 › Reservation API: traveller rules (stand-alone, own reservation) › Ticketed on a reservation that has no service is refused
+[54/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:277:3 › Reservation API: traveller rules (stand-alone, own reservation) › traveller input that must be refused: type 99, age -1, age 200, name of 300 characters, empty first name
+[55/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:287:3 › Reservation API: traveller rules (stand-alone, own reservation) › a second lead traveller in the same room is refused (one lead per room)
+[56/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:295:3 › Reservation API: traveller rules (stand-alone, own reservation) › more travellers than the room holds (2 adults, 3 added) is refused
+[57/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:314:3 › Reservation API: reservation input that must be refused (each check cancels a stray) › v1.0.2: travellers sent in the create body are refused (TRAVELLERS_NOT_ON_CREATE) - add them to the room after the save
+[58/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: arrival after departure
+[59/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: arrival not a date
+[60/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: arrival 2027-13-45
+[61/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: arrival in the past (1990)
+[62/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: stay of 400 nights
+[63/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: agent missing
+[64/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: agent that does not exist
+[65/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: currency that does not exist
+[66/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: exchange type that does not exist
+[67/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: branch that does not exist
+[68/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: department that does not exist
+[69/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: quote that does not exist
+[70/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: itinerary source 99
+[71/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: name of 300 characters
+[72/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: remarks of 100000 characters
+[73/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: client reference of 300 characters
+[74/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: no travellers group
+[75/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: a group with 0 adults
+[76/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: a group with -1 adults
+[77/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:320:38 › Reservation API: reservation input that must be refused (each check cancels a stray) › reservation create refused: a group with 100000 adults
+[78/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:325:3 › Reservation API: reservation input that must be refused (each check cancels a stray) › a Blocked (still active) agent cannot get a reservation (rule: Blocked agent = no bookings)
+[79/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:331:3 › Reservation API: reservation input that must be refused (each check cancels a stray) › an On hold agent (never approved) cannot get a reservation
+[80/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:337:3 › Reservation API: reservation input that must be refused (each check cancels a stray) › a body that is not a reservation never gives a 500
+[81/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:340:3 › Reservation API: reservation input that must be refused (each check cancels a stray) › the same reservation name twice is allowed and gets two different references
+[82/82] [api] › tests\api\reservation\api-reservation-writes.spec.ts:347:3 › Reservation API: reservation input that must be refused (each check cancels a stray) › 10 reservations created at the same time all get different references
+  82 passed (1.7m)

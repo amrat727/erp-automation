@@ -1,0 +1,45 @@
+
+Running 40 tests using 1 worker
+
+[1/40] [api] › tests\api\agent\api-agent-other.spec.ts:30:3 › Agent API: login on behalf (delegates) › read: limit per agent, no delegates yet
+[2/40] [api] › tests\api\agent\api-agent-other.spec.ts:35:3 › Agent API: login on behalf (delegates) › grant one delegate, read it back on both sides
+[3/40] [api] › tests\api\agent\api-agent-other.spec.ts:43:3 › Agent API: login on behalf (delegates) › the activity log answers and paging is safe
+[4/40] [api] › tests\api\agent\api-agent-other.spec.ts:46:3 › Agent API: login on behalf (delegates) › an agent cannot be its own delegate
+[5/40] [api] › tests\api\agent\api-agent-other.spec.ts:50:3 › Agent API: login on behalf (delegates) › a delegate that does not exist is refused
+[6/40] [api] › tests\api\agent\api-agent-other.spec.ts:54:3 › Agent API: login on behalf (delegates) › the same delegate twice does not create two lines
+[7/40] [api] › tests\api\agent\api-agent-other.spec.ts:59:3 › Agent API: login on behalf (delegates) › an expiry date in the past is refused
+[8/40] [api] › tests\api\agent\api-agent-other.spec.ts:63:3 › Agent API: login on behalf (delegates) › bad expiry text never gives a 500
+[9/40] [api] › tests\api\agent\api-agent-other.spec.ts:66:3 › Agent API: login on behalf (delegates) › more delegates than the limit is refused
+[10/40] [api] › tests\api\agent\api-agent-other.spec.ts:72:3 › Agent API: login on behalf (delegates) › an empty list removes the delegates
+[11/40] [api] › tests\api\agent\api-agent-other.spec.ts:82:3 › Agent API: supplier access › read: four product groups, nothing customised on a new agent
+[12/40] [api] › tests\api\agent\api-agent-other.spec.ts:87:3 › Agent API: supplier access › save the same state back and read it
+[13/40] [api] › tests\api\agent\api-agent-other.spec.ts:94:3 › Agent API: supplier access › refused: unknown category, unknown inventory, unknown supplier id
+[14/40] [api] › tests\api\agent\api-agent-other.spec.ts:100:3 › Agent API: supplier access › odd bodies never give a 500
+[15/40] [api] › tests\api\agent\api-agent-other.spec.ts:109:3 › Agent API: bank accounts of an agent currency › save two accounts, read them back, exactly one primary
+[16/40] [api] › tests\api\agent\api-agent-other.spec.ts:116:3 › Agent API: bank accounts of an agent currency › two primary accounts are refused
+[17/40] [api] › tests\api\agent\api-agent-other.spec.ts:120:3 › Agent API: bank accounts of an agent currency › refused: no account number, invalid swift, 500 character payee
+[18/40] [api] › tests\api\agent\api-agent-other.spec.ts:127:3 › Agent API: bank accounts of an agent currency › a currency the agent does not have -> 404
+[19/40] [api] › tests\api\agent\api-agent-other.spec.ts:131:3 › Agent API: bank accounts of an agent currency › currency line: active switch, unknown currency, set-default on a currency the agent does not have
+[20/40] [api] › tests\api\agent\api-agent-other.spec.ts:137:3 › Agent API: bank accounts of an agent currency › the default currency cannot be switched off
+[21/40] [api] › tests\api\agent\api-agent-other.spec.ts:145:3 › Agent API: agent tier rank (stand-alone) › a negative tier rank is refused
+[22/40] [api] › tests\api\agent\api-agent-other.spec.ts:155:3 › Agent API: agent tiers › create, list, edit
+[23/40] [api] › tests\api\agent\api-agent-other.spec.ts:165:3 › Agent API: agent tiers › the same tier name twice is refused
+[24/40] [api] › tests\api\agent\api-agent-other.spec.ts:171:3 › Agent API: agent tiers › refused: empty name, name of 300 characters, negative rank
+[25/40] [api] › tests\api\agent\api-agent-other.spec.ts:180:3 › Agent API: agent tiers › assign the tier to an agent, then deleting a tier in use is refused
+[26/40] [api] › tests\api\agent\api-agent-other.spec.ts:192:3 › Agent API: agent tiers › cleanup: delete the tier made here, unknown tier -> 404
+[27/40] [api] › tests\api\agent\api-agent-other.spec.ts:204:3 › Agent API: image upload › a PNG is accepted, the url is on the agent and readable, delete removes it
+[28/40] [api] › tests\api\agent\api-agent-other.spec.ts:213:3 › Agent API: image upload › refused: program, html, script, svg, text, empty file, no file
+[29/40] [api] › tests\api\agent\api-agent-other.spec.ts:220:3 › Agent API: image upload › a program disguised as .png is refused (content is checked)
+[30/40] [api] › tests\api\agent\api-agent-other.spec.ts:224:3 › Agent API: image upload › a PDF is not an image
+[31/40] [api] › tests\api\agent\api-agent-other.spec.ts:228:3 › Agent API: image upload › over the size limit gives a message that names the size
+[32/40] [api] › tests\api\agent\api-agent-other.spec.ts:233:3 › Agent API: image upload › an agent that does not exist -> 404 (upload and delete)
+[33/40] [api] › tests\api\agent\api-agent-other.spec.ts:237:3 › Agent API: image upload › the image of a profile is readable without a login (it is a picture, noted only)
+[34/40] [api] › tests\api\agent\api-agent-other.spec.ts:249:3 › Agent API: invoices, credit requests, company policy (read and bad input only) › create invoice with bad input is refused and no invoice appears
+[35/40] [api] › tests\api\agent\api-agent-other.spec.ts:262:3 › Agent API: invoices, credit requests, company policy (read and bad input only) › cancel / credit note of an invoice that does not exist -> 404
+[36/40] [api] › tests\api\agent\api-agent-other.spec.ts:266:3 › Agent API: invoices, credit requests, company policy (read and bad input only) › invoice export and template answer without a 500; upload of a non-Excel file is refused
+[37/40] [api] › tests\api\agent\api-agent-other.spec.ts:273:3 › Agent API: invoices, credit requests, company policy (read and bad input only) › credit request: resolve with bad bodies on an unknown id gives 404, never 500
+[38/40] [api] › tests\api\agent\api-agent-other.spec.ts:278:3 › Agent API: invoices, credit requests, company policy (read and bad input only) › company agent-credit policy: read, and writes with bad input are refused (policy is never saved with good input)
+[39/40] [api] › tests\api\agent\api-agent-other.spec.ts:295:3 › Agent API: invoices, credit requests, company policy (read and bad input only) › portal content agents list answers
+[40/40] [api] › tests\api\agent\api-agent-other.spec.ts:298:3 › Agent API: invoices, credit requests, company policy (read and bad input only) › internal agents image endpoints are not usable with a normal login
+  3 skipped
+  37 passed (42.8s)

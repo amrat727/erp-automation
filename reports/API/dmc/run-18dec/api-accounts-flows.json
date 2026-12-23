@@ -1,0 +1,4872 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\Dell\\erp-automation\\erp-automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/api/accounts/api-accounts-flows.spec.ts",
+      "--project=api",
+      "--workers=2",
+      "--reporter=json,line"
+    ],
+    "configFile": "C:\\Users\\Dell\\erp-automation\\erp-automation\\playwright.config.ts",
+    "rootDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "login",
+        "name": "login",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/login",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "new-setup",
+        "name": "new-setup",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/new-company.setup.ts/"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "core",
+        "name": "core",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/core",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "system",
+        "name": "system",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/system",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "supplier",
+        "name": "supplier",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/supplier",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "agent",
+        "name": "agent",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/agent",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "contracts",
+        "name": "contracts",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/contracts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "package",
+        "name": "package",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/package",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "quotes",
+        "name": "quotes",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/quotes",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "reservation",
+        "name": "reservation",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/reservation",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "operations",
+        "name": "operations",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/operations",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "crm",
+        "name": "crm",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/crm",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "insights",
+        "name": "insights",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/insights",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "portal-cms",
+        "name": "portal-cms",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/portal-cms",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "e2e",
+        "name": "e2e",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "C:/Users/Dell/erp-automation/erp-automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "consistency",
+        "name": "consistency",
+        "testDir": "C:/Users/Dell/erp-automation/erp-automation/tests/consistency",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "api",
+        "testDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "snapshotDir": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "https://erp.nexgenpilot.com",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "trace": "retain-on-failure",
+          "launchOptions": {
+            "slowMo": 0
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "api"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api\\accounts\\api-accounts-flows.spec.ts",
+      "file": "api/accounts/api-accounts-flows.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Accounts flows: baseline (read-only)",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 154,
+          "column": 6,
+          "specs": [
+            {
+              "title": "record the journal count and the bank 1110 / income balances before any posting",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "baseline",
+                      "description": "{\"count\":285,\"maxId\":592,\"bank\":328.86,\"rev\":0,\"at\":\"2026-12-18T05:56:27.408Z\"} income account 4900, cost 5100, payable 2100"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1287,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:23.811Z",
+                      "annotations": [
+                        {
+                          "type": "baseline",
+                          "description": "{\"count\":285,\"maxId\":592,\"bank\":328.86,\"rev\":0,\"at\":\"2026-12-18T05:56:27.408Z\"} income account 4900, cost 5100, payable 2100"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-6434b74720cefaf5f6db",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 155,
+              "column": 3
+            },
+            {
+              "title": "no token -> 401 on journal list, post, reverse, reports",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1654,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:27.421Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-6783264e5b7dacbf5579",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 163,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: manual journal Dr 1110 bank / Cr income 1.00 AED, posted and reversed",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 172,
+          "column": 15,
+          "specs": [
+            {
+              "title": "post a balanced journal: number JV-<year>-..., lines, base totals, period, source manual, status posted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 494,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:29.093Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cce2e898c04de2d6d673",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 176,
+              "column": 3
+            },
+            {
+              "title": "read back by id gives the same journal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:29.605Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a518be0a15f661922721",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 186,
+              "column": 3
+            },
+            {
+              "title": "it is in the journal list and every filter that matches finds it; filters that do not match leave it out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:29.892Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-641c4974322b3b8fb21a",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 192,
+              "column": 3
+            },
+            {
+              "title": "ledger of 1110 shows the line; running balance and closing add up; trial balance still balances",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 755,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:33.760Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-8b75e7239fbe4c4758cc",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 202,
+              "column": 3
+            },
+            {
+              "title": "edit or delete of a posted journal is refused (no PUT / DELETE), the journal is unchanged",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 764,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:34.532Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-e84475d3cacd5db68014",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 211,
+              "column": 3
+            },
+            {
+              "title": "reverse: a new journal with opposite lines, linked both ways (reversalOfId / reversedById), original marked reversed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 619,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:35.317Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-d9f79eaae00880282629",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 217,
+              "column": 3
+            },
+            {
+              "title": "reverse twice is refused (ALREADY_REVERSED), nothing new created",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 792,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:35.959Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-91fccc34931a8b83984b",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 225,
+              "column": 3
+            },
+            {
+              "title": "after the reversal our two journals net to zero on the bank and income accounts",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 172,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 787,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:36.768Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 172,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-dbb6de69c03924c6d701",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 231,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: dates, closed year and reversal rules",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 240,
+          "column": 6,
+          "specs": [
+            {
+              "title": "BUG PAPI-152 (rule 8 Dec: closed year blocked): a journal dated in a closed year is refused - reversed at once if accepted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "DMC has no closed financial year (checked by GET /accounts/year-end) - nothing to test, and a year is NEVER closed by a test",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 243,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 882,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:37.870Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "DMC has no closed financial year (checked by GET /accounts/year-end) - nothing to test, and a year is NEVER closed by a test",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 243,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-85eec76f8f6c540d1d26",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 241,
+              "column": 3
+            },
+            {
+              "title": "a journal dated 2027-01-05 (open year, future date) goes to January 2027 with a JV-2027 number - reversed at once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "2027-01-05: HTTP 200 {\"journal\":{\"header\":{\"id\":595,\"number\":\"JV-2027-00013\",\"entryDate\":\"2027-01-05\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 939,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:38.770Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "2027-01-05: HTTP 200 {\"journal\":{\"header\":{\"id\":595,\"number\":\"JV-2027-00013\",\"entryDate\":\"2027-01-05\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-37d6b15e0ed8c3e6ef15",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 255,
+              "column": 3
+            },
+            {
+              "title": "a reversal dated BEFORE the journal it reverses is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "reverse dated before entry: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"A reversal can't be dated before the journal it reverses.\",\"errorCode\":\"REVERSAL_DATE\",\"field\":\"date\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1199,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:39.734Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "reverse dated before entry: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"A reversal can't be dated before the journal it reverses.\",\"errorCode\":\"REVERSAL_DATE\",\"field\":\"date\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cca6b7b4002dc75ebb07",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 264,
+              "column": 3
+            },
+            {
+              "title": "reverse with an empty body: refused (Reason required) or dated sensibly (never 0001-01-01), never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "reverse {}: HTTP 400 {\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"Reason\":[\"The Reason field is required.\"]},\"traceId\":\"00-b64a44ac"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1134,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:40.949Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "reverse {}: HTTP 400 {\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"Reason\":[\"The Reason field is required.\"]},\"traceId\":\"00-b64a44ac"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-9a0f23ad66669154840e",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 273,
+              "column": 3
+            },
+            {
+              "title": "a reversal journal cannot itself be reversed (would re-post the original)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "reverse of a reversal: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"JV-2026-00279 is itself a reversal. Post a new journal instead.\",\"errorCode\":\"REVERSAL_OF_REVERSAL\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 871,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:42.130Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "reverse of a reversal: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"JV-2026-00279 is itself a reversal. Post a new journal instead.\",\"errorCode\":\"REVERSAL_OF_REVERSAL\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-0402bbfb298cec207332",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 283,
+              "column": 3
+            },
+            {
+              "title": "the same journal reversed twice at the same time: exactly one reversal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:43.016Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-e9def4d71dd9623336c8",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 295,
+              "column": 3
+            },
+            {
+              "title": "reverseOn before the entry date is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:44.623Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-4669b61e5d84cdd97737",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 306,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: foreign currency and rounding",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 313,
+          "column": 6,
+          "specs": [
+            {
+              "title": "USD journal with rate 3.6725: base = amount x rate rounded to 2 decimals (1.00 USD -> 3.67 AED) - reversed at once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 850,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:44.900Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-c76967fb20a5e0faa5cb",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 315,
+              "column": 3
+            },
+            {
+              "title": "USD 2.45 x 3.6725 = 9.00 AED (8.997625 rounded up) - reversed at once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 894,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:45.766Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-29d84df5205eb245b3a0",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 323,
+              "column": 3
+            },
+            {
+              "title": "USD journal with NO rate takes the default exchange rate of the day (resolve USD->AED, Corporate Rate) - reversed at once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "USD without rate: HTTP 200 {\"journal\":{\"header\":{\"id\":609,\"number\":\"JV-2026-00286\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1113,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:46.704Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "USD without rate: HTTP 200 {\"journal\":{\"header\":{\"id\":609,\"number\":\"JV-2026-00286\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-e0d4159de923367d8c65",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 330,
+              "column": 3
+            },
+            {
+              "title": "mixed line currencies: Dr 1.00 USD @3.6725 / Cr 3.67 AED balance in base - recorded, reversed at once",
+              "ok": true,
+              "tags": [
+                "3.6725"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "mixed line currencies: HTTP 200 {\"journal\":{\"header\":{\"id\":611,\"number\":\"JV-2026-00288\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260676\",\"baseTotal\":3.67,\"reservationId\":null,\"reversalOfId\":null,\"reversedById\":null,\"createdAt\":\"2026"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 912,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:47.832Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "mixed line currencies: HTTP 200 {\"journal\":{\"header\":{\"id\":611,\"number\":\"JV-2026-00288\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260676\",\"baseTotal\":3.67,\"reservationId\":null,\"reversalOfId\":null,\"reversedById\":null,\"createdAt\":\"2026"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a39b221b8eb51c404cc9",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 339,
+              "column": 3
+            },
+            {
+              "title": "amounts with 3 decimals (1.005 / 1.005) are stored with 2 decimals and still balance - recorded, reversed at once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "1.005: HTTP 200 {\"journal\":{\"header\":{\"id\":613,\"number\":\"JV-2026-00290\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260676\",\"baseTotal\":1.01,\"reservationId\":null,\"reversalOfId\":null,\"reversedById\":null,\"createdAt\":\"2026"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 889,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:48.760Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "1.005: HTTP 200 {\"journal\":{\"header\":{\"id\":613,\"number\":\"JV-2026-00290\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260676\",\"baseTotal\":1.01,\"reservationId\":null,\"reversalOfId\":null,\"reversedById\":null,\"createdAt\":\"2026"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-0f138b9152d7b70e80d2",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 349,
+              "column": 3
+            },
+            {
+              "title": "amounts that round to zero (0.001 / 0.001) are refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 267,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:49.671Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-e3b342bfa4368024243d",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 357,
+              "column": 3
+            },
+            {
+              "title": "USD rounding that unbalances in base: 3 x 0.33 USD Dr vs 0.99 USD Cr @3.6725 -> balanced or refused, never posted unbalanced",
+              "ok": true,
+              "tags": [
+                "3.6725"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "rounding: HTTP 200 {\"journal\":{\"header\":{\"id\":615,\"number\":\"JV-2026-00292\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260676\",\"baseTotal\":3.64,\"reservationId\":null,\"reversalOfId\":null,\"reversedById\":null,\"createdAt\":\"2026-12-18T05:56:50.1966376\",\"createdByName\":\"Amrat\",\"voucherType\":1,\"payeeName\":null,\"approvedByName\":n"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 930,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:49.953Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "rounding: HTTP 200 {\"journal\":{\"header\":{\"id\":615,\"number\":\"JV-2026-00292\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 3260676\",\"baseTotal\":3.64,\"reservationId\":null,\"reversalOfId\":null,\"reversedById\":null,\"createdAt\":\"2026-12-18T05:56:50.1966376\",\"createdByName\":\"Amrat\",\"voucherType\":1,\"payeeName\":null,\"approvedByName\":n"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-aef856891d32c7bfed6c",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 361,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: journals that must be refused",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 372,
+          "column": 6,
+          "specs": [
+            {
+              "title": "refused: unbalanced 1.00 / 0.99",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 264,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:50.930Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-7681b9b4a95afcd53f77",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: one line only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 274,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:51.209Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-c057f71c6e2c10355a4f",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: zero amounts on both lines",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:51.496Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-be2df9f51aa1075b6b3f",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: negative debit / negative credit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 274,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:51.780Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-dee430ced767e71f6292",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: a line with debit AND credit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:52.069Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-94e2341a2efa9cfad9d1",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: account that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 294,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:52.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cda8b69857b55e74b21b",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: account id 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:52.657Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-db89ccd4efd76ba64672",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: currency that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 262,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:52.946Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-ed8926e46cee500b2115",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: line currency that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 275,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:53.222Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-dab1b65dcf16016c6cc7",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: exchange rate 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:53.511Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-e407f96bcfc4a563fd1e",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: exchange rate negative",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:53.778Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-1a90798d206ddf52a79c",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: amount 1e15",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 296,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:54.048Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-f5563ac5c5a5795688b7",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: amount as text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:54.362Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-62d81dfe175989987b74",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: no entry date",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 266,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:54.631Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-322022f79d1ba8f1c675",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: entry date 0001-01-01",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 260,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:54.911Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a5b4ed9e977fced6e219",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: entry date 9999-12-31",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 264,
+                      "error": {
+                        "message": "Error: never 500: {\"title\":\"An unexpected error occurred\",\"status\":500}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m500\u001b[39m",
+                        "stack": "Error: never 500: {\"title\":\"An unexpected error occurred\",\"status\":500}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m500\u001b[39m\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts:400:60",
+                        "location": {
+                          "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                          "column": 60,
+                          "line": 400
+                        },
+                        "snippet": " \u001b[90m 398 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m [label\u001b[33m,\u001b[39m body] \u001b[36mof\u001b[39m \u001b[33mBAD\u001b[39m) test(\u001b[32m`refused: ${label}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {\n \u001b[90m 399 |\u001b[39m     \u001b[36mconst\u001b[39m p \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m refusedJ(api\u001b[33m,\u001b[39m body())\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 400 |\u001b[39m     expect(p\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m`never 500: ${p.text.slice(0, 160)}`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m500\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 401 |\u001b[39m     expect(isRefused(p\u001b[33m.\u001b[39mstatus)\u001b[33m,\u001b[39m \u001b[32m`must be refused, got HTTP ${p.status} ${p.text.slice(0, 200)}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 402 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 403 |\u001b[39m   test(\u001b[32m'base currency (AED) with rate 5: refused, or saved with rate 1 (base = amount) - reversed at once if accepted'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ api }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "column": 60,
+                            "line": 400
+                          },
+                          "message": "Error: never 500: {\"title\":\"An unexpected error occurred\",\"status\":500}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: < \u001b[32m500\u001b[39m\nReceived:   \u001b[31m500\u001b[39m\n\n  398 |   for (const [label, body] of BAD) test(`refused: ${label}`, async ({ api }) => {\n  399 |     const p = await refusedJ(api, body());\n> 400 |     expect(p.status, `never 500: ${p.text.slice(0, 160)}`).toBeLessThan(500);\n      |                                                            ^\n  401 |     expect(isRefused(p.status), `must be refused, got HTTP ${p.status} ${p.text.slice(0, 200)}`).toBe(true);\n  402 |   });\n  403 |   test('base currency (AED) with rate 5: refused, or saved with rate 1 (base = amount) - reversed at once if accepted', async ({ api }) => {\n    at C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts:400:60"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:56:55.186Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\accounts-api-accounts-flow-147a6-fused-entry-date-9999-12-31-api\\error-context.md"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\accounts-api-accounts-flow-147a6-fused-entry-date-9999-12-31-api\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\Dell\\erp-automation\\erp-automation\\test-results\\accounts-api-accounts-flow-147a6-fused-entry-date-9999-12-31-api\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "column": 60,
+                        "line": 400
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-6705a5eb8d5b0fb620d3",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: entry date 2026-02-30",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:09.140Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-b121fb26c6424a3521e2",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: entry date in a year with no periods (2030)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:11.928Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cb316c61e34a81510e1b",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: party type 99",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 287,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:12.236Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-8eb5d425760253163d5d",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: agent party that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 297,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:12.541Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-577903182994a88bef10",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: branch that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 273,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:12.855Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-57d427d61123bfbdb53c",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: department that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:13.155Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-868bccbdc0f52f882cbc",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "refused: 21 lines of 0.05 vs 1 line of 1.00 (unbalanced by 0.05)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 261,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:13.445Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-f478b0b0afa47ec4aec5",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 398,
+              "column": 36
+            },
+            {
+              "title": "base currency (AED) with rate 5: refused, or saved with rate 1 (base = amount) - reversed at once if accepted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 870,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:13.735Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a0ec3841368dda1bad38",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 403,
+              "column": 3
+            },
+            {
+              "title": "BUG PAPI-154 (rule 8 Dec: limit prompt): narration of 5000 characters is refused with a limit message, reversed at once if accepted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 254,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:14.621Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-116b3525b332c93544a0",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 408,
+              "column": 102
+            },
+            {
+              "title": "BUG PAPI-154 (rule 8 Dec: limit prompt): narration of 1 MB is refused with a limit message, reversed at once if accepted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1331,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:14.901Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-d16042e46be295589680",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 408,
+              "column": 102
+            },
+            {
+              "title": "same account on both sides (Dr 1110 / Cr 1110): recorded (QUESTION - a no-op journal), reversed at once if accepted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "QUESTION",
+                      "description": "Dr 1110 / Cr 1110: HTTP 200 {\"journal\":{\"header\":{\"id\":619,\"number\":\"JV-2026-00296\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 982,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:16.249Z",
+                      "annotations": [
+                        {
+                          "type": "QUESTION",
+                          "description": "Dr 1110 / Cr 1110: HTTP 200 {\"journal\":{\"header\":{\"id\":619,\"number\":\"JV-2026-00296\",\"entryDate\":\"2026-12-18\",\"ledger\":1,\"source\":1,\"status\":1,\"narration\":\"Bank interest credited - Emirates"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-6f845e6e0e6ea5e5f7db",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 415,
+              "column": 3
+            },
+            {
+              "title": "receivable control account 1200 with no party: recorded (QUESTION), reversed at once if accepted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "QUESTION",
+                      "description": "Dr 1200 (control) without party: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Line 1: 1200 Trade Receivables - Agents is the agents' control account. Choose the agent whose balance this "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 278,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:17.246Z",
+                      "annotations": [
+                        {
+                          "type": "QUESTION",
+                          "description": "Dr 1200 (control) without party: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"Line 1: 1200 Trade Receivables - Agents is the agents' control account. Choose the agent whose balance this "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-8ce178f7f9f87962c2f6",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 420,
+              "column": 3
+            },
+            {
+              "title": "an inactive account is refused (own account \"Petty Cash - Old Deira Office\", switched off, then posted to)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "could not create the account to switch off: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"At least one branch is required\",\"errorCode\":\"CHARTOFACCOUNT_BRANCH_REQUIRED\",\"field\":\"branchIds\"}",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 436,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 1496,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:17.568Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "could not create the account to switch off: HTTP 400 {\"title\":\"Validation failed\",\"status\":400,\"detail\":\"At least one branch is required\",\"errorCode\":\"CHARTOFACCOUNT_BRANCH_REQUIRED\",\"field\":\"branchIds\"}",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 436,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-2e8c3a2ab7a0c0a53b82",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 425,
+              "column": 3
+            },
+            {
+              "title": "bodies that are not objects / lines null never give a 500 and create nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2541,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:19.087Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-78e072e09063840b53ca",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 446,
+              "column": 3
+            },
+            {
+              "title": "reverse: unknown id 404, id 0 / -1 / text refused, bad date refused, never 500",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1497,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:21.650Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-b8969f9f469d975f7b6c",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 452,
+              "column": 3
+            },
+            {
+              "title": "the year-end journal of a closed year is only READ here: still posted, not reversed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "DMC has no closed financial year - no year-end journal to read",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 460,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 808,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:23.162Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "DMC has no closed financial year - no year-end journal to read",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 460,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-ef5b3e58c5c0e35d2f10",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 458,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: report consistency",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 466,
+          "column": 6,
+          "specs": [
+            {
+              "title": "trial balance 2026: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 281,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:23.985Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-8fad4732b4169db3a594",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 468,
+              "column": 5
+            },
+            {
+              "title": "trial balance 2026 without year-end: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:24.282Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-5826b34bc9b716c09609",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 468,
+              "column": 5
+            },
+            {
+              "title": "trial balance 2027: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 309,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:24.622Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-efbdf682549c46894a26",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 468,
+              "column": 5
+            },
+            {
+              "title": "trial balance 2026-2027: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 274,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:24.954Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-083b672281c72f874116",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 468,
+              "column": 5
+            },
+            {
+              "title": "trial balance December 2026: total debit = total credit, closings sum to 0, each row opening + debit - credit = closing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 266,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:25.243Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-56e095803bd1663a6192",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 468,
+              "column": 5
+            },
+            {
+              "title": "trial balance of a closed year includes the year-end close (retained earnings credited), excludeYearEnd leaves it out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "DMC has no closed financial year - no year-end close in any trial balance",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 478,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:25.535Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "DMC has no closed financial year - no year-end close in any trial balance",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 478,
+                            "column": 10
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cdb86466ebb914f0412f",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 476,
+              "column": 3
+            },
+            {
+              "title": "ledger of the bank account: opening + lines = closing, running balance ends on closing, same closing as the trial balance",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:26.391Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-c670d4376cdf3213fe96",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 485,
+              "column": 51
+            },
+            {
+              "title": "ledger of the rev account: opening + lines = closing, running balance ends on closing, same closing as the trial balance",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:26.942Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-75670b026da95514ba0a",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 485,
+              "column": 51
+            },
+            {
+              "title": "ledger of the ar account: opening + lines = closing, running balance ends on closing, same closing as the trial balance",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 614,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:27.501Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-d6383fde06e4137db131",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 485,
+              "column": 51
+            },
+            {
+              "title": "party statement of agent 762 (Corniche Corporate Travel, read-only): opening + debit - credit = closing per currency and lines add up; same as party balances and ageing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:28.140Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-c40dc1f8bca41a058840",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 493,
+              "column": 3
+            },
+            {
+              "title": "ageing: every row buckets + unapplied = balance; party balances total = receivable 1200 balance in base",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "sum party baseBalance 29408.78 vs 1200 closing 29408.78"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 848,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:29.519Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "sum party baseBalance 29408.78 vs 1200 closing 29408.78"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-d2ca440dfbfa0f2e3fb7",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 505,
+              "column": 3
+            },
+            {
+              "title": "ageing without asOf: refused with a clear message (no 0001-01-01 report)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 280,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:30.393Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-8c7338458c033da531cb",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 514,
+              "column": 3
+            },
+            {
+              "title": "a manual receivable posting to the own agent \"Blue Lagoon Travels Pvt Ltd\" shows on the party statement and nets out after the reversal",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1639,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:30.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-0d639988649a2eb7ea07",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 517,
+              "column": 3
+            },
+            {
+              "title": "reservation statement of a real invoiced reservation (read-only): documents match the agent invoices, totals add up",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 957,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:32.355Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-3cf668d98b5b16d107ec",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 530,
+              "column": 3
+            },
+            {
+              "title": "reservation statement: unknown reservation 404, text id refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:33.326Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cea26eb7b6323ab13e96",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 545,
+              "column": 3
+            },
+            {
+              "title": "year-end 2026 view (read-only): closed-by journal shown only for a closed year; profit = revenue - expenses",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1063,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:33.848Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-6ba472f1966e774e8462",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 549,
+              "column": 3
+            },
+            {
+              "title": "profit and loss / balance sheet / general ledger: which report endpoints exist (recorded)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "not in swagger-8dec: /accounts/reports/profit-and-loss -> 404; /accounts/reports/balance-sheet -> 404; /accounts/reports/general-ledger -> 404; /accounts/reports/pnl -> 404"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 962,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:34.924Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "not in swagger-8dec: /accounts/reports/profit-and-loss -> 404; /accounts/reports/balance-sheet -> 404; /accounts/reports/general-ledger -> 404; /accounts/reports/pnl -> 404"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-f25c45247782db61ec4d",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 556,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: recurring journal (inactive template, never run)",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 567,
+          "column": 15,
+          "specs": [
+            {
+              "title": "create an inactive template, it is listed inactive, no journal is posted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 567,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "recurring row: {\"id\":7,\"name\":\"Monthly interest credit - HDFC INR\",\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 5527577\",\"dayOfMonth\":28,\"startDate\":\"2030-01-01\",\"endDate\":\"2030-02-01\",\"nextRunDate\":\"2030-01-28\",\"lastPostedOn\":null,\"lastJournalId\":null,\"lastJournalNumber\":null,\"lastError\":null,\"isActive\":false,\"total\":1,\"lines\":[{\"accountId\":10,\"accountLabel\":\"1110 · Emirates"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1570,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:35.903Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 567,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "recurring row: {\"id\":7,\"name\":\"Monthly interest credit - HDFC INR\",\"narration\":\"Bank interest credited - Emirates NBD December 2026\",\"reference\":\"TT 5527577\",\"dayOfMonth\":28,\"startDate\":\"2030-01-01\",\"endDate\":\"2030-02-01\",\"nextRunDate\":\"2030-01-28\",\"lastPostedOn\":null,\"lastJournalId\":null,\"lastJournalNumber\":null,\"lastError\":null,\"isActive\":false,\"total\":1,\"lines\":[{\"accountId\":10,\"accountLabel\":\"1110 · Emirates"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-855401b80e56ec1734ab",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 570,
+              "column": 3
+            },
+            {
+              "title": "edit is saved and it stays inactive",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 567,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 569,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:37.487Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 567,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-b274b336209c576a369c",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 585,
+              "column": 3
+            },
+            {
+              "title": "delete: recorded (swagger has no DELETE - the template can only be left inactive)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                        "line": 567,
+                        "column": 15
+                      }
+                    },
+                    {
+                      "type": "note",
+                      "description": "DELETE recurring: HTTP 405"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 514,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:38.069Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "C:\\Users\\Dell\\erp-automation\\erp-automation\\tests\\api\\accounts\\api-accounts-flows.spec.ts",
+                            "line": 567,
+                            "column": 15
+                          }
+                        },
+                        {
+                          "type": "note",
+                          "description": "DELETE recurring: HTTP 405"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-3064a09bbeaf404dfcd2",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 592,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: recurring journal input that must be refused",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 600,
+          "column": 6,
+          "specs": [
+            {
+              "title": "recurring refused: unbalanced lines",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:38.597Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-febf22167eb97bb1a9a2",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            },
+            {
+              "title": "recurring refused: no lines",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:38.859Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-4598f6181429afec6902",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            },
+            {
+              "title": "recurring refused: day of month 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:39.131Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-72cb004cff4033ca1b77",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            },
+            {
+              "title": "recurring refused: day of month 32",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:39.393Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-bfd267aa166f42b1ca07",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            },
+            {
+              "title": "recurring refused: end date before start date",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:39.653Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a2116ca1e0c8407e2383",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            },
+            {
+              "title": "recurring refused: empty name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:39.919Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-d82f8bb7e80dbfdb2421",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            },
+            {
+              "title": "recurring refused: unknown account",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 261,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:40.185Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-30d9b87ba59229218163",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            },
+            {
+              "title": "recurring refused: negative amounts",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:40.460Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-06f658cbc7720284d625",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 604,
+              "column": 34
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: agent invoice on the own agent \"Blue Lagoon Travels Pvt Ltd\", cancelled in the same test",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 614,
+          "column": 6,
+          "specs": [
+            {
+              "title": "create 1.00 AED invoice for the own agent -> journal Dr 1200 (party) / Cr income; cancel -> reversal journal, statement back; credit note recorded (KAN-222)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "KAN-222 (known): credit notes after cancel = 0; cancel only reverses journal JV-2026-00300 with 624"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2884,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:40.731Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "KAN-222 (known): credit notes after cancel = 0; cancel only reverses journal JV-2026-00300 with 624"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-82796713bf70c5696f3c",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 615,
+              "column": 3
+            },
+            {
+              "title": "cancelled reservations are offered in \"uninvoiced\" with the full amount to invoice (QUESTION, read-only)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "QUESTION",
+                      "description": "cancelled reservations in uninvoiced: 000471 (Cancelled) toInvoice 220.5; 000482 (Cancelled) toInvoice 441; 000654 (Cancelled) toInvoice 420; 000664 (Cancelled) toInvoice 420; 000675 (Cancelled) toInvoice 420; 000653 (Cancelled) toInvoice 1008; 000663 (Cancelled) toInvoice 1008; 000674 (Cancelled) toInvoice 1008; 000752 (Cancelled) toInvoice 1008; 000797 (Cancelled) toInvoice 1008; 000652 (Cancelled) toInvoice 672; 000662 (Cancelled) toInvoice 672; 000673 (Cancelled) toInvoice 672"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4235,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:43.630Z",
+                      "annotations": [
+                        {
+                          "type": "QUESTION",
+                          "description": "cancelled reservations in uninvoiced: 000471 (Cancelled) toInvoice 220.5; 000482 (Cancelled) toInvoice 441; 000654 (Cancelled) toInvoice 420; 000664 (Cancelled) toInvoice 420; 000675 (Cancelled) toInvoice 420; 000653 (Cancelled) toInvoice 1008; 000663 (Cancelled) toInvoice 1008; 000674 (Cancelled) toInvoice 1008; 000752 (Cancelled) toInvoice 1008; 000797 (Cancelled) toInvoice 1008; 000652 (Cancelled) toInvoice 672; 000662 (Cancelled) toInvoice 672; 000673 (Cancelled) toInvoice 672"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-024f0c99a3cf00f999e8",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 646,
+              "column": 3
+            },
+            {
+              "title": "agent invoice refused: no agent and no reservation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:47.883Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-f12e775f40e16e93feca",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: agent that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:48.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-033b35f10427ecbc43fe",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: reservation that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 248,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:48.453Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-bade1d85571b0fc0044f",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: no lines",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 261,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:48.720Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-3af1fe2dbf30143f1d2e",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: line amount 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 258,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:49.008Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-b0be0b524f959d980b76",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: line amount negative",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 257,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:49.301Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-b741ff9fabc905328640",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: currency that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 256,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:49.578Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-9e986473741e96fe6b49",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: due date before invoice date",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:49.855Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cc1e4e3d1c77235481e7",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: account that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 266,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:50.142Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-2dfc6ead33b522048bc5",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            },
+            {
+              "title": "agent invoice refused: tax that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 265,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:50.451Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-8a0de0710ec48cef4fd3",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 667,
+              "column": 39
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: supplier invoice on the own supplier \"Al Khayma Desert Camp LLC\", cancelled in the same test",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 676,
+          "column": 6,
+          "specs": [
+            {
+              "title": "BUG PAPI-153 (rule 8 Dec): supplier invoice for a BLOCKED supplier is refused; if accepted -> journal Dr cost / Cr payable checked, cancelled at once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "BUG",
+                      "description": "supplier invoice for a Blocked (never approved) supplier: HTTP 400 {\"title\":\"Invalid request\",\"status\":400,\"detail\":\"Al Khayma Desert Camp LLC is blocked, so invoices can't be posted for it.\"}"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:50.733Z",
+                      "annotations": [
+                        {
+                          "type": "BUG",
+                          "description": "supplier invoice for a Blocked (never approved) supplier: HTTP 400 {\"title\":\"Invalid request\",\"status\":400,\"detail\":\"Al Khayma Desert Camp LLC is blocked, so invoices can't be posted for it.\"}"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-6a0729f90a192b09f4e5",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 677,
+              "column": 3
+            },
+            {
+              "title": "supplier invoice refused: supplier that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 240,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:51.113Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-819f936fb7ef44d2eaad",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 715,
+              "column": 39
+            },
+            {
+              "title": "supplier invoice refused: no lines",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:51.369Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a92e8ea7d111631e916a",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 715,
+              "column": 39
+            },
+            {
+              "title": "supplier invoice refused: amount negative",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:51.636Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-c39f025c9dafbd913025",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 715,
+              "column": 39
+            },
+            {
+              "title": "supplier invoice refused: amount 0",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 246,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:51.904Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-fb13e1d4d966abab3614",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 715,
+              "column": 39
+            },
+            {
+              "title": "supplier invoice refused: currency that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 247,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:52.192Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-138e03093222101b8303",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 715,
+              "column": 39
+            },
+            {
+              "title": "supplier invoice refused: reservation that does not exist",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 260,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:52.454Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-ed552d1f514228639713",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 715,
+              "column": 39
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: bank reconciliation, refund payouts, unposted money (reads + invalid input)",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 724,
+          "column": 6,
+          "specs": [
+            {
+              "title": "bank reconciliation of 1110: shape, book balance = ledger of 1110 in AED, statementDate default is not 0001-01-01",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1202,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:52.735Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-cf1a2e02017fe1270511",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 725,
+              "column": 3
+            },
+            {
+              "title": "bank reconciliation of a NON-bank account (income) is refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 256,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:53.951Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-f48eecb53f88ac7eae41",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 733,
+              "column": 3
+            },
+            {
+              "title": "reconciliation writes with invalid input are refused, nothing changes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1953,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:54.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-c6292d6438572bf2e721",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 738,
+              "column": 3
+            },
+            {
+              "title": "refund payouts: list shape, status filter, take; settle unknown ids refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3018,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:56.188Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-19072aae14e3bf8fda17",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 750,
+              "column": 3
+            },
+            {
+              "title": "unposted money: list; post with unknown id / invalid account refused",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1440,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:57:59.221Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-0cbc823a8054b5da347d",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 759,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: exchange rates, revaluation preview, periods (read-only)",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 768,
+          "column": 6,
+          "specs": [
+            {
+              "title": "BUG PAPI-157 (rule 8 Dec): AED->USD is the exact inverse of USD->AED (one rate per pair)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "QUESTION",
+                      "description": "USD->AED 3.6725 (inverted false), AED->USD 0.2722940776 (inverted true), product 1.000000, 1/3.6725 = 0.272294"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 506,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:58:00.676Z",
+                      "annotations": [
+                        {
+                          "type": "QUESTION",
+                          "description": "USD->AED 3.6725 (inverted false), AED->USD 0.2722940776 (inverted true), product 1.000000, 1/3.6725 = 0.272294"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-c8249d6eb6300a687f37",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 769,
+              "column": 3
+            },
+            {
+              "title": "resolve without exchangeTypeId is refused (400) - QUESTION: should it default to the settings default type?",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "QUESTION",
+                      "description": "resolve without exchangeTypeId: HTTP 400 exchangeTypeId, from and to are required."
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 244,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:58:01.199Z",
+                      "annotations": [
+                        {
+                          "type": "QUESTION",
+                          "description": "resolve without exchangeTypeId: HTTP 400 exchangeTypeId, from and to are required."
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-6e3c51ac260cad48d637",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 777,
+              "column": 3
+            },
+            {
+              "title": "revaluation PREVIEW (GET only): shape, net difference = sum of items; no asOf does not answer 0001-01-01",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:58:01.465Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-0d8c483fed33bad607c0",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 782,
+              "column": 3
+            },
+            {
+              "title": "periods 2026 + 2027: 24 months, nothing closed (read-only, never closed / reopened / generated here)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "closed periods: none"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 318,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:58:02.301Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "closed periods: none"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a586428a6f41cfff1f2b",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 790,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Accounts flows: end check",
+          "file": "api/accounts/api-accounts-flows.spec.ts",
+          "line": 799,
+          "column": 6,
+          "specs": [
+            {
+              "title": "only our own journals were added and they net to zero; bank 1110 and income balances moved only by others",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "note",
+                      "description": "start {\"count\":285,\"maxId\":592,\"bank\":328.86,\"rev\":0,\"at\":\"2026-12-18T05:56:27.408Z\"}; now count 317, 1110 328.86, income 0; ours 32 journals (593,594,595,596,597,598,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,622,623,624); others none"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17543,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:58:02.635Z",
+                      "annotations": [
+                        {
+                          "type": "note",
+                          "description": "start {\"count\":285,\"maxId\":592,\"bank\":328.86,\"rev\":0,\"at\":\"2026-12-18T05:56:27.408Z\"}; now count 317, 1110 328.86, income 0; ours 32 journals (593,594,595,596,597,598,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,622,623,624); others none"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "07b9eb26c6305703e9b4-a7f87785630d50b3e21a",
+              "file": "api/accounts/api-accounts-flows.spec.ts",
+              "line": 800,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:56:22.919Z",
+    "duration": 134473.558,
+    "expected": 108,
+    "skipped": 4,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

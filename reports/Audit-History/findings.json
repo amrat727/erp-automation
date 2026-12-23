@@ -1,0 +1,82 @@
+[
+ {
+  "where": "Supplier > Overview (548)",
+  "what": "Supplier detail read gets slower with landmarks x themes x amenities: W Abu Dhabi ~30 s, Arabian Oryx 500/524 after ~2 min; the record page silently falls back to the supplier list.",
+  "jira": "PAPI-176"
+ },
+ {
+  "where": "Agent / Supplier record > History icon",
+  "what": "Record History shows only the main record: agent 761 shows 9 of 26 changes (credit limit, currency, bank, addresses, products missing), supplier 408 shows 2 of 14. Reservation (19/19) and Quote History tab (7/7) are correct.",
+  "jira": "KAN-270"
+ },
+ {
+  "where": "Supplier > Content (548)",
+  "what": "Content was saved 3 times (all 12 photos replaced, EN + AR descriptions sent each time) but Audit History has only the first 'created' entry; photo and description changes are never recorded, not even on create.",
+  "jira": "KAN-271"
+ },
+ {
+  "where": "Supplier > Overview (548), every detail save",
+  "what": "Unchanged amenities / themes / landmarks / sales channels are logged on every save ('updated amenity 6 rows', '11 removed' then '11 added', sales channel removed + created), which floods the history (180 entries for one new supplier).",
+  "jira": "KAN-272"
+ },
+ {
+  "where": "Supplier > Overview, list fields",
+  "what": "List changes only say '8 added' / '11 removed' - not WHICH theme, landmark or amenity was added or removed.",
+  "jira": "KAN-272"
+ },
+ {
+  "where": "Supplier > Financials > Bank",
+  "what": "Bank entry shows 'SupplierCurrency: 462' (internal id) instead of the currency (UAE Dirham).",
+  "jira": "KAN-273"
+ },
+ {
+  "where": "Supplier > Overview / Documents",
+  "what": "Document changes show the stored file path ('/uploads/suppliers/<32 hex>.pdf') and the profile photo its full Cloudinary URL, instead of a file name or a link.",
+  "jira": "KAN-273"
+ },
+ {
+  "where": "Audit API (child entries)",
+  "what": "Address, currency, bank, content and documents entries have entityLabel null; theme / landmark / amenity entries have an empty entityId. The UI shows 'updated address' without saying Primary or Correspondence.",
+  "jira": "KAN-274"
+ },
+ {
+  "where": "Accounts > Journals / Contra / Payment / Receipt Vouchers",
+  "what": "All 4 screens show the SAME 405 entries: the history is not filtered by voucher type, so Payment Vouchers shows journal and receipt changes too.",
+  "jira": "asked owner (may be by design)"
+ },
+ {
+  "where": "Accounts > Journals, Vouchers, Agent Invoices; Contracts; Resource Mapping",
+  "what": "Entries say \"Amrat created / updated this record\" with no voucher, invoice or contract number, so you cannot tell WHICH record changed.",
+  "jira": "KAN-274"
+ },
+ {
+  "where": "Accounts, Contracts, Quotes, Agent Invoices",
+  "what": "Internal ids shown as values: Financial period 36, Reversed by 532, Source 207, Cancelled by 33, Approved by 33, Agent invoice 51, Service contract 217, Service promotion 51; internal field \"Created by name\" also listed.",
+  "jira": "KAN-273"
+ },
+ {
+  "where": "Accounts > Recurring Journals",
+  "what": "\"Lines\" shows raw JSON ([{\"accountId\":10,\"debit\":1,...,\"partyId\":null}]) instead of account names and amounts.",
+  "jira": "KAN-273"
+ },
+ {
+  "where": "System > Users",
+  "what": "Avatar changes show the full image URL, and one shows a whole base64 image blob (data:image/jpeg;base64,...); field name typo \"Theme bg patten\" (pattern), and it is an internal setting name.",
+  "jira": "KAN-273, KAN-275"
+ },
+ {
+  "where": "Agents",
+  "what": "One credit-limit change is logged twice in two formats: \"updated currency 251000.00 -> 26000\" and \"updated credit, Credit line changed AED 251,000.00 -> AED 26,000.00\".",
+  "jira": "KAN-275"
+ },
+ {
+  "where": "Supplier list Audit History",
+  "what": "Supplier 548 service types: my own reset save (22:28 IST) set 20 types; the audit recorded it correctly (entry 58648) and the restore at 23:17. Not a bug - shows the audit works.",
+  "jira": "n/a"
+ },
+ {
+  "where": "Excursion Setup, Service Accounts, Amendment Requests, Configurations, Bank Reconciliation",
+  "what": "No Audit History anywhere on these screens that change data.",
+  "jira": "KAN-276"
+ }
+]

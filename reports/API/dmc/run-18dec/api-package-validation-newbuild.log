@@ -1,0 +1,84 @@
+
+Running 46 tests using 1 worker
+
+[1/46] [api] › tests\api\package\api-package-validation.spec.ts:64:3 › Package API - reading › list answers 200 with packages that have a name, dates and a type
+[2/46] [api] › tests\api\package\api-package-validation.spec.ts:73:3 › Package API - reading › service options list contracted products with a category and supplier
+[3/46] [api] › tests\api\package\api-package-validation.spec.ts:79:3 › Package API - reading › unknown package id answers 404 on read, edit, delete
+[4/46] [api] › tests\api\package\api-package-validation.spec.ts:84:3 › Package API - reading › no token: list and detail are refused (401)
+[5/46] [api] › tests\api\package\api-package-validation.spec.ts:93:3 › Package API - create, read back, edit, delete (own package) › create a 3-night contracted package (hotel + transfer + tour) - 2xx (or switch our own one of last run back on)
+[6/46] [api] › tests\api\package\api-package-validation.spec.ts:106:3 › Package API - create, read back, edit, delete (own package) › read back: every field is stored as sent
+[7/46] [api] › tests\api\package\api-package-validation.spec.ts:120:3 › Package API - create, read back, edit, delete (own package) › the new package shows in the list
+[8/46] [api] › tests\api\package\api-package-validation.spec.ts:124:3 › Package API - create, read back, edit, delete (own package) › edit: 4 nights and 2-6 guests are stored
+[9/46] [api] › tests\api\package\api-package-validation.spec.ts:130:3 › Package API - create, read back, edit, delete (own package) › highlights: replaced, not added to
+[10/46] [api] › tests\api\package\api-package-validation.spec.ts:135:3 › Package API - create, read back, edit, delete (own package) › policies: cancellation rules are stored
+  1) [api] › tests\api\package\api-package-validation.spec.ts:135:3 › Package API - create, read back, edit, delete (own package) › policies: cancellation rules are stored 
+
+    Error: {"title":"Validation failed","status":400,"detail":"A Contracted package cancels service by service, under each service's contract or the supplier's terms — only a Static package has cancellation rules of its own.","errorCode":"CANCELLATION_STATIC_ONLY","field":"cancellationRules"}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 300
+    Received:   400
+
+      136 |     const rules = [{ fromDaysBefore: 30, toDaysBefore: 15, chargeType: 'Percentage', value: 25 }, { fromDaysBefore: 14, toDaysBefore: 0, chargeType: 'Percentage', value: 100 }];
+      137 |     const r = await api.send('PUT', `/packages/${id}/policies`, { inclusions: ['4 nights in a Courtyard Room'], exclusions: ['Tourism Dirham fee'], cancellationPolicy: '25% from 30 days, 100% inside 14 days', cancellationRules: rules, termsAndConditions: null });
+    > 138 |     expect(r.status(), await r.text()).toBeLessThan(300);
+          |                                        ^
+      139 |     const p = await (await api.get(`/packages/${id}`)).json();
+      140 |     expect(p.cancellationRules.length).toBe(2);
+      141 |     expect(p.cancellationRules.map((x: any) => x.value).sort()).toEqual([100, 25]);
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\package\api-package-validation.spec.ts:138:40
+
+    Error Context: test-results\package-api-package-valida-462ee-ncellation-rules-are-stored-api\error-context.md
+
+    Error Context: test-results\package-api-package-valida-462ee-ncellation-rules-are-stored-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\package-api-package-valida-462ee-ncellation-rules-are-stored-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\package-api-package-valida-462ee-ncellation-rules-are-stored-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[11/46] [api] › tests\api\package\api-package-validation.spec.ts:143:3 › Package API - create, read back, edit, delete (own package) › services: replacing the list swaps the city tour for the desert safari
+[12/46] [api] › tests\api\package\api-package-validation.spec.ts:149:3 › Package API - create, read back, edit, delete (own package) › delete: the package is gone (404) or switched off
+[13/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: empty name
+[14/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: name of spaces only
+[15/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: name of 300 characters
+[16/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: end date before start date
+[17/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: package already ended (Jan 2025)
+[18/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: minimum guests above maximum (5 > 2)
+[19/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: 0 guests minimum
+[20/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: negative maximum guests
+[21/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: 0 nights
+[22/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: negative nights
+[23/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: 400 nights
+[24/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: book-before days negative
+[25/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: currency that does not exist
+[26/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: city that does not exist
+[27/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: no city at all
+[28/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: Static price with a negative base price
+[29/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: Static price with no base price
+[30/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: unknown pricing type 9
+[31/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: unknown package type 9
+[32/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: service product that does not exist
+[33/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: service category 9 (not in the list)
+[34/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: service on day 0
+[35/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: service on day 10 of a 3-night package
+[36/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: hotel for 5 nights in a 3-night package
+[37/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: hotel with 0 nights
+[38/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: transfer time 25:99
+[39/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: hotel product sent as an excursion (category mismatch)
+[40/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: cancellation charge of 150 %
+[41/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: cancellation charge negative
+[42/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: cancellation band upside down (from 5 to 30 days)
+[43/46] [api] › tests\api\package\api-package-validation.spec.ts:196:5 › Package API - bad input is refused › refused: cancellation bands overlap
+[44/46] [api] › tests\api\package\api-package-validation.spec.ts:204:3 › Package API - bad input is refused › an empty body is refused with 400
+[45/46] [api] › tests\api\package\api-package-validation.spec.ts:208:3 › Package API - bad input is refused › services PUT on an unknown package answers 404
+[46/46] [api] › tests\api\package\api-package-validation.spec.ts:214:3 › Package API - existing packages are not touched › the owner's packages still read back unchanged after the run (read only)
+  1 failed
+    [api] › tests\api\package\api-package-validation.spec.ts:135:3 › Package API - create, read back, edit, delete (own package) › policies: cancellation rules are stored 
+  2 did not run
+  43 passed (21.4s)

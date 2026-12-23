@@ -1,0 +1,601 @@
+[
+  {
+    "key": "KAN-220",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own reservation 000810 (Kapoor family, 22-25 Mar 2027): the hotel line was moved to 23-25 Mar (2 nights) and saved: the API answered 200, cost 1,323.00 became 982.80. It was then moved back to 22-25 Mar. On screen, the hotel date field in the itinerary grid opens a check-in / check-out calendar.",
+    "shots": [
+      "reports/Jira/rt18/KAN-288-2.png"
+    ]
+  },
+  {
+    "key": "KAN-288",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810 > Itinerary > hotel calendar. The hint says \"3 nights - pick check-in, then check-out\". 1st click on 23 Mar: the title changes to \"Select check-out\". 2nd click on 26 Mar: the line shows \"23 Mar - 26 Mar\" and \"Save 1 change\" appears. The change was not saved.",
+    "shots": [
+      "reports/Jira/rt18/KAN-288-0.png",
+      "reports/Jira/rt18/KAN-288-2.png"
+    ]
+  },
+  {
+    "key": "KAN-289",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own quote QT-000222 published (stage Published), then the Evening Desert Safari line was deleted: the stage went back to Draft at once. History shows \"Stage Published -> Draft\".",
+    "shots": []
+  },
+  {
+    "key": "KAN-291",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): QT-000222 > Document > Print / PDF: the last line now shows the company contact from Content Studio > Branding (support e-mail and +971 4 555 0100). \"ops@agency.example\" and \"+91 98200 11223\" are gone.",
+    "shots": [
+      "reports/Jira/rt18/KAN-291-1.png"
+    ]
+  },
+  {
+    "key": "KAN-292",
+    "result": "reopen",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Dates are fixed: one format everywhere (\"15 - 18 Mar 2027\", \"Day 1 - 15 Mar 2027\", \"16 Mar 2027\"). Still missing: the hotel line has no meal plan. \"Courtyard Room - 1 x Double - Bastakiya Courtyard Hotel 15 - 18 Mar 2027 - 3 nights - 2 guests AED 1,134.00\", although the line is Room Only (price breakdown mealPlanCode RO). Expected: the meal plan (Room Only) is printed on the hotel line.",
+    "shots": [
+      "reports/Jira/rt18/KAN-291-1.png"
+    ]
+  },
+  {
+    "key": "KAN-293",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): QT-000222 published at 12:36 PM, changed, and published again at 12:59 PM (IST). History > Published at: \"18 Dec 2026, 12:36 PM -> 18 Dec 2026, 12:59 PM\". Both values are local time now.",
+    "shots": [
+      "reports/Jira/rt18/KAN-293-1.png"
+    ]
+  },
+  {
+    "key": "KAN-294",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Window 1500 px, reservation 000810 > Itinerary: COST and SELL columns are both visible and nothing lies under the header icons; the agent name ends in \"Ar...\". After changing a price on quote QT-000224 the button reads \"Save all Ctrl+S\" (no more Mac sign). Not part of this ticket, raised separately: the header TOTAL is now cut to \"AED 2,...\" at 1500 px.",
+    "shots": [
+      "reports/Jira/rt18/KAN-294-1.png",
+      "reports/Jira/rt18/KAN-294-2.png"
+    ]
+  },
+  {
+    "key": "KAN-295",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 (4 nights): Dubai hotel set to 9 nights is refused with 400 INVALID_STAY_NIGHTS, \"Service 1: Courtyard Room is 9 nights from day 1, past the package's 4 nights - from day 1 it can be 4 nights at most.\" Nothing saved.",
+    "shots": []
+  },
+  {
+    "key": "KAN-296",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own reservation 000810 (2 adults + 1 child) changed to 3 adults. \"to check\" now lists \"Check the travellers on the products - 4 products are booked for fewer people than the reservation (3 adults, 1 child)\". Set back to 2 adults afterwards.",
+    "shots": [
+      "reports/Jira/rt18/KAN-296-1.png"
+    ]
+  },
+  {
+    "key": "KAN-297",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810: Sell \"-50\" on the City Tour line stays \"-50\" with the message \"The price cannot be negative\" and no Save button. Travellers > Add Traveller, birth date 14 May 2030: the date stays and shows \"Birth date cannot be in the future\". Nothing saved.",
+    "shots": [
+      "reports/Jira/rt18/KAN-297-1.png",
+      "reports/Jira/rt18/KAN-297-2.png"
+    ]
+  },
+  {
+    "key": "KAN-298",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Package 90 added to new own quote QT-000222 (2 adults, 15 Mar 2027): hotel line \"Courtyard Room - 1 x Double\", AED 1,134.00, which matches the Double rate. Before, it was 2 x Single, AED 2,041.20.",
+    "shots": []
+  },
+  {
+    "key": "KAN-299",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Static package 89 (base price AED 1,325.50 per person) added to own quote QT-000224 (2 adults, 10 Mar 2027): the line is sold at AED 2,651.00 (= 2 x 1,325.50), with cost 1,134.00.",
+    "shots": []
+  },
+  {
+    "key": "KAN-300",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Package preview and package list now warn. Package 89 with 1 adult: \"is for 2 to 4 guests - this trip has 1\". Package 90 for 10 Jul 2027: \"is sold for travel from 1 Mar 2027 to 31 Mar 2027 - this trip starts 10 Jul 2027\". Package 90 for today: also \"is booked at least 3 days before travel - 18 Dec 2026 is 0 days away\". The list for a 2-night stay adds \"is 3 nights - this stay is 2 nights\". The add call takes a startDate.",
+    "shots": []
+  },
+  {
+    "key": "KAN-302",
+    "result": "reopen",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): The hotel part is fixed: new own reservation 000810 from package 90, 22-25 Mar 2027, 2 adults + 1 child. The hotel is added as \"Courtyard Room - 1 x Triple\" AED 1,323.00 and all 4 services are for 2 adults + 1 child. BUT the new \"to check\" item is wrong: on every package reservation it says \"Add the hotel - The reservation came from a package, but no hotel is on its itinerary\", although the hotel IS on the itinerary. Seen on 000810 (Courtyard Room), 000693 (Courtyard Room) and 000695 (Courtyard Room + Wonderful Room). Expected: this item shows only when no hotel line exists.",
+    "shots": [
+      "reports/Jira/rt18/NEW-tocheck-hotel.png"
+    ]
+  },
+  {
+    "key": "KAN-303",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 > Services > Edit > Add Services > Excursion > Day 4 > Dubai > Dhow Cruise Dinner - Dubai Marina > Next. Start time 25:99 shows \"Enter a time like 2:30 PM\" and \"Add 1\" stays disabled. Nothing saved.",
+    "shots": [
+      "reports/Jira/rt18/KAN-303-1.png"
+    ]
+  },
+  {
+    "key": "KAN-304",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810, transfer line 534 > Service voucher > View: VCH-000810-534 now prints \"Start time 14:30\", \"Pick-up DXB\" and \"Drop-off Bastakiya Courtyard Hotel\".",
+    "shots": [
+      "reports/Jira/rt18/KAN-304-1.png"
+    ]
+  },
+  {
+    "key": "KAN-308",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Reservation 000810 > Itinerary > open the transfer line, window 1500 px: the start time shows \"02:30 PM\" in full, not cut.",
+    "shots": [
+      "reports/Jira/rt18/KAN-308-1.png"
+    ]
+  },
+  {
+    "key": "KAN-309",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Package 93 added to own quote QT-000225 and package 90 to own reservation 000810: the transfer lines now have startTime (11:00 / 14:30), pickupPoint and dropoffPoint filled, e.g. \"Bastakiya Courtyard Hotel\" -> \"W Abu Dhabi - Yas Island\". The service details show them too.",
+    "shots": []
+  },
+  {
+    "key": "KAN-310",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93: Dubai hotel 3 nights from day 1 plus Abu Dhabi hotel from day 3 is refused with 400 INVALID_STAY_NIGHTS, \"Services 1 and 2: Courtyard Room and Wonderful Room both take night 3 - a guest sleeps in one hotel a night.\" Nothing saved.",
+    "shots": []
+  },
+  {
+    "key": "KAN-311",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 > remove Abu Dhabi from Cities: refused with 400 CITY_IN_USE, \"Abu Dhabi still has Wonderful Room, Abu Dhabi City Tour ... in the package - remove them on the Services tab first, or keep the city.\" Package unchanged.",
+    "shots": []
+  },
+  {
+    "key": "KAN-312",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, company DMC): Own package 93 > Services > Edit, Dubai hotel set to 1 night: the screen shows \"Night 2 has no hotel - guests then book it themselves.\" Saving is still allowed, as the ticket said a full block may not be wanted. Not saved. Note: the API itself (PUT services / publish) returns no warning, only the screen.",
+    "shots": [
+      "reports/Jira/rt18/KAN-312-1.png"
+    ]
+  },
+  {
+    "key": null,
+    "result": "new",
+    "summary": "Reservation header at 1500 px: TOTAL is cut to \"AED 2,...\" and the agent to \"Ar...\" - neither can be read",
+    "description": "Screen: Reservation > header | Severity: Low\nSteps: window 1500 px wide (Windows, side menu open). Open a reservation, e.g. 000810 (total AED 2,167.73, agent Arabian Gulf Holidays LLC).\nActual: the header shows TOTAL \"AED 2,...\" and AGENT \"Ar...\". The total of the booking cannot be read without opening Pricing, and the agent name is only 2 letters. There is free space in the header row (the title area is wide).\nExpected: the total is always shown in full (it is the most important figure), and the agent name is readable (wrap or use the free space). Seen after the KAN-294 fix, build d6d347b6, company DMC, 18 Dec 2026.",
+    "shots": [
+      "reports/Jira/rt18/KAN-294-1.png"
+    ],
+    "epic": "KAN-14",
+    "labels": [
+      "automation",
+      "ui-text"
+    ],
+    "priority": "Medium"
+  },
+  {
+    "key": "KAN-190",
+    "result": "comment",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), screen 1366x768. Fixed: Add Account (Chart of Accounts), Add Landmark, Add Resource Type and Add Department now open at 600 px (Department was 444 px). Their inputs are 40 px and the Save / Cancel buttons are the same size as Add State. List rows / header are 43 / 46 px on States, Contracts, Exchange Rates and Packages, like the standard. The toolbar Add button is 37 px on Flex 1 and Flex 5 (was 39 px). Still wider than 600 px: Add Enquiry 900 px, Add Question (Feedback Questions) 900 px, Add Journal 1200 px. The developer also says these are left open, waiting for a product owner decision. Please decide whether these 3 stay wide. Also seen: on Flex 1 list rows are 55 px and the header 44 px (standard 43 / 46).",
+    "shots": [
+      "reports/Jira/rt18/KAN-190-1.png",
+      "reports/Jira/rt18/KAN-190-2.png"
+    ]
+  },
+  {
+    "key": "KAN-241",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Contract 180 'Atlantis The Palm 2026-27 Net', section Rules: check-in 03:00 PM and check-out 11:00 AM are now greyed out (read-only) with the hint 'The hotel's time (Supplier > Overview)'. 11:00 AM is the supplier's time (it was 12:00). Own contract 217 (Bastakiya Courtyard, supplier 14:00 / 12:00) shows the same read-only fields. API check on own contract 217: saving check-in 15:00 is refused with 400 'The check-in time is the hotel's (14:00, Supplier > Overview). Change it there.' Nothing changed. Note: the API still stores the old 12:00 check-out on contract 180 and 15:00 check-in on contract 182 (Rove, supplier 14:00). The screen shows the supplier's time, so this is only old data.",
+    "shots": [
+      "reports/Jira/rt18/KAN-241-180.png",
+      "reports/Jira/rt18/KAN-241-217.png"
+    ]
+  },
+  {
+    "key": "KAN-249",
+    "result": "comment",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), read-only. On screen: transfer product 'DXB Airport to Dubai Hotel - Private Sedan' (supplier 404 Desert Falcon) now has a 'Landmarks served' field (empty). Its contract 183 has a 'Route prices' section with Transfer product, Season, Add / Edit / Remove Season and the hint 'serves no landmarks yet. Tag the landmarks it serves under Products > ... > Landmarks served (at least two) to price its routes'. Not checked: filling the grid (A>B fills B>A, amber override, Copy grid from season), approval, and agent portal search prices / 'No offers' for an empty cell. That needs saving landmarks and a route grid on a real supplier's product and contract, plus a contract approval. There is no own transfer product to use, so these were not saved.",
+    "shots": [
+      "reports/Jira/rt18/KAN-249-1.png",
+      "reports/Jira/rt18/KAN-249-2.png"
+    ]
+  },
+  {
+    "key": "KAN-250",
+    "result": "comment",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), read-only. On screen (contracts 180 and 217): a 'Group rates' section below Rates, with 'Group from (rooms)' (0), the text 'No group rates. Copy the normal rates to start from them, or add a row.' and the buttons 'Copy Normal Rates' and 'Add Group Rate'. Rate Check API on own hotel 547 (Courtyard Room, single, 10 Feb 2027, 2 nights) with no group rows: 1 room = 720 room total, 5 rooms = 3600 (5 x normal); groupFrom is null. Correct while there are no group rows. Not checked: the group price itself (5 rooms at the group price, 'Group rates (from 5 rooms)' in Rate Check, the portal 'Group rate' condition) and the validation (Group from 0-100, rows inside validity, refused on non-hotel contracts). These need group rows saved on contract 217. A contract save rewrites its 42 rate rows and needs a new approval, so the change could not be fully undone. Not done.",
+    "shots": [
+      "reports/Jira/rt18/KAN-250-1.png"
+    ]
+  },
+  {
+    "key": "KAN-251",
+    "result": "comment",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). System > Configurations > Search limits shows the defaults: hotel adults / room 10, children / room 6, rooms 9, activity adults 20, children 9, transfer adults 20, children 9. API (agent 761): hotel 10 adults = 200. Hotel 11 adults = 400 'At most 10 adults per room can be searched for a hotel.' Hotel 2 adults + 7 children = 400 'At most 6 children per room ...'. 10 rooms = 400 'At most 9 rooms ...'. Activity 21 adults = 400 'At most 20 adults can be searched for an activity.' Activity 10 children = 400 'At most 9 children ...'. ERP Product Search > Hotel > Rooms & Guests: the adults '+' stops at 10 and is then disabled. Not checked, because the limits must not be changed on DMC: saving a lower value (e.g. 3), the range message for 0 / 21, the portal note 'Up to 3 adults ...', and transfer searches.",
+    "shots": [
+      "reports/Jira/rt18/KAN-251-1.png",
+      "reports/Jira/rt18/KAN-251-2.png"
+    ]
+  },
+  {
+    "key": "KAN-270",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Agent > Sahil Chauhan (761) > History icon: '28 changes', with the child changes: allotment GCC created / removed, currency UAE Dirham credit limit, 'credit Credit line changed', photo and others. Before it showed 9 of 26. Supplier > Creekside Heritage Hotel (408) > History: '20 changes', with products, content images, content description and currency. Before it showed 2 of 14. Same totals as GET /core/audit ...includeChildren=true (761: 28, 408: 20).",
+    "shots": [
+      "reports/Jira/rt18/KAN-270-1.png",
+      "reports/Jira/rt18/KAN-270-2.png"
+    ]
+  },
+  {
+    "key": "KAN-271",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), own supplier 548 Arabian Oryx. Changed the caption of photo arabian-oryx-2.jpg ('Sunset camel trek in the dunes' -> '... (evening)') and added a sentence to the English description, then put both back exactly (read back: identical). History now shows 'Amrat updated content image arabian-oryx-2.jpg - Caption old -> new' and 'Amrat updated content description English', each twice (change + restore), with who and when. Adding / removing / replacing a photo was not tried (it needs an upload). Problem found: the description entry shows old and new as the SAME text, because both values are cut at 512 characters. Raised separately as a new bug.",
+    "shots": [
+      "reports/Jira/rt18/KAN-271-1.png"
+    ]
+  },
+  {
+    "key": "KAN-272",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), own supplier 548. Overview > Edit with no change: Save stays disabled ('No changes to save yet'), so nothing can be logged. Changed only the phone (+971 4 557 2190 -> ...2191) and saved, then put it back. Audit has only 'Phone' entries, no amenity / theme / landmark / sales channel entries. Saving the whole supplier again through the API (same themes, amenities, landmarks) also logged only the phone. Removed theme 'Culinary' and one amenity, then put them back. The entries now name the item: 'SupplierTheme Removed: Culinary', 'Added: Culinary', 'SupplierAmenity Removed: Concierge', 'Added: Concierge' (was '8 rows / 8 added'). Supplier 548 compared with the saved copy from before the test: no differences. The old '8 rows / 11 rows' entries from 14 Dec are still in the history (written before the fix).",
+    "shots": []
+  },
+  {
+    "key": "KAN-273",
+    "result": "reopen",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Fixed: Approved by / Cancelled by show 'Amrat'. Journals 'Financial period' shows 'Dec 2026' and 'Reversed by' shows 'JV-2026-00301'. Agent invoice line shows 'INV-2026-00028'. Quote itinerary items show the contract and promotion names. Recurring Journals 'Lines' read 'Bank interest - December 2026: Emirates NBD - AED Current Account Dr 1.00; ... Miscellaneous Income Cr 1.00'. User avatars show as thumbnails. Still raw: (1) Journals 'Source 62' (the developer says this one is left open). (2) Contracts 'created' entry: 'Currency 179' and 'Service type 75' (ids). (3) Supplier Overview documents show the stored file name, e.g. 'Factsheet 892c0c104fa0486e895e8834f93f8375.pdf', 'Fire safety document 02dea313....pdf', not the real file name and not a link. (4) Supplier content image entries show 'Supplier content 17' (id). (5) Agent 'Photo' thumbnails in the Agents Audit History are broken images: the Cloudinary files return 404 (e.g. .../agents/50f1e41b...png). A 'photo changed' text is needed when the file no longer exists. API only (not seen on screen): AgentOnBehalfGrant GrantedByUserId / RevokedByUserId '33'. Agent 'Portal menus' could not be checked: no such entry exists.",
+    "shots": [
+      "reports/Jira/rt18/KAN-273-1.png",
+      "reports/Jira/rt18/KAN-273-contracts.png",
+      "reports/Jira/rt18/KAN-273-agent-photo.png",
+      "reports/Jira/rt18/KAN-277-journals.png"
+    ]
+  },
+  {
+    "key": "KAN-274",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). The list Audit History entries now name the record. Journals: 'Amrat created JV-2026-00301', 'updated JV-2026-00300'. Agent Invoices: 'updated INV-2026-00028', 'updated CN-2026-00013'. Contracts: 'inactivated Sahara Nights Desert Camp 2027 Contract - Weekend Ref 3956'. Resource Mapping: 'inactivated Toyota Fortuner - Dubai R 30562 -> Farhan Siddiqui'. Supplier children: 'updated address Correspondence', 'created currency UAE Dirham', 'updated content image arabian-oryx-2.jpg', 'updated content description English'. Contra / Payment / Receipt Vouchers have no records yet, so they could not be checked. Supplier 548 still has old entries 'updated document', 'created amenity', 'removed sales channel' with no name (written 14 Dec, before the fix). New theme / amenity changes made today are named (see KAN-272).",
+    "shots": [
+      "reports/Jira/rt18/KAN-277-journals.png"
+    ]
+  },
+  {
+    "key": "KAN-275",
+    "result": "comment",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Users: the 'Theme bg patten 5' line is gone. The 08 Dec 11:55 PM entry now reads only 'Sahil updated Sahil' with no field under it, and the 4 'System updated Amrat' entries (07 Dec) also show no field. An entry with nothing under it is confusing; better leave it out. Agents: the one credit-limit change of agent 761 still shows as TWO entries at the same minute (10 Dec 10:28 PM): 'updated currency UAE Dirham - Credit limit 7048.00 -> 150000' (not money format) and 'updated credit Credit line changed - AED 7,048.00 -> AED 150,000.00'. These are old entries. A new credit-limit change could not be made: no own test agent can be changed. Please confirm whether the fix only applies to new changes. If it also applies to the display, it is still broken.",
+    "shots": [
+      "reports/Jira/rt18/KAN-275-users.png",
+      "reports/Jira/rt18/KAN-270-1.png"
+    ]
+  },
+  {
+    "key": "KAN-276",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). An Audit History button is now on Service Accounts, Amendment Requests, System > Configurations and Bank Reconciliation (each opens the drawer; '0 changes - No changes yet'). Excursion Setup shows it after an excursion is picked: Arabian Dunes Tours > 'Audit History - 2 changes' (Abu Dhabi City Tour ... City Dubai -> Abu Dhabi). Nothing was saved, so no new entries were created.",
+    "shots": [
+      "reports/Jira/rt18/KAN-276-excursion-setup.png",
+      "reports/Jira/rt18/KAN-276-servicetypeaccounts.png",
+      "reports/Jira/rt18/KAN-276-system-configurations.png"
+    ]
+  },
+  {
+    "key": "KAN-277",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Audit History: Journals '574 changes' (JV entries). Contra Vouchers, Payment Vouchers and Receipt Vouchers each show '0 changes - No changes yet' (DMC has no vouchers of these types). Each screen shows only its own voucher type, not the shared 405 / 574 list.",
+    "shots": [
+      "reports/Jira/rt18/KAN-277-journals.png",
+      "reports/Jira/rt18/KAN-277-paymentvouchers.png"
+    ]
+  },
+  {
+    "key": "KAN-278",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Empty lists now say: Payment Vouchers 'There are no payment vouchers yet', Receipt Vouchers 'There are no receipt vouchers yet', Contra Vouchers 'There are no contra vouchers yet'.",
+    "shots": [
+      "reports/Jira/rt18/KAN-278-1.png",
+      "reports/Jira/rt18/KAN-278-2.png",
+      "reports/Jira/rt18/KAN-278-3.png"
+    ]
+  },
+  {
+    "key": "KAN-279",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), 1366x768, side menu open. Measured 19 of the listed lists: Quotes, Tax, Chart of Accounts, Enquiries, Room Type, Package, Reservation, Supplier Invoices, Tax Detail, Price Rules, Agent Invoices, Recurring Journals, Feedback Question, Agent, Documents, Payment / Receipt Vouchers, Exchange Rate, Contracts. On all of them the table fits its card (1072 px), the last column (Active / Actions) ends at x=1325, and no column is off to the right. Quotes and Package hide columns by default ('Columns - 4 hidden' / '1 hidden'). Payables was not measured. Side effect, raised as a new bug: on Quotes the Ref column is cut to 'QT-000...' on every row, so the quote number cannot be read. Packages: From / To dates are cut ('24 Jan 2...'); see KAN-301.",
+    "shots": [
+      "reports/Jira/rt18/KAN-279-quotes.png",
+      "reports/Jira/rt18/KAN-279-agents.png"
+    ]
+  },
+  {
+    "key": "KAN-280",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), 1366x768. Feedback Questions: the Languages column shows one line '2 of 11 languages'. On hover it shows 'Translated: English, Arabic / Missing: Chinese (Mandarin), French, German, Hindi, Malayalam, Persian (Farsi), Russian, Tagalog, Urdu'. All 10 rows on the page are one line high and the question text is readable.",
+    "shots": [
+      "reports/Jira/rt18/KAN-280-1.png"
+    ]
+  },
+  {
+    "key": "KAN-281",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Tax Detail: Range To shows 'No limit' on every row (was 99999999). The column hint says 'Empty or 0 = no upper limit'. The form was not saved.",
+    "shots": [
+      "reports/Jira/rt18/KAN-281-1.png"
+    ]
+  },
+  {
+    "key": "KAN-282",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), signed in as the Company Admin (Amrat). Recon Accounts > Add Reconciliation Account: GET /accounts/cost-centres now answers 200 (was 403). The 'Bank charges cost centre' dropdown says 'No active cost centres. Add them under Finance > Configuration > Cost Centre.' DMC has no cost centres, so the empty list is correct and the user is told why. The form was cancelled.",
+    "shots": [
+      "reports/Jira/rt18/KAN-282-1.png"
+    ]
+  },
+  {
+    "key": "KAN-283",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Supplier 409 Al Bahar Yacht Charters > Content opens read-only: Publish online, Description, Images and the text sections are grey display fields, with share / history / Edit buttons at the top right. Only after Edit do Cancel and Save appear. Cancel was clicked, nothing saved. A view-only user was not checked.",
+    "shots": [
+      "reports/Jira/rt18/KAN-283-1.png",
+      "reports/Jira/rt18/KAN-283-2.png"
+    ]
+  },
+  {
+    "key": "KAN-284",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), 1366x768. Agent list, Sort by Country: 1st click page 1 = India x10 (A-Z). 2nd click = United Kingdom, United Kingdom, United Arab Emirates x5, Saudi Arabia, Oman, India (Z-A).",
+    "shots": [
+      "reports/Jira/rt18/KAN-284-1.png",
+      "reports/Jira/rt18/KAN-284-2.png"
+    ]
+  },
+  {
+    "key": "KAN-285",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), 1366x768. Province list, Sort by Country: 1st click India x3, Oman, Saudi Arabia, United Arab Emirates x4, United Kingdom (A-Z by name). 2nd click is the reverse (Z-A). City has no sort button any more, which the ticket allows (a row holds several cities).",
+    "shots": [
+      "reports/Jira/rt18/KAN-285-Country1.png",
+      "reports/Jira/rt18/KAN-285-Country2.png"
+    ]
+  },
+  {
+    "key": "KAN-286",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Tax Detail, From Date column search (placeholder 'Search from date'): '01 Jan 2026' finds 48 rows, 'Jan' 51 rows. The API confirms 48 rows from 2026-01-01 and 3 from 2027-01-01. Before, both searches found 0 rows. '2026-01-01' was also typed. Other list screens with date columns were not checked.",
+    "shots": [
+      "reports/Jira/rt18/KAN-286-01Jan2026.png",
+      "reports/Jira/rt18/KAN-286-Jan.png"
+    ]
+  },
+  {
+    "key": "KAN-287",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Add Sponsored Offer and Add Deal Card: Currency now holds 'AED', the company currency (was USD). The field is locked (disabled), so the user cannot pick another currency; please confirm that this is intended. Nothing was saved.",
+    "shots": [
+      "reports/Jira/rt18/KAN-287-1.png",
+      "reports/Jira/rt18/KAN-287-2.png"
+    ]
+  },
+  {
+    "key": "KAN-301",
+    "result": "reopen",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). At 1920 px the Name column is now 496 px and the full package names show (only the city / nights text after them is cut). At 1500 px (the width in the ticket) the Name column is 350 px and every name is cut, e.g. 'Dubai Marina Getaway 4 Nights - Eid H...', 'Dubai Marina Getaway 4 Nights - Sum...'. Rows 3 and 9 both read 'Dubai & Abu Dhabi Highlights 4 Nights ...' (Summer 2027 vs Spring 2027), so they still cannot be told apart. At 1500 px From / To also show '24 Ja...' and Currency 'UAE...'. At 1366 px (one column hidden) 6 of 10 names are cut.",
+    "shots": [
+      "reports/Jira/rt18/KAN-301-1500.png",
+      "reports/Jira/rt18/KAN-301-1920.png",
+      "reports/Jira/rt18/KAN-301-1366.png"
+    ]
+  },
+  {
+    "key": "KAN-305",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), Core > Resource > Assets, own vehicle 77 Toyota Fortuner - Dubai R 30562. Passenger Capacity -3, 0 and 4.5 > Save: the screen shows 'Passenger Capacity must be a whole number of 1 or more' and sends nothing. Separate note (not part of this ticket): 10000 seats is still accepted on the screen and by the API (PUT 200). The value was put back to 6 right away and read back as 6.",
+    "shots": [
+      "reports/Jira/rt18/KAN-305-_3.png",
+      "reports/Jira/rt18/KAN-305-4_5.png",
+      "reports/Jira/rt18/KAN-305-10000.png"
+    ]
+  },
+  {
+    "key": "KAN-306",
+    "result": "reopen",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC), Core > Resource > Personnel, own driver 76 Farhan Siddiqui. Date of Birth typed as 14 Jun 2030 > Save: no message under the field, and the screen shows 'Success - Personnel updated successfully'. The API kept the old date 14 Jun 1988 (read back), so the future date is silently dropped while the user is told it was saved. The API itself refuses it: direct PUT gives 400 'Date of Birth cannot be in the future'. Expected: the screen shows 'Date of Birth cannot be in the future' and does not report success. Separate note: 01 Jan 1850 is still accepted on the screen and by the API (saved). It was put back to 14 Jun 1988 and read back.",
+    "shots": [
+      "reports/Jira/rt18/KAN-306-2030.png",
+      "reports/Jira/rt18/KAN-306-1850.png"
+    ]
+  },
+  {
+    "key": "KAN-307",
+    "result": "fixed",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6, DMC). Add Asset, type Vehicle, Save with everything empty: all 8 messages show at once (Name, Category, Make, Model, Registration No, Registration Date, Passenger Capacity, Insurance Valid Till). Add Personnel, type Driver, Save empty: all 5 at once (Name, Date of Birth, Licence No, Licence Validity, Address). Nothing was created.",
+    "shots": [
+      "reports/Jira/rt18/KAN-307-asset.png",
+      "reports/Jira/rt18/KAN-307-personnel.png"
+    ]
+  },
+  {
+    "key": null,
+    "result": "new",
+    "summary": "Audit History: a change to a long text (over 512 characters) shows the SAME old and new value - both are cut at 512 characters",
+    "description": "Screen: Supplier > record > History (also the API /core/audit). Steps: own supplier 548 Arabian Oryx > Content: the English description is 590 characters. Add one sentence at the end and save (18 Dec 2026, 01:31 PM). Open the History icon. Actual: entry 'Amrat updated content description English' shows old and new Description as the same text, ending '... water activities and ...'. The API gives oldValue and newValue both 513 characters, cut with '...', so the change that was made is not visible anywhere. Expected: the entry shows what changed (e.g. the full text on 'show more', or the changed part highlighted). Environment: stage build d6d347b6, company DMC. The description was put back afterwards.",
+    "shots": [
+      "reports/Jira/rt18/KAN-271-1.png"
+    ],
+    "epic": "KAN-9",
+    "labels": [
+      "automation",
+      "data-flow"
+    ],
+    "priority": "Medium"
+  },
+  {
+    "key": null,
+    "result": "new",
+    "summary": "Supplier History: content image entries show the wrong label 'Default currency' and a raw id 'Supplier content 17'",
+    "description": "Screen: Supplier > Creekside Heritage Hotel (408) > History icon. Actual: 'Sahil updated content image unnamed.webp - Default currency: Turned on' and 'updated content image unnamed (2).webp - Default currency: Turned off'. The field is the image's default (cover) flag, not a currency. 'created content image unnamed.webp' lists 'Supplier content 17' (an internal id) and 'URL' with no value. Expected: 'Default image: Yes / No' (or 'Set as cover image'), and the internal 'Supplier content' id left out. Environment: stage build d6d347b6, company DMC, 18 Dec 2026, read-only.",
+    "shots": [
+      "reports/Jira/rt18/NEW-content-image-default-1.png"
+    ],
+    "epic": "KAN-9",
+    "labels": [
+      "automation",
+      "ui-text"
+    ],
+    "priority": "Medium"
+  },
+  {
+    "key": null,
+    "result": "new",
+    "summary": "Quotes list at 1366 px: Ref column cut to 'QT-000...' on every row - the quote number cannot be read",
+    "description": "Screen: Quotes (/quotes) on a 1366x768 laptop, side menu open. Actual: after the KAN-279 change the table fits the card, but the Ref column is so narrow that every row reads 'QT-000...'. All 10 rows look the same and the user cannot find a quote by its number without widening the window. Name ('Rahman couple - Du...') and Agent ('Arabian G...') are cut too. Expected: the quote number (e.g. QT-000194) is fully visible at 1366 px. It is the main identifier, so Ref should not be the column that is squeezed. Environment: stage build d6d347b6, company DMC, 18 Dec 2026.",
+    "shots": [
+      "reports/Jira/rt18/KAN-279-quotes.png"
+    ],
+    "epic": "KAN-13",
+    "labels": [
+      "automation",
+      "ui-text"
+    ],
+    "priority": "Medium"
+  },
+  {
+    "key": "PB2B-23",
+    "result": "keep",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): almost all fixed. Menu items, list buttons and tabs are Title Case (\"Search & Book\", \"New Booking\", \"Add Sub-Agent\", \"Add User\", \"Export CSV\", \"Start Searching\", \"Modify Search\", \"Search Hotels\"). Home now says \"All Bookings\". Checkout and booking page now say \"Terms & Details\". The Add User dialog title is now \"Add User\", the same as the button. Still not Title Case: (1) on a booking, Cancel Booking dialog, the button reads \"Accept charges and cancel\" (seen on booking #000811); (2) in Modify Booking the option button reads \"Change date, time or participants\"; (3) the Sub-Agents page heading reads \"Sub-agents\" while the menu and button say \"Sub-Agents\".",
+    "shots": [
+      "reports/Jira/rt18/PB2B-23-1.png",
+      "reports/Jira/rt18/PB2B-23-2.png",
+      "reports/Jira/rt18/PB2B-23-3.png"
+    ]
+  },
+  {
+    "key": "PB2B-52",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed on screen and in the ERP. Real booking #000811 (Dubai City Tour - Half Day, 11 Feb 2027, 2 adults + child 8 + infant, AED 273.00 on credit). Search: \"2 adults, 1 child, 1 infant\". Checkout header: \"2 adults, 1 child, 1 infant\", traveller rows Adult, Adult, \"Child · 8 yrs\", \"Infant\". Booking page and Bookings list: \"2 adults, 1 child, 1 infant\"; Travellers: Miss Layla Al Suwaidi \"Infant\". Modify Booking > Change date: Adults 2, Children 1, Infants 1, Child 1 age 8. ERP reservation 000811: adult 2, child 1, infant 1, Layla traveller type 4 (Infant); itinerary line infantCount 1. Note for the developer (no visible effect): the requests still carry the baby as a child - POST /checkout sends {\"Type\":\"Child\",\"Age\":0} for the infant and modify-service/departures sends childAges [8,0] with no infant count; the server maps it correctly. Booking cancelled at the end free of charge (refund AED 273.00).",
+    "shots": [
+      "reports/Jira/rt18/PB2B-52-1.png",
+      "reports/Jira/rt18/PB2B-52-2.png",
+      "reports/Jira/rt18/PB2B-52-4.png",
+      "reports/Jira/rt18/PB2B-52-5.png",
+      "reports/Jira/rt18/PB2B-52-6.png",
+      "reports/Jira/rt18/PB2B-52-7.png"
+    ]
+  },
+  {
+    "key": "PB2B-57",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): done. On booking #000811 I sent a Special Request (AMD-65, extra pick-up from the hotel lobby); the ERP team quote was sent through the ERP API (Charge AED 52.50, valid 2 days). The booking page now shows a banner \"Quote ready for AMD-65\" with \"Charge: AED 52.50\", the team note, \"Valid until 20 Dec 2026, 08:43\" and the buttons \"Accept & Pay AED 52.50\", \"Decline\", \"Withdraw\". The service line says \"Quote ready · AED 52.50 charge\" instead of \"Cancellation requested\". The optional extras are not there: the Bookings list row and the Dashboard show no badge for the waiting quote. Side note: \"Valid until 20 Dec 2026, 08:43\" and \"Requested ... 08:43\" are UTC times (12:43 in Dubai) - same issue as PB2B-39. I declined the quote (\"AMD-65 Declined by you\", ERP status Declined), nothing was charged.",
+    "shots": [
+      "reports/Jira/rt18/PB2B-57-1.png",
+      "reports/Jira/rt18/PB2B-57-2.png",
+      "reports/Jira/rt18/PB2B-57-3.png"
+    ]
+  },
+  {
+    "key": "PB2B-58",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Opened by direct address: /savings, /disruptions, /packages, /quotations, /assistant all stay on their address and show the same message, e.g. \"Savings isn't in your plan - Ask your account manager to add Savings to your plan.\" with \"Back to Home\" (\"Package Builder isn't in your plan\", \"My Quotations isn't in your plan\", \"AI Assistant isn't in your plan\"). No jump to Home. /search/flight still shows \"Flights isn't enabled for your account ... contact your account manager\".",
+    "shots": [
+      "reports/Jira/rt18/PB2B-58-1.png",
+      "reports/Jira/rt18/PB2B-58-2.png",
+      "reports/Jira/rt18/PB2B-58-3.png",
+      "reports/Jira/rt18/PB2B-58-4.png",
+      "reports/Jira/rt18/PB2B-58-5.png"
+    ]
+  },
+  {
+    "key": "PB2B-59",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Accounts > Settle > ticked #000697 (AED 157.50). The bar now says \"1 selected · Total AED 157.50 · Wallet balance AED 0.00\", then \"Online payment isn't available right now — please try again later.\" and \"Not enough in your AED wallet — the balance is AED 0.00. To settle these bookings another way (for example by bank transfer), contact your account manager.\" Pay Online and Pay from Wallet stay disabled, now with the reason. No payment made. (ERP: agent 761 has its own payment override with online payment allowed, company has it off.)",
+    "shots": [
+      "reports/Jira/rt18/PB2B-59-1.png",
+      "reports/Jira/rt18/PB2B-59-2.png"
+    ]
+  },
+  {
+    "key": "PB2B-60",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed as decided. Trip Builder with Dubai City Tour - Half Day (23 Jan 2027, 09:00) and Creekside Heritage Hotel (10-13 Feb 2027): there are no \"Move later\" / \"Move earlier\" arrows any more (0 found). Days read \"Day 1 · Sat 23 Jan 2027\" and \"Day 19 · Wed 10 Feb 2027\", the same after a reload, and the saved quotation QT-000226 keeps 23 Jan 2027 for the tour.",
+    "shots": [
+      "reports/Jira/rt18/PB2B-60-1.png",
+      "reports/Jira/rt18/PB2B-60-2.png"
+    ]
+  },
+  {
+    "key": "PB2B-61",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Save as Quotation: the Valid until date field has min = today (18 Dec 2026). Typing 01-01-2020 shows \"The date can't be in the past — pick today or a later date.\" and Save Quotation stays disabled. The API also refuses it: POST /business/quotes with validUntil 2020-01-01 answers 400 \"\\\"Valid until\\\" can't be in the past — pick today (18 Dec 2026) or a later date.\" (nothing created).",
+    "shots": [
+      "reports/Jira/rt18/PB2B-61-1.png"
+    ]
+  },
+  {
+    "key": "PB2B-62",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Saved QT-000226 \"Trip for Priya Nair\" with Valid until 28 Dec 2026 and notes \"Hotel with breakfast and a half-day city tour. Price valid until 28 Dec 2026.\". B2B quotation page shows \"Valid until 28 Dec 2026\" and \"NOTES / TERMS\" with the text. Itinerary / PDF shows \"Prepared for Priya Nair · Quoted 18 Dec 2026 · Valid until 28 Dec 2026\" and a NOTES block with the text (the standard TERMS & CONDITIONS follow below). ERP Quotes > QT-000226 > Summary shows \"Valid until 28 Dec 2026\" and \"Notes ...\".",
+    "shots": [
+      "reports/Jira/rt18/PB2B-62-1.png",
+      "reports/Jira/rt18/PB2B-62-2.png",
+      "reports/Jira/rt18/PB2B-62-4.png",
+      "reports/Jira/rt18/PB2B-63-1.png"
+    ]
+  },
+  {
+    "key": "PB2B-63",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. QT-000226 (tour 23 Jan 2027, hotel 10-13 Feb 2027) > Itinerary / PDF: \"Day 1 · Sat 23 Jan 2027\" for the tour and \"Day 19 · Wed 10 Feb 2027\" for the hotel, the same as Trip Builder. Hotel line: \"2 adults · 10 – 13 Feb 2027 · 3 nights\".",
+    "shots": [
+      "reports/Jira/rt18/PB2B-63-1.png"
+    ]
+  },
+  {
+    "key": "PB2B-64",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Search > Hotels shows a SPONSORED strip under the tabs (\"Atlantis The Palm - Early bird 20% ... From AED 1,390 / night\", dots \"1 of 2\" / \"2 of 2\"). Search > Activities shows \"SPONSORED Arabian Dunes Tours - Desert safari groups: 10% off for 6 guests or more\". Transfers shows none (no transfer offer is live).",
+    "shots": [
+      "reports/Jira/rt18/PB2B-64-1.png",
+      "reports/Jira/rt18/PB2B-64-2.png"
+    ]
+  },
+  {
+    "key": "PB2B-65",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Contact on the checkout now has Email, Dial code, Mobile, Country, City and Address on all three checkouts: hotel (Creekside Heritage Hotel 10-13 Feb 2027, 2 adults), activity (Dubai City Tour - Half Day 23 Jan 2027) and transfer (DXB Airport to Dubai Hotel - Private Sedan, 18 Feb 2027). Not paid; the cart was emptied.",
+    "shots": [
+      "reports/Jira/rt18/PB2B-65-1.png",
+      "reports/Jira/rt18/PB2B-65-2.png",
+      "reports/Jira/rt18/PB2B-65-3.png"
+    ]
+  },
+  {
+    "key": "PB2B-66",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761, window 1500 px): fixed. Transfer DXB to Dubai Marina, 18 Feb 2027, Private Sedan > checkout Details: \"Dubai International Airport (DXB)\" and \"Dubai Marina\" are shown in full (field 266 px, text 266 px, nothing cut), \"Child seat needed\" is fully readable; the same in the Service details popup. Only the service name in the narrow left column of Details is shortened (\"DXB Airport to Dubai ...\"), it is shown in full in the header and Itinerary.",
+    "shots": [
+      "reports/Jira/rt18/PB2B-66-1.png",
+      "reports/Jira/rt18/PB2B-66-2.png"
+    ]
+  },
+  {
+    "key": "PB2B-67",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. Transfer DXB Airport to Dubai Hotel - Private Sedan (AED 189.00), 18 Feb 2027 > Terms & Details opens \"Cancellation & Details\" with a table: Booking - 14 Feb 2027 \"No charge\"; 15 - 16 Feb 2027 \"2–3 days before\" 50% (AED 94.50); 17 Feb 2027 \"0–1 days before\" 100% (AED 189.00); 18 Feb 2027 No-show 100% (AED 189.00). Matches the search answer (free until 2027-02-14, 50% / 100% / no-show 100%).",
+    "shots": [
+      "reports/Jira/rt18/PB2B-67-1.png"
+    ]
+  },
+  {
+    "key": "PB2B-68",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761, browser in India time UTC+5:30): fixed. Dubai City Tour - Half Day, 23 Jan 2027, 2 adults > Terms & Details: one table only - Booking - 19 Jan 2027 \"No charge\"; 20 - 21 Jan 2027 AED 99.75; 22 Jan 2027 - travel date / no-show AED 199.50. No second free-cancellation date and no shifted time. Same as the search answer (free until 2027-01-19, AED 99.75 from 20 Jan, AED 199.50 from 22 Jan).",
+    "shots": [
+      "reports/Jira/rt18/PB2B-68-1.png"
+    ]
+  },
+  {
+    "key": "PB2B-69",
+    "result": "done",
+    "comment": "Retest 18 Dec 2026 (build d6d347b6 / a12cfe3, DMC, agent 761): fixed. I saved QT-000226 from Trip Builder, then set it to Cancelled in the ERP (PUT /quotes/226/status 59, ERP shows Cancelled). Portal: menu Quotations (/quotes) lists #226, #190 and #191 with status \"Cancelled\"; the quote page #226 says \"Cancelled - Our team cancelled this quote — it can't be booked any more.\"; Home tile reads \"QUOTATIONS 3 · 0 open\". GET /business/quotes returns status {name: Cancelled} for all three. (Note: /quotations \"My Quotations\" is a different page and shows \"isn't in your plan\".)",
+    "shots": [
+      "reports/Jira/rt18/PB2B-69-1.png",
+      "reports/Jira/rt18/PB2B-69-2.png",
+      "reports/Jira/rt18/PB2B-69-4.png"
+    ]
+  }
+]

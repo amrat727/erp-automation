@@ -1,0 +1,163 @@
+
+Running 159 tests using 1 worker
+
+[1/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "arabic (right to left)" exactly and returns it unchanged
+[2/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "hindi" exactly and returns it unchanged
+[3/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "chinese" exactly and returns it unchanged
+[4/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "emoji" exactly and returns it unchanged
+[5/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "accents" exactly and returns it unchanged
+[6/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "single quote" exactly and returns it unchanged
+[7/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "double quote" exactly and returns it unchanged
+[8/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "ampersand and entities" exactly and returns it unchanged
+[9/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "html tag" exactly and returns it unchanged
+[10/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "sql injection text" exactly and returns it unchanged
+[11/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "sql or-1=1" exactly and returns it unchanged
+[12/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "percent and underscore" exactly and returns it unchanged
+[13/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "backslash and slashes" exactly and returns it unchanged
+[14/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "curly braces and brackets" exactly and returns it unchanged
+[15/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "tab and new line" exactly and returns it unchanged
+[16/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Amenity › stores "comma semicolon pipe" exactly and returns it unchanged
+[17/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:44:5 › Core API write-edge: Amenity › 1 character name after the prefix is stored
+[18/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:49:5 › Core API write-edge: Amenity › a name of exactly 150 characters is stored in full
+[19/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:56:5 › Core API write-edge: Amenity › a name of 151 characters is refused (BUG if it saves)
+[20/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:64:5 › Core API write-edge: Amenity › names that differ only in capital letters are one name (duplicate refused)
+[21/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Amenity › name as a number is refused (4xx) and nothing is saved
+[22/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Amenity › name as true is refused (4xx) and nothing is saved
+[23/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Amenity › name as an array is refused (4xx) and nothing is saved
+[24/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Amenity › name as an object is refused (4xx) and nothing is saved
+[25/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Amenity › name as null is refused (4xx) and nothing is saved
+[26/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Amenity › name as an empty array is refused (4xx) and nothing is saved
+[27/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:84:5 › Core API write-edge: Amenity › isActive as text ("yes") is refused (4xx), not a server error
+[28/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:88:5 › Core API write-edge: Amenity › no body at all, an empty object and a JSON array are refused (4xx)
+[29/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:95:5 › Core API write-edge: Amenity › broken JSON is refused with 400
+[30/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:102:5 › Core API write-edge: Amenity › other content types are refused (415/400), not accepted and not a server error
+[31/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:109:5 › Core API write-edge: Amenity › unknown extra fields are ignored (no error, not stored)
+[32/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:118:5 › Core API write-edge: Amenity › a create that sends the id of an existing record does not overwrite it
+[33/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:126:5 › Core API write-edge: Amenity › a create cannot be pushed into another company (companyId / companyCode in the body are ignored)
+[34/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:136:5 › Core API write-edge: Amenity › editing a record to the name of another record is refused (4xx)
+[35/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:145:5 › Core API write-edge: Amenity › editing a record with its own name works (no false duplicate)
+[36/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:152:5 › Core API write-edge: Amenity › the id in the body does not change which record is edited (path id wins)
+[37/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:161:5 › Core API write-edge: Amenity › delete twice: the second call is not a server error and the record stays inactive
+[38/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:170:5 › Core API write-edge: Amenity › an inactive record can be switched on again with an edit, or the API says clearly why not
+[39/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:179:5 › Core API write-edge: Amenity › an inactive record keeps its name taken: creating the same name is refused
+[40/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:190:5 › Core API write-edge: Amenity › 8 identical creates at the same moment save exactly ONE record (no race)
+[41/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:197:5 › Core API write-edge: Amenity › 8 different edits of one record at the same moment leave one of the 8 names
+[42/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:206:5 › Core API write-edge: Amenity › 8 deactivations of one record at the same moment are all clean (no 5xx)
+[43/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:213:5 › Core API write-edge: Amenity › 20 different creates at the same moment are all saved, with no lost or doubled record
+[44/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:222:5 › Core API write-edge: Amenity › edit and delete with a bad id give 4xx, never 5xx
+[45/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:231:5 › Core API write-edge: Amenity › HTTP methods that are not allowed give 405 (or 404), not 500
+[46/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "arabic (right to left)" exactly and returns it unchanged
+[47/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "hindi" exactly and returns it unchanged
+[48/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "chinese" exactly and returns it unchanged
+[49/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "emoji" exactly and returns it unchanged
+[50/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "accents" exactly and returns it unchanged
+[51/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "single quote" exactly and returns it unchanged
+[52/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "double quote" exactly and returns it unchanged
+[53/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "ampersand and entities" exactly and returns it unchanged
+[54/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "html tag" exactly and returns it unchanged
+[55/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "sql injection text" exactly and returns it unchanged
+[56/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "sql or-1=1" exactly and returns it unchanged
+[57/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "percent and underscore" exactly and returns it unchanged
+[58/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "backslash and slashes" exactly and returns it unchanged
+[59/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "curly braces and brackets" exactly and returns it unchanged
+[60/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "tab and new line" exactly and returns it unchanged
+[61/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Department › stores "comma semicolon pipe" exactly and returns it unchanged
+[62/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:44:5 › Core API write-edge: Department › 1 character name after the prefix is stored
+[63/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:49:5 › Core API write-edge: Department › a name of exactly 150 characters is stored in full
+[64/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:56:5 › Core API write-edge: Department › a name of 151 characters is refused (BUG if it saves)
+[65/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:64:5 › Core API write-edge: Department › names that differ only in capital letters are one name (duplicate refused)
+[66/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Department › name as a number is refused (4xx) and nothing is saved
+[67/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Department › name as true is refused (4xx) and nothing is saved
+[68/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Department › name as an array is refused (4xx) and nothing is saved
+[69/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Department › name as an object is refused (4xx) and nothing is saved
+[70/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Department › name as null is refused (4xx) and nothing is saved
+[71/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Department › name as an empty array is refused (4xx) and nothing is saved
+[72/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:84:5 › Core API write-edge: Department › isActive as text ("yes") is refused (4xx), not a server error
+[73/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:88:5 › Core API write-edge: Department › no body at all, an empty object and a JSON array are refused (4xx)
+[74/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:95:5 › Core API write-edge: Department › broken JSON is refused with 400
+[75/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:102:5 › Core API write-edge: Department › other content types are refused (415/400), not accepted and not a server error
+[76/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:109:5 › Core API write-edge: Department › unknown extra fields are ignored (no error, not stored)
+[77/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:118:5 › Core API write-edge: Department › a create that sends the id of an existing record does not overwrite it
+[78/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:126:5 › Core API write-edge: Department › a create cannot be pushed into another company (companyId / companyCode in the body are ignored)
+[79/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:136:5 › Core API write-edge: Department › editing a record to the name of another record is refused (4xx)
+[80/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:145:5 › Core API write-edge: Department › editing a record with its own name works (no false duplicate)
+[81/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:152:5 › Core API write-edge: Department › the id in the body does not change which record is edited (path id wins)
+[82/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:161:5 › Core API write-edge: Department › delete twice: the second call is not a server error and the record stays inactive
+[83/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:170:5 › Core API write-edge: Department › an inactive record can be switched on again with an edit, or the API says clearly why not
+[84/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:179:5 › Core API write-edge: Department › an inactive record keeps its name taken: creating the same name is refused
+[85/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:190:5 › Core API write-edge: Department › 8 identical creates at the same moment save exactly ONE record (no race)
+[86/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:197:5 › Core API write-edge: Department › 8 different edits of one record at the same moment leave one of the 8 names
+[87/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:206:5 › Core API write-edge: Department › 8 deactivations of one record at the same moment are all clean (no 5xx)
+[88/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:213:5 › Core API write-edge: Department › 20 different creates at the same moment are all saved, with no lost or doubled record
+[89/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:222:5 › Core API write-edge: Department › edit and delete with a bad id give 4xx, never 5xx
+[90/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:231:5 › Core API write-edge: Department › HTTP methods that are not allowed give 405 (or 404), not 500
+[91/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "arabic (right to left)" exactly and returns it unchanged
+[92/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "hindi" exactly and returns it unchanged
+[93/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "chinese" exactly and returns it unchanged
+[94/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "emoji" exactly and returns it unchanged
+[95/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "accents" exactly and returns it unchanged
+[96/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "single quote" exactly and returns it unchanged
+[97/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "double quote" exactly and returns it unchanged
+[98/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "ampersand and entities" exactly and returns it unchanged
+[99/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "html tag" exactly and returns it unchanged
+[100/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "sql injection text" exactly and returns it unchanged
+[101/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "sql or-1=1" exactly and returns it unchanged
+[102/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "percent and underscore" exactly and returns it unchanged
+[103/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "backslash and slashes" exactly and returns it unchanged
+[104/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "curly braces and brackets" exactly and returns it unchanged
+[105/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "tab and new line" exactly and returns it unchanged
+[106/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:31:7 › Core API write-edge: Language › stores "comma semicolon pipe" exactly and returns it unchanged
+[107/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:44:5 › Core API write-edge: Language › 1 character name after the prefix is stored
+[108/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:49:5 › Core API write-edge: Language › a name of exactly 150 characters is stored in full
+[109/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:56:5 › Core API write-edge: Language › a name of 151 characters is refused (BUG if it saves)
+[110/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:64:5 › Core API write-edge: Language › names that differ only in capital letters are one name (duplicate refused)
+[111/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Language › name as a number is refused (4xx) and nothing is saved
+[112/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Language › name as true is refused (4xx) and nothing is saved
+[113/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Language › name as an array is refused (4xx) and nothing is saved
+[114/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Language › name as an object is refused (4xx) and nothing is saved
+[115/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Language › name as null is refused (4xx) and nothing is saved
+[116/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:75:7 › Core API write-edge: Language › name as an empty array is refused (4xx) and nothing is saved
+[117/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:84:5 › Core API write-edge: Language › isActive as text ("yes") is refused (4xx), not a server error
+[118/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:88:5 › Core API write-edge: Language › no body at all, an empty object and a JSON array are refused (4xx)
+[119/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:95:5 › Core API write-edge: Language › broken JSON is refused with 400
+[120/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:102:5 › Core API write-edge: Language › other content types are refused (415/400), not accepted and not a server error
+[121/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:109:5 › Core API write-edge: Language › unknown extra fields are ignored (no error, not stored)
+[122/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:118:5 › Core API write-edge: Language › a create that sends the id of an existing record does not overwrite it
+[123/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:126:5 › Core API write-edge: Language › a create cannot be pushed into another company (companyId / companyCode in the body are ignored)
+[124/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:136:5 › Core API write-edge: Language › editing a record to the name of another record is refused (4xx)
+[125/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:145:5 › Core API write-edge: Language › editing a record with its own name works (no false duplicate)
+[126/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:152:5 › Core API write-edge: Language › the id in the body does not change which record is edited (path id wins)
+[127/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:161:5 › Core API write-edge: Language › delete twice: the second call is not a server error and the record stays inactive
+[128/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:170:5 › Core API write-edge: Language › an inactive record can be switched on again with an edit, or the API says clearly why not
+[129/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:179:5 › Core API write-edge: Language › an inactive record keeps its name taken: creating the same name is refused
+[130/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:190:5 › Core API write-edge: Language › 8 identical creates at the same moment save exactly ONE record (no race)
+[131/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:197:5 › Core API write-edge: Language › 8 different edits of one record at the same moment leave one of the 8 names
+[132/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:206:5 › Core API write-edge: Language › 8 deactivations of one record at the same moment are all clean (no 5xx)
+[133/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:213:5 › Core API write-edge: Language › 20 different creates at the same moment are all saved, with no lost or doubled record
+[134/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:222:5 › Core API write-edge: Language › edit and delete with a bad id give 4xx, never 5xx
+[135/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:231:5 › Core API write-edge: Language › HTTP methods that are not allowed give 405 (or 404), not 500
+[136/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:243:3 › Core API write-edge: Amenity - a 1 MB name is refused quickly and does not crash the server (BUG: 500)
+[137/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:243:3 › Core API write-edge: Department - a 1 MB name is refused quickly and does not crash the server (BUG: 500)
+[138/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:243:3 › Core API write-edge: Language - a 1 MB name is refused quickly and does not crash the server (BUG: 500)
+[139/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:255:3 › Core API write-edge: Amenity - names that differ only by spaces are one name (BUG: inner double space)
+[140/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:255:3 › Core API write-edge: Department - names that differ only by spaces are one name (BUG: inner double space)
+[141/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:255:3 › Core API write-edge: Language - names that differ only by spaces are one name (BUG: inner double space)
+[142/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:271:3 › Core API write-edge: Amenity - a create with isActive=false is saved inactive (BUG: saved active)
+[143/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:271:3 › Core API write-edge: Department - a create with isActive=false is saved inactive (BUG: saved active)
+[144/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:271:3 › Core API write-edge: Language - a create with isActive=false is saved inactive (BUG: saved active)
+[145/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Amenity - an edit to a empty name is refused and the old name stays
+[146/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Amenity - an edit to a spaces name is refused and the old name stays
+[147/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Amenity - an edit to a null name is refused and the old name stays
+[148/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Amenity - an edit to a number name is refused and the old name stays
+[149/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Amenity - an edit to a 151 chars name is refused and the old name stays
+[150/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Department - an edit to a empty name is refused and the old name stays
+[151/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Department - an edit to a spaces name is refused and the old name stays
+[152/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Department - an edit to a null name is refused and the old name stays
+[153/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Department - an edit to a number name is refused and the old name stays
+[154/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Department - an edit to a 151 chars name is refused and the old name stays
+[155/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Language - an edit to a empty name is refused and the old name stays
+[156/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Language - an edit to a spaces name is refused and the old name stays
+[157/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Language - an edit to a null name is refused and the old name stays
+[158/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Language - an edit to a number name is refused and the old name stays
+[159/159] [api] › tests\api\core\api-core-edge-writes.spec.ts:289:5 › Core API write-edge: Language - an edit to a 151 chars name is refused and the old name stays
+  159 skipped

@@ -1,0 +1,143 @@
+
+Running 73 tests using 1 worker
+
+[1/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: documents › scan.pdf is accepted and answered with a url
+[2/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: documents › scan.png is accepted and answered with a url
+[3/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: documents › scan.jpg is accepted and answered with a url
+[4/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: documents › scan.gif is accepted and answered with a url
+[5/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:63:5 › Supplier API uploads: documents › the uploaded file can be read back with the login and is byte for byte the same
+[6/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:80:5 › Supplier API uploads: documents › an uploaded document is NOT readable without a login (BUG if it is)
+[7/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .exe is refused (4xx), not stored and never a server error
+[8/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .bat is refused (4xx), not stored and never a server error
+[9/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .js is refused (4xx), not stored and never a server error
+[10/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .html is refused (4xx), not stored and never a server error
+[11/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .php is refused (4xx), not stored and never a server error
+[12/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .sh is refused (4xx), not stored and never a server error
+[13/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .dll is refused (4xx), not stored and never a server error
+[14/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .jsp is refused (4xx), not stored and never a server error
+[15/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .svg is refused (4xx), not stored and never a server error
+[16/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: documents › .pdf.exe is refused (4xx), not stored and never a server error
+[17/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:109:5 › Supplier API uploads: documents › a program disguised with a harmless name (exe bytes called .pdf / .png) is refused
+[18/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:117:5 › Supplier API uploads: documents › text bytes called .png are refused (content does not match the type)
+[19/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:121:5 › Supplier API uploads: documents › an HTML / script file with an accepted extension is refused (.pdf and .png with HTML inside)
+[20/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:127:5 › Supplier API uploads: documents › an empty file (0 bytes) is refused
+[21/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:132:5 › Supplier API uploads: documents › no file at all, and a wrong field name, are refused with 400
+[22/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:140:5 › Supplier API uploads: documents › a file of exactly 5 MB is accepted (documents) / handled (images)
+[23/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:145:5 › Supplier API uploads: documents › a file of 5 MB + 1 byte is refused with a message that names the size
+[24/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:152:5 › Supplier API uploads: documents › a file of 12 MB is refused cleanly (never a server error, never stored)
+[25/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: path traversal ../ - never a server error, and the stored name is a generated one
+[26/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: path traversal ..\ - never a server error, and the stored name is a generated one
+[27/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: absolute path - never a server error, and the stored name is a generated one
+[28/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: very long name (300 characters) - never a server error, and the stored name is a generated one
+[29/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: unicode name - never a server error, and the stored name is a generated one
+[30/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: spaces and symbols - never a server error, and the stored name is a generated one
+[31/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: only an extension - never a server error, and the stored name is a generated one
+[32/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: no extension - never a server error, and the stored name is a generated one
+[33/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: documents › file name: name with a quote - never a server error, and the stored name is a generated one
+[34/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:168:5 › Supplier API uploads: documents › two files in one request: handled cleanly (one stored, or refused)
+[35/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:172:5 › Supplier API uploads: documents › an unknown supplier id gives 404, bad ids 4xx - never 5xx
+[36/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.png is accepted and answered with a url
+[37/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.jpg is accepted and answered with a url
+  1) [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.jpg is accepted and answered with a url 
+
+    Error: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      53 |       test(`${name} is accepted and answered with a url`, async ({ api }) => {
+      54 |         const res = await up(api, kind, id, { name: `trade-licence-${name}`, mimeType: mime, buffer: buf });
+    > 55 |         expect(res.status(), await res.text()).toBe(200);
+         |                                                ^
+      56 |         const body = await res.json();
+      57 |         expect(body.url, 'url').toMatch(FILE_URL);
+      58 |         expect(body.url, 'the stored name is NOT the name that was sent').not.toContain('trade-licence');
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\supplier\api-supplier-uploads.spec.ts:55:48
+
+    Error Context: test-results\supplier-api-supplier-uplo-b3180-ted-and-answered-with-a-url-api\error-context.md
+
+    Error Context: test-results\supplier-api-supplier-uplo-b3180-ted-and-answered-with-a-url-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-api-supplier-uplo-b3180-ted-and-answered-with-a-url-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-api-supplier-uplo-b3180-ted-and-answered-with-a-url-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[38/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.jpeg is accepted and answered with a url
+  2) [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.jpeg is accepted and answered with a url 
+
+    Error: {"title":"An unexpected error occurred","status":500}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+      53 |       test(`${name} is accepted and answered with a url`, async ({ api }) => {
+      54 |         const res = await up(api, kind, id, { name: `trade-licence-${name}`, mimeType: mime, buffer: buf });
+    > 55 |         expect(res.status(), await res.text()).toBe(200);
+         |                                                ^
+      56 |         const body = await res.json();
+      57 |         expect(body.url, 'url').toMatch(FILE_URL);
+      58 |         expect(body.url, 'the stored name is NOT the name that was sent').not.toContain('trade-licence');
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\supplier\api-supplier-uploads.spec.ts:55:48
+
+    Error Context: test-results\supplier-api-supplier-uplo-243ce-ted-and-answered-with-a-url-api\error-context.md
+
+    Error Context: test-results\supplier-api-supplier-uplo-243ce-ted-and-answered-with-a-url-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\supplier-api-supplier-uplo-243ce-ted-and-answered-with-a-url-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\supplier-api-supplier-uplo-243ce-ted-and-answered-with-a-url-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[39/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.gif is accepted and answered with a url
+[40/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.webp is accepted and answered with a url
+[41/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:63:5 › Supplier API uploads: images › the uploaded file can be read back with the login and is byte for byte the same
+[42/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:80:5 › Supplier API uploads: images › an uploaded image is NOT readable without a login (BUG if it is)
+[43/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .exe is refused (4xx), not stored and never a server error
+[44/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .bat is refused (4xx), not stored and never a server error
+[45/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .js is refused (4xx), not stored and never a server error
+[46/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .html is refused (4xx), not stored and never a server error
+[47/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .php is refused (4xx), not stored and never a server error
+[48/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .sh is refused (4xx), not stored and never a server error
+[49/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .dll is refused (4xx), not stored and never a server error
+[50/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .jsp is refused (4xx), not stored and never a server error
+[51/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .svg is refused (4xx), not stored and never a server error
+[52/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:103:7 › Supplier API uploads: images › .pdf.exe is refused (4xx), not stored and never a server error
+[53/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:109:5 › Supplier API uploads: images › a program disguised with a harmless name (exe bytes called .pdf / .png) is refused
+[54/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:117:5 › Supplier API uploads: images › text bytes called .png are refused (content does not match the type)
+[55/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:121:5 › Supplier API uploads: images › an HTML / script file with an accepted extension is refused (.pdf and .png with HTML inside)
+[56/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:127:5 › Supplier API uploads: images › an empty file (0 bytes) is refused
+[57/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:132:5 › Supplier API uploads: images › no file at all, and a wrong field name, are refused with 400
+[58/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:140:5 › Supplier API uploads: images › a file of exactly 5 MB is accepted (documents) / handled (images)
+[59/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:145:5 › Supplier API uploads: images › a file of 5 MB + 1 byte is refused with a message that names the size
+[60/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:152:5 › Supplier API uploads: images › a file of 12 MB is refused cleanly (never a server error, never stored)
+[61/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: path traversal ../ - never a server error, and the stored name is a generated one
+[62/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: path traversal ..\ - never a server error, and the stored name is a generated one
+[63/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: absolute path - never a server error, and the stored name is a generated one
+[64/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: very long name (300 characters) - never a server error, and the stored name is a generated one
+[65/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: unicode name - never a server error, and the stored name is a generated one
+[66/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: spaces and symbols - never a server error, and the stored name is a generated one
+[67/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: only an extension - never a server error, and the stored name is a generated one
+[68/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: no extension - never a server error, and the stored name is a generated one
+[69/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:161:7 › Supplier API uploads: images › file name: name with a quote - never a server error, and the stored name is a generated one
+[70/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:168:5 › Supplier API uploads: images › two files in one request: handled cleanly (one stored, or refused)
+[71/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:172:5 › Supplier API uploads: images › an unknown supplier id gives 404, bad ids 4xx - never 5xx
+[72/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:187:5 › Supplier API uploads: Blocked supplier › a documents upload to a Blocked supplier is refused (BUG if it is stored)
+[73/73] [api] › tests\api\supplier\api-supplier-uploads.spec.ts:187:5 › Supplier API uploads: Blocked supplier › a images upload to a Blocked supplier is refused (BUG if it is stored)
+  2 failed
+    [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.jpg is accepted and answered with a url 
+    [api] › tests\api\supplier\api-supplier-uploads.spec.ts:53:7 › Supplier API uploads: images › scan.jpeg is accepted and answered with a url 
+  1 skipped
+  70 passed (1.4m)

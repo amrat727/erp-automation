@@ -1,0 +1,78 @@
+
+Running 74 tests using 1 worker
+
+[1/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:40:3 › Supplier API: contacts › there is an active contact role to use
+[2/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:42:3 › Supplier API: contacts › add a contact: saved, listed, readable by id
+[3/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:52:3 › Supplier API: contacts › the second controller lists the same contact
+[4/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:57:3 › Supplier API: contacts › edit the contact
+[5/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:63:3 › Supplier API: contacts › the ONLY contact cannot be made non-primary (rule: a supplier must have a primary contact)
+[6/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:69:3 › Supplier API: contacts › a second PRIMARY contact: at most one primary stays
+[7/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:76:3 › Supplier API: contacts › the same email in ANOTHER supplier is allowed
+[8/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:82:3 › Supplier API: contacts › the PRIMARY contact cannot be deactivated while it is the only primary (rule)
+[9/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:90:3 › Supplier API: contacts › deactivate (DELETE) the second contact: it stays, inactive
+[10/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:98:3 › Supplier API: contacts › unknown contact id gives 404 (get, edit, delete)
+[11/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › no email (the email is mandatory) is refused
+[12/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › an email that is not an email is refused
+[13/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › the same email twice in one supplier is refused
+[14/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › the same email in other capitals is refused
+[15/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › an empty name is refused
+[16/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › a name of only spaces is refused
+[17/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › a name of 151 characters is refused
+[18/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › a role that does not exist is refused
+[19/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › no role is refused
+[20/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:130:5 › Supplier API: contact input that must be refused (BUG if it saves) › an INACTIVE role is refused
+[21/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:140:3 › Supplier API: contact input that must be refused (BUG if it saves) › phone numbers with letters or symbols never cause a server error
+[22/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:157:3 › Supplier API: currencies and payment terms › a new supplier has exactly its default currency, with the terms it was created with
+[23/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:162:3 › Supplier API: currencies and payment terms › add a second currency (not default)
+[24/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:170:3 › Supplier API: currencies and payment terms › the same currency again is refused
+[25/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:176:3 › Supplier API: currencies and payment terms › edit the payment terms of the second currency
+[26/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:181:3 › Supplier API: currencies and payment terms › payment due days 0 and 365 are accepted
+[27/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:187:3 › Supplier API: currencies and payment terms › set the second currency as default: the old default is switched off, exactly one default stays
+[28/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:193:3 › Supplier API: currencies and payment terms › the default currency cannot be removed (rule)
+[29/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:198:3 › Supplier API: currencies and payment terms › switch the default back, then remove the other currency: allowed
+[30/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:206:3 › Supplier API: currencies and payment terms › unknown currency ids give 4xx, never 5xx
+[31/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › payment due days 366 is refused
+[32/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › payment due days -1 is refused
+[33/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › payment due days 1.5 is refused
+[34/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › a negative advance is refused
+[35/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › an advance of 101 percent is refused
+[36/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › an unknown payment term (99) is refused
+[37/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › an unknown advance type (99) is refused
+[38/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:226:5 › Supplier API: currency input that must be refused (BUG if it saves) › a currency that does not exist is refused
+[39/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:243:3 › Supplier API: bank details › save bank details with a valid IBAN and SWIFT: saved and shown on the currency
+[40/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:248:3 › Supplier API: bank details › unknown supplier currency id gives 4xx
+[41/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:258:5 › Supplier API: bank input that must be refused (BUG if it saves) › an IBAN with a wrong check digit (AE00...) is refused
+[42/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:258:5 › Supplier API: bank input that must be refused (BUG if it saves) › an IBAN of "ABC" is refused
+[43/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:258:5 › Supplier API: bank input that must be refused (BUG if it saves) › an IBAN with symbols is refused
+[44/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:258:5 › Supplier API: bank input that must be refused (BUG if it saves) › a SWIFT code of "X" is refused
+[45/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:258:5 › Supplier API: bank input that must be refused (BUG if it saves) › an account number with letters is refused
+[46/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:258:5 › Supplier API: bank input that must be refused (BUG if it saves) › a 500 character pay-to name is refused
+[47/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:281:3 › Supplier API: addresses, documents and content › save a billing address (type 1) and read it back
+[48/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:287:3 › Supplier API: addresses, documents and content › save a second address type (2): both stay
+[49/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:292:3 › Supplier API: addresses, documents and content › saving type 1 again replaces it - it is not doubled
+[50/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:298:3 › Supplier API: addresses, documents and content › documents: tax numbers and brochure settings round-trip
+[51/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:304:3 › Supplier API: addresses, documents and content › content: descriptions and flags round-trip, with special characters kept exactly
+[52/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:311:3 › Supplier API: addresses, documents and content › a very long content text (200 KB) is handled: saved or refused cleanly, never a server error
+[53/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:324:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › an address email that is not an email is refused
+[54/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:324:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › a country that does not exist is refused
+[55/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:324:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › a city that does not exist is refused
+[56/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:324:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › an address type that does not exist (9) is refused
+[57/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:324:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › an empty address line is refused
+[58/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:324:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › an address line of 1000 characters is refused
+[59/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:333:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: a PAN of "XYZ" is refused
+[60/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:333:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: a PAN with symbols is refused
+[61/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:333:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: a negative brochure value is refused
+[62/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:333:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: a brochure value over 100 percent is refused
+[63/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:333:5 › Supplier API: address, document and content input that must be refused (BUG if it saves) › documents: an unknown brochure frequency (9) is refused
+[64/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:352:3 › Supplier API: products › a HOTEL product without a room is refused ("Add at least one active room")
+[65/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:361:3 › Supplier API: products › add a Transfer or Excursion product: saved and listed
+[66/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:375:3 › Supplier API: products › read the product by id
+[67/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:379:3 › Supplier API: products › edit the product name
+[68/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:386:3 › Supplier API: products › unknown product id gives 404
+[69/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:391:3 › Supplier API: products › deactivate (DELETE): inactive, the product stays - it is never deleted
+[70/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:407:5 › Supplier API: product input that must be refused (BUG if it saves) › an empty product name is refused
+[71/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:407:5 › Supplier API: product input that must be refused (BUG if it saves) › a product name of 151 characters is refused
+[72/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:407:5 › Supplier API: product input that must be refused (BUG if it saves) › a service type that does not exist is refused
+[73/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:407:5 › Supplier API: product input that must be refused (BUG if it saves) › a service category that does not exist is refused
+[74/74] [api] › tests\api\supplier\api-supplier-sub.spec.ts:407:5 › Supplier API: product input that must be refused (BUG if it saves) › a supplier id of ANOTHER supplier in the body is refused
+  74 passed (1.1m)
