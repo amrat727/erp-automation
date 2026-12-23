@@ -1,0 +1,5 @@
+{ "bugs": [
+ { "id": "OPS-23-13", "priority": "Low", "labels": ["ux", "allowance-sheet"], "summary": "Allowance Sheet: the 'Success - Sheet recalculated' message covers the sheet's Recalculate and Discard buttons for several seconds",
+   "description": "Found 23 Dec 2026 on DMC.\nSteps: Operations > Allowance Sheets > open draft AS-000002 > Recalculate.\nActual: the green 'Success - Sheet recalculated' box opens in the top-right corner exactly over the page's Recalculate and Discard buttons; they cannot be clicked until the box goes away or is closed with its X (an automated click on Discard timed out because the message was on top).\nExpected: the message does not cover the page's own action buttons (show it lower, or below the header), so the user can go on working straight away.",
+   "shots": ["reports/Operations/live-22dec/screens-write/sheet-recalc-discard-error.png", "reports/Operations/live-22dec/screens-write/sheet-06-header.png"] }
+] }

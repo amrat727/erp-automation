@@ -1,0 +1,2361 @@
+[
+ {
+  "at": "2026-12-22T18:48:43.561Z",
+  "log": [
+   {
+    "step": "vehcat-01-empty",
+    "messages": [
+     "0",
+     "​",
+     "Code is required",
+     "Name is required"
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "vehcat-02-dup-code",
+    "messages": [
+     "0",
+     "A vehicle category with code SEDAN already exists."
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "vehcat-03-dup-code-lower",
+    "messages": [
+     "0",
+     "A vehicle category with code SEDAN already exists."
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "vehcat-04-dup-name",
+    "messages": [
+     "0",
+     "A vehicle category named Sedan already exists."
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "vehcat-05-create",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "vehcat-list",
+    "rows": [
+     "BUS\tBus\t1\t",
+     "COACH\tCoach\t0\t",
+     "LUXSUV\tLuxury SUV\t0\t",
+     "SEDAN\tSedan\t2\t",
+     "SUV\tSUV\t3\t",
+     "VAN\tVan\t1\t"
+    ]
+   },
+   {
+    "step": "vehcat-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "409 POST /core/resource/vehicle-categories",
+     "409 POST /core/resource/vehicle-categories",
+     "409 POST /core/resource/vehicle-categories",
+     "200 POST /core/resource/vehicle-categories"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T18:55:51.996Z",
+  "log": [
+   {
+    "step": "rt-01-empty",
+    "messages": [
+     "0",
+     "​",
+     "Name is required"
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "rt-02-dup-driver",
+    "messages": [
+     "0",
+     "Something went wrong\n\nA resource type named 'Driver' already exists.",
+     "A resource type named 'Driver' already exists."
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "restype-radio-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "restype-radio-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "400 POST /core/resource/types"
+    ]
+   },
+   {
+    "step": "guide-form",
+    "labels": [
+     "Name*",
+     "Personnel Type*",
+     "Linked supplier",
+     "Date of Birth*",
+     "Operating Days",
+     "Languages",
+     "Mobile",
+     "WhatsApp Number",
+     "Email",
+     "Working Hours From",
+     "Working Hours To",
+     "Layover Allowed",
+     "Base City",
+     "Address*",
+     "Upload file"
+    ]
+   },
+   {
+    "step": "guide-01-empty",
+    "messages": [
+     "0",
+     "​",
+     "Name is required",
+     "Date of Birth is required",
+     "Address is required"
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "guide-probe-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T18:56:50.816Z",
+  "log": [
+   {
+    "step": "restype-radio-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "restype-radio-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T18:57:54.894Z",
+  "log": [
+   {
+    "step": "rt-form",
+    "text": "Add Resource Type Name* ​ Description ​ Resource Class* ​ Run-sheet order ​ This type is Vehicle Equipment Cancel Save"
+   },
+   {
+    "step": "rt-03-create",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "rt-list",
+    "rows": [
+     "Driver Personnel Yes 10 ",
+     "Guide Personnel Yes 20 ",
+     "Escort Personnel Yes 30 ",
+     "Caretaker Personnel Yes 40 ",
+     "Vehicle Asset Yes 80 ",
+     "Photographer Personnel Yes 50 ",
+     "Boat Asset Yes 90 ",
+     "Interpreter Personnel Yes 60 ",
+     "Desert Safari Marshal Personnel Yes 70 ",
+     "Desert Safari 4x4 (Land Cruiser) Asset Yes 100 "
+    ]
+   },
+   {
+    "step": "restype-radio-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "201 POST /core/resource/types"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:00:10.477Z",
+  "log": [
+   {
+    "step": "radio-form",
+    "labels": [
+     "Name*",
+     "Asset Type*",
+     "Linked supplier"
+    ]
+   },
+   {
+    "step": "radio-01",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "radio-left-open",
+    "text": "CompanyCore To pick up a draggable item, press the space bar. While dragging, use the arrow keys to move the item. Press space again to drop the item in its new position, or press escape to cancel. SupplierPackageAgentQuotesReservationFinance To pick up a draggable item, press the space bar. While d"
+   },
+   {
+    "step": "radios-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "radios-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "201 POST /core/resource"
+    ]
+   },
+   {
+    "step": "guide-lang-options",
+    "options": [
+     "Arabic",
+     "Chinese (Mandarin)",
+     "English",
+     "French",
+     "German",
+     "Hindi",
+     "Malayalam",
+     "Persian (Farsi)",
+     "Russian",
+     "Tagalog",
+     "Urdu"
+    ]
+   },
+   {
+    "step": "guide-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "guide-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:01:31.999Z",
+  "log": [
+   {
+    "step": "radio-form",
+    "labels": [
+     "Name*",
+     "Asset Type*",
+     "Linked supplier"
+    ]
+   },
+   {
+    "step": "radio-02",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "radios-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "201 POST /core/resource"
+    ]
+   },
+   {
+    "step": "guide-lang-options",
+    "options": [
+     "Arabic",
+     "Chinese (Mandarin)",
+     "English",
+     "French",
+     "German",
+     "Hindi",
+     "Malayalam",
+     "Persian (Farsi)",
+     "Russian",
+     "Tagalog",
+     "Urdu"
+    ]
+   },
+   {
+    "step": "guide-03-save",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "guide-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "201 POST /core/resource"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:02:19.779Z",
+  "log": [
+   {
+    "step": "edit-people-ERROR",
+    "error": "Svetlana not found"
+   },
+   {
+    "step": "edit-people-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:03:39.800Z",
+  "log": [
+   {
+    "step": "svetlana-edit-title",
+    "title": "Edit Personnel"
+   },
+   {
+    "step": "svetlana-hours",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "farhan-save",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "edit-people-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /core/resource/90",
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /core/resource/76"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:04:39.066Z",
+  "log": [
+   {
+    "step": "team-01-empty",
+    "messages": [
+     "0",
+     "​",
+     "Name is required",
+     "A team needs at least two members"
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "team-member-options",
+    "options": [
+     "Imran Qureshi · Driver",
+     "Suresh Kumar Nair · Driver",
+     "Bilal Ahmed Khan · Driver",
+     "Joseph Mwangi · Driver",
+     "Hessa Al Ketbi · Guide",
+     "Elena Petrova · Guide",
+     "Rohit Sharma · Guide",
+     "Amina Yusuf · Escort",
+     "Ramesh Thapa · Caretaker",
+     "Toyota Camry - Dubai N 48213 · Vehicle",
+     "Lexus ES 300h - Dubai P 17520 · Vehicle",
+     "GMC Yukon - Abu Dhabi 16 39087 · Vehicle",
+     "Toyota HiAce - Dubai L 60294 · Vehicle",
+     "Toyota Coaster - Dubai K 21746 · Vehicle",
+     "Khalid Rahman · Caretaker",
+     "Nissan Patrol - Dubai T 55810 · Vehicle",
+     "Farhan Siddiqui · Driver",
+     "Toyota Fortuner - Dubai R 30562 · Vehicle",
+     "Yousef Haddad (API) · Driver",
+     "Sameer Kapoor (API) · Driver",
+     "Mariam Saleh (API) · Guide",
+     "Toyota Camry (API) - Dubai Q 40518 · Vehicle",
+     "Toyota HiAce (API) - Dubai Q 40733 · Vehicle",
+     "Omar Farouk (API) · Airport Chauffeur (API)",
+     "Motorola Radio R7 #01 · Hand Radio",
+     "Motorola Radio R7 #02 · Hand Radio",
+     "Svetlana Orlova · Guide"
+    ]
+   },
+   {
+    "step": "team-03-save",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "team-list",
+    "rows": [
+     "Desert Safari Crew A Regular evening safari crew: driver, Russian/English guide and Fortuner Farhan Siddiqui · Driver Svetlana Orlova · Guide Toyota Fortuner - Dubai R 30562 · Vehicle ",
+     "Marina Transfers Team (API) JBR and Marina hotel transfers - 2 drivers + guide Yousef Haddad (API) · Driver Sameer Kapoor (API) · Driver Mariam Saleh (API) · Guide "
+    ]
+   },
+   {
+    "step": "team-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /core/resource/teams"
+    ]
+   },
+   {
+    "step": "rule-01-empty",
+    "messages": [
+     "0",
+     "​",
+     "Enter a name.",
+     "Choose a service kind.",
+     "Choose a resource type."
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "rule-form",
+    "text": "Add Assignment Rule Name* ​ Enter a name. Priority ​ When it applies Service kind* ​ Choose a service kind. Booking type ​ Product type ​ Cities ​ Travellers from ​ Travellers to ​ Product's supplier ​ Product ​ What it needs Add resource type Resource type Quantity Required ​ Choose a resource type. ​ Usual duration (hours) ​ Minutes ​ Cancel Save"
+   },
+   {
+    "step": "rule-probe-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:05:47.596Z",
+  "log": [
+   {
+    "step": "rules-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "rules-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:08:43.452Z",
+  "log": [
+   {
+    "step": "rules-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "rules-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:10:31.876Z",
+  "log": [
+   {
+    "step": "rule-airport",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "rules-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "rules-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /system/assignment-rules"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:11:30.932Z",
+  "log": [
+   {
+    "step": "rule-citytour",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "rule-list",
+    "rows": [
+     "Dubai city tour and safari - guided Activities · Dubai 1 Driver, 1 Guide, 1 Vehicle, 1 Escort (optional) · usually 4h 10 ",
+     "Airport transfer - Dubai 1-3 pax Transfers · Dubai · 1–3 pax · Private 1 Driver, 1 Vehicle · usually 1h 30m 20 ",
+     "Airport transfer - Dubai 1-4 pax (API) Transfers · DXB Airport to Dubai Hotel - Private Sedan · Dubai · 1–4 pax · Private 1 Driver, 1 Vehicle · usually 1h 15m 10 ",
+     "Airport transfer - huge pax (API) Transfers · DXB Airport to Dubai Hotel - Private Sedan · Dubai · 1–100000 pax · Private 1 Driver, 1 Vehicle · usually 1h 30m 10 ",
+     "Airport transfer - tour product (API) Transfers · Dubai City Tour - Half Day · Dubai · 1–4 pax · Private 1 Driver, 1 Vehicle · usually 1h 30m 10 "
+    ]
+   },
+   {
+    "step": "rules-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /system/assignment-rules"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:12:05.666Z",
+  "log": [
+   {
+    "step": "rate-buttons",
+    "b": [
+     "Add Rate",
+     "Columns",
+     "Code",
+     "Name",
+     "Pays",
+     "Amount",
+     "Applies to",
+     "Active"
+    ]
+   },
+   {
+    "step": "rate-01-empty",
+    "messages": [
+     "0",
+     "​",
+     "Enter a code.",
+     "Enter a name.",
+     "Choose what the rate pays for.",
+     "Enter an amount above zero.",
+     "Choose at least one Resource Type."
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "rate-inputs",
+    "i": [
+     "e.g. DRV-DAY|||text",
+     "e.g. Driver daily allowance|||text",
+     "Select pays for||combobox|text",
+     "0.00|||number",
+     "Choose what it pays for first||combobox|text",
+     "Any||combobox|text",
+     "Any||combobox|text",
+     "Any||combobox|text",
+     "Search supplier||combobox|text",
+     "Any — pick a supplier to choose one||combobox|text",
+     "Always|||text",
+     "Always|||text"
+    ]
+   },
+   {
+    "step": "rate-opts2",
+    "o": [
+     "Per day",
+     "Per trip",
+     "Per hour",
+     "Night halt",
+     "Outstation"
+    ]
+   },
+   {
+    "step": "rate-probe-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:13:24.364Z",
+  "log": [
+   {
+    "step": "rate-opts-2",
+    "o": [
+     "Per day",
+     "Per trip",
+     "Per hour",
+     "Night halt",
+     "Outstation"
+    ]
+   },
+   {
+    "step": "rate-opts-4",
+    "o": [
+     "Airport Chauffeur (API)"
+    ]
+   },
+   {
+    "step": "rates-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "rates-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:14:27.234Z",
+  "log": [
+   {
+    "step": "types-for-Per day",
+    "o": [
+     "Airport Chauffeur (API)"
+    ],
+    "hint": "Resource Types*\n​"
+   },
+   {
+    "step": "types-for-Per trip",
+    "o": [],
+    "hint": "Resource Types*\n​"
+   },
+   {
+    "step": "types-for-Per hour",
+    "o": [],
+    "hint": "Resource Types*\n​"
+   },
+   {
+    "step": "types-for-Night halt",
+    "o": [
+     "Airport Chauffeur (API)",
+     "Caretaker",
+     "Driver",
+     "Escort",
+     "Guide",
+     "Interpreter",
+     "Photographer"
+    ],
+    "hint": "Resource Types*\n​"
+   },
+   {
+    "step": "types-for-Outstation",
+    "o": [
+     "Airport Chauffeur (API)",
+     "Caretaker",
+     "Driver",
+     "Escort",
+     "Guide",
+     "Interpreter",
+     "Photographer"
+    ],
+    "hint": "Resource Types*\n​"
+   },
+   {
+    "step": "rate-types-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:15:42.127Z",
+  "log": [
+   {
+    "step": "rate-opts-2",
+    "o": [
+     "Per day",
+     "Per trip",
+     "Per hour",
+     "Night halt",
+     "Outstation"
+    ]
+   },
+   {
+    "step": "rate-opts-4",
+    "o": [
+     "Airport Chauffeur (API)",
+     "Caretaker",
+     "Driver",
+     "Escort",
+     "Guide",
+     "Interpreter",
+     "Photographer"
+    ]
+   },
+   {
+    "step": "rate-DRV-NIGHT-ide Dubai",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "rate-opts-2",
+    "o": [
+     "Per day",
+     "Per trip",
+     "Per hour",
+     "Night halt",
+     "Outstation"
+    ]
+   },
+   {
+    "step": "rate-opts-4",
+    "o": [
+     "Airport Chauffeur (API)",
+     "Caretaker",
+     "Driver",
+     "Escort",
+     "Guide",
+     "Interpreter",
+     "Photographer"
+    ]
+   },
+   {
+    "step": "rate-drv-night-duplicate",
+    "messages": [
+     "0",
+     "​",
+     "Another rate already has the code DRV-NIGHT."
+    ],
+    "dialogStillOpen": true
+   },
+   {
+    "step": "rate-left-open",
+    "text": "Add Allowance Rate Code* ​ Another rate already has the code DRV-NIGHT. Name* ​ Pays for* ​ Amount* ​ Resource Types* Driver ​ Only when… Vehicle category ​ Service kind ​ City ​ Product's supplier ​ Product ​ Effective Effective from ​ Effective to ​ Cancel Save"
+   },
+   {
+    "step": "rate-opts-2",
+    "o": [
+     "Per day",
+     "Per trip",
+     "Per hour",
+     "Night halt",
+     "Outstation"
+    ]
+   },
+   {
+    "step": "rate-opts-4",
+    "o": [
+     "Airport Chauffeur (API)",
+     "Caretaker",
+     "Driver",
+     "Escort",
+     "Guide",
+     "Interpreter",
+     "Photographer"
+    ]
+   },
+   {
+    "step": "rate-opts-4",
+    "o": [
+     "Driver",
+     "Airport Chauffeur (API)",
+     "Caretaker",
+     "Escort",
+     "Guide",
+     "Interpreter",
+     "Photographer"
+    ]
+   },
+   {
+    "step": "rate-opts-7",
+    "o": []
+   },
+   {
+    "step": "rate-OUT-AUH-habi runs",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "rate-list",
+    "rows": [
+     "API-BAD-HUGE Chauffeur day allowance, Dubai (API) Per day · Main 1,000,000.00 Airport Chauffeur (API) Transfer · Dubai 25 Jan 2027 – 31 Jan 2027 ",
+     "API-BAD-OVERLAP Driver day allowance again (API) Per day · Main 120.00 Airport Chauffeur (API) Transfer · Dubai 25 Jan 2027 – 31 Jan 2027 ",
+     "API-DRV-DAY Chauffeur day allowance, Dubai (API) Per day · Main 125.00 Airport Chauffeur (API) Transfer · Dubai 25 Jan 2027 – 31 Jan 2027 ",
+     "API-DRV-NIGHT Chauffeur night halt (API) Night halt · Extra 80.00 Airport Chauffeur (API) Transfer · Dubai 25 Jan 2027 – 31 Jan 2027 ",
+     "DRV-NIGHT Driver night halt - outside Dubai Night halt · Extra 150.00 Driver Always ",
+     "API-DRV-OUT Chauffeur outstation (Abu Dhabi run) (API) Outstation · Extra 60.00 Airport Chauffeur (API) Transfer 25 Jan 2027 – 31 Jan 2027 ",
+     "OUT-AUH Outstation allowance - Abu Dhabi runs Outstation · Extra 100.00 Driver, Guide Abu Dhabi Always "
+    ]
+   },
+   {
+    "step": "rates-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /operations/allowance-rates",
+     "409 POST /operations/allowance-rates",
+     "200 POST /operations/allowance-rates"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:16:02.557Z",
+  "log": [
+   {
+    "step": "rs-daterange",
+    "t": "24 Dec 2026 – 24 Dec 2026"
+   },
+   {
+    "step": "rs-date-pop",
+    "t": "FROM Thu, 24 Dec 2026 TO Thu, 24 Dec 2026 QUICK PICK Today Tomorrow Next 7 days December 2026 S M T W T F S 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 day selected Apply"
+   },
+   {
+    "step": "rs-probe-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:16:52.681Z",
+  "log": [
+   {
+    "step": "rs-list-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "rs-list-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:17:23.200Z",
+  "log": [
+   {
+    "step": "rs-week",
+    "range": "Run-sheet · Wed, 23 Dec 2026 – Tue, 29 Dec 2026",
+    "rows": [
+     " Sat, 26 Dec 2026 · 1 service · 3 pax · 1 not assigned",
+     " 15:15 000824 DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel Desert Falcon Chauffeur Services Not assigned Assign 2 + 1 child — DXB Terminal 3 - Arrivals Hall, Gate 4",
+     " Sun, 27 Dec 2026 · 2 services · 8 pax · 2 not assigned",
+     " 09:00 000824 Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) Arabian Dunes Tours Not assigned Assign 2 + 1 child — Bastakiya Courtyard Hotel lobby",
+     " 10:45 000825 DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown Desert Falcon Chauffeur Services Not assigned Assign 5 — DXB Terminal 1 - Arrivals",
+     " Mon, 28 Dec 2026 · 2 services · 8 pax · 2 not assigned",
+     " 11:00 000825 Dubai Hotel to Abu Dhabi Hotel - Private Sedan · Dubai Hotel to Abu Dhabi Hotel - Private Sedan Desert Falcon Chauffeur Services Not assigned Assign 5 — Rove Downtown lobby",
+     " 15:30 000824 Evening Desert Safari with BBQ Dinner · Evening Desert Safari with BBQ Dinner Arabian Dunes Tours Not assigned Assign 2 + 1 child — Bastakiya Courtyard Hotel lobby",
+     " Tue, 29 Dec 2026 · 1 service · 3 pax · 1 not assigned",
+     " 18:00 000824 DXB Airport to Dubai Hotel - Private Sedan · Departure: Bastakiya Courtyard Hotel -> DXB for EK 501 at 21:50 Desert Falcon Chauffeur Services Not assigned Assign 2 + 1 child — Bastakiya Courtyard Hotel lobby"
+    ],
+    "text": "Run-sheet Notify Today Tomorrow Next 7 days 23 Dec 2026 – 29 Dec 2026 To assign Assigned All Kind: All More filters 0 Export Columns Time Ref Service Team Pax Lead traveller Pickup Sat, 26 Dec 2026 · 1 service · 3 pax · 1 not assigned 15:15 000824 DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel Desert Falcon Chauffeur Services Not assigned Assign 2 + 1 child — DXB Terminal 3 - Arrivals Hall, Gate 4 Sun, 27 Dec 2026 · 2 services · 8 pax · 2 not assigned 09:00 000824 Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) Arabian Dunes Tours Not assigned Assign 2 + 1 child — Bastakiya Courtyard Hotel lobby 10:45 000825 DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown Desert Falcon Chauff"
+   },
+   {
+    "step": "rs-list-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:17:51.758Z",
+  "log": [
+   {
+    "step": "assign-panel",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel 000824 · 26 Dec 2026 · 03:15 PM · 2 adults · 1 child DXB Terminal 3 - Arrivals Hall, Gate 4 → Bastakiya Courtyard Hotel, Al Fahidi Not assigned No assignment rule Team No one is on this service yet. Add a person or vehicle Messages sent Add a team Save",
+    "inputs": [],
+    "buttons": [
+     "Add a person or vehicle",
+     "Messages sent",
+     "Add a team",
+     "Save"
+    ]
+   },
+   {
+    "step": "assign-probe-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:20:15.486Z",
+  "log": [
+   {
+    "step": "res824-row",
+    "t": "none",
+    "btns": []
+   },
+   {
+    "step": "res-line-probe-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "res-line-probe-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:20:46.492Z",
+  "log": [
+   {
+    "step": "add-svc-panel",
+    "text": "Company Core Supplier Package Agent Quotes Reservation Finance System Content Studio Product Search Contracts Enquiries Amendment Requests Feedback Playground Reports Operations"
+   },
+   {
+    "step": "add-svc-bodies",
+    "bodies": []
+   },
+   {
+    "step": "ui-add-service-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:21:52.344Z",
+  "log": [
+   {
+    "step": "new-row-inputs",
+    "i": []
+   },
+   {
+    "step": "ui-add-dhow-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "ui-add-dhow-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:22:46.136Z",
+  "log": [
+   {
+    "step": "new-row-html",
+    "h": "TR MuiTableRow-root MuiTableRow-hover css-64240f"
+   },
+   {
+    "step": "new-row-inputs",
+    "i": [
+     "DD MMM YYYY|27 Dec 2026",
+     "Product type|",
+     "City|",
+     "Partner|",
+     "Product, room or hotel…|"
+    ]
+   },
+   {
+    "step": "ui-add-dhow-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "ui-add-dhow-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:23:14.158Z",
+  "log": [
+   {
+    "step": "new-row-html",
+    "h": "TR MuiTableRow-root MuiTableRow-hover css-64240f"
+   },
+   {
+    "step": "new-row-inputs",
+    "i": [
+     "DD MMM YYYY|27 Dec 2026",
+     "Product type|",
+     "City|",
+     "Partner|",
+     "Product, room or hotel…|"
+    ]
+   },
+   {
+    "step": "opts-Product type",
+    "o": [
+     "Attraction Ticket Excursion",
+     "Chauffeur Driven Car Rental",
+     "City Tour Excursion",
+     "Desert Safari Excursion",
+     "Dhow Cruise Excursion",
+     "Hotel Accommodation",
+     "Inter-city Transfer Transfer",
+     "Private Transfer Transfer",
+     "Resort Accommodation",
+     "Shared Transfer Transfer"
+    ]
+   },
+   {
+    "step": "opts-City",
+    "o": [
+     "Dubai United Arab Emirates"
+    ]
+   },
+   {
+    "step": "opts-Partner",
+    "o": [
+     "Arabian Dunes Tours",
+     "Arabian Oryx Tourism LLC"
+    ]
+   },
+   {
+    "step": "new-row-inputs2",
+    "i": [
+     "DD MMM YYYY|27 Dec 2026",
+     "Product type|Dhow Cruise",
+     "City|Dubai",
+     "Partner|Arabian Dunes Tours",
+     "Product / room|"
+    ]
+   },
+   {
+    "step": "dhow-bodies",
+    "bodies": []
+   },
+   {
+    "step": "ui-add-dhow-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:23:49.311Z",
+  "log": [
+   {
+    "step": "new-row-html",
+    "h": "TR MuiTableRow-root MuiTableRow-hover css-64240f"
+   },
+   {
+    "step": "new-row-inputs",
+    "i": [
+     "DD MMM YYYY|27 Dec 2026",
+     "Product type|",
+     "City|",
+     "Partner|",
+     "Product, room or hotel…|"
+    ]
+   },
+   {
+    "step": "opts-Product type",
+    "o": [
+     "Attraction Ticket Excursion",
+     "Chauffeur Driven Car Rental",
+     "City Tour Excursion",
+     "Desert Safari Excursion",
+     "Dhow Cruise Excursion",
+     "Hotel Accommodation",
+     "Inter-city Transfer Transfer",
+     "Private Transfer Transfer",
+     "Resort Accommodation",
+     "Shared Transfer Transfer"
+    ]
+   },
+   {
+    "step": "opts-City",
+    "o": [
+     "Dubai United Arab Emirates"
+    ]
+   },
+   {
+    "step": "opts-Partner",
+    "o": [
+     "Arabian Dunes Tours",
+     "Arabian Oryx Tourism LLC"
+    ]
+   },
+   {
+    "step": "opts-Product / room",
+    "o": [
+     "Dhow Cruise Dinner - Dubai Marina Arabian Dunes Tours · Dubai 866.25"
+    ]
+   },
+   {
+    "step": "after-product",
+    "row": "​ — ​ ​ ​ ​ 866.25 866.25 New ",
+    "dlg": "Company Core Supplier Package Agent Quotes Reservation Finance System Content Studio Product Search Contracts Enquiries Amendment Requests Feedback Playground Reports Operations"
+   },
+   {
+    "step": "new-row-inputs2",
+    "i": [
+     "DD MMM YYYY|27 Dec 2026",
+     "Product type|Dhow Cruise",
+     "City|Dubai",
+     "Partner|Arabian Dunes Tours",
+     "Product / room|Dhow Cruise Dinner - Dubai Marina"
+    ]
+   },
+   {
+    "step": "dhow-bodies",
+    "bodies": [
+     "POST /contracted/grid/services {\"productTypeId\":87,\"cityId\":61,\"supplierId\":405,\"search\":\"\",\"serviceDate\":\"2026-12-27\",\"nights\":null,\"pax\":{\"adults\":5,\"children\":0,\"teens\":0,\"infants\":0,\"extraBeds\":0,\"rooms\":null},\"owner\":\"reservations\",\"ownerId\":825}"
+    ]
+   },
+   {
+    "step": "ui-add-dhow-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /contracted/grid/services"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:25:03.977Z",
+  "log": [
+   {
+    "step": "new-row-html",
+    "h": "TR MuiTableRow-root MuiTableRow-hover css-64240f"
+   },
+   {
+    "step": "new-row-inputs",
+    "i": [
+     "DD MMM YYYY|27 Dec 2026",
+     "Product type|",
+     "City|",
+     "Partner|",
+     "Product, room or hotel…|"
+    ]
+   },
+   {
+    "step": "opts-Product type",
+    "o": [
+     "Attraction Ticket Excursion",
+     "Chauffeur Driven Car Rental",
+     "City Tour Excursion",
+     "Desert Safari Excursion",
+     "Dhow Cruise Excursion",
+     "Hotel Accommodation",
+     "Inter-city Transfer Transfer",
+     "Private Transfer Transfer",
+     "Resort Accommodation",
+     "Shared Transfer Transfer"
+    ]
+   },
+   {
+    "step": "opts-City",
+    "o": [
+     "Dubai United Arab Emirates"
+    ]
+   },
+   {
+    "step": "opts-Partner",
+    "o": [
+     "Arabian Dunes Tours",
+     "Arabian Oryx Tourism LLC"
+    ]
+   },
+   {
+    "step": "opts-Product / room",
+    "o": [
+     "Dhow Cruise Dinner - Dubai Marina Arabian Dunes Tours · Dubai 866.25"
+    ]
+   },
+   {
+    "step": "after-product",
+    "row": "​ — ​ ​ ​ ​ 866.25 866.25 New ",
+    "dlg": "Company Core Supplier Package Agent Quotes Reservation Finance System Content Studio Product Search Contracts Enquiries Amendment Requests Feedback Playground Reports Operations"
+   },
+   {
+    "step": "new-row-inputs2",
+    "i": [
+     "DD MMM YYYY|27 Dec 2026",
+     "Product type|Dhow Cruise",
+     "City|Dubai",
+     "Partner|Arabian Dunes Tours",
+     "Product / room|Dhow Cruise Dinner - Dubai Marina"
+    ]
+   },
+   {
+    "step": "ui-add-dhow-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "ui-add-dhow-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /contracted/grid/services",
+     "200 POST /reservations/825/itinerary/contracted",
+     "200 PUT /reservations/825/itinerary/563/details"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:26:07.629Z",
+  "log": [
+   {
+    "step": "rules-buttons",
+    "b": [
+     "Add Rule",
+     "Test a booking",
+     "Columns",
+     "Name",
+     "Which services",
+     "Priority",
+     "Active"
+    ]
+   },
+   {
+    "step": "test-booking-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "test-booking-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:26:56.182Z",
+  "log": [
+   {
+    "step": "rules-buttons",
+    "b": [
+     "Add Rule",
+     "Test a booking",
+     "Columns",
+     "Name",
+     "Which services",
+     "Priority",
+     "Active"
+    ]
+   },
+   {
+    "step": "test-booking-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "test-booking-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:27:23.511Z",
+  "log": [
+   {
+    "step": "rules-buttons",
+    "b": [
+     "Add Rule",
+     "Test a booking",
+     "Columns",
+     "Name",
+     "Which services",
+     "Priority",
+     "Active"
+    ]
+   },
+   {
+    "step": "tb-overlays",
+    "n": 2,
+    "ph": [
+     "Search",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "Booking Ref, e.g. R-10234"
+    ]
+   },
+   {
+    "step": "tb-dialog",
+    "text": "Test a booking ​ Test Which rule wins? Enter a booking Ref to see each service's winning rule, and why.",
+    "inputs": [
+     "Booking Ref, e.g. R-10234"
+    ]
+   },
+   {
+    "step": "tb-result",
+    "text": "Test a booking ​ Test Request failed",
+    "toast": [
+     "0",
+     "Request failed"
+    ]
+   },
+   {
+    "step": "test-booking-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:29:05.075Z",
+  "log": [
+   {
+    "step": "panel-rule",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel 000824 · 26 Dec 2026 · 03:15 PM · 2 adults · 1 child DXB Terminal 3 - Arrivals Hall, Gate 4 → Bastakiya Courtyard Hotel, Al Fahidi Not assigned Airport transfer - Dubai 1-3 pax Team Only the supplier's staff Driver* ​ Use Imran Qureshi Vehicle* ​ Use Lexus ES 300h - Dubai P 17520 Sat 26 Dec · 03:15 PM–04:45 PM · 3 travellers Add another Messages sent Add a team Save"
+   },
+   {
+    "step": "panel-btns",
+    "b": [
+     "Use Imran Qureshi",
+     "Use Lexus ES 300h - Dubai P 17520",
+     "Sat 26 Dec · 03:15 PM–04:45 PM · 3 travellers",
+     "Add another",
+     "Messages sent",
+     "Add a team",
+     "Save"
+    ]
+   },
+   {
+    "step": "panel-cands",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel 000824 · 26 Dec 2026 · 03:15 PM · 2 adults · 1 child DXB Terminal 3 - Arrivals Hall, Gate 4 → Bastakiya Courtyard Hotel, Al Fahidi Not assigned Airport transfer - Dubai 1-3 pax Team Only the supplier's staff Driver* ​ Use Imran Qureshi Vehicle* ​ Use Lexus ES 300h - Dubai P 17520 Sat 26 Dec · 03:15 PM–04:45 PM · 3 travellers Add another Messages sent Add a team Save"
+   },
+   {
+    "step": "assign-panel2-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:29:54.494Z",
+  "log": [
+   {
+    "step": "panel-inputs",
+    "i": [
+     "|on|switch|checkbox",
+     "Pick a driver||combobox|text",
+     "Pick a vehicle||combobox|text"
+    ]
+   },
+   {
+    "step": "cands-Driver",
+    "opts": [
+     "Imran Qureshi Driver Free +1 more",
+     "Joseph Mwangi Driver Free +1 more",
+     "Bilal Ahmed Khan Driver Doesn't operate in Dubai +1 more",
+     "Farhan Siddiqui Driver · Dubai Doesn't work on Sat 26 Dec",
+     "Suresh Kumar Nair Driver Doesn't work on Sat 26 Dec +1 more"
+    ],
+    "groups": []
+   },
+   {
+    "step": "cands-Vehicle",
+    "opts": [
+     "Lexus ES 300h - Dubai P 17520 Vehicle · 3 seats Free",
+     "Nissan Patrol - Dubai T 55810 Vehicle · 6 seats Free",
+     "Toyota Camry - Dubai N 48213 Vehicle · 3 seats Free",
+     "Toyota Coaster - Dubai K 21746 Vehicle · 22 seats Free",
+     "Toyota Fortuner - Dubai R 30562 Vehicle · 6 seats Free",
+     "Toyota HiAce - Dubai L 60294 Vehicle · 12 seats Free",
+     "GMC Yukon - Abu Dhabi 16 39087 Vehicle · 6 seats Doesn't operate in Dubai"
+    ],
+    "groups": []
+   },
+   {
+    "step": "panel-picked",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel 000824 · 26 Dec 2026 · 03:15 PM · 2 adults · 1 child DXB Terminal 3 - Arrivals Hall, Gate 4 → Bastakiya Courtyard Hotel, Al Fahidi Not assigned Airport transfer - Dubai 1-3 pax Unsaved changes Team Only the supplier's staff Driver* ​ Doesn't work on Sat 26 Dec Vehicle ​ Free Sat 26 Dec · 03:15 PM–04:45 PM · 3 travellers Add another Messages sent Add a team Save"
+   },
+   {
+    "step": "assign-save",
+    "toast": [
+     "0",
+     "Nothing was saved. A check below needs the Override Assignment Checks right — pick someone else."
+    ],
+    "open": 2,
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel 000824 · 26 Dec 2026 · 03:15 PM · 2 adults · 1 child DXB Terminal 3 - Arrivals Hall, Gate 4 → Bastakiya Courtyard Hotel, Al Fahidi Not assigned Airport transfer - Dubai 1-3 pax Unsaved changes Nothing was saved. A check below needs the Override Assignment Checks right — pick someone else. Team Only the supplier's staff Driver* ​ Working days and hours — Doesn't work on Sat 26 Dec Needs the Override Assignment Checks right — pick someone else. Vehicle ​ Free Sat 26 Dec · 03:15 PM–04:45 PM · 3 travellers Add another Messages sent Add a team Save with reasons"
+   },
+   {
+    "step": "assign-farhan-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /operations/assignments/lines/555"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:31:18.160Z",
+  "log": [
+   {
+    "step": "days-opts",
+    "opts": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday",
+     "Saturday",
+     "Sunday"
+    ]
+   },
+   {
+    "step": "farhan-days-save",
+    "messages": [
+     "0"
+    ],
+    "dialogStillOpen": false
+   },
+   {
+    "step": "farhan-days-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /core/resource/76"
+    ]
+   },
+   {
+    "step": "panel-inputs",
+    "i": [
+     "|on|switch|checkbox",
+     "Pick a driver||combobox|text",
+     "Pick a vehicle||combobox|text"
+    ]
+   },
+   {
+    "step": "cands-Driver",
+    "opts": [
+     "Farhan Siddiqui Driver · Dubai Free",
+     "Imran Qureshi Driver Free +1 more",
+     "Joseph Mwangi Driver Free +1 more",
+     "Bilal Ahmed Khan Driver Doesn't operate in Dubai +1 more",
+     "Suresh Kumar Nair Driver Doesn't work on Sat 26 Dec +1 more"
+    ],
+    "groups": []
+   },
+   {
+    "step": "cands-Vehicle",
+    "opts": [
+     "Lexus ES 300h - Dubai P 17520 Vehicle · 3 seats Free",
+     "Nissan Patrol - Dubai T 55810 Vehicle · 6 seats Free",
+     "Toyota Camry - Dubai N 48213 Vehicle · 3 seats Free",
+     "Toyota Coaster - Dubai K 21746 Vehicle · 22 seats Free",
+     "Toyota Fortuner - Dubai R 30562 Vehicle · 6 seats Free",
+     "Toyota HiAce - Dubai L 60294 Vehicle · 12 seats Free",
+     "GMC Yukon - Abu Dhabi 16 39087 Vehicle · 6 seats Doesn't operate in Dubai"
+    ],
+    "groups": []
+   },
+   {
+    "step": "panel-picked",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel 000824 · 26 Dec 2026 · 03:15 PM · 2 adults · 1 child DXB Terminal 3 - Arrivals Hall, Gate 4 → Bastakiya Courtyard Hotel, Al Fahidi Not assigned Airport transfer - Dubai 1-3 pax Unsaved changes Team Only the supplier's staff Driver* ​ Free Vehicle ​ Free Sat 26 Dec · 03:15 PM–04:45 PM · 3 travellers Add another Messages sent Add a team Save"
+   },
+   {
+    "step": "assign-save",
+    "toast": [
+     "0"
+    ],
+    "open": 2,
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel 000824 · 26 Dec 2026 · 03:15 PM · 2 adults · 1 child DXB Terminal 3 - Arrivals Hall, Gate 4 → Bastakiya Courtyard Hotel, Al Fahidi Assigned Airport transfer - Dubai 1-3 pax Team Only the supplier's staff Driver* ​ Free Vehicle* ​ Free Sat 26 Dec · 03:15 PM–04:45 PM · 3 travellers Not notified Add another Messages sent Add a team Notify 1 Save"
+   },
+   {
+    "step": "assign-farhan-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /operations/assignments/lines/555"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:32:11.674Z",
+  "log": [
+   {
+    "step": "tour-inputs",
+    "i": [
+     "|on",
+     "Pick a driver|",
+     "Pick a vehicle|",
+     "Pick a guide|"
+    ]
+   },
+   {
+    "step": "tour-cands-Pick a driver",
+    "opts": [
+     "Farhan Siddiqui Driver · Dubai Free",
+     "Joseph Mwangi Driver Free +1 more",
+     "Suresh Kumar Nair Driver Free +1 more",
+     "Bilal Ahmed Khan Driver Doesn't operate in Dubai +1 more",
+     "Imran Qureshi Driver Doesn't work on Sun 27 Dec +1 more"
+    ]
+   },
+   {
+    "step": "tour-cands-Pick a guide",
+    "opts": [
+     "Rohit Sharma Guide · English, Hindi +1 Free +1 more",
+     "Svetlana Orlova Guide · Dubai · Russian, English Free +2 more",
+     "Elena Petrova Guide · English, Russian Doesn't work on Sun 27 Dec +1 more",
+     "Hessa Al Ketbi Guide · English, Arabic Doesn't work on Sun 27 Dec +2 more"
+    ]
+   },
+   {
+    "step": "tour-cands-Pick a vehicle",
+    "opts": [
+     "Lexus ES 300h - Dubai P 17520 Vehicle · 3 seats Free",
+     "Nissan Patrol - Dubai T 55810 Vehicle · 6 seats Free",
+     "Toyota Camry - Dubai N 48213 Vehicle · 3 seats Free",
+     "Toyota Coaster - Dubai K 21746 Vehicle · 22 seats Free",
+     "Toyota Fortuner - Dubai R 30562 Vehicle · 6 seats Free",
+     "Toyota HiAce - Dubai L 60294 Vehicle · 12 seats Free",
+     "GMC Yukon - Abu Dhabi 16 39087 Vehicle · 6 seats Doesn't operate in Dubai"
+    ]
+   },
+   {
+    "step": "tour-save",
+    "toast": [
+     "0",
+     "Svetlana Orlova: No operating days recorded\n\nSvetlana Orlova: No cities recorded"
+    ],
+    "text": "Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 000824 · 27 Dec 2026 · 09:00 AM · 2 adults · 1 child Bastakiya Courtyard Hotel lobby → Bastakiya Courtyard Hotel Assigned Dubai city tour and safari - guided Svetlana Orlova: No operating days recorded Svetlana Orlova: No cities recorded Team Only the supplier's staff Driver* ​ Free Vehicle* ​ Free Sun 27 Dec · 09:00 AM–01:00 PM · 3 travellers Not notified Guide* ​ Free +2 more Sun 27 Dec · 09:00 AM–01:00 PM · 3 travellers Not notified Add another Messages sent Add a team Notify 2 Save"
+   },
+   {
+    "step": "assign-tour-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /operations/assignments/lines/556"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:33:18.190Z",
+  "log": [
+   {
+    "step": "okafor-after-add",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown 000825 · 27 Dec 2026 · 10:45 AM · 5 adults DXB Terminal 1 - Arrivals → Rove Downtown, Sheikh Mohammed bin Rashid Blvd Not assigned No assignment rule Team Only the supplier's staff No one is on this service yet. Add a person or vehicle Messages sent Add a team Save",
+    "inputs": [
+     "|on"
+    ]
+   },
+   {
+    "step": "assign-okafor-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "assign-okafor-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:34:10.746Z",
+  "log": [
+   {
+    "step": "okafor-after-add",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown 000825 · 27 Dec 2026 · 10:45 AM · 5 adults DXB Terminal 1 - Arrivals → Rove Downtown, Sheikh Mohammed bin Rashid Blvd Not assigned No assignment rule Team Only the supplier's staff No one is on this service yet. Add a person or vehicle Messages sent Add a team Save",
+    "inputs": [
+     "|on"
+    ]
+   },
+   {
+    "step": "okafor-opts-Driver",
+    "all": [
+     "Joseph Mwangi Driver Free +1 more",
+     "Suresh Kumar Nair Driver Free +1 more",
+     "Farhan Siddiqui Driver · Dubai On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00",
+     "Bilal Ahmed Khan Driver Doesn't operate in Dubai +1 more",
+     "Imran Qureshi Driver Doesn't work on Sun 27 Dec +1 more"
+    ]
+   },
+   {
+    "step": "okafor-opts-Vehicle",
+    "all": [
+     "Nissan Patrol - Dubai T 55810 Vehicle · 6 seats Free",
+     "Toyota Coaster - Dubai K 21746 Vehicle · 22 seats Free",
+     "Toyota HiAce - Dubai L 60294 Vehicle · 12 seats Free",
+     "Toyota Fortuner - Dubai R 30562 Vehicle · 6 seats On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00",
+     "GMC Yukon - Abu Dhabi 16 39087 Vehicle · 6 seats Doesn't operate in Dubai",
+     "Lexus ES 300h - Dubai P 17520 Vehicle · 3 seats 3 seats for 5 travellers",
+     "Toyota Camry - Dubai N 48213 Vehicle · 3 seats 3 seats for 5 travellers"
+    ]
+   },
+   {
+    "step": "okafor-picked",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown 000825 · 27 Dec 2026 · 10:45 AM · 5 adults DXB Terminal 1 - Arrivals → Rove Downtown, Sheikh Mohammed bin Rashid Blvd Not assigned No assignment rule Unsaved changes Team Only the supplier's staff Driver ​ On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Vehicle ​ On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Sun 27 Dec · 10:45 AM–11:45 AM · 5 travellers Vehicle ​ 3 seats for 5 travellers Sun 27 Dec · 10:45 AM–11:45 AM · 5 travellers Vehicle rows take 10 travellers; the service has 5. Split them in each row's details. Add another Messages sent Add a team Save"
+   },
+   {
+    "step": "okafor-save",
+    "toast": [
+     "0",
+     "Nothing was saved. A check below needs the Override Assignment Checks right — pick someone else.",
+     "​"
+    ],
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown 000825 · 27 Dec 2026 · 10:45 AM · 5 adults DXB Terminal 1 - Arrivals → Rove Downtown, Sheikh Mohammed bin Rashid Blvd Not assigned No assignment rule Unsaved changes Nothing was saved. A check below needs the Override Assignment Checks right — pick someone else. Team Only the supplier's staff Driver ​ Clash — On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Reason to save anyway* ​ Vehicle ​ Clash — On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Reason to save anyway* ​ Sun 27 Dec · 10:45 AM–11:45 AM · 5 travellers Vehicle ​ Seats — 3 seats for 5 travellers Needs the Override Assignment Checks right — pick someone else. Sun 27 Dec · 10:45 AM–11:45 AM · 5 travellers Vehicle rows take 10 travellers; the service has 5. Split them in each row's details. Add another Messages sent Add a team Save with reasons"
+   },
+   {
+    "step": "assign-okafor-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /operations/assignments/lines/559"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:35:20.672Z",
+  "log": [
+   {
+    "step": "clash-auto-rows",
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown 000825 · 27 Dec 2026 · 10:45 AM · 5 adults DXB Terminal 1 - Arrivals → Rove Downtown, Sheikh Mohammed bin Rashid Blvd Not assigned No assignment rule Unsaved changes Team Only the supplier's staff Driver ​ On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Vehicle ​ On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Sun 27 Dec · 10:45 AM–11:45 AM · 5 travellers Add another Messages sent Add a team Save"
+   },
+   {
+    "step": "clash-reason-fields",
+    "n": 2,
+    "btn": "Save with reasons",
+    "enabled": false
+   },
+   {
+    "step": "clash-save",
+    "toast": [
+     "0"
+    ],
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown 000825 · 27 Dec 2026 · 10:45 AM · 5 adults DXB Terminal 1 - Arrivals → Rove Downtown, Sheikh Mohammed bin Rashid Blvd Assigned No assignment rule Team Only the supplier's staff Driver ​ On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Vehicle ​ On 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) 27 Dec 09:00–27 Dec 13:00 Sun 27 Dec · 10:45 AM–11:45 AM · 5 travellers Not notified Check overridden Add another Messages sent Add a team Notify 1 Save"
+   },
+   {
+    "step": "okafor-clash-then-fix-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /operations/assignments/lines/559",
+     "200 PUT /operations/assignments/lines/559"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:36:13.312Z",
+  "log": [
+   {
+    "step": "okafor-row-team",
+    "t": " 10:45 000825 DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown Dubai · Desert Falcon Chauffeur Services Assigned · Overridden Driver: Farhan Siddiqui Vehicle: Toyota Fortuner - Dubai R 30562 Change 5 — DXB Terminal 1 - Arrivals"
+   },
+   {
+    "step": "swap-inputs",
+    "i": [
+     "Pick a driver|Farhan Siddiqui",
+     "Pick a vehicle|Toyota Fortuner - Dubai R 30562"
+    ]
+   },
+   {
+    "step": "swap-save",
+    "toast": [
+     "0",
+     "Joseph Mwangi: No working hours recorded"
+    ],
+    "text": "DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown 000825 · 27 Dec 2026 · 10:45 AM · 5 adults DXB Terminal 1 - Arrivals → Rove Downtown, Sheikh Mohammed bin Rashid Blvd Assigned No assignment rule Joseph Mwangi: No working hours recorded Team Only the supplier's staff Driver ​ Free +1 more Vehicle ​ Free Sun 27 Dec · 10:45 AM–11:45 AM · 5 travellers Not notified Add another Messages sent Previously on this service · 1 Add a team Notify 1 Save"
+   },
+   {
+    "step": "okafor-swap-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /operations/assignments/lines/559"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:36:58.521Z",
+  "log": [
+   {
+    "step": "notify-dialog",
+    "text": "Notify one resource Resource* ​ Days* ​ Cancel Print duty sheet Notify",
+    "inputs": [
+     "Choose a person or vehicle||text",
+     "First day – Last day|23 Dec 2026 – 29 Dec 2026|text"
+    ]
+   },
+   {
+    "step": "notify-opts",
+    "o": [
+     "Amina Yusuf · Escort",
+     "Bilal Ahmed Khan · Driver",
+     "Elena Petrova · Guide",
+     "Farhan Siddiqui · Driver",
+     "GMC Yukon - Abu Dhabi 16 39087 · Vehicle",
+     "Hessa Al Ketbi · Guide",
+     "Imran Qureshi · Driver",
+     "Joseph Mwangi · Driver",
+     "Khalid Rahman · Caretaker",
+     "Lexus ES 300h - Dubai P 17520 · Vehicle",
+     "Motorola Radio R7 #01 · Hand Radio",
+     "Motorola Radio R7 #02 · Hand Radio",
+     "Nissan Patrol - Dubai T 55810 · Vehicle",
+     "Ramesh Thapa · Caretaker",
+     "Rohit Sharma · Guide",
+     "Suresh Kumar Nair · Driver",
+     "Svetlana Orlova · Guide",
+     "Toyota Camry - Dubai N 48213 · Vehicle",
+     "Toyota Coaster - Dubai K 21746 · Vehicle",
+     "Toyota Fortuner - Dubai R 30562 · Vehicle",
+     "Toyota HiAce - Dubai L 60294 · Vehicle"
+    ]
+   },
+   {
+    "step": "notify-preview",
+    "text": "Notify one resource Farhan Siddiqui Resource* ​ Days* ​ Cancel Print duty sheet Notify",
+    "btns": [
+     "Cancel",
+     "Print duty sheet",
+     "Notify"
+    ]
+   },
+   {
+    "step": "notify-send-btn",
+    "t": "Notify",
+    "enabled": true
+   },
+   {
+    "step": "notify-result",
+    "toast": [
+     "0",
+     "Request failed"
+    ],
+    "text": "Notify one resource Farhan Siddiqui Request failed Resource* ​ Days* ​ Cancel Print duty sheet Notify",
+    "bodies": [
+     "200 GET /notifications/unread-count  => {\"count\":0}",
+     "500 POST /operations/assignments/notify {\"resourceId\":76,\"from\":\"2026-12-23\",\"to\":\"2026-12-29\"} => {\"title\":\"An unexpected error occurred\",\"status\":500}"
+    ]
+   },
+   {
+    "step": "notify-farhan-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "500 POST /operations/assignments/notify"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:37:42.764Z",
+  "log": [
+   {
+    "step": "notify-other-ERROR",
+    "error": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Notify' }) resolved to 2 elements:"
+   },
+   {
+    "step": "notify-other-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:38:29.830Z",
+  "log": [
+   {
+    "step": "ticked-dialog",
+    "text": "Company Core Supplier Package Agent Quotes Reservation Finance System Content Studio Product Search Contracts Enquiries Amendment Requests Feedback Playground Reports Operations Run-sheet Resource Dashboard Equipment Bulk Service Update Bulk Close Bulk Reprice Reservation Upload Allowance Sheets Allowance Rates Settings"
+   },
+   {
+    "step": "ticked-result",
+    "toast": [
+     "0",
+     "Something went wrong\n\nRequest failed"
+    ]
+   },
+   {
+    "step": "duty-result",
+    "toast": [
+     "0",
+     "Request failed"
+    ]
+   },
+   {
+    "step": "notify-other-bodies",
+    "bodies": [
+     "500 POST /operations/assignments/notify {\"lineIds\":[555]} => {\"title\":\"An unexpected error occurred\",\"status\":500}",
+     "500 GET /operations/assignments/resources/76/duty-sheet?from=2026-12-23&to=2026-12-29  => {\"title\":\"An unexpected error occurred\",\"status\":500}"
+    ]
+   },
+   {
+    "step": "notify-other-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "500 POST /operations/assignments/notify"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:39:51.602Z",
+  "log": [
+   {
+    "step": "equip-list",
+    "rows": [
+     "First Aid Kit (API) #01 First Aid Kit (API) Switched off — — — ",
+     "First Aid Kit (API) #02 First Aid Kit (API) Switched off — — — ",
+     "First Aid Kit (API) #03 First Aid Kit (API) Switched off — — — ",
+     "First Aid Kit (API) #04 First Aid Kit (API) Switched off — — — ",
+     "First Aid Kit (API) #05 First Aid Kit (API) Switched off — — — ",
+     "First Aid Kit (API) #06 First Aid Kit (API) Switched off — — — ",
+     "First Aid Kit (API) #07 First Aid Kit (API) Switched off — — — ",
+     "First Aid Kit (API) #08 First Aid Kit (API) Switched off — — — ",
+     "Motorola Radio R7 #01 Hand Radio Free — — — ",
+     "Motorola Radio R7 #02 Hand Radio Free — — — "
+    ],
+    "btns": [
+     "Add equipment",
+     "Hand Radio\n· 0 of 2 in use",
+     "Columns",
+     "Item",
+     "Type",
+     "Status",
+     "Holder",
+     "Since",
+     "Warranty expiry"
+    ]
+   },
+   {
+    "step": "radio-row-btns",
+    "b": [
+     "Issue"
+    ]
+   },
+   {
+    "step": "issue-dialog",
+    "text": "Issue Motorola Radio R7 #01 Motorola Radio R7 #01 Issue to Person Vehicle Branch Person* ​ Handed over at* ​ Condition ​ Cancel Issue",
+    "inputs": [
+     "Choose the person||combobox|text",
+     "DD MMM YYYY, hh:mm A|23 Dec 2026, 04:39 AM||text",
+     "e.g. Good, with charger|||textarea",
+     "|x||textarea"
+    ]
+   },
+   {
+    "step": "equip-issue-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:41:22.527Z",
+  "log": [
+   {
+    "step": "issue-empty",
+    "text": "Issue Motorola Radio R7 #01 Motorola Radio R7 #01 Issue to Person Vehicle Branch Person* ​ Choose the person. Handed over at* ​ Condition ​ Cancel Issue"
+   },
+   {
+    "step": "issue-people",
+    "o": [
+     "Amina Yusuf Escort",
+     "Bilal Ahmed Khan Driver",
+     "Elena Petrova Guide",
+     "Farhan Siddiqui Driver",
+     "Hessa Al Ketbi Guide",
+     "Imran Qureshi Driver",
+     "Joseph Mwangi Driver",
+     "Khalid Rahman Caretaker",
+     "Ramesh Thapa Caretaker",
+     "Rohit Sharma Guide",
+     "Suresh Kumar Nair Driver",
+     "Svetlana Orlova Guide"
+    ]
+   },
+   {
+    "step": "issue-save",
+    "toast": [
+     "0"
+    ],
+    "open": 0
+   },
+   {
+    "step": "equip-after",
+    "rows": [
+     "Motorola Radio R7 #01 Hand Radio In use Svetlana Orlova 23 Dec 2026, 04:41 AM — ",
+     "Motorola Radio R7 #02 Hand Radio Free — — — "
+    ]
+   },
+   {
+    "step": "radio1-btns",
+    "b": [
+     "Transfer",
+     "Return"
+    ]
+   },
+   {
+    "step": "equip-issue2-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /operations/equipment/88/issue"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:42:06.711Z",
+  "log": [
+   {
+    "step": "transfer-dialog",
+    "text": "Transfer Motorola Radio R7 #01 With Svetlana Orlova since 23 Dec 2026, 04:41 AM Give it to Person Vehicle Branch Person* ​ Handed over at* ​ Condition ​ Cancel Transfer",
+    "inputs": [
+     "Choose the person|",
+     "DD MMM YYYY, hh:mm A|23 Dec 2026, 04:41 AM",
+     "e.g. Good, with charger|",
+     "|x"
+    ]
+   },
+   {
+    "step": "transfer-people",
+    "o": [
+     "Amina Yusuf Escort",
+     "Bilal Ahmed Khan Driver",
+     "Elena Petrova Guide",
+     "Farhan Siddiqui Driver",
+     "Hessa Al Ketbi Guide",
+     "Imran Qureshi Driver",
+     "Joseph Mwangi Driver",
+     "Khalid Rahman Caretaker",
+     "Ramesh Thapa Caretaker",
+     "Rohit Sharma Guide",
+     "Suresh Kumar Nair Driver"
+    ]
+   },
+   {
+    "step": "transfer-save",
+    "toast": [
+     "0"
+    ],
+    "open": 0,
+    "row": "Motorola Radio R7 #01 Hand Radio In use Farhan Siddiqui 23 Dec 2026, 04:41 AM — "
+   },
+   {
+    "step": "return-dialog",
+    "text": "Return Motorola Radio R7 #01 With Farhan Siddiqui since 23 Dec 2026, 04:41 AM Came back at* ​ Condition ​ Cancel Return"
+   },
+   {
+    "step": "return-save",
+    "toast": [
+     "0"
+    ],
+    "row": "Motorola Radio R7 #01 Hand Radio Free — — — "
+   },
+   {
+    "step": "radio-history",
+    "text": "Motorola Radio R7 #01 Hand Radio NOW Free Nobody has it. It's free to issue. Hand-overs Farhan Siddiqui Issued 23 Dec 2026, 04:41 AM by Amrat “Handed to Farhan for the 28 Dec evening safari” Returned 23 Dec 2026, 04:41 AM by Amrat “Returned in good condition, charger included” Svetlana Orlova Issued 23 Dec 2026, 04:41 AM by Amrat “Good, with charger and spare battery” Returned 23 Dec 2026, 04:41 AM by Amrat “Handed to Farhan for the 28 Dec evening safari” Issue"
+   },
+   {
+    "step": "equip-transfer-return-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /operations/equipment/88/transfer",
+     "200 POST /operations/equipment/88/return"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:42:45.024Z",
+  "log": [
+   {
+    "step": "toast-seen",
+    "seen": [],
+    "dialogOpen": 0
+   },
+   {
+    "step": "toast-check-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /core/resource/types/68"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:43:17.565Z",
+  "log": [
+   {
+    "step": "toast-seen",
+    "seen": [],
+    "dialogOpen": 0
+   },
+   {
+    "step": "toast-check-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 PUT /core/resource/types/68"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:46:39.170Z",
+  "log": [
+   {
+    "step": "build-inputs",
+    "i": [
+     "First day – Last day|01 Nov 2026 – 30 Nov 2026|",
+     "Every type||combobox",
+     "Everyone||combobox",
+     "Every branch||combobox",
+     "Enter note||"
+    ]
+   },
+   {
+    "step": "period-pop",
+    "t": ""
+   },
+   {
+    "step": "sheet-build-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "sheet-build-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:47:49.692Z",
+  "log": [
+   {
+    "step": "build-inputs",
+    "i": [
+     "First day – Last day|01 Nov 2026 – 30 Nov 2026|",
+     "Every type||combobox",
+     "Everyone||combobox",
+     "Every branch||combobox",
+     "Enter note||"
+    ]
+   },
+   {
+    "step": "period-pop",
+    "t": ""
+   },
+   {
+    "step": "next-btn",
+    "n": 1,
+    "labels": [
+     "Toggle menu",
+     "Open",
+     "New workspace",
+     "Search workspaces",
+     "Open cart",
+     "Ask Cabin Crew",
+     "Open help",
+     "Open Chat",
+     "Notifications",
+     "Appearance settings",
+     "Enter full screen",
+     "Switch to dark mode",
+     "Open your profile",
+     "Pin or reorder menu items",
+     "Columns"
+    ]
+   },
+   {
+    "step": "period-now",
+    "v": "26 Dec 2026 – 29 Dec 2026"
+   },
+   {
+    "step": "build-combos",
+    "i": [
+     "Every type",
+     "Everyone",
+     "Every branch"
+    ]
+   },
+   {
+    "step": "build-filled",
+    "text": "Build Sheet Period* ​ Resource Type ​ Person ​ Branch ​ Note ​ Cancel Build",
+    "inputs": [
+     "First day – Last day|26 Dec 2026 – 29 Dec 2026",
+     "Every type|",
+     "Everyone|",
+     "Every branch|",
+     "Enter note|Farhan Siddiqui - Christmas week check (26-29 Dec)"
+    ]
+   },
+   {
+    "step": "build-save",
+    "toast": [
+     "0",
+     "Discard"
+    ],
+    "url": "https://erp.nexgenpilot.com/operations/allowance-sheets/2",
+    "open": 0
+   },
+   {
+    "step": "sheet-view",
+    "text": "Allowance Sheet AS-000002 Recalculate Discard State Draft Period 26 Dec – 29 Dec 2026 Total AED 0.00 People · Jobs 3 people · 4 jobs For Everyone Created 23 Dec 2026 · Amrat Farhan Siddiqui - Christmas week check (26-29 Dec) People (3) Name Type Jobs Total Farhan Siddiqui Driver 2 AED 0.00 Joseph Mwangi Driver 1 AED 0.00 Svetlana Orlova Guide 1 AED 0.00 Jobs (4) Date Ref · Service Vehicle Planned Actual Hours Main Night halt Outstation Extras Adjustment Total Farhan Siddiqui · Driver · 2 jobs 0.00 26 Dec 000824 · DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel Toyota Fortuner - Dubai R 30562 15:15–16:45 — 1.5 — Driver has no allowance basis — — 0.00 27 Dec 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) Toyota Fortuner - Dubai R 30562 09:00–13:00 — 4 — Driver has no allowance basis — — 0.00 Joseph Mwangi · Driver · 1 job 0.00 27 Dec 000825 · DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown Nissan Patrol - Dubai T 55810 10:45–11:45 — 1 — Driver has no allowance basis — — 0.00 Svetlana Orlova · Guide · 1 job 0.00 27 Dec 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) — 09:00–13:00 — 4 — Guide has no allowance basis — — 0.00 Sheet total (AED) 0.00 "
+   },
+   {
+    "step": "sheet-build-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /operations/allowance-sheets"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:49:19.342Z",
+  "log": [
+   {
+    "step": "sheet-jobs",
+    "text": "kiya Courtyard Hotel Toyota Fortuner - Dubai R 30562 15:15–16:45 — 1.5 — Driver has no allowance basis — — 0.00 27 Dec 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) Toyota Fortuner - Dubai R 30562 09:00–13:00 — 4 — Driver has no allowance basis — — 0.00 Joseph Mwangi · Driver · 1 job 0.00 27 Dec 000825 · DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR 1002 at 10:05 -> Rove Downtown Nissan Patrol - Dubai T 55810 10:45–11:45 — 1 — Driver has no allowance basis — — 0.00 Svetlana Orlova · Guide · 1 job 0.00 27 Dec 000824 · Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) — 09:00–13:00 — 4 — Guide has no allowance basis — — 0.00 Sheet total (AED) 0.00 "
+   },
+   {
+    "step": "recalc-dialog",
+    "text": ""
+   },
+   {
+    "step": "recalc-result",
+    "toast": [
+     "0",
+     "Discard"
+    ]
+   },
+   {
+    "step": "sheet-recalc-discard-ERROR",
+    "error": "locator.click: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "sheet-recalc-discard-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /operations/allowance-sheets/2/recalculate"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:50:23.094Z",
+  "log": [
+   {
+    "step": "discard-dialog",
+    "text": "",
+    "inputs": []
+   },
+   {
+    "step": "discard-result",
+    "toast": [
+     "0",
+     "Discard"
+    ],
+    "head": "Allowance Sheet AS-000002 Recalculate Discard State Draft Period 26 Dec – 29 Dec 2026 Total AED 0.00 People · Jobs 3 people · 4 jobs For Everyone Created 23 Dec 2026 · Amrat Farhan Siddiqui - Christmas week check (26-29 Dec) People (3) Name Type Jobs Total Farhan Siddiqui Driver 2 AED 0.00 Joseph Mw"
+   },
+   {
+    "step": "sheet-discard-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:51:13.023Z",
+  "log": [
+   {
+    "step": "discard-dialog",
+    "text": "! Discard AS-000002? Its assignments are freed to go on another sheet. The sheet stays on file, marked Discarded. Discard Cancel",
+    "inputs": [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "step": "sheet-discard-ERROR",
+    "error": "locator.fill: Timeout 30000ms exceeded."
+   },
+   {
+    "step": "sheet-discard-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:51:35.410Z",
+  "log": [
+   {
+    "step": "discard-dialog",
+    "text": "! Discard AS-000002? Its assignments are freed to go on another sheet. The sheet stays on file, marked Discarded. Discard Cancel",
+    "inputs": [
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "step": "discard-result",
+    "toast": [
+     "0"
+    ],
+    "head": "Allowance Sheet AS-000002 State Discarded Period 26 Dec – 29 Dec 2026 Total AED 0.00 People · Jobs 3 people · 4 jobs For Everyone Created 23 Dec 2026 · Amrat Farhan Siddiqui - Christmas week check (26-29 Dec) People (3) Name Type Jobs Total Farhan Siddiqui Driver 2 AED 0.00 Joseph Mwangi Driver 1 AE"
+   },
+   {
+    "step": "sheet-discard-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /operations/allowance-sheets/2/discard"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:51:55.492Z",
+  "log": [
+   {
+    "step": "bulk-top",
+    "text": "Bulk Service Update Past runs Save 24 Dec 2026 – 30 Dec 2026 Kind: All More filters 0 Ref Date Service Pax Cost / Sell Status Conf. no. Start time Pickup Drop-off Flight Remarks Resources 000653 24 Dec 2026 Courtyard Room · Courtyard Room, Double Hotel · Bastakiya Courtyard Hotel · Dubai 2 2,016.00 / 2,016.00 Cancelled BCH-60010 — — — — — — 000663 24 Dec 2026 Courtyard Room · Courtyard Room, Double Hotel · Bastakiya Courtyard Hotel · Dubai 2 2,016.00 / 2,016.00 Cancelled BCH-60010 — — — — — — 000674 24 Dec 2026 Courtyard Room · Courtyard Room, Double Hotel · Bastakiya Courtyard Hotel · Dubai 2 2,016.00 / 2,016.00 Cancelled BCH-60010 — — — — — — 000824 26 Dec 2026 DXB Airport to Dubai Hotel - Private Sedan · DXB arrival EK 500 at 14:35 -> Bastakiya Courtyard Hotel Transfer · Desert Falcon Chauffeur Services · Dubai 3 226.80 / 226.80 Confirmed Farhan Siddiqui, Toyota Fortuner - Dubai R 30562 000824 27 Dec 2026 Dubai City Tour - Half Day · Dubai City Tour - Half Day (English) Activity · Arabian Dunes Tours · Dubai 3 273.00 / 273.00 Confirmed Farhan Siddiqui, Toyota Fortuner - Dubai R 30562, Svetlana Orlova 000825 27 Dec 2026 DXB Airport to Dubai Hotel - Private Sedan · DXB arrival QR ",
+    "inputs": [
+     "Ref, service, pickup or traveller||text",
+     "—|DFT-61201|text",
+     "—|03:15 PM|text",
+     "—|DXB Terminal 3 - Arrivals Hall, Gate 4|text",
+     "—|Bastakiya Courtyard Hotel, Al Fahidi|text",
+     "—|EK 500 BOM-DXB arr 14:35|text",
+     "—|1 child seat needed|text",
+     "—|ADS-61202|text",
+     "—|09:00 AM|text",
+     "—|Bastakiya Courtyard Hotel lobby|text",
+     "—|Bastakiya Courtyard Hotel|text",
+     "—||text",
+     "—|Prefers English-speaking guide|text",
+     "—|DFT-61205|text",
+     "—|10:45 AM|text",
+     "—|DXB Terminal 1 - Arrivals|text",
+     "—|Rove Downtown, Sheikh Mohammed bin Rashid Blvd|text",
+     "—|QR 1002 DOH-DXB arr 10:05|text",
+     "—||text",
+     "—||text",
+     "—||text",
+     "—|Rove Downtown lobby|text",
+     "—|Rove Downtown|text",
+     "—||text",
+     "—|Family of 5, window table if possible|text",
+     "—|DFT-61206|text",
+     "—|11:00 AM|text",
+     "—|Rove Downtown lobby|text",
+     "—|Abu Dhabi Corniche hotel|text",
+     "—||text",
+     "—||text",
+     "—|ADS-61203|text",
+     "—|03:30 PM|text",
+     "—|Bastakiya Courtyard Hotel lobby|text",
+     "—|Bastakiya Courtyard Hotel|text",
+     "—||text",
+     "—|Vegetarian meal for 1|text",
+     "—|DFT-61204|text",
+     "—|06:00 PM|text",
+     "—|Bastakiya Courtyard Hotel lobby|text",
+     "—|DXB Terminal 3 - Departures|text",
+     "—|EK 501 DXB-BOM dep 21:50|text",
+     "—||text"
+    ]
+   },
+   {
+    "step": "bulk-probe-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-22T19:53:09.565Z",
+  "log": [
+   {
+    "step": "dhow-row-inputs",
+    "i": [
+     "—||text|",
+     "—||text|",
+     "—|Rove Downtown lobby|text|",
+     "—|Rove Downtown|text|",
+     "—||text|",
+     "—|Family of 5, window table if possible|text|"
+    ]
+   },
+   {
+    "step": "status-opts",
+    "o": [
+     "Pending",
+     "On Request",
+     "Held",
+     "Confirmed",
+     "Ticketed",
+     "Cancelled",
+     "Failed"
+    ]
+   },
+   {
+    "step": "dhow-row-inputs2",
+    "i": [
+     "—||text",
+     "—||text",
+     "—|Rove Downtown lobby|text",
+     "—|Rove Downtown|text",
+     "—||text",
+     "—|Family of 5, window table if possible|text"
+    ]
+   },
+   {
+    "step": "save-btn",
+    "t": "Save (1)",
+    "en": true
+   },
+   {
+    "step": "bulk-confirm",
+    "text": ""
+   },
+   {
+    "step": "bulk-result",
+    "toast": [
+     "0"
+    ],
+    "bodies": [
+     "POST /operations/bulk/service-update [{\"lineId\":563,\"reservationVersion\":\"AAAAAAABR/g=\",\"startTime\":\"19:30:00\",\"pickupPoint\":\"Rove Downtown lobby\",\"dropoffPoint\":\"Rove Downtown\",\"flightDetail\":null,\"confirmationCode\":\"ADS-61207\",\"remarks\":\"Family of 5, window table if possible\",\"statusId\":57}]"
+    ],
+    "row": " 000825 27 Dec 2026 Dhow Cruise Dinner - Dubai Marina Activity · Arabian Dunes Tours · Dubai 5 866.25 / 866.25 Confirmed —"
+   },
+   {
+    "step": "bulk-dhow-calls",
+    "calls": [
+     "200 POST /hubs/chat/negotiate?negotiateVersion=1",
+     "200 POST /operations/bulk/service-update"
+    ]
+   }
+  ]
+ }
+]

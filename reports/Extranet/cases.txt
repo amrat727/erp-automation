@@ -1,0 +1,119 @@
+# 1 Login and session
+H|Functional|Supplier signs in with valid codes|Open extranet.nexgenpilot.com/login; enter Company code DMC, Supplier code AUH-001 and the portal password set in ERP Supplier > Overview > Supplier portal; Sign in|Dashboard opens with "W Abu Dhabi - Yas Island", Approved, AUH-001, "with Destination management"|Passed|
+H|Negative|Wrong password|Valid company + supplier code, wrong password|Refused with a general message that does not say which field is wrong; no session|Passed|
+H|Negative|Wrong company code|Company code "DMCX", valid supplier code and password|Refused with the same general message|Not run|
+H|Negative|Supplier code of another company|Company DMC with a supplier code that exists only in another company|Refused; never signs in to the other company's supplier|Blocked|Only one company (DMC) exists
+H|Business rule|Portal login switched off in ERP|ERP: test supplier (Arabian Oryx 548) > Supplier portal > Portal login = No; try to sign in|Refused with "ask the company you work with" style message|Passed|KAN-326
+H|Business rule|Blocked or not-approved supplier cannot sign in|Test supplier with status Blocked (and one Pending) tries to sign in|Refused; an already open session is ended on the next page|Failed|PEXT-10
+M|Negative|Empty fields|Press Sign in with each field empty in turn|Each empty field is marked required; no request is sent|Passed|
+M|Functional|Show password|Type a password; click Show password twice|Text shows, then hides again|Not run|
+M|Security|Repeated wrong passwords|Enter a wrong password 10 times|Account or IP is slowed or locked after the agreed number of tries; message does not reveal valid codes|Failed|PEXT-13
+H|Security|Pages need a session|Signed out, open /dashboard, /contracts, /bookings directly|Each goes to /login; after sign-in the asked page (or dashboard) opens|Passed|
+H|Functional|Sign out|Account menu > Sign out; press Back in the browser|Login page; Back does not show supplier data|Passed|
+M|Functional|Session expiry|Leave the portal idle past the session time; click a menu item|Asked to sign in again; no half-loaded page or raw error|Not run|
+M|Security|Password changed in ERP ends sessions|ERP: change the test supplier's portal password while it is signed in; use the portal|Old session is refused; new password works|Failed|PEXT-12
+L|UI|Login page text and links|Check headings, "Use the codes your travel company gave you", footer Nexgenpilot link, colour-mode toggle|Text correct, no typos, links open the right site|Passed|
+# 2 Dashboard
+H|Functional|Header card matches the supplier|Compare name, status, code and company with ERP Supplier > Overview|Same values (W Abu Dhabi - Yas Island, Approved, AUH-001, Destination management)|Passed|
+H|Business rule|Arrivals this week|Count bookings with check-in in the next 7 days in ERP|Same number (20 Dec: 0, next arrival 5 Mar 2027)|Passed|
+H|Business rule|Booked this month count and value|ERP: this supplier's lines booked in the current month|Same count and total net (Dec 2026: 1, GBP 835.30)|Passed|
+H|Business rule|Allotment left|ERP Supplier > Products > Allotment: sum of room nights left|Same figure (7,860, 1 allotment)|Passed|
+M|Business rule|Allotment releasing this week|Allotment with a release date in the next 7 days|"Needs your attention" shows it; link opens Allotments|Passed|
+M|Business rule|Contracts ending soon|Contract ending within 45 days (use test supplier)|Listed under Contracts ending soon; none listed when none ends|Blocked|PEXT-1
+M|Functional|Upcoming arrivals list|Compare guest, room, nights, pax, amount and "In N days"|Matches the booking; days count is correct from today|Passed|
+M|Functional|Invoices in review|Submit a test invoice (test supplier); check the tile|Count goes up by 1 and returns to 0 after ERP review|Passed|
+M|Functional|Quick links|Click Redeem voucher, Send invoice, each tile and each View all|Each opens the right screen|Passed|
+L|UI|Greeting follows the time of day|Open the dashboard morning / afternoon / evening (supplier time zone)|Good morning / afternoon / evening|Passed|
+# 3 My profile
+H|Functional|General details match ERP|Compare display name, legal name, supplier code, external code, company, status|All equal to ERP Supplier > Overview|Passed|
+H|Functional|Contact details match ERP|Compare email, phone, website|Equal to ERP|Passed|
+H|Functional|Property facts match ERP|Compare rooms, check-in, check-out, star rating|22 rooms, 3:00 PM, 12:00 PM, 5 stars|Passed|
+H|Functional|Inclusions and exclusions|Read Rate coverage > Inclusions and Exclusions|Only the real text from ERP; no test text|Failed|PEXT-2
+M|Functional|Restrictions|Compare restricted nationalities and clients with ERP|Same lists, or "No restrictions"|Passed|
+M|Functional|Location tab|Compare address, city, coordinates, landmarks, airport with ERP|Same values; map pin at the right place|Failed|PEXT-3
+M|Functional|Property & policies tab|Compare child / extra bed / smoking / interconnecting with ERP|Same values|Passed|
+M|Functional|Amenities tab|Compare the 16 amenities with ERP|Same 16|Passed|
+M|Functional|Documents tab|ERP shows 0 of 4 documents|Portal shows 0/4 with the same 4 names; upload follows the agreed rule|Passed|
+M|Functional|Contacts tab|Compare the 3 contacts with ERP Supplier > Contacts|Same names, roles, emails, phones|Passed|
+H|Business rule|Request a change|Test supplier: Request a change on phone number; submit|Request appears in ERP Supplier > Supplier portal > Change requests; ERP value only changes after approval|Passed|
+M|Negative|Change request validation|Submit a change with an invalid email / empty text|Refused with a clear message|Failed|PEXT-8
+L|UI|Long text fields|Inclusions with 4,000+ characters|Text wraps or is cut with "more"; page layout not broken|Failed|PEXT-2
+# 4 Contracts
+H|Functional|Contract list matches ERP|Compare name, code, validity, status with ERP Contracts (supplier filter)|One row: W Abu Dhabi - Yas Island 2026-27 Net, WAUH-2627, 1 Dec 2026 - 30 Nov 2027, Approved|Passed|
+M|Functional|Status tabs count|Check All / Approved / Pending approval / Expired / Rejected counts|Counts equal the rows in each tab|Passed|
+M|Functional|Search and filters|Search by name, by code, by part of a code; use the date / status filters|Only matching rows; clear restores the list|Passed|
+H|Functional|Open a contract|Click WAUH-2627|Contract opens with validity, rooms, rates, boards, policies as in ERP|Failed|PEXT-1
+H|Functional|Rates match ERP|Open the contract; compare Wonderful Room BB, Winter season (AED 1,150 per night)|Same seasons, rooms, boards and amounts|Blocked|PEXT-1
+H|Functional|Cancellation policy matches ERP|Compare the cancellation rules (14-21 days 1 night, 7-13 days 50%, 0-6 days 100%, no-show 100%)|Same rules|Blocked|PEXT-1
+H|Business rule|Add contract allowed|ERP Can add contracts = Yes; click Add contract|Contract form opens|Failed|PEXT-1
+H|Business rule|Add contract not allowed|Test supplier with Can add contracts = No|No Add contract button; direct URL to the new form is refused|Passed|
+H|Business rule|New contract goes to Pending approval|Test supplier adds a contract and submits|Shows Pending approval in portal; appears in ERP for approval; not bookable before approval|Blocked|PEXT-1
+H|Business rule|Change contract only when allowed|Can change contracts = Yes vs No (test supplier)|Yes: edit offered and goes to approval; No: read-only|Blocked|PEXT-1
+M|Business rule|ERP approve / reject reaches the portal|ERP approves one test contract and rejects another with a reason|Portal shows Approved / Rejected with the reason|Blocked|PEXT-1
+M|Negative|Contract form validation|Save with no name, To date before From date, negative rate, overlapping validity|Each refused with a clear message|Blocked|PEXT-1
+M|Business rule|Expired contract|Test contract whose validity has ended|Moves to Expired tab; read-only|Blocked|PEXT-1
+# 5 Allotments
+H|Functional|Allotment list matches ERP|Compare name, code, rooms, validity, usage, available with ERP Supplier > Products > Allotment|WAUH-ALT, 4 room types, 1 Dec 2026 - 30 Nov 2027, 0 of 7,860 used, 7,860 available|Passed|
+M|Functional|Tabs Current / Upcoming / Past / All|Check counts and rows per tab|Counts match the validity dates|Passed|
+H|Functional|Open an allotment|Click WAUH-ALT|Day-by-day rooms, sold, left and release days as in ERP|Failed|PEXT-1
+H|Business rule|Usage counts allotment bookings only|Book (test supplier) one room on the allotment and one on free sale|Used goes up only for the allotment booking; ERP Sold shows the same|Blocked|PEXT-14
+H|Business rule|Cancelled booking gives rooms back|Cancel the allotment test booking|Used and Available return to the old values in portal and ERP|Blocked|PEXT-14
+H|Business rule|Release period|Allotment with 14-day release; look at dates inside 14 days|Rooms inside the release period are shown as released / not sellable|Blocked|PEXT-14
+H|Business rule|No add allotment without the right|W Abu Dhabi has Can add / change allotments = No|No add button on Allotments|Passed|
+H|Business rule|Add / change allotment with the right|Test supplier with Can add / change allotments = Yes|Add button shown; allotment can be edited and goes to approval|Blocked|PEXT-14
+M|Business rule|Stop sale / close dates (when allowed)|Test supplier closes 2 dates|Dates closed in ERP and not sold in B2B search|Blocked|PEXT-14
+# 6 Promotions
+H|Functional|Promotion list matches ERP|Compare name, code, product type, status, benefit with ERP Supplier > Products > Promotions|Early Bird 15% (WAUH-EB15, Discount) and Summer Stay 4 Pay 3 (WAUH-S4P3, Stay / pay), both Approved|Passed|
+H|Functional|Open a promotion|Click Early Bird 15%|Booking window, stay dates, min nights, blackout and benefit shown|Failed|PEXT-1
+H|Functional|Promotion rules match ERP|Compare EB15: sell 1 Dec 2026 - 30 Nov 2027, early bird 45 days, min 2 nights, stay 6 Jan - 31 May 2027, 15%, blackout 20 Dec - 5 Jan|Same values|Blocked|PEXT-15
+H|Business rule|No add promotion without the right|W Abu Dhabi has Can add / change promotions = No|No add button on Promotions|Passed|
+H|Business rule|Add / change promotion with the right|Test supplier with Can add / change promotions = Yes|Add button shown; promotion can be edited and goes to approval|Blocked|PEXT-15
+H|Business rule|New promotion needs approval and then prices|Test supplier adds 10% discount; ERP approves; price the stay in ERP Rate Check|Pending approval until approved; after approval Rate Check shows the 10%|Blocked|PEXT-15
+M|Negative|Promotion form validation|Stay to before stay from, 0% or 150% discount, stay 4 free 4|Each refused|Blocked|PEXT-15
+M|Business rule|Expired / rejected promotion|ERP rejects a test promotion|Rejected tab with reason; not applied in pricing|Blocked|PEXT-15
+# 7 Bookings
+H|Functional|Booking list matches ERP|Compare guest, booking ref, supplier conf. no., dates, nights, status with ERP reservation|Mr Daniel Clarke, 000459, WAB-270305-4766, 5 Mar 2027, 4N, Confirmed|Passed|
+H|Functional|Booking detail matches ERP|Open the booking; compare room, check-in, check-out, nights, guests, booked on, amount net|Wonderful Room, 5-9 Mar 2027, 4 nights, 2 adults, Dec 9 2026, GBP 835.30 (= ERP line cost)|Passed|
+H|Security|Only the supplier's own lines|ERP reservation 000459 also has a transfer and a Ferrari World ticket|Portal shows only the W Abu Dhabi hotel line; no other supplier, no sell price, no agent margin|Passed|
+H|Security|Agent and sell price hidden|Read the booking detail|No agent name, sell price or markup is shown|Passed|
+H|Business rule|New booking appears|Book the test supplier from B2B and from the back office|Appears in Upcoming with the right data within a minute|Passed|
+H|Business rule|Amendment reaches the portal|Change dates / pax of the test booking in ERP|Portal shows the new values and amount|Passed|KAN-325
+H|Business rule|Cancellation reaches the portal|Cancel the test booking in ERP|Moves to Cancelled tab; dashboard counts change|Passed|
+M|Business rule|On request booking|Book a test product on request|Shows in Awaiting confirmation; status at company = On request|Failed|PEXT-11
+M|Functional|Tabs and tiles|Check In house now, Arrivals in 7 days, Awaiting confirmation, Upcoming value and the 5 tabs|Numbers equal the rows; Upcoming value = sum of upcoming net amounts|Passed|
+M|Functional|Search and filter|Search by guest name, booking ref, supplier conf. no.; filter by date|Matching rows only|Passed|
+M|Business rule|Booking moves In house / Completed by date|Test booking with check-in today, then one with check-out in the past|In house today; Completed after check-out|Passed|
+L|Functional|Close the booking panel|Open the detail; press X and Esc|Panel closes; list keeps its place|Passed|
+# 8 Invoices
+H|Functional|New invoice form fields|Invoices > New invoice > Enter manually|Invoice number*, Booking, Invoice date*, Due date, Currency (GBP), Your name, Amount before tax*, Tax, Notes, total|Passed|
+H|Business rule|Total is amount plus tax|Type amount 835.30 and tax 0, then 100 and 5 (do not submit)|Total shows GBP 835.30, then GBP 105.00|Passed|
+H|Functional|Submit invoice for a booking|Test supplier: invoice for its test booking, matching the cost; submit|Listed as In review; appears in ERP Supplier > From the portal > Invoices|Passed|
+H|Negative|Invoice validation|Submit with no number, future invoice date, due date before invoice date, amount 0 / negative, text in amount|Each refused with a clear message|Passed|
+H|Business rule|Duplicate invoice number|Submit the same invoice number twice (test supplier)|Second one refused or flagged|Passed|
+H|Business rule|Amount differs from booking cost|Invoice GBP 900 for a GBP 835.30 booking|Accepted with a visible difference / warning for ERP review|Failed|PEXT-7
+M|Business rule|Booking list in the form|Open the Booking dropdown|Only this supplier's bookings; cancelled ones follow the agreed rule|Passed|
+M|Functional|Scan invoice (OCR)|Upload a clear PDF invoice of the test booking|Number, date, amount filled from the file; can be corrected before submit|Failed|PEXT-6
+M|Negative|Upload limits|Upload a 12 MB PDF, a .docx, a .exe renamed to .pdf|Refused with the reason; nothing stored|Failed|PEXT-6
+M|Business rule|ERP approve / reject an invoice|ERP approves one test invoice, rejects another with a reason|Portal shows Approved / Rejected with the reason; dashboard tile changes|Passed|
+L|Functional|Cancel keeps nothing|Fill the form; Cancel; open New invoice again|Form is empty; no draft invoice saved|Passed|
+# 9 Redemption
+H|Functional|Look up a voucher by booking ref|Type 000459; Check|Shows 000459 · WAB-270305-4766, guest, service, valid 5-9 Mar 2027, 2 adults|Passed|
+H|Business rule|Not yet valid|Look up 000459 before 4 Mar 2027|"Not yet valid", redeem not offered; can be redeemed from the day before|Passed|
+H|Business rule|Redeem a valid voucher|Test booking starting tomorrow; look up; Redeem|Redeemed; counters go up; ERP Supplier > Redemptions shows it|Passed|
+H|Business rule|Redeem twice|Redeem the same voucher again|Refused: already redeemed with date and time|Passed|
+H|Security|Another supplier's voucher|Look up a booking ref of another supplier (e.g. a Rove Downtown booking)|Not found; no details of the other booking shown|Passed|
+M|Negative|Unknown and cancelled vouchers|Look up "ABC123", an empty box, a cancelled test booking|Not found / cancelled message; nothing redeemable|Passed|
+M|Functional|Look up by supplier confirmation number|Type WAB-270305-4766|Same booking found as by 000459|Passed|
+# 10 Access rights and security
+H|Business rule|Modules switched off in ERP are hidden|Test supplier: switch off Invoices and Redemption in ERP > Extranet modules; sign in|Menu, dashboard tiles and quick links hide them; direct URLs refused|Passed|
+H|Security|Open another supplier's record by URL|Signed in as AUH-001, open /contracts/<id of another supplier's contract>, /allotments/<other id>, /promotions/<other id>|Refused / not found; no data of the other supplier|Passed|
+H|Security|API refuses other suppliers' data|Repeat the URL test on the API calls behind the pages|403 / 404; never another supplier's data|Passed|
+H|Security|Read-only rights are enforced by the server|W Abu Dhabi has no allotment / promotion edit rights; send an edit request directly|Refused by the server, not only hidden in the screen|Blocked|PEXT-1, PEXT-14, PEXT-15
+M|Security|Data from another company|Supplier of company A tries company B's codes|Never signs in or sees company B data|Blocked|Only one company (DMC) exists
+M|Security|Error pages|Force a server error (e.g. today's 502)|Friendly message with Retry; no stack trace or internal address shown|Passed|
+# 11 General UI
+M|UI|Mobile layout|Open every screen at 375 px width|Menu becomes a drawer; tables readable; nothing cut off|Passed|
+M|UI|Dark and light mode|Toggle colour mode on each screen|All text readable in both; choice remembered|Passed|
+L|UI|Page titles|Check the browser tab title on each screen|"<Screen> · Supplier portal" style, not only "Supplier portal"|Failed|PEXT-4
+L|UI|Dates and money format|Check dates and amounts on all screens|One date style everywhere; currency shown with 2 decimals|Passed|
+M|Performance|Screens load in time|Open each screen 3 times|Each loads within 3 seconds; Profile no longer shows an empty page first|Passed|

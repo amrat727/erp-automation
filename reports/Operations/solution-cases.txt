@@ -1,0 +1,293 @@
+# 1 Menu, navigation and access rights
+Basic|UI|H|Operations menu and its 10 items|Log in; open the sidebar; expand Operations|Operations shows Run-sheet, Resource Dashboard, Equipment, Bulk Service Update, Bulk Close, Bulk Reprice, Reservation Upload, Allowance Sheets, Allowance Rates, Settings; each item has its own icon|p2 module at a glance
+Basic|UI|M|Operations menu position|Compare the sidebar order with the document|Document: Operations sits right under Content Studio. Live: check where it is; a different place is a document/build mismatch to report|p2
+Basic|UI|H|Setup screens under Core and System|Expand Core > Resource and System|Core > Resource has Resource Type, Personnel, Asset, Vehicle Category, Resource Mapping; System has Assignment Rules|p2-3
+Basic|Functional|H|Every Operations screen opens|Open each of the 16 Operations / Core Resource / Assignment Rules screens from the menu|Each opens without error, endless loading or empty white page; tab title in the top tab bar names the screen|p2-3
+Basic|UI|M|Resource Dashboard menu item opens the Resources tab|Operations > Resource Dashboard|Dashboard opens with the Resources tab selected (URL dashboard?tab=resources)|p12
+Basic|UI|M|Screen opened twice uses one tab|Open Run-sheet from the menu twice|One Run-sheet tab in the top tab bar, not two; tab can be closed|system pattern
+Advanced|Permission|H|Rights for each screen in User groups|System > User > group: find each Operations screen with View, Add, Modify, Delete|Every Operations screen and setup screen is listed with the 4 usual rights|p3 access rights
+Advanced|Permission|H|Four extra rights exist|Open a user group's rights|Override Assignment Checks, Approve Allowance Sheets, Post Allowances to Accounts and Reopen Closed Files are offered|p3
+Advanced|Permission|H|View-only user|Log in as the view-only "Group" user; open every Operations screen|Screens open read-only: no Add, Edit, Save, Assign, Notify, Close, Reprice, Upload buttons, or they are refused by the server too|p3
+Advanced|Permission|H|Server refuses what the screen hides|As the view-only user call the save endpoints of rules, assignments, notify, bulk close (API only to confirm)|403 for each; nothing is saved|p3 + PAPI-186 lesson
+Advanced|Permission|M|No View right hides the menu item|Remove View on Run-sheet for a test group; log in|Run-sheet is not in the menu and its address shows a no-access message|p3
+Edge|Permission|H|Switch off needs Delete, switch on needs Modify|Group with Modify but not Delete: try to switch off a rule, team and vehicle category; then switch one back on|Switch off is refused; switching on works with Modify only|p3
+Edge|Permission|M|Override right missing|User without Override Assignment Checks assigns someone who fails a check|No override option; save refused with the reason|p3, p7
+Edge|Security|M|Direct address without login|Log out; open /operations/run-sheet|Sent to the login page; no data shown|system
+
+# 2 Resource Type
+Basic|UI|H|Resource Type list|Core > Resource > Resource Type|Columns Name, Resource Class, Used on services, Run-sheet order, Active, Actions; Audit History, Columns, Share and paging work|p4
+Basic|Functional|H|Add a people type|Add Resource Type: Name "Tour Leader", Class Personnel, Allowance basis Per day, Used on services on, Run-sheet order 15; Save|Saved; shown in the list with the right values; success message|p3 step 1
+Basic|Functional|H|Add an asset type set up as vehicle|Add Resource Type: Name "Luxury Coach", Class Asset; choose Vehicle; Save|Saved as a vehicle asset type; offered on Add Asset|p3 step 1
+Basic|Functional|H|Add an asset type set up as equipment|Add Resource Type: Name "Hand Radio", Class Asset; choose Equipment; Save|Saved as equipment; not offered as a run-sheet column; offered on Equipment|p3, p13
+Basic|Functional|M|Edit a type|Open "Tour Leader"; change description and run-sheet order; Save|Changes saved and shown in the list and Audit History|p3
+Advanced|Business rule|H|Allowance basis only for people types|Add type with Class Asset|Allowance basis is hidden or disabled for assets|p3 step 1
+Advanced|Business rule|H|Used on services off|Switch Used on services off for "Tour Leader"|It is not offered in Assignment Rules and has no run-sheet column; switching on brings it back|p4
+Advanced|Business rule|H|Run-sheet order decides column order|Give Guide order 1 and Driver order 2; open Run-sheet > Columns|Per-role columns follow the order: Guide before Driver|p3 step 1
+Advanced|Functional|H|Configure Fields on a type|On Driver open Configure Fields; switch on Mobile, WhatsApp, Email, Working hours, Base City; Save; open a driver|Chosen fields show on the driver form, others do not|p3 step 2
+Advanced|Functional|H|Expiry flag on a date field|Configure Fields on Vehicle: mark Insurance Valid Till as expiry|Field marked; Pilot uses it in the Papers check and expiring filter|p3 step 2
+Edge|Negative|H|Required and duplicate name|Save with empty Name; then with "Driver" again; then " driver " with spaces|Each refused with a clear message on the field; no duplicate created|system
+Edge|Negative|M|Run-sheet order limits|Enter -1, 1.5, 99999, letters|Bad values refused or corrected; nothing saved silently|system
+Edge|Business rule|H|Change class of a type in use|Try to change Driver (with personnel) from Personnel to Asset|Refused or blocked with a reason; existing drivers keep working|edge
+Edge|Business rule|H|Switch off a type in use|Switch off Guide while guides are on future jobs|Warning lists what is affected; or refused; no job silently loses its guide|edge
+Edge|Negative|M|Very long name and special characters|Name of 150 characters; name "Driver <b>VIP</b>"|Length limit message; text shown as typed, never as HTML|security
+
+# 3 Personnel and Asset
+Basic|UI|H|Personnel list|Core > Resource > Personnel|Columns Name, Type, Supplier, Next expiry, Active; row buttons Equipment held and Duty sheet; Audit History, Columns, Share|p4
+Basic|Functional|H|Add own driver with all fields|Add Personnel: "Rashid Al Mansoori", Driver, Own; fill mobile, WhatsApp, email, languages Arabic + English, base city Dubai, licence no., licence validity 2029, working hours 07:00-19:00, days off Friday; Save; reopen|All values kept and shown again; Next expiry shows the licence date|p3 step 4
+Basic|Functional|H|Add third-party guide|Add Personnel: "Svetlana Orlova", Guide, Linked supplier = a real supplier|Saved; marked third-party in list and assign panel; supplier shown|p3 step 4
+Basic|Functional|H|Add vehicle|Add Asset: "Toyota Hiace - Dubai M 77412", Vehicle, Own; category Van; seats 13; registration no., insurance expiry; Save|Saved; category and seats shown; offered in assign panel|p3 step 4
+Basic|Functional|M|Edit mode pattern|Open a driver|Opens read-only; fields change only after Edit; Cancel discards changes|missed-bugs #9
+Advanced|Business rule|H|Papers expiry filter|Filter Personnel and Asset by papers expiring within 30 days, then 7 days|HiAce (insurance 31 Dec 2026) is in the 30-day list; in the 7-day list only if within 7 days of the company date; expired ones always listed|p4 step 6
+Advanced|Business rule|H|City passes per city|On the HiAce add Abu Dhabi with pass no. and expiry; Save; reopen|Pass kept on that city only|p3 step 4
+Advanced|Business rule|H|Switching off lists upcoming jobs|Switch off a driver who has future jobs|Pilot lists the upcoming jobs before switching off; jobs get Needs review|p4 step 6
+Edge|Negative|M|Duty sheet dates|Duty sheet: empty From; To before From; a 1-year period|Clear messages; long period still prints or is limited with a message|edge
+Advanced|Functional|M|Duty sheet button|Click Duty sheet for a driver with jobs; choose From / To; Print|PDF / page with his jobs for a period: time, pickup, drop-off, flight, travellers, team|p9
+Advanced|Functional|M|Equipment held button|Click Equipment held for a driver holding a radio|Shows the items he holds now|p14
+Advanced|Business rule|H|Working hours and days off for vehicles|Open Add Asset > Vehicle|Vehicles can also have working hours / days off (document says each one has them); check whether the form offers it|p3 step 4
+Edge|Negative|H|Field validation|Mobile "12ab", email "rashid@", working hours 25:70, seats 0, seats -2|Each field refused with its own message; nothing saved|edge
+Edge|Business rule|M|Working hours across midnight|Working hours 20:00 to 04:00|Accepted as a night shift, or refused with a clear message; never saved with a wrong meaning|edge
+Edge|Negative|H|Duplicate person|Add a second "Imran Qureshi" Driver|Warned or refused (known PAPI-182 lesson); empty name refused|edge
+Edge|Business rule|M|Third-party to own|Clear the linked supplier on a third-party guide|Becomes own; jobs and allowance follow the new status|edge
+Edge|Negative|M|Licence already expired on save|Licence validity yesterday|Saved with a warning or flagged expired; shown as expired in the list|edge
+Edge|UI|M|Rows with empty names|Check the list for drivers with empty names (ids 78 and 80 exist)|Empty-name records should not be possible; they show as blank rows|data
+
+# 4 Vehicle Category
+Basic|UI|M|Vehicle Category list|Core > Resource > Vehicle Category|Columns Code, Name, Vehicles, Active; 5 seeded: Sedan, SUV, Van, Bus, Coach with vehicle counts|p3 step 3
+Basic|Functional|H|Add category|Add Vehicle Category: Code "VAN14", Name "14-seat van"; Save|Saved; offered on vehicles, rules and allowance rates|p3 step 3
+Basic|Functional|M|Edit category|Rename "14-seat van" to "14-seat Toyota Hiace van"|Saved; vehicles show the new name|p3
+Advanced|Business rule|H|Switch off category in use|Switch off Van (1 vehicle)|Vehicle keeps its category; Van not offered for new vehicles and rules; needs Delete right|p3 access
+Edge|Negative|H|Duplicate code|Add code SEDAN, then sedan|Refused (case-insensitive)|edge
+Edge|Negative|M|Empty, long and special codes|Empty code; 60 characters; "VAN 14"; "VAN/14"|Clear messages; code format rules applied consistently|edge
+Edge|Business rule|M|Vehicles count is right|Compare the Vehicles column with the Asset list per category|Counts match active and inactive vehicles as labelled|edge
+
+# 5 Resource Mapping and Teams
+Basic|UI|M|Mapping screen tabs|Core > Resource > Resource Mapping|Tabs Person ↔ Vehicle and Teams; columns Source, Target, Primary, Active|p4 step 5
+Basic|Functional|H|Add person-to-vehicle mapping|Add Mapping: Rashid Al Mansoori -> Toyota Hiace M 77412, primary|Saved; on the run-sheet his vehicle is suggested|p4 step 5
+Basic|Functional|H|Add a team|Teams: name "Desert Safari Crew A"; members driver + guide + 4x4; Save|Saved with 3 members; pickable in one click on the assign panel|p4 step 5
+Advanced|Business rule|H|Pick a team on the run-sheet|Assign "Desert Safari Crew A" on a safari service|All members fill their roles at once; checks run for each member|p6 step 4
+Advanced|Business rule|M|Only one primary vehicle per person|Mark a second mapping of the same person as primary|Previous primary is cleared or save refused; never two active primaries|edge
+Edge|Negative|H|Team rules|Save a team without name; without members; same member twice; with an inactive member|Each refused with a clear message|edge
+Edge|Negative|M|Mapping direction|Try vehicle as source and person as target|Refused: source must be Personnel, target Asset (form labels say so)|edge
+Edge|Business rule|M|Inactive mapping with Primary flag|Look at an inactive mapping still marked Primary|Inactive mapping should not keep Primary, or Primary is ignored when suggesting|data
+Edge|Business rule|M|Member switched off|Switch off a team member|Team shows the member as off; picking the team warns|edge
+
+# 6 Assignment Rules
+Basic|UI|H|Rules list|System > Assignment Rules|Columns Name, Which services, Needs, Priority, Active; buttons Add Rule and Test a booking|p5
+Basic|Functional|H|Add a transfer rule|Add Rule: "Airport transfer 1-3 pax Dubai"; kind Transfer; cities Dubai; travellers 1-3; needs Driver 1 required + Vehicle 1 required; duration 1 h 30 min; Save|Saved; list shows which services and needs|p5 steps 1-3
+Basic|Functional|H|Add a tour rule with optional role|"Dubai city tour": kind Activity (kinds offered: Transfer, Activity, Hotel, Other); needs Driver 1 required, Guide 1 required, Escort 1 optional; 4 h|Saved; Escort marked optional|p5
+Basic|Functional|M|Edit and switch off a rule|Change priority; switch off; switch on|Saved; off rules are not used by the run-sheet|p5, p3
+Advanced|Business rule|H|Most conditions wins|Rules A=Transfer; B=Transfer+Dubai; C=Transfer+Dubai+1-3 pax; Test a booking with a 2-pax Dubai transfer|Rule C is shown as the winner|p5 step 4
+Advanced|Business rule|H|Product beats product type|One rule on product type, one on the product itself|Product rule wins|p5 step 4
+Advanced|Business rule|H|Tie goes to higher priority|Two rules with the same number of conditions, priorities 1 and 5|Rule with the higher priority wins (which number is higher must be clear on screen)|p5 step 4
+Advanced|Business rule|H|Duplicate warning|Save a second active rule with the same conditions|Warning shown; saving still allowed|p5 step 4
+Advanced|Functional|H|Test a booking|Test a booking with our reservation ref|Each service of the booking shows the rule it gets, before the rule is live|p5 step 5
+Advanced|Business rule|H|Booking type private / group|Rule for Group only; private and group booking of the same transfer|Only the group booking gets the rule|p5 step 1
+Advanced|Business rule|H|No rule covers the service|Service with no rule|Run-sheet still allows Assign by hand; status follows what is assigned|p6
+Advanced|Business rule|H|Rule change applies to future services|Make Escort required on a rule in use|Future services become partly assigned; travelled services keep their status|edge
+Edge|Negative|H|Required fields|Save without name; without service kind; without any resource type row|Each refused with a field message|edge
+Edge|Negative|H|Bad ranges|Travellers from 5 to 2; quantity 0; duration -1 h; minutes 75|Each refused|edge
+Edge|Business rule|M|Traveller range counts infants?|Rule 1-3 pax; booking 2 adults + 1 child + 1 infant|Rule result follows a clear, documented count (document does not say if infants count)|gap
+Edge|Business rule|M|City list vs no city|Rule with no city and rule with Dubai; Abu Dhabi service|Abu Dhabi gets the no-city rule|edge
+Edge|Negative|M|Test a booking with unknown ref|Enter a ref that does not exist|Clear "not found" message|edge
+
+# 7 Run-sheet: list, filters and layout
+Basic|UI|H|Default view|Operations > Run-sheet|Tomorrow is selected (company date), To assign is selected; columns Time, Ref, Service, Team, Pax, Lead traveller, Pickup; Notify, Export, Columns buttons|p6 step 1
+Basic|Functional|H|Date presets|Click Today, Tomorrow, Next 7 days; then pick any dates|Date range follows each choice; lines listed for those days only, grouped by date|p6 step 1
+Basic|Functional|H|To assign / Assigned / All|Switch between the three|To assign = not or partly assigned; Assigned = fully assigned; All = everything (document names only To assign and All)|p6 step 1
+Basic|Functional|H|Search box|Search by ref, service name, pickup and traveller name|Only matching services stay; clearing brings all back|p6 step 2
+Basic|Functional|H|Kind filter|Kind: Transfer, Activity, Hotel, Other|Only that kind listed; flights never listed|p6 step 2
+Advanced|Functional|H|More filters one by one|Use each: service status, reservation status, branch, department, city, supplier, agent, channel, private/group, resource type, one person, own/third-party, notification state, needs review|Each narrows correctly; combinations work; clear all resets|p6 step 2
+Advanced|Functional|H|Row data matches the reservation|Compare one row with its reservation|Time, ref, service, pax A/C/I, lead traveller, pickup match; Ref opens the reservation|p6
+Advanced|Functional|M|Columns per role|Columns: show Driver, Guide, Vehicle; move up/down; Show all; Reset; reload; log in as another user|One column per resource type; Ref, Service and Team cannot be hidden; layout kept for me only; Reset brings the default back|p8
+Advanced|Functional|H|Footer totals|Compare footer with a manual count, with and without filters|Services, travellers, not assigned and partly assigned are right; closed and cancelled left out|p8
+Advanced|Functional|M|Voucher button|Click the voucher button on a row|That service's voucher opens|p8
+Advanced|Functional|M|Export Excel and print|Export the filtered day to Excel and to print|Same rows and columns as the screen; a traveller name starting with "=" stays text|p8
+Advanced|UI|H|Phone layout|Open the run-sheet at 375 px wide|One card per service with team and Assign button; nothing cut off|p8
+Edge|Negative|M|Date limits|From after To; very long range (1 year); empty dates|Clear messages; long ranges still load or are limited with a message|edge
+Edge|Functional|M|Cancelled and closed lines|Day with a cancelled and a closed line|Not in To assign; visible only when statuses ask for them; never in footer totals|p8
+Edge|Business rule|H|Company date for Today|Look at the run-sheet just after midnight UAE time (server/user clock still on the previous day)|Today and Tomorrow follow the company time zone|p19 dates
+Edge|UI|M|Long values|Service name 120 characters, many travellers|Text wraps or shows full value on hover; layout does not break|ux
+Edge|Functional|M|Unknown ref in search|Search "999999"|Clear empty message, not an error|edge
+
+# 8 Assigning from the run-sheet
+Basic|Functional|H|Assign a driver and vehicle|On a Dubai airport transfer click Assign; pick Farhan Siddiqui; his primary Toyota Fortuner is suggested; Save|Saved; Team column shows both; status Assigned; Not notified|p6 steps 3-4
+Basic|UI|H|Assign panel layout|Open Assign on a service with a rule|One section per role the rule asks for; best candidates first, with languages and base city; blocked ones greyed with the reason; "Needs an override" group|p6-7
+Basic|Functional|H|From-To prefilled|Transfer at 09:00 with rule duration 1 h 30|From 09:00, To 10:30, both editable|p6 step 4
+Basic|Functional|H|Pick a regular crew|Pick "Desert Safari Crew A" in one click|All members fill their roles|p6 step 4
+Advanced|Functional|H|Replace a vehicle|Pick a driver, replace his suggested vehicle with another|Saved with the chosen vehicle; mapping unchanged|p6
+Advanced|Functional|H|Apply to other services|After assigning a tour, Apply to other services: pick the same tour on 2 other days and which rows to copy|Each service checked on its own; results listed per service|p7 step 6
+Advanced|Functional|M|Partly assigned|Rule needs Driver + Vehicle; assign only the driver|Status Partly assigned; listed under To assign|p6
+Advanced|Functional|M|Third-party resource|Assign a third-party guide|Saved; marked third-party; not on allowance sheets|p3, p15
+Advanced|Functional|M|Service without start time|Assign on a line with no start time (our reservation 000691)|From/To empty for the user to type; nothing invented|edge
+Edge|Negative|H|From/To validation|Clear From; To before From; To equal to From|Each refused with a message|edge
+Edge|Business rule|H|Two users assign the same service|User A and user B open Assign on one service; both save|Second user asked to reload; nothing overwritten|p8
+Edge|Functional|M|Multi-day job|Assign an escort to a 4-night hotel stay|Multi-day From-To accepted; shown on each day|edge
+Edge|Business rule|M|Remove an assignment|Remove a person from a saved job (with and without Delete right)|Needs the right; job status recalculated|p3
+
+# 9 Assignment checks and overrides
+Basic|Business rule|H|Papers check|Assign a driver whose licence expires before the job date|Save refused with "papers" reason; greyed in the panel|p8 checks
+Basic|Business rule|H|Working time check|Job outside working hours (07:00-19:00) at 21:00; and on his day off|Refused with the reason|p8
+Basic|Business rule|H|Seats check|5 travellers on a Sedan with 4 seats|Refused: too few seats|p8
+Basic|Business rule|H|Clash is only a warning|Assign Farhan to two overlapping jobs|Warning shown; save goes ahead|p8
+Advanced|Business rule|H|City pass check|Abu Dhabi service; vehicle with no Abu Dhabi pass (if the city needs one)|Refused with "city" reason|p8
+Advanced|Permission|H|Override with a reason|User with Override Assignment Checks saves a failed assignment with a written reason|Saved; reason kept on the job and in history|p7 step 5
+Advanced|Negative|H|Override without a reason|Try override with empty reason|Refused: reason required|p7
+Advanced|Business rule|H|Daily re-check|Paper expires after the job was saved (set expiry between today and job date)|Next daily re-check flags the job|p8
+Advanced|Business rule|H|Travellers change re-runs seats check|Add 2 travellers to an assigned booking (4 -> 6) on a 4-seat car|Job Needs review and seats check fails|p10 step 5
+Edge|Business rule|M|Expiry on the job date itself|Licence valid till the job date|Clear rule: valid on that day or not; same on screen and server|edge
+Edge|Business rule|M|Multi-day job and papers|4-day job; paper ends on day 2|Check covers every day of the job|edge
+Edge|Business rule|M|No working hours recorded|Person with no working hours|Clear behaviour (allowed with warning, or not) that matches the dashboard "Not working" reason|p12
+
+# 10 Notify and changes after notify
+Basic|UI|M|Notify menu|Open Notify with nothing ticked|Three choices: Notify everyone for these dates (shows the dates), Notify ticked services (disabled: "Tick services first"), Notify one resource…|p9 step 1
+Basic|Functional|H|Notify the ticked services|Tick 2 assigned services; Notify > ticked services|Each person gets one message listing their jobs; state becomes Notified|p9 step 1-2
+Basic|Functional|H|Notify everyone on the filtered services|Filter a day; Notify > everyone shown|Only filtered services are notified|p9 step 1
+Basic|Functional|H|Notify one person over a period|Notify > one person; Farhan; next 7 days|One message with all his jobs in that period|p9 step 1
+Basic|Functional|H|Email carries the duty sheet PDF|Notify our own test driver by email (own test address)|Email arrives with time, pickup, drop-off, flight, travellers, rest of team; duty sheet PDF attached|p9 step 2
+Basic|Functional|H|Notification states|Look at each job's state after save, notify, change, failure|Not notified, Notified, Changed since notified, Notify failed, Not required shown correctly|p10
+Advanced|Business rule|H|Change after notify|Change pickup time of a notified service|Job flagged Needs review with old -> new; state Changed since notified; Notify sends the update|p10 step 5
+Advanced|Business rule|H|Release message on removal|Remove a notified person|He gets a release message|p10 step 6
+Advanced|Business rule|H|Cancel sends releases at once|Cancel a notified service|Release messages go out without pressing Notify|p10 step 6
+Advanced|Business rule|H|No message twice|Press Notify twice|Second run sends nothing new|p10
+Advanced|Business rule|H|Person with no mobile or email|Assign a person without contacts; Notify|Stays pending and is listed so the team can call|p10 step 7
+Advanced|Functional|M|Tell agent and traveller|Notify with agent/traveller option|Message from company templates with driver/guide name, mobile and vehicle|p10 step 3
+Advanced|Functional|M|Retry failed|A message that failed (channel off)|Retry from the run-sheet works once the channel is fixed|p10
+Edge|Business rule|H|Removed before anyone was told|Remove a person who was never notified|State Not required; no release message|p10
+Edge|Business rule|M|WhatsApp/SMS switched off in Settings|Settings: WhatsApp No; notify a WhatsApp-only person|Clear result (email used or failed with reason), never silent|p20
+Edge|Business rule|M|Lead traveller's mobile setting|Settings: Lead traveller's mobile Yes; notify|Message includes the lead traveller's mobile only when switched on|Settings screen
+Edge|Security|M|Template text injection|Traveller name with HTML / emoji|Message text shows the name safely|edge
+
+# 11 Agent portal and vouchers
+Basic|Integration|H|Team shown after notify|Notify the team of our agent booking; open it in the B2B portal|Under the service: "Your driver <name> · <mobile> · <vehicle>"; mobile is tap-to-call|p10
+Basic|Integration|H|Team not shown before notify|Assign but do not notify; open B2B booking|No driver/guide names shown yet|p10
+Basic|Integration|H|Voucher line|Print the voucher from back office and from B2B|"Your driver / guide" line with same names, mobile and vehicle|p10
+Advanced|Integration|H|Bulk Service Update reaches the portal|Change pickup time with Bulk Service Update|B2B booking shows the new time and pickup|p11
+Advanced|Integration|H|Closed booking read-only on portal|Close our booking; in B2B try amend, cancel, accept quote, pay|Each refused with "This booking is closed"|p11
+Edge|Integration|M|Team changed after notify|Replace the driver and notify again|B2B and voucher show the new driver only|p10
+Edge|Integration|M|Released team|Cancel the service|B2B no longer shows the team|edge
+
+# 12 Resource Dashboard
+Basic|UI|H|Resources tab layout|Dashboard > Resources|Header with resource filter and period; tiles Available, To assign, Papers expiring; one card per pool; charts Hours assigned per week, Busiest resources, Who can take work; Highlights|p11-12
+Basic|Functional|H|Period choices|Pick next 7 and 30 days, next 3, 6, 12 months, a past period, any dates|Numbers change with the period; any dates up to 400 days|p12 step 1
+Basic|Functional|H|Tiles open what is behind them|Click To assign; click Papers expiring|To assign opens the run-sheet for those dates; papers opens the expiring list|p12
+Advanced|Functional|H|Pool cards and reasons|Compare Driver card with the Personnel list|Available out of total; reasons Switched off, Papers expired, Not working, Fully booked counted right|p12 step 3
+Advanced|Functional|H|Own / third-party and time of day filters|Filter own only, third-party only, 08:00-12:00|Numbers and utilisation follow the filter|p12 step 1
+Advanced|Functional|M|Highlights|Check each highlight line and click it|Each line is true and opens the list behind it|p12 step 4
+Advanced|Functional|M|Table view of charts|Show table on each chart|Same numbers as the chart|p12 step 5
+Advanced|Business rule|H|Utilisation|Give a driver working hours and 4 h of jobs in a day|Utilisation = hours assigned / hours worked, only inside the chosen time of day|p12
+Edge|Negative|M|Period over 400 days|Pick 2 years|Refused or limited with a message|p12
+Edge|Business rule|M|Inactive types|Switched-off type (Desert Safari Marshal)|Not shown as a pool, or clearly marked|data
+Edge|Business rule|M|Counts agree everywhere|Compare tile Available with the sum of the pool cards|Totals agree|edge
+
+# 13 Equipment
+Basic|UI|M|Equipment list|Operations > Equipment|Columns Item, Type, Status, Holder, Since, Warranty expiry; empty state explains how to add items|p13
+Basic|Functional|H|Add an item|Add equipment -> Core > Resource > Asset; add "Motorola Radio R7 #01" under Hand Radio|Item listed on Equipment, status free|p13 step 1
+Basic|Functional|H|Hand over to a person|Hand over the radio to Farhan; date, time, condition Good|Holder Farhan, since that time; his page lists it|p13 step 2
+Basic|Functional|H|Take it back|Return with date, time, condition|Status free; history shows both steps|p13 step 4
+Advanced|Functional|H|Transfer between holders|Transfer the radio from Farhan to Elena Petrova|Holder changes without a return; history shows the transfer|p13 step 3
+Advanced|Functional|M|Hand over to a vehicle and a branch|Hand over a GPS tracker to the Fortuner; a tablet to a branch|Both accepted|p13 step 2
+Advanced|Functional|M|Counts per type|Hand out 2 radios|In-use count per type is right|p14 step 5
+Edge|Negative|H|Switched-off holder|Hand over to a switched-off person|Refused|p13 step 2
+Edge|Negative|M|Return time before hand-over time|Return dated before the hand-over|Refused|edge
+Edge|Negative|M|Already held|Hand over an item that is already held|Refused, or offered as transfer|edge
+
+# 14 Allowance Rates
+Basic|UI|M|Rates list|Operations > Allowance Rates|Columns Code, Name, Pays, Amount, Applies to, Effective, Active|p14
+Basic|Functional|H|Per day rate|Add Rate: DRV-DAY, Driver daily allowance, Per day, 150, Driver|Saved and listed|p14 step 1
+Basic|Functional|H|Per trip, per hour, night halt, outstation|Add one rate of each kind|Each saved; Resource Types offered only after Pays for is chosen|p14 table
+Advanced|Business rule|M|Optional conditions|Rate only for Van category, Transfer kind, Dubai, a product of a supplier, valid Jan-Mar 2027|Saved; Applies to and Effective show the conditions|p14
+Edge|Negative|H|Required fields and amount|Empty code, name, pays for, types; amount 0, -10, letters|Each refused|edge
+Edge|Negative|M|Duplicate code; to before from|Same code twice; Effective to before from|Refused|edge
+Edge|Business rule|M|Overlapping rates|Two Per day rates for Driver in the same period|Clear rule which one is used (document: highest per day)|p14
+
+# 15 Allowance Sheets
+Basic|UI|M|Sheets list|Operations > Allowance Sheets|Tabs All, Draft, Approved, Posted, Closed; columns Number, Period, Filters, People, Jobs, Total, State, Created|p15
+Basic|Functional|H|Build a sheet|Build Sheet (Period defaults to last month; Resource Type, Person, Branch, Note) for last week|Draft with each own-staff person, jobs and amounts|p15 step 2
+Basic|Functional|H|Recalculate and discard draft|Recalculate after a rate change; discard another draft|Amounts follow today's rates; discarded sheet's jobs can go on a new sheet|p15 step 3
+Advanced|Business rule|H|Per day pays once per date|Driver with 2 jobs on one date|One amount for that date, the highest rate|p14
+Advanced|Business rule|H|Job over 24 h|Job from 10:00 day 1 to 14:00 day 3|Counts every date it covers|p14
+Advanced|Business rule|H|Job on one sheet only|Build two sheets over the same period|Second sheet does not take jobs already on the first|p15 step 2
+Advanced|Business rule|M|Third-party staff excluded|Third-party guide with jobs|Not on the sheet|p15
+Advanced|Permission|H|Approve needs the right|Approve with and without Approve Allowance Sheets|Refused without; with it the sheet locks; back to draft possible until posted|p15 step 4
+Advanced|Permission|H|Post needs the right|Post with and without Post Allowances to Accounts (only with owner OK - live accounts)|Refused without; with it journal posted on the chosen date|p15 step 5
+Advanced|Functional|M|Statements|Statement for each person|Printable / sendable statement with jobs and amounts|p15 step 6
+Edge|Business rule|H|Closed bookings still count|Job on a closed booking|Included on the sheet|p15 step 2
+Edge|Business rule|M|Released job|Remove a person from a job on a draft sheet; recalculate|Job dropped|p15
+Edge|Business rule|M|Posted sheet cannot change|Try edit, recalculate, discard on a posted sheet|Refused; only reverse in Accounts|p15
+
+# 16 Bulk Service Update
+Basic|UI|H|Screen layout|Operations > Bulk Service Update|Date range (next 7 days), Kind, search, More filters; columns Ref, Date, Service, Pax, Cost/Sell, Status, Conf. no., Start time, Pickup, Drop-off, Flight, Remarks, Resources; Past runs; Save disabled until a change|p16
+Basic|Functional|H|Change time and pickup for several services|Change start time and pickup on 2 services of our booking; footer counts 2 changed; Save|Saved; logged; reservation shows new values|p16
+Advanced|Business rule|H|Assigned team flagged|Change time of an assigned, notified service|Job Needs review with old -> new|p16 step 3
+Advanced|Functional|M|Past runs|Open Past runs|Who, when, what, how many for each run|p16
+Advanced|Functional|M|Status change in bulk|Change status of 2 lines|Saved and logged; rules for status changes respected|p16 step 2
+Edge|Business rule|H|Closed services locked|Try to edit a closed service|Lock shown; save refused|p16
+Edge|UI|M|Lock on cancelled lines|Cancelled lines show a lock|Tooltip says why (cancelled vs closed)|ux
+Edge|Negative|M|Bad time values|Start time 25:00; pickup 500 characters|Refused with a message|edge
+Edge|Functional|M|Leave with unsaved changes|Change a cell, then go to another screen|Warned about unsaved changes|ux
+
+# 17 Bulk Close and Reopen
+Basic|UI|H|Screen layout|Operations > Bulk Close|Tabs Reservations, Service lines, Upload list; Open/Closed; Departed dates; search; More filters; Check column with ready/can't close counts; Close selected (n); Past runs|p17
+Basic|Functional|H|Close a reservation with a reason|Tick our travelled booking; Close selected; reason|Closed; read-only everywhere; Past runs entry|p17 step 3
+Basic|Functional|H|Reopen with the right and a reason|Closed tab; reopen with reason|Reopened; logged|p17 step 4
+Advanced|Business rule|H|Readiness check|Look at a booking with a receivable balance, a client not fully invoiced, a supplier invoice missing|Row is not "Ready", it names what is still open (document); check what the screen says|p17 step 2
+Advanced|Functional|M|Close single service lines|Service lines tab; close one line|Only that line closed|p17 step 1
+Advanced|Functional|M|Upload a list of refs|Upload list with 3 refs (one wrong)|Matching ones listed; wrong one reported|p17 step 1
+Advanced|Business rule|H|Reopen one line reopens the reservation|Reopen one line of a closed booking|Reservation reopened; other lines stay closed|p17 step 4
+Advanced|Business rule|H|Closed means closed|On a closed booking try edit, reprice, cancel, assign in back office|Each refused|p19
+Edge|Permission|H|Reopen without the right|User without Reopen Closed Files|Refused|p17
+Edge|Negative|M|Close without reason|Empty reason|Refused|p17
+Edge|Business rule|M|Pending booking in departed list|Booking still Pending (000818) after departure|Clear rule whether a pending booking may be closed|data
+
+# 18 Bulk Reprice
+Basic|Functional|H|Screen opens|Operations > Bulk Reprice|Arrival dates (next 30 days), mode Except manual changes / All contracted lines, search, More filters, Preview, Columns Ref, Result, Service, Date, Cost, Sell, Tax, Margin; "Choose arrival dates, then press Preview"|p17-18
+Basic|Functional|H|Preview|Preview arrivals of next month|Each line Will change, No change or Skipped with reason; old and new cost and sell|p18 step 2
+Advanced|Business rule|H|Reprice selected (own booking only)|Change one contract rate of our own test product; reprice our own booking|New prices saved; price history on the Pricing tab; agent emailed only for agent-portal/online-store bookings|p18 step 3
+Advanced|Business rule|H|Own markup kept|Line with its own markup|Markup kept on the new cost|p18 step 2
+Advanced|Business rule|H|Manual lines left alone|Mode Except manual changes|Hand-priced lines Skipped with reason|p18 step 1
+Advanced|Business rule|H|Wallet unchanged|Agent wallet before and after|No change|p20 decisions
+Edge|Business rule|M|Flights left out|Booking with a flight|Flight not in the preview|p20
+Edge|Business rule|M|Closed bookings refused|Closed booking in range|Skipped: closed|p19
+
+# 19 Reservation Upload
+Basic|Functional|H|Download template|Download Template|Excel with services sheet (group key) and travellers sheet, with column help|p18 step 1
+Basic|Functional|H|Check a file without creating|Fill 2 rows for one group key with real agent and product codes; choose the file|Checked at once; nothing created; rows matched; Create Reservations enabled|p18 step 2
+Basic|Functional|H|Create the reservations|Create Reservations|One reservation per group key; travellers attached; results listed|p18 step 3
+Advanced|Negative|H|Row errors and error file|File with unknown agent, unknown product, bad date|Problems listed per row; error file downloads|p18 step 2
+Advanced|Business rule|H|Allotment and Overbooked|Contract-priced line with no allotment left|Line marked Overbooked and named in the results|p19
+Advanced|Business rule|M|Matching by name|Agent, branch, department by name (with different letter case)|Matched as documented; others by code|p20 decisions
+Edge|Negative|M|Wrong file|Upload a PDF, an empty template, a 10 MB file|Clear refusal messages|edge
+Edge|Business rule|M|Same file twice|Upload the same file again|Warned or reported as already created; no duplicates|edge
+Edge|Security|M|Formula in a cell|Traveller name "=HYPERLINK(...)"|Stored as text|edge
+
+# 20 Operations Settings
+Basic|UI|M|Settings screen|Operations > Settings|Messages card: Email, WhatsApp, SMS, Lead traveller's mobile, read-only until Edit|screen (not in document)
+Basic|Functional|M|Edit and cancel|Edit; change Lead traveller's mobile; Cancel|Nothing changed|screen
+Advanced|Business rule|M|WhatsApp/SMS without provider|Edit; try to switch WhatsApp and SMS on with no messaging account set up|Switches are greyed out and the (i) says a messaging account is needed|p20 decisions
+Edge|Permission|M|View-only user|Open Settings as view-only|No Edit button|p3
+
+# 21 Safeguards
+Advanced|Business rule|H|Money for a closed booking is held|Pay now in B2B / payment link for a closed booking (test payment only if allowed)|Payment held, not applied; admins alerted with amount and reference|p19
+Advanced|Business rule|H|Every step on record|Check history of an assignment, notification, bulk run, close, reopen, reprice|Who, when and why kept for each|p19
+Advanced|Business rule|H|Company isolation|Log in to a second company|No people, vehicles, rules, bookings or sheets of DMC visible|p20
+Edge|Business rule|M|Company time zone|Compare Today on run-sheet and dashboard with UAE date near midnight|Follows company time zone|p20
+Edge|Business rule|M|One job on one sheet, one message per change|Covered by sheets and notify cases|No double pay, no double messages|p19
+
+# 22 UI and UX on all Operations screens
+Basic|UI|H|Same look as other Pilot screens|Compare each screen with existing list screens (Supplier, Agent)|Same header, (i) help, Columns, Audit History, Share, paging, rows-per-page values, empty states|ux
+Basic|UI|H|Column headers not cut off|Look at every header at 1366 and 1500 px|No "Ti…", "Start …", "Warranty expiry…" truncation without a way to read it|ux
+Basic|UI|H|Top tab title|Open each screen|The top tab names the screen, not "Dashboard"|ux
+Basic|UI|M|(i) tooltips|Hover every (i) icon|Each explains the field in plain words; none empty or wrong|read-tooltips rule
+Advanced|UI|M|Dark mode|Switch dark mode; open each screen|Readable colours, no white boxes|ux
+Advanced|UI|M|1366 px and 1920 px|Open each screen at both widths|No overlap, no horizontal scroll on main lists|ux
+Advanced|UI|M|Loading states|Slow network: open Bulk Reprice and Run-sheet|Skeleton then content; no endless skeleton|ux
+Advanced|UX|M|Messages in plain words|Trigger each save, error and refusal|Clear message saying what happened and what to do|ux
+Edge|UX|M|Keyboard use|Tab through Add Rule and Assign panel; Enter to save; Esc to close|Logical order; focus visible|ux
+Edge|UX|M|Unsaved changes|Close a dialog after typing|Asked before losing typed data|ux
+
+# 23 End-to-end journeys
+Advanced|Integration|H|J1 Airport transfer from booking to allowance|New B2B booking (airport transfer, 2 adults) -> rule matches -> assign Farhan + Fortuner -> notify (own test contact) -> B2B shows driver -> trip date passes -> close booking -> build sheet|Every step works and shows the right data in ERP, B2B, voucher and sheet|p1 flow
+Advanced|Integration|H|J2 Change after notify|Notified tour; change pickup via Bulk Service Update|Needs review, old -> new, B2B updated, re-notify sends only the update|p1 flow
+Advanced|Integration|H|J3 Cancel after notify|Cancel a notified service|Release sent at once; job Not required for unnotified; B2B hides team|p10
+Advanced|Integration|H|J4 Desert safari with a team|Safari booking for 6; team driver + guide + 4x4; seats check|Assigned in one click; seats check passes or fails correctly|p6
+Advanced|Integration|M|J5 Group series by upload|Upload a 3-day group series; assign; notify|Reservations created and all services appear on the run-sheet|p18

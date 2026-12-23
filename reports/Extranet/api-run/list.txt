@@ -1,0 +1,609 @@
+
+Running 68 tests using 1 worker
+
+  ok  1 [api] › tests\api\extranet\extranet-api.spec.ts:85:3 › A. Company and sign-in › A1 company lookup DMC shows only login-page data (195ms)
+  ok  2 [api] › tests\api\extranet\extranet-api.spec.ts:90:3 › A. Company and sign-in › A2 company code in lower case / with spaces (364ms)
+  ok  3 [api] › tests\api\extranet\extranet-api.spec.ts:93:3 › A. Company and sign-in › A3 unknown / odd company codes answer 400/404, never 500 (1.1s)
+  ok  4 [api] › tests\api\extranet\extranet-api.spec.ts:99:3 › A. Company and sign-in › A4 sign-in answer and token carry no password (5ms)
+  ok  5 [api] › tests\api\extranet\extranet-api.spec.ts:105:3 › A. Company and sign-in › A5 sign-in with empty / missing fields is refused (1.0s)
+  ok  6 [api] › tests\api\extranet\extranet-api.spec.ts:111:3 › A. Company and sign-in › A6 unknown supplier code gets the same answer as a wrong password (one try each) (646ms)
+  ok  7 [api] › tests\api\extranet\extranet-api.spec.ts:117:3 › A. Company and sign-in › A7 token lasts about 2 hours (3ms)
+  ok  8 [api] › tests\api\extranet\extranet-api.spec.ts:121:3 › A. Company and sign-in › A8 no / broken / altered token is refused (1.7s)
+  ok  9 [api] › tests\api\extranet\extranet-api.spec.ts:125:3 › A. Company and sign-in › A9 hand-made token (alg none / other supplier) is refused (1.1s)
+  -  10 [api] › tests\api\extranet\extranet-api.spec.ts:134:3 › A. Company and sign-in › A10/A11 old token after login off / blocked / new password - checked on screen (PEXT-10, PEXT-12)
+  ok 11 [api] › tests\api\extranet\extranet-api.spec.ts:141:3 › B. Supplier isolation › B1/B2 other supplier contract / allotment / promotions by id are refused (1.2s)
+  ok 12 [api] › tests\api\extranet\extranet-api.spec.ts:147:3 › B. Supplier isolation › B3 only own records answer 200 over id ranges (39.6s)
+  ok 13 [api] › tests\api\extranet\extranet-api.spec.ts:157:3 › B. Supplier isolation › B4 other suppliers' invoice files are refused (7.3s)
+  ok 14 [api] › tests\api\extranet\extranet-api.spec.ts:163:3 › B. Supplier isolation › B5 lookup of another supplier's voucher returns nothing (283ms)
+  ok 15 [api] › tests\api\extranet\extranet-api.spec.ts:167:3 › B. Supplier isolation › B6 redeem with an item id that is not ours is refused (233ms)
+  ok 16 [api] › tests\api\extranet\extranet-api.spec.ts:172:3 › B. Supplier isolation › B8 supplierId / companyId in the query is ignored (1.9s)
+  ok 17 [api] › tests\api\extranet\extranet-api.spec.ts:180:3 › B. Supplier isolation › B13 switch to another supplier via /auth/switch is refused (392ms)
+  ok 18 [api] › tests\api\extranet\extranet-api.spec.ts:187:3 › B. Supplier isolation › B11 lists equal the ERP for 548 (bookings, invoices, redemptions) (1.1s)
+  ok 19 [api] › tests\api\extranet\extranet-api.spec.ts:195:3 › B. Supplier isolation › B12 not-found answers do not reveal whose record it is (370ms)
+  x  20 [api] › tests\api\extranet\extranet-api.spec.ts:203:3 › C. Profile and change requests › C1 profile equals the ERP supplier (country = PEXT-3) (761ms)
+  ok 21 [api] › tests\api\extranet\extranet-api.spec.ts:210:3 › C. Profile and change requests › C2 module flags are all on (as set in ERP) (545ms)
+  ok 22 [api] › tests\api\extranet\extranet-api.spec.ts:214:3 › C. Profile and change requests › C3 realistic change request reaches the ERP; ERP answer comes back (C9) (978ms)
+  ok 23 [api] › tests\api\extranet\extranet-api.spec.ts:227:3 › C. Profile and change requests › C4 empty / spaces-only request is refused (360ms)
+  x  24 [api] › tests\api\extranet\extranet-api.spec.ts:231:3 › C. Profile and change requests › C5 PEXT-8: invalid phone / email values are refused (185ms)
+  x  25 [api] › tests\api\extranet\extranet-api.spec.ts:241:3 › C. Profile and change requests › C8 unknown section is refused (834ms)
+  ok 26 [api] › tests\api\extranet\extranet-api.spec.ts:251:3 › D-F. Contracts, allotments, promotions › D1 contract list equals ERP (code, validity, currency) (539ms)
+  x  27 [api] › tests\api\extranet\extranet-api.spec.ts:256:3 › D-F. Contracts, allotments, promotions › D2/E/F PEXT-1/14/15: editor services answer (not 502) (839ms)
+  ok 28 [api] › tests\api\extranet\extranet-api.spec.ts:261:3 › D-F. Contracts, allotments, promotions › E1/F1 allotment and promotion lists answer (737ms)
+  ok 29 [api] › tests\api\extranet\extranet-api.spec.ts:270:3 › G. Bookings › G1 bookings = the ERP bookings of 548 (3ms)
+  x  30 [api] › tests\api\extranet\extranet-api.spec.ts:274:3 › G. Bookings › G3 KAN-325: guest is the lead traveller, not the reservation name (5ms)
+  ok 31 [api] › tests\api\extranet\extranet-api.spec.ts:277:3 › G. Bookings › G4 status by date: cancelled / in house or completed (9ms)
+  x  32 [api] › tests\api\extranet\extranet-api.spec.ts:281:3 › G. Bookings › G5 PEXT-11: On Request service (000817) is listed as awaiting confirmation (5ms)
+  ok 33 [api] › tests\api\extranet\extranet-api.spec.ts:285:3 › G. Bookings › G8 PEXT-9: pax wording "1 child" not "1 children" (7ms)
+  ok 34 [api] › tests\api\extranet\extranet-api.spec.ts:297:3 › H. Invoices › H1 bookings offered for invoicing are only our own (216ms)
+  ok 35 [api] › tests\api\extranet\extranet-api.spec.ts:301:3 › H. Invoices › H2 valid invoice with PDF is accepted; same file comes back (H10) (661ms)
+  x  36 [api] › tests\api\extranet\extranet-api.spec.ts:311:3 › H. Invoices › H3 duplicate number refused (same, lower case, trailing space) (184ms)
+  x  37 [api] › tests\api\extranet\extranet-api.spec.ts:315:3 › H. Invoices › H4 PEXT-7: a second invoice for the same booking is refused or flagged (214ms)
+  x  38 [api] › tests\api\extranet\extranet-api.spec.ts:320:3 › H. Invoices › H5 PEXT-7: amount different from the booking cost is refused or flagged (204ms)
+  ok 39 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: no number (186ms)
+  ok 40 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: number of spaces (214ms)
+  x  41 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: no date (195ms)
+  ok 42 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: amount 0 (192ms)
+  ok 43 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: negative amount (200ms)
+  ok 44 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: amount abc (181ms)
+  ok 45 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: negative tax (183ms)
+  ok 46 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: due before invoice date (180ms)
+  ok 47 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: invoice date in the future (186ms)
+  x  48 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency USD (195ms)
+  x  49 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency INR (204ms)
+  x  50 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency XYZ (199ms)
+  ok 51 [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: note 5,000 characters (191ms)
+  x  52 [api] › tests\api\extranet\extranet-api.spec.ts:342:3 › H. Invoices › H8 file types: docx / fake pdf / 11 MB refused (653ms)
+  ok 53 [api] › tests\api\extranet\extranet-api.spec.ts:353:3 › H. Invoices › H13 script text in the note is stored as text (408ms)
+  x  54 [api] › tests\api\extranet\extranet-api.spec.ts:358:3 › H. Invoices › H9 PEXT-6: there is an OCR endpoint on the server (528ms)
+  ok 55 [api] › tests\api\extranet\extranet-api.spec.ts:368:3 › I. Redemption › I1 own voucher found by ref, confirmation no., lower case, spaces (1.5s)
+  ok 56 [api] › tests\api\extranet\extranet-api.spec.ts:374:3 › I. Redemption › I3 cancelled voucher found but not redeemable (407ms)
+  ok 57 [api] › tests\api\extranet\extranet-api.spec.ts:380:3 › I. Redemption › I2 future voucher (10 Jan) not redeemable today (435ms)
+  x  58 [api] › tests\api\extranet\extranet-api.spec.ts:387:3 › I. Redemption › I4/I5 redeem 000816 once (real, guests board tonight); second time refused; shows in ERP (591ms)
+  ok 59 [api] › tests\api\extranet\extranet-api.spec.ts:398:3 › I. Redemption › I7 odd codes: empty, 200 chars, %, *, SQL text (1.4s)
+  ok 60 [api] › tests\api\extranet\extranet-api.spec.ts:405:3 › I. Redemption › I8 totals equal the ERP (538ms)
+  ok 61 [api] › tests\api\extranet\extranet-api.spec.ts:414:3 › J-K. Tokens, robustness, speed › J5 ERP staff token is refused by the Extranet (542ms)
+  ok 62 [api] › tests\api\extranet\extranet-api.spec.ts:417:3 › J-K. Tokens, robustness, speed › J6 Extranet token is refused by the ERP API (325ms)
+  ok 63 [api] › tests\api\extranet\extranet-api.spec.ts:421:3 › J-K. Tokens, robustness, speed › K1 broken JSON / wrong type / empty body answer 400, never 500 (1.6s)
+  ok 64 [api] › tests\api\extranet\extranet-api.spec.ts:431:3 › J-K. Tokens, robustness, speed › K4 error answers carry no stack trace or server paths (531ms)
+  ok 65 [api] › tests\api\extranet\extranet-api.spec.ts:434:3 › J-K. Tokens, robustness, speed › K5 CORS: only the Extranet site is allowed (169ms)
+  x  66 [api] › tests\api\extranet\extranet-api.spec.ts:439:3 › J-K. Tokens, robustness, speed › K6 no server version in headers (191ms)
+  ok 67 [api] › tests\api\extranet\extranet-api.spec.ts:443:3 › J-K. Tokens, robustness, speed › K7 speed: each list under 1 s (1.7s)
+  ok 68 [api] › tests\api\extranet\extranet-api.spec.ts:450:3 › J-K. Tokens, robustness, speed › K8 ten parallel calls give the same answer (1.6s)
+
+
+  1) [api] › tests\api\extranet\extranet-api.spec.ts:203:3 › C. Profile and change requests › C1 profile equals the ERP supplier (country = PEXT-3) 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /United Arab Emirates/
+    Received string:  "{\"code\":\"DXB-143\",\"externalCode\":\"\",\"name\":\"Arabian Oryx Tourism LLC\",\"companyName\":\"Destination management\",\"companyLogoUrl\":null,\"companyCode\":\"DMC\",\"companyTimeZone\":\"Asia/Dili\",\"legalName\":\"Arabian Oryx Tourism L.L.C.\",\"status\":\"Approved\",\"approvalStatus\":\"Approved\",\"email\":\"amratchoudhary727+oryx.reservations@gmail.com\",\"phone\":\"+97145572199\",\"profileImageUrl\":\"https://res.cloudinary.com/dndyaote/image/upload/v1/supplier-products/8c8b89990cf847e8bbd24a7f9558e12f.jpg\",\"isActive\":true,\"cityName\":\"Dubai\",\"stateName\":\"Dubai\",\"country\":null,\"address\":\"Office 1408, Prime Tower, Business Bay, Dubai\",\"landmark\":null,\"landmarks\":[\"Burj Khalifa\",\"Dubai Creek Harbour\",\"Dubai Frame\",\"Dubai International Airport (DXB)\",\"Dubai Marina\",\"Ferrari World Abu Dhabi\",\"Global Village\",\"Louvre Abu Dhabi\",\"Palm Jumeirah\",\"Sheikh Zayed Grand Mosque\",\"The Dubai Mall\"],\"latitude\":25.19,\"longitude\":55.28,\"areaType\":\"City\",\"nearbyAccommodation\":null,\"airportCode\":\"DXB\",\"airportDistanceKm\":14,\"railwayStationCode\":null,\"railwayStationDistanceKm\":null,\"cityCentreDistanceKm\":2,\"roomCount\":null,\"interconnectingRoom\":false,\"checkInTime\":null,\"checkOutTime\":null,\"starAccreditation\":null,\"theme\":null,\"themes\":[\"Adventure\",\"City Break\",\"Cruise\",\"Culinary\",\"Desert\",\"Family\",\"Heritage\",\"Shopping\"],\"fireSafetyCertified\":true,\"fireSafetyDocumentUrl\":\"/uploads/suppliers/02dea313f848483d8712359bdd76070d.pdf\",\"healthSafetyCertified\":true,\"healthSafetyDocumentUrl\":\"/uploads/suppliers/e07e6a32b4a6470ea2d6f127ed33d860.pdf\",\"factsheetUrl\":\"/uploads/suppliers/892c0c104fa0486e895e8834f93f8375.pdf\",\"complianceDocumentUrl\":\"/uploads/suppliers/f9600260aa45483ebb38145e0f373512.pdf\",\"websiteUrl\":\"https://www.arabianoryxtourism.ae\",\"inclusion\":\"Hotel pick-up and drop-off in Dubai (Deira to Dubai Marina) on shared tours, air-conditioned vehicles, licensed English / Arabic / Hindi-speaking guides, bottled water, all entrance fees named in the itinerary.\",\"exclusion\":\"Pick-up outside Dubai city limits (surcharge), tips, personal expenses, optional activities (quad bike, sand-boarding upgrades), photos and videos sold on site.\",\"restrictedNationalities\":[],\"restrictedClients\":[],\"portalCanAddContract\":true,\"portalCanModifyContract\":true,\"modules\":{\"contracts\":true,\"allotments\":true,\"promotions\":true,\"bookings\":true,\"invoices\":true,\"redemptions\":true,\"canAddContract\":true,\"canModifyContract\":true,\"canAddAllotment\":true,\"canModifyAllotment\":true,\"canAddPromotion\":true,\"canModifyPromotion\":true},\"parentChain\":null,\"properties\":[],\"actingViaChain\":null,\"isOnline\":true,\"isAdhoc\":false,\"childRestriction\":false,\"extraAdultAllowed\":false,\"extraChildAllowed\":false,\"smokingRoomsAvailable\":false,\"driverGuideAccommodation\":false,\"extraBedMattress\":false,\"amenities\":[\"Air Conditioning\",\"Airport Shuttle\",\"Concierge\",\"Free Wi-Fi\",\"Luggage Storage\",\"Wheelchair Accessible\"],\"hotelFacilities\":[],\"contacts\":[{\"name\":\"Priyanka Nair\",\"designation\":\"Reservations Manager\",\"department\":\"Reservations\",\"email\":\"amratchoudhary727+oryx.priyanka.nair@gmail.com\",\"phone\":\"+971 4 557 2191\",\"mobile\":\"+971 50 640 3810\",\"isPrimaryContact\":true},{\"name\":\"Daniel Costa\",\"designation\":\"Business Development Manager\",\"department\":\"Sales\",\"email\":\"amratchoudhary727+oryx.daniel.costa@gmail.com\",\"phone\":\"+971 4 557 2194\",\"mobile\":\"+971 50 661 7221\",\"isPrimaryContact\":false},{\"name\":\"Fatima Rahman\",\"designation\":\"Accounts Payable Executive\",\"department\":\"Finance\",\"email\":\"amratchoudhary727+oryx.fatima.rahman@gmail.com\",\"phone\":\"+971 4 557 2195\",\"mobile\":\"+971 50 668 8358\",\"isPrimaryContact\":false},{\"name\":\"Imran Qureshi\",\"designation\":\"Senior Transport Coordinator - Airport Meet & Greet, Inter-emirate Transfers and Coach Allocation for Groups & MICE\",\"department\":\"Fleet & Transfers - Al Quoz Transport Depot, Night Shift Operations\",\"email\":\"amratchoudhary727+oryx.imran.qureshi@gmail.com\",\"phone\":\"+971 4 557 2196\",\"mobile\":\"+971 50 675 9495\",\"isPrimaryContact\":false},{\"name\":\"Omar Al Hashimi\",\"designation\":\"Head of Operations\",\"department\":\"Operations\",\"email\":\"amratchoudhary727+oryx.omar.al.hashimi@gmail.com\",\"phone\":\"+971 4 557 2192\",\"mobile\":\"+971 50 647 4947\",\"isPrimaryContact\":false},{\"name\":\"Yousef Haddad\",\"designation\":\"General Manager\",\"department\":\"Management\",\"email\":\"amratchoudhary727+oryx.yousef.haddad@gmail.com\",\"phone\":\"+971 4 557 2193\",\"mobile\":\"+971 50 654 6084\",\"isPrimaryContact\":false}]}"
+
+      206 |     const erp = s.supplier ?? s.data ?? s;
+      207 |     expect(p.code).toBe(erp.code); expect(p.name).toBe(erp.name);
+    > 208 |     expect(JSON.stringify(p)).toMatch(/United Arab Emirates/);
+          |                               ^
+      209 |   });
+      210 |   test('C2 module flags are all on (as set in ERP)', async () => {
+      211 |     const p = await (await get('/supplier/profile')).json();
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:208:31
+
+    Error Context: test-results\extranet-extranet-api-C-Pr-b73f2-RP-supplier-country-PEXT-3--api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-C-Pr-b73f2-RP-supplier-country-PEXT-3--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-C-Pr-b73f2-RP-supplier-country-PEXT-3--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-C-Pr-b73f2-RP-supplier-country-PEXT-3--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [api] › tests\api\extranet\extranet-api.spec.ts:231:3 › C. Profile and change requests › C5 PEXT-8: invalid phone / email values are refused 
+
+    Error: Phone "abc"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      235 |       const r = await ctx.post('supplier/profile/change-requests', { data: { section: 'Contact details', fieldName: f, currentValue: null, requestedValue: v, note: null, requestedBy: 'Layla Mansour' }, failOnStatusCode: false });
+      236 |       if (r.status() < 300) sent.push(await body(r));
+    > 237 |       expect(r.status(), `${f} "${v}"`).toBe(400);
+          |                                         ^
+      238 |     }
+      239 |     for (const s of sent) await api.raw('PUT', `/suppliers/${ERP_SUPPLIER}/change-requests/${s.id}/resolve`, { data: { status: 1, note: 'Not a valid value - sent during portal testing.' } });
+      240 |   });
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:237:41
+
+    Error Context: test-results\extranet-extranet-api-C-Pr-a423d-ne-email-values-are-refused-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-C-Pr-a423d-ne-email-values-are-refused-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-C-Pr-a423d-ne-email-values-are-refused-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-C-Pr-a423d-ne-email-values-are-refused-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [api] › tests\api\extranet\extranet-api.spec.ts:241:3 › C. Profile and change requests › C8 unknown section is refused 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      243 |     const r = await ctx.post('supplier/profile/change-requests', { data: { section: 'Nonexistent section', fieldName: 'Nothing', requestedValue: 'x' }, failOnStatusCode: false });
+      244 |     if (r.status() < 300) { const s = await body(r); await api.raw('PUT', `/suppliers/${ERP_SUPPLIER}/change-requests/${s.id}/resolve`, { data: { status: 1, note: 'Sent during portal testing.' } }); }
+    > 245 |     expect(r.status()).toBe(400);
+          |                        ^
+      246 |   });
+      247 | });
+      248 |
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:245:24
+
+    Error Context: test-results\extranet-extranet-api-C-Pr-bcb11--unknown-section-is-refused-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-C-Pr-bcb11--unknown-section-is-refused-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-C-Pr-bcb11--unknown-section-is-refused-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-C-Pr-bcb11--unknown-section-is-refused-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [api] › tests\api\extranet\extranet-api.spec.ts:256:3 › D-F. Contracts, allotments, promotions › D2/E/F PEXT-1/14/15: editor services answer (not 502) 
+
+    Error: /supplier/contract-editor/product-types 502 | /supplier/contract-editor/contracts/231 502 | /supplier/allotment-editor/product-types 502 | /supplier/allotment-editor/changes 502 | /supplier/promotion-editor/product-types 502
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "/supplier/contract-editor/product-types 502",
+    +   "/supplier/contract-editor/contracts/231 502",
+    +   "/supplier/allotment-editor/product-types 502",
+    +   "/supplier/allotment-editor/changes 502",
+    +   "/supplier/promotion-editor/product-types 502",
+    + ]
+
+      257 |     const out: string[] = [];
+      258 |     for (const p of ['/supplier/contract-editor/product-types', `/supplier/contract-editor/contracts/${OWN.contract}`, '/supplier/allotment-editor/product-types', '/supplier/allotment-editor/changes', '/supplier/promotion-editor/product-types']) { const r = await get(p); out.push(`${p} ${r.status()}`); }
+    > 259 |     expect(out.filter(x => / 5\d\d$/.test(x)), out.join(' | ')).toEqual([]);
+          |                                                                 ^
+      260 |   });
+      261 |   test('E1/F1 allotment and promotion lists answer', async () => {
+      262 |     for (const p of ['/supplier/allotments', '/supplier/promotions']) expect((await get(p)).status(), p).toBe(200);
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:259:65
+
+    Error Context: test-results\extranet-extranet-api-D-F--ea108-or-services-answer-not-502--api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-D-F--ea108-or-services-answer-not-502--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-D-F--ea108-or-services-answer-not-502--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-D-F--ea108-or-services-answer-not-502--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [api] › tests\api\extranet\extranet-api.spec.ts:274:3 › G. Bookings › G3 KAN-325: guest is the lead traveller, not the reservation name 
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not / - /
+    Received string:      "Mehta couple - Marina dhow dinner"
+
+      273 |   });
+      274 |   test('G3 KAN-325: guest is the lead traveller, not the reservation name', async () => {
+    > 275 |     const b = list.find(x => x.ref === OWN.confirmedRef); expect(b.guest).not.toMatch(/ - /);
+          |                                                                               ^
+      276 |   });
+      277 |   test('G4 status by date: cancelled / in house or completed', async () => {
+      278 |     expect(list.find(x => x.ref === OWN.cancelledRef).status).toBe('Cancelled');
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:275:79
+
+    Error Context: test-results\extranet-extranet-api-G-Bo-47718-er-not-the-reservation-name-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-G-Bo-47718-er-not-the-reservation-name-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-G-Bo-47718-er-not-the-reservation-name-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-G-Bo-47718-er-not-the-reservation-name-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [api] › tests\api\extranet\extranet-api.spec.ts:281:3 › G. Bookings › G5 PEXT-11: On Request service (000817) is listed as awaiting confirmation 
+
+    Error: ["Cancelled"]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      281 |   test('G5 PEXT-11: On Request service (000817) is listed as awaiting confirmation', async () => {
+      282 |     const b = list.filter(x => x.ref === OWN.futureRef);
+    > 283 |     expect(b.some(x => /request|awaiting|pending/i.test(x.status)), JSON.stringify(b.map(x => x.status))).toBe(true);
+          |                                                                                                           ^
+      284 |   });
+      285 |   test('G8 PEXT-9: pax wording "1 child" not "1 children"', async () => {
+      286 |     expect(JSON.stringify(list)).not.toMatch(/\b1 children\b/);
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:283:107
+
+    Error Context: test-results\extranet-extranet-api-G-Bo-6784d-ed-as-awaiting-confirmation-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-G-Bo-6784d-ed-as-awaiting-confirmation-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-G-Bo-6784d-ed-as-awaiting-confirmation-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-G-Bo-6784d-ed-as-awaiting-confirmation-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [api] › tests\api\extranet\extranet-api.spec.ts:311:3 › H. Invoices › H3 duplicate number refused (same, lower case, trailing space) 
+
+    Error: "AO-INV-2027-2612201404"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 409
+
+      311 |   test('H3 duplicate number refused (same, lower case, trailing space)', async () => {
+      312 |     test.skip(!WRITES_ON, 'write');
+    > 313 |     for (const n of [`AO-INV-2027-${RUN}`, `ao-inv-2027-${RUN}`, `AO-INV-2027-${RUN} `]) { const r = await sendInvoice(invoice({ supplierReference: n, reservationId: String(res816) })); expect(r.status(), JSON.stringify(n)).toBe(400); }
+          |                                                                                                                                                                                                                                 ^
+      314 |   });
+      315 |   test('H4 PEXT-7: a second invoice for the same booking is refused or flagged', async () => {
+      316 |     test.skip(!WRITES_ON, 'write');
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:313:225
+
+    Error Context: test-results\extranet-extranet-api-H-In-46a32--lower-case-trailing-space--api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-In-46a32--lower-case-trailing-space--api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-In-46a32--lower-case-trailing-space--api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-In-46a32--lower-case-trailing-space--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [api] › tests\api\extranet\extranet-api.spec.ts:315:3 › H. Invoices › H4 PEXT-7: a second invoice for the same booking is refused or flagged 
+
+    Error: second invoice for booking 000816 accepted
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      316 |     test.skip(!WRITES_ON, 'write');
+      317 |     const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-B`, reservationId: String(res816) }));
+    > 318 |     expect(r.status(), 'second invoice for booking 000816 accepted').toBe(400);
+          |                                                                      ^
+      319 |   });
+      320 |   test('H5 PEXT-7: amount different from the booking cost is refused or flagged', async () => {
+      321 |     test.skip(!WRITES_ON, 'write');
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:318:70
+
+    Error Context: test-results\extranet-extranet-api-H-In-1ba48-oking-is-refused-or-flagged-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-In-1ba48-oking-is-refused-or-flagged-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-In-1ba48-oking-is-refused-or-flagged-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-In-1ba48-oking-is-refused-or-flagged-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [api] › tests\api\extranet\extranet-api.spec.ts:320:3 › H. Invoices › H5 PEXT-7: amount different from the booking cost is refused or flagged 
+
+    Error: GBP 80.00 vs cost 73.25 accepted without a flag
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      322 |     const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-C`, netAmount: '80.00' }));
+      323 |     const j = await body(r);
+    > 324 |     expect(r.status() === 400 || /differ|mismatch|cost/i.test(JSON.stringify(j)), 'GBP 80.00 vs cost 73.25 accepted without a flag').toBe(true);
+          |                                                                                                                                      ^
+      325 |   });
+      326 |   const bad: [string, Record<string, string | undefined>][] = [
+      327 |     ['no number', { supplierReference: '' }], ['number of spaces', { supplierReference: '   ' }], ['no date', { invoiceDate: undefined }],
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:324:134
+
+    Error Context: test-results\extranet-extranet-api-H-In-840b5--cost-is-refused-or-flagged-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-In-840b5--cost-is-refused-or-flagged-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-In-840b5--cost-is-refused-or-flagged-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-In-840b5--cost-is-refused-or-flagged-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: no date ─
+
+    Error: no date: {"id":"s-8","isSubmission":true,"kind":"Invoice","number":"AO-INV-2027-2612201404-V2","bookedAs":null,"reservationId":null,"bookingRef":null,"invoiceD
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      337 |       const r = await sendInvoice(invoice({ ...over, supplierReference: num }));
+      338 |       const t = await r.text(); noStackTrace(t);
+    > 339 |       if (name.startsWith('note')) expect([201, 200, 400]).toContain(r.status()); else expect(r.status(), `${name}: ${t.slice(0, 150)}`).toBe(400);
+          |                                                                                                                                          ^
+      340 |     });
+      341 |   }
+      342 |   test('H8 file types: docx / fake pdf / 11 MB refused', async () => {
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:339:138
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-no-date-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-no-date-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-no-date-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-no-date-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency USD 
+
+    Error: currency USD: {"id":"s-9","isSubmission":true,"kind":"Invoice","number":"AO-INV-2027-2612201404-V9","bookedAs":null,"reservationId":null,"bookingRef":null,"invoiceD
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      337 |       const r = await sendInvoice(invoice({ ...over, supplierReference: num }));
+      338 |       const t = await r.text(); noStackTrace(t);
+    > 339 |       if (name.startsWith('note')) expect([201, 200, 400]).toContain(r.status()); else expect(r.status(), `${name}: ${t.slice(0, 150)}`).toBe(400);
+          |                                                                                                                                          ^
+      340 |     });
+      341 |   }
+      342 |   test('H8 file types: docx / fake pdf / 11 MB refused', async () => {
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:339:138
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-USD-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-USD-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-USD-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-USD-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency INR 
+
+    Error: currency INR: {"id":"s-10","isSubmission":true,"kind":"Invoice","number":"AO-INV-2027-2612201404-V10","bookedAs":null,"reservationId":null,"bookingRef":null,"invoic
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      337 |       const r = await sendInvoice(invoice({ ...over, supplierReference: num }));
+      338 |       const t = await r.text(); noStackTrace(t);
+    > 339 |       if (name.startsWith('note')) expect([201, 200, 400]).toContain(r.status()); else expect(r.status(), `${name}: ${t.slice(0, 150)}`).toBe(400);
+          |                                                                                                                                          ^
+      340 |     });
+      341 |   }
+      342 |   test('H8 file types: docx / fake pdf / 11 MB refused', async () => {
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:339:138
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-INR-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-INR-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-INR-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-INR-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency XYZ 
+
+    Error: currency XYZ: {"id":"s-11","isSubmission":true,"kind":"Invoice","number":"AO-INV-2027-2612201404-V11","bookedAs":null,"reservationId":null,"bookingRef":null,"invoic
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 200
+
+      337 |       const r = await sendInvoice(invoice({ ...over, supplierReference: num }));
+      338 |       const t = await r.text(); noStackTrace(t);
+    > 339 |       if (name.startsWith('note')) expect([201, 200, 400]).toContain(r.status()); else expect(r.status(), `${name}: ${t.slice(0, 150)}`).toBe(400);
+          |                                                                                                                                          ^
+      340 |     });
+      341 |   }
+      342 |   test('H8 file types: docx / fake pdf / 11 MB refused', async () => {
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:339:138
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-XYZ-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-XYZ-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-XYZ-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-Invoices-H6-H7-refused-currency-XYZ-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [api] › tests\api\extranet\extranet-api.spec.ts:342:3 › H. Invoices › H8 file types: docx / fake pdf / 11 MB refused 
+
+    Error: invoice.docx 400 | invoice-scan.pdf 200 | invoice-large.pdf 400
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "invoice-scan.pdf 200",
+    + ]
+
+      349 |     const out: string[] = [];
+      350 |     for (const [i, f] of files.entries()) { const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-F${i}` }), f); out.push(`${f.name} ${r.status()}`); }
+    > 351 |     expect(out.filter(x => !/ (400|413|415)$/.test(x)), out.join(' | ')).toEqual([]);
+          |                                                                          ^
+      352 |   });
+      353 |   test('H13 script text in the note is stored as text', async () => {
+      354 |     test.skip(!WRITES_ON, 'write');
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:351:74
+
+    Error Context: test-results\extranet-extranet-api-H-In-c99d5-docx-fake-pdf-11-MB-refused-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-In-c99d5-docx-fake-pdf-11-MB-refused-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-In-c99d5-docx-fake-pdf-11-MB-refused-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-In-c99d5-docx-fake-pdf-11-MB-refused-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [api] › tests\api\extranet\extranet-api.spec.ts:358:3 › H. Invoices › H9 PEXT-6: there is an OCR endpoint on the server 
+
+    Error: no scan endpoint - the portal fakes the result in the browser: /supplier/invoices/scan 404 | /supplier/invoices/ocr 404 | /supplier/invoices/extract 404
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      359 |     const out: string[] = [];
+      360 |     for (const p of ['/supplier/invoices/scan', '/supplier/invoices/ocr', '/supplier/invoices/extract']) { const r = await ctx.post(rel(p), { multipart: { file: { name: 'a.pdf', mimeType: 'application/pdf', buffer: pdf('GBP 91.56') } }, failOnStatusCode: false }); out.push(`${p} ${r.status()}`); }
+    > 361 |     expect(out.some(x => !/ (404|405)$/.test(x)), `no scan endpoint - the portal fakes the result in the browser: ${out.join(' | ')}`).toBe(true);
+          |                                                                                                                                        ^
+      362 |   });
+      363 | });
+      364 |
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:361:136
+
+    Error Context: test-results\extranet-extranet-api-H-In-cde67--OCR-endpoint-on-the-server-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-H-In-cde67--OCR-endpoint-on-the-server-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-H-In-cde67--OCR-endpoint-on-the-server-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-H-In-cde67--OCR-endpoint-on-the-server-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [api] › tests\api\extranet\extranet-api.spec.ts:387:3 › I. Redemption › I4/I5 redeem 000816 once (real, guests board tonight); second time refused; shows in ERP 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 409
+
+      392 |     expect(r1.status(), await r1.text()).toBeLessThan(300);
+      393 |     const r2 = await ctx.post('supplier/redemptions', { data: { itemId: item.itemId ?? item.id, redeemedBy: 'Omar Haddad', note: null }, failOnStatusCode: false });
+    > 394 |     expect(r2.status()).toBe(400);
+          |                         ^
+      395 |     const erp = rows((await (await api.get(`/suppliers/${ERP_SUPPLIER}/redemptions`)).json()).items);
+      396 |     expect(erp.some((x: any) => x.reservationRef === OWN.redeemRef)).toBe(true);
+      397 |   });
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:394:25
+
+    Error Context: test-results\extranet-extranet-api-I-Re-6c5fd-d-time-refused-shows-in-ERP-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-I-Re-6c5fd-d-time-refused-shows-in-ERP-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-I-Re-6c5fd-d-time-refused-shows-in-ERP-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-I-Re-6c5fd-d-time-refused-shows-in-ERP-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [api] › tests\api\extranet\extranet-api.spec.ts:439:3 › J-K. Tokens, robustness, speed › K6 no server version in headers 
+
+    Error: x-powered-by
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: ""
+    Received: "ASP.NET"
+
+      439 |   test('K6 no server version in headers', async () => {
+      440 |     const h = (await get('/supplier/profile')).headers();
+    > 441 |     expect(h['x-powered-by'] || '', 'x-powered-by').toBe(''); expect(h['server'] || '').not.toMatch(/\d/);
+          |                                                     ^
+      442 |   });
+      443 |   test('K7 speed: each list under 1 s', async () => {
+      444 |     const slow: string[] = [];
+        at C:\Users\Dell\erp-automation\erp-automation\tests\api\extranet\extranet-api.spec.ts:441:53
+
+    Error Context: test-results\extranet-extranet-api-J-K--19965-o-server-version-in-headers-api\error-context.md
+
+    Error Context: test-results\extranet-extranet-api-J-K--19965-o-server-version-in-headers-api\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\extranet-extranet-api-J-K--19965-o-server-version-in-headers-api\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\extranet-extranet-api-J-K--19965-o-server-version-in-headers-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17 failed
+    [api] › tests\api\extranet\extranet-api.spec.ts:203:3 › C. Profile and change requests › C1 profile equals the ERP supplier (country = PEXT-3) 
+    [api] › tests\api\extranet\extranet-api.spec.ts:231:3 › C. Profile and change requests › C5 PEXT-8: invalid phone / email values are refused 
+    [api] › tests\api\extranet\extranet-api.spec.ts:241:3 › C. Profile and change requests › C8 unknown section is refused 
+    [api] › tests\api\extranet\extranet-api.spec.ts:256:3 › D-F. Contracts, allotments, promotions › D2/E/F PEXT-1/14/15: editor services answer (not 502) 
+    [api] › tests\api\extranet\extranet-api.spec.ts:274:3 › G. Bookings › G3 KAN-325: guest is the lead traveller, not the reservation name 
+    [api] › tests\api\extranet\extranet-api.spec.ts:281:3 › G. Bookings › G5 PEXT-11: On Request service (000817) is listed as awaiting confirmation 
+    [api] › tests\api\extranet\extranet-api.spec.ts:311:3 › H. Invoices › H3 duplicate number refused (same, lower case, trailing space) 
+    [api] › tests\api\extranet\extranet-api.spec.ts:315:3 › H. Invoices › H4 PEXT-7: a second invoice for the same booking is refused or flagged 
+    [api] › tests\api\extranet\extranet-api.spec.ts:320:3 › H. Invoices › H5 PEXT-7: amount different from the booking cost is refused or flagged 
+    [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: no date ───
+    [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency USD 
+    [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency INR 
+    [api] › tests\api\extranet\extranet-api.spec.ts:334:5 › H. Invoices › H6/H7 refused: currency XYZ 
+    [api] › tests\api\extranet\extranet-api.spec.ts:342:3 › H. Invoices › H8 file types: docx / fake pdf / 11 MB refused 
+    [api] › tests\api\extranet\extranet-api.spec.ts:358:3 › H. Invoices › H9 PEXT-6: there is an OCR endpoint on the server 
+    [api] › tests\api\extranet\extranet-api.spec.ts:387:3 › I. Redemption › I4/I5 redeem 000816 once (real, guests board tonight); second time refused; shows in ERP 
+    [api] › tests\api\extranet\extranet-api.spec.ts:439:3 › J-K. Tokens, robustness, speed › K6 no server version in headers 
+  1 skipped
+  50 passed (2.4m)

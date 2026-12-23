@@ -1,0 +1,5 @@
+Still HTTP 500 on 23 Dec after more checks:
+- With a matching rule in place: rule 1 "Airport transfer - Dubai 1-4 pax (API)" (Transfer, product 95, Dubai, 1-4 pax, Driver + Vehicle required).
+- With the line's city and supplier set (PUT /reservations/822/itinerary/551/operations: city 61, supplier 404 - see PAPI-190).
+GET /system/assignment-rules/test?ref=000822&lineId=551 -> 500 {"title":"An unexpected error occurred"}.
+Also: GET /operations/assignments/lines/551 shows ruleId null for this 3-adult private sedan transfer in Dubai, so the rule is not picked up on the line either.
