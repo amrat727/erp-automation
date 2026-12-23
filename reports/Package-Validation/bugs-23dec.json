@@ -1,0 +1,41 @@
+{
+ "note": "Found on DMC, 23 Dec 2026, Package module validation run as a real product manager / reservations user (ERP screens, user Amrat). Records: packages 104 (Static, Old Dubai Heritage Escape), 105 (Contracted, Dubai Stopover), bundle 106 (visa + transfer), all unpublished after the test; reservations 000830 (from 104, 2A+1C) and 000831 (from 105, 2A); quote QT-000233 (104, 3 adults).",
+ "bugs": [
+  {
+   "id": "PK-01", "priority": "Medium", "epic": "KAN-12", "labels": ["package", "documents", "pricing"],
+   "summary": "Static package set to 'package total only': the Booking confirmation still prints the price of every service (2,855.47 / 300.58 / 434.17 / 759.78)",
+   "description": "Steps: 1. Package 104 'Old Dubai Heritage Escape 3 Nights - April 2027', Static, AED 1,450 per person. Agent booking: 'Show service prices to agents' = No - package total only. 2. Add Reservation 000830 (agent Sahil Chauhan, 2 adults + 1 child) From a Package 104 -> 'Sold at its fixed price: 4,350.00 AED (3 x 1,450.00), spread over its services'. 3. Documents > Booking confirmation > View.\nActual: CNF-000830 lists each service with its own amount: Courtyard Room AED 2,855.47, transfer 300.58, city tour 434.17, dhow cruise 759.78, total 4,350. The split is only an internal spread of the fixed price, and the package says the agent sees the total only.\nExpected: for a package with 'package total only' the confirmation (and agent invoice) shows one package line 'Old Dubai Heritage Escape 3 Nights x 3 guests AED 4,350.00' and the services without prices.\nRecord: 000830 / package 104.",
+   "shots": ["reports/Package-Validation/shots/p3-K1-Booking_confirmation.png", "reports/Package-Validation/shots/p2-104-Overview.png"]
+  },
+  {
+   "id": "PK-02", "priority": "Medium", "epic": "KAN-12", "labels": ["package", "quote", "pricing", "hotel"],
+   "summary": "Package added to a quote for 3 adults books 2 hotel rooms (Double + Single) instead of one Triple - cost AED 2,721.60 instead of about 1,800, margin falls from 37% to 14%",
+   "description": "Steps: 1. Quote QT-000233 (agent Sahil Chauhan, 3 pax, 10 Apr 2027). 2. Itinerary > Add Package > 'Old Dubai Heritage Escape 3 Nights - April 2027' (Static, 1,450 per person; hotel Bastakiya Courtyard, Courtyard Room BB).\nActual: the hotel line is '3A · 2 rooms': Double AED 1,512.00 + Single AED 1,209.60 = cost 2,721.60. Total cost 3,729.60 against the fixed sell 4,350 -> margin 620.40 (14%). The same hotel has a Triple room: reservation 000830 from the same package (2 adults + 1 child) got '1 x Triple' at AED 1,795.50.\nExpected: 3 adults are roomed in one Triple (or the user chooses the rooming); a package sold 'per person sharing' should not silently add a single room.\nRecords: QT-000233, compare 000830. Related to KAN-298 (2 adults were 2 Singles - fixed).",
+   "shots": ["reports/Package-Validation/shots/p7-q233-after.png", "reports/Package-Validation/shots/p4-830-pricing.png"]
+  },
+  {
+   "id": "PK-03", "priority": "Low", "epic": "KAN-12", "labels": ["package", "documents", "hotel"],
+   "summary": "Package hotel for 2 adults + 1 child is shown as '1 x Triple' on the reservation, voucher, itinerary and confirmation, but the LPO tells the hotel 'Occupancy Double'",
+   "description": "Steps: Reservation 000830 from package 104 (2 adults + 1 child aged 8), hotel Bastakiya Courtyard - Courtyard Room BB, 10-13 Apr 2027.\nActual: the line, Service voucher VCH-000830-575, Itinerary and Booking confirmation say 'Courtyard Room · 1 x Triple'; the price note says '2 adult(s) pay the Double rate; the child(ren) are charged by the child policy'; LPO-000830-575 to the hotel says 'Occupancy Double'. Guest, agent and hotel get different room types.\nExpected: one room type everywhere (Double + child on the child policy, or Triple).\nRecord: 000830.",
+   "shots": ["reports/Package-Validation/shots/p3-K1-LPO_purchase_order_.png", "reports/Package-Validation/shots/p3-K1-Service_voucher.png"]
+  },
+  {
+   "id": "PK-04", "priority": "Low", "epic": "KAN-12", "labels": ["package", "audit-history"],
+   "summary": "Package Upgrades and Alternates changes are not recorded in Audit History",
+   "description": "Steps: Package 105 > Upgrades: add room upgrade 'Rover Room Burj Khalifa View', meal upgrade 'Bed & breakfast', transfer upgrade 'Private Sedan' > Save Upgrades (PUT /packages/105/upgrades 200). Alternates: add Address Downtown > Save Alternates (PUT 200). Then Packages > Audit History.\nActual: Audit History lists the create, publish and Overview edit of the same minutes, but nothing for the upgrades or the alternate hotel. Nobody can see who added an upgrade that changes what agents can sell.\nExpected: upgrades and alternates added / removed are logged like other package changes.\nRecord: package 105.",
+   "shots": ["reports/Package-Validation/shots/p6-105-upgrades-filled.png", "reports/Package-Validation/shots/p6-audit.png"]
+  },
+  {
+   "id": "PK-05", "priority": "Low", "epic": "KAN-12", "labels": ["package", "upgrades", "transfer"],
+   "summary": "Transfer upgrade list for a DXB airport seat-in-coach offers transfers of other routes - 'AUH Airport to Abu Dhabi Hotel' and 'Dubai Hotel to Abu Dhabi Hotel'",
+   "description": "Steps: Package 105 (Dubai only) > Upgrades > transfer 'DXB Airport to Downtown / Marina Hotels - Seat in Coach' > Upgrade services.\nActual: options are AUH Airport to Abu Dhabi Hotel - Private Sedan, Dubai Hotel to Abu Dhabi Hotel - Private Sedan, DXB Airport to Dubai Hotel - Private Sedan, DXB Airport to Dubai Hotel - Private Van. Two of them are a different airport / a different journey, so an agent could 'upgrade' the arrival transfer to a ride in Abu Dhabi.\nExpected: only transfers of the same route (DXB -> Dubai hotel) are offered as upgrades.\nRecord: package 105.",
+   "shots": ["reports/Package-Validation/shots/p6-105-upgrades-filled.png"]
+  },
+  {
+   "id": "PK-06", "priority": "Low", "epic": "KAN-14", "labels": ["reservation", "itinerary", "ui"],
+   "summary": "Reservation Itinerary grid squeezes the Product / Room and Meal columns to two letters at 1500 px - the room booked is unreadable",
+   "description": "Steps: Reservation 000830 > Itinerary (Grid) at 1500 px wide.\nActual: the PRODUCT / ROOM column shows 'Co', 'DX', 'Du', 'Dh' and the MEAL · RATE column is hidden behind COST; Partner is cut ('Bastakiya Courtya...', 'Desert Falcon Cha...'). The user must open each line to see which room and meal were booked.\nExpected: Product / Room gets room (wrap or narrower Voucher / City columns) at common laptop widths. Related: KAN-208 (grid design, Ready for Testing).\nRecord: 000830.",
+   "shots": ["reports/Package-Validation/shots/p4-830-itinerary.png"]
+  }
+ ]
+}

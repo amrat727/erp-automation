@@ -12,6 +12,7 @@ Results of every validation run. Each module folder has the same shape where pos
 | `Enquiry-Validation/` | Enquiry → quote → booking | 23 Dec |
 | `Quote-Validation/` | Quotes: versions, markup, convert, copy | 23 Dec |
 | `Reservation-Validation/` | Reservations: travellers, confirm, documents, money, cancel, agent portal | 23 Dec |
+| `Package-Validation/` | Packages: build Static / Contracted / bundle, rules, booking + quote from a package, missing-fields list | 23 Dec |
 | `Operations/` | Operations BRD test cases, live module checks, Operations API bugs | 17–23 Dec |
 | `Extranet/` | Supplier extranet test cases + API run | 20 Dec |
 | `Package/` | Package module bugs | 16–19 Dec |
