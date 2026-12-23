@@ -1,0 +1,21 @@
+// READ-ONLY: Quotes list, Add Quote form, and our quote QT-000227 tabs / line menus (saves blocked).
+import { session, clean, shot } from './lib.mjs';
+import fs from 'fs';
+const { browser, page, log } = await session({ allowWrites: false });
+const vis = l => l.filter({ visible: true }); const out = {};
+const S = async (k, f) => { try { out[k] = await f(); } catch (e) { out[k] = 'ERR ' + e.message.slice(0, 150); } };
+await page.goto('/quotes'); await page.waitForTimeout(10000);
+await S('listButtons', async () => (await vis(page.locator('main button')).allInnerTexts()).filter(Boolean).slice(0, 40));
+await S('listHeaders', async () => vis(page.locator('main th')).allInnerTexts());
+await S('listInputs', async () => vis(page.locator('main input')).evaluateAll(e => e.map(x => x.placeholder || x.type)));
+await shot(page, 'p0-list');
+await S('addForm', async () => { await vis(page.getByRole('button', { name: 'Add Quote' })).first().click(); await page.waitForTimeout(5000); const t = clean(await vis(page.locator('main')).last().innerText()); await shot(page, 'p0-add-form'); return { url: page.url(), text: t.slice(0, 1800), inputs: await vis(page.locator('main input, main textarea')).evaluateAll(e => e.map(x => `${x.placeholder || x.getAttribute('aria-label') || x.type}=${x.value}`)) }; });
+await page.goto('/quotes/227'); await vis(page.getByRole('tab', { name: /^Summary/ })).first().waitFor({ timeout: 120000 }); await page.waitForTimeout(4000);
+await S('headerButtons', async () => (await vis(page.locator('main button')).allInnerTexts()).filter(Boolean).slice(-30));
+for (const t of ['Itinerary', 'Pricing', 'Follow-ups', 'Versions', 'History']) await S('tab ' + t, async () => { await vis(page.getByRole('tab', { name: new RegExp('^' + t) })).first().click(); await page.waitForTimeout(4000); await shot(page, 'p0-qt227-' + t.toLowerCase()); const m = clean(await vis(page.locator('main')).last().innerText()); return { text: m.slice(m.indexOf('History', m.indexOf('Versions')) + 7, m.indexOf('History', m.indexOf('Versions')) + 2200), buttons: (await vis(page.locator('main button')).allInnerTexts()).filter(Boolean).slice(-20) }; });
+await S('lineMenu', async () => { await vis(page.getByRole('tab', { name: /^Itinerary/ })).first().click(); await page.waitForTimeout(4000);
+  const row = vis(page.locator('main tbody tr')).filter({ hasText: /Courtyard/ }).first(); const btns = row.getByRole('button'); const n = await btns.count(); const labels = await btns.evaluateAll(e => e.map(b => b.getAttribute('aria-label') || b.innerText.trim())); await btns.nth(n - 1).click({ force: true }); await page.waitForTimeout(1500); const menu = await vis(page.getByRole('menuitem')).allInnerTexts(); await shot(page, 'p0-qt227-line-menu', false); await page.keyboard.press('Escape'); return { labels, menu }; });
+await S('rowClick', async () => { const row = vis(page.locator('main tbody tr')).filter({ hasText: /Courtyard/ }).first(); await row.click(); await page.waitForTimeout(3000); const d = vis(page.locator('[role=dialog], .MuiDrawer-paper')).last(); const t = await d.count() ? clean(await d.innerText()) : clean(await row.innerText()); await shot(page, 'p0-qt227-line-open', false); return t.slice(0, 2000); });
+out.blocked = log.filter(l => !/ai\/history/.test(l));
+fs.writeFileSync('scratch/qt23/p0-explore.json', JSON.stringify(out, null, 1)); await browser.close();
+console.log(JSON.stringify(out, null, 1).slice(0, 12000));

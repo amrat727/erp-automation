@@ -1,0 +1,101 @@
+{
+ "note": "Found on DMC, 23 Dec 2026, Quotes module validation run as a real sales user (ERP screens, user Amrat). Records: QT-000229 (converted to reservation 000828), QT-000230 (GBP), QT-000231 (group), QT-000232 (copy, cancelled + deactivated).",
+ "bugs": [
+  {
+   "id": "QT-01", "priority": "High", "epic": "KAN-13", "labels": ["quotes", "pricing", "tax"],
+   "summary": "Quote Edit Markup: hotel VAT is added twice - Heritage Suite cost AED 5,670 (incl. 270 VAT) + 12% markup sells at 6,620.40 instead of 6,350.40, and the 270 is counted as margin",
+   "description": "Steps: 1. Quote QT-000229 (Arabian Gulf Holidays LLC, AED). Add Bastakiya Courtyard Hotel, Heritage Suite, Breakfast, 18-23 Apr 2027, 2 adults + 2 children (5, 11). Line cost = AED 5,670.00 (contract 5,400 + 5% VAT 270 - matches contract 217). 2. Pricing > Edit Markup > hotel Markup % = 12 > Save.\nActual: Markup = 680.40 (12% of 5,670 incl. VAT) and Sell = AED 6,620.40 = 5,670 + 680.40 + 270 - the 270 VAT is added a second time. Pricing tab then shows Base 6,350.40 + Taxes 270 = Sell 6,620.40, Cost 5,670, Margin 950.40 (14.4%) although the user set 12% (680.40). The agent is overcharged AED 270 and the 270 VAT is reported as our profit. Same on QT-000230 in GBP: 281.99 + 42.30 + 13.43 VAT = 337.72 (margin 55.73 instead of 42.30). Activities (no sell tax) are correct: 491.40 + 20% = 589.68.\nExpected: VAT is not counted twice: either markup on the net cost (5,400 x 1.12 = 6,048 + 5% VAT 302.40 = 6,350.40) or markup on the gross cost with no extra tax (5,670 + 680.40 = 6,350.40). Margin must equal the markup the user entered (680.40, 12%).\nRecords: QT-000229 (now reservation 000828 with sell 6,620.40 on the hotel line), QT-000230.",
+   "shots": ["reports/Quote-Validation/shots/p3-Q1-markup-typed.png", "reports/Quote-Validation/shots/p3-Q1-markup-after.png", "reports/Quote-Validation/shots/p3-Q2-markup-after.png"]
+  },
+  {
+   "id": "QT-02", "priority": "Medium", "epic": "KAN-13", "labels": ["quotes", "pricing", "tax"],
+   "summary": "Quote Edit Markup: a hotel line with no markup shows Markup -4.76% / -AED 270 (the VAT shown as a negative markup); Total markup -4.15%",
+   "description": "Steps: 1. QT-000229: add the Bastakiya Courtyard Hotel Heritage Suite line (cost AED 5,670.00 incl. 270 VAT, sell 5,670.00, margin 0). 2. Pricing tab > Edit Markup.\nActual: the hotel row shows Markup % = -4.76 and Markup = -270 AED, the Total row -4.15% / -AED 270.00, while sell = cost and the Pricing tab says Margin 0.00. A sales user reads this as 'we are selling at a loss'.\nExpected: a line sold at cost shows Markup 0% / 0. Taxes are not markup.\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p3-edit-markup.png"]
+  },
+  {
+   "id": "QT-03", "priority": "High", "epic": "KAN-13", "labels": ["quotes", "group", "document", "data-flow"],
+   "summary": "Group quote with 2 configurations (12 pax OR 20 pax): Summary and the customer document add them up - '32 pax, 3 escorts' and 'Per person (32 pax) AED 37.41' for a tour priced for 12 (AED 99.75 pp)",
+   "description": "Steps: 1. Add Quote for Corniche Corporate Travel LLC with two configurations: 12 pax + 1 escort, and (Add another configuration) 20 pax + 2 escorts + 1 guide - i.e. two size options for the same offsite. Saved as QT-000231. 2. Add Dubai City Tour - Half Day for 12 travellers (AED 1,197.00). 3. Open Summary and Document.\nActual: Summary says Party '32 pax - 3 escorts, 1 guide'. The quote document says 'Travellers 32 pax' and 'Per person (32 pax) AED 37.41'. The configurations are summed as if 32 people travel. Pricing has no per-configuration price at all (no price per person for the 12-pax and 20-pax options).\nExpected: each configuration is a separate option: show and price each one separately (e.g. 12 pax: AED 99.75 per person, FOC escort; 20 pax: ...). Never add the options together; the per-person price on the customer document must be right.\nRecord: QT-000231.",
+   "shots": ["reports/Quote-Validation/shots/p5-Q3-summary.png", "reports/Quote-Validation/shots/p5-Q3-document.png"]
+  },
+  {
+   "id": "QT-04", "priority": "Medium", "epic": "KAN-13", "labels": ["quotes", "reservation", "data-flow", "children"],
+   "summary": "Convert to Reservation fills 4 adults / 0 children although every service on the quote is for 2 adults + 2 children (ages 5 and 11)",
+   "description": "Steps: 1. QT-000229: all 4 services were searched and priced for 2 adults + 2 children aged 5 and 11 (hotel room line keeps childAges [5,11]). Quote configuration = 4 pax (Add Quote only has a Pax count). 2. Status Accepted > Convert to Reservation.\nActual: the Add Reservation form shows Configuration Adult 4, Child 0, Infant 0. If the user does not notice, the reservation is saved for 4 adults while the hotel and tours were priced for 2 children. The reservation form also has no child-age fields. (I corrected it to 2 + 2 by hand; reservation 000828 then took the 4 services correctly with the same prices.)\nExpected: the conversion takes adults / children / child ages from the quote services (or the quote stores adults/children instead of a single Pax count).\nRecords: QT-000229 -> reservation 000828.",
+   "shots": ["reports/Quote-Validation/shots/p4-Q1-convert-look-after.png", "reports/Quote-Validation/shots/p4-Q1-convert-try-pax.png"]
+  },
+  {
+   "id": "QT-05", "priority": "Medium", "epic": "KAN-13", "labels": ["quotes", "status", "business-rule"],
+   "summary": "A Cancelled quote can still be published (and edited) - QT-000232 shows status Cancelled with progress 'Published'",
+   "description": "Steps: 1. Copy quote QT-000229 > new quote QT-000232 (Iyer family). 2. Status chip > Cancelled. 3. The header still shows Edit and Publish - click Publish.\nActual: POST /quotes/232/publish is accepted (200): the list now shows QT-000232 'Published' + 'Cancelled'. Edit and Add Product also stay open on the cancelled quote.\nExpected: a Cancelled quote is closed: Publish / Send / Edit / Add Product are hidden or refused with a message, until the quote is re-opened.\nRecord: QT-000232 (now deactivated).",
+   "shots": ["reports/Quote-Validation/shots/p5-Q4-cancel-after.png", "reports/Quote-Validation/shots/p4-Q4-publish-cancelled-after.png"]
+  },
+  {
+   "id": "QT-06", "priority": "Medium", "epic": "KAN-13", "labels": ["quotes", "missing-feature", "document"],
+   "summary": "Quote has no 'Valid until' date - it cannot be set on Add Quote / Edit, and the document promises 'we'll hold the prices' with no date",
+   "description": "Steps: 1. Add Quote form: fields are Date, Agent, Currency, Name, Source, Exchange Type, Configuration, Contact, SIC - no validity. 2. Publish QT-000229 and open Document.\nActual: the quote (GET /quotes/229 validUntil = null) has no expiry date anywhere on the screen. The printed quotation says 'reply to confirm and we'll hold the prices' with no date, so the agent can come back months later at the old price.\nExpected: a 'Valid until' date on the quote (default e.g. 7 days, editable), shown on the document, and an expired quote cannot be accepted or converted without re-pricing.\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p1-Q1-form.png", "reports/Quote-Validation/shots/p4-Q1-pdf-error.png"]
+  },
+  {
+   "id": "QT-07", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "product-search", "data-flow"],
+   "summary": "Quote > Product Search ignores the quote's party: hotel search starts at '1 room · 2 guests' and activities at '2 participants' on a 4-pax quote",
+   "description": "Steps: 1. QT-000229 is set up for 4 pax (Sharma family). 2. Itinerary > Product Search > Hotel, then Activity.\nActual: Rooms & Guests shows '1 room · 2 guests' and Participants '2 participants'. Searching straight away added the Morning Desert Safari for 2 travellers (AED 226.80) on a 4-person quote - I had to remove the line and search again with 2 adults + 2 children.\nExpected: the search starts with the quote's party (4 pax; adults / children / ages when known).\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p2-guests-open2.png", "reports/Quote-Validation/shots/p4-Q1-safari-results.png"]
+  },
+  {
+   "id": "QT-08", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "itinerary", "ui"],
+   "summary": "Quote itinerary grid: Partner column shows the room name or start time ('Heritage Suite', '08:00') instead of the supplier; City is empty and Meal is blank for a Breakfast room",
+   "description": "Steps: QT-000229 > Itinerary (Grid view) with the Bastakiya Courtyard Hotel Heritage Suite (Breakfast) line and the Arabian Dunes Tours safari / city tour lines.\nActual: PARTNER column = 'Heritage Suite' for the hotel and '08:00' / '15:00' for the tours; PRODUCT / ROOM repeats 'Heritage Suite'; MEAL · RATE is empty although the room is Bed and Breakfast; CITY shows '—' for Dubai services.\nExpected: Partner = Bastakiya Courtyard Hotel / Arabian Dunes Tours, Product = room / tour, Meal = BB, City = Dubai. (Related to the grid spec in KAN-208.)\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p4-Q1-safari-results.png", "reports/Quote-Validation/shots/p2-add-product-form.png"]
+  },
+  {
+   "id": "QT-09", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "document", "ui"],
+   "summary": "Activity names are doubled on the quote, pricing, printed quotation and reservation: 'Evening Desert Safari with BBQ Dinner · Evening Desert Safari with BBQ Dinner · 15:00'",
+   "description": "Steps: add any contracted activity to a quote (QT-000229: Evening Desert Safari, Dubai City Tour, Dhow Cruise Dinner), open Itinerary, Pricing, Document.\nActual: every activity line reads '<name> · <same name> · <time>', e.g. 'Dubai City Tour - Half Day · Dubai City Tour - Half Day · 09:00'. The doubled name goes to the customer on the printed quotation and to reservation 000828.\nExpected: '<tour name> · <option, if different> · <time>' - the name once.\nRecords: QT-000229, QT-000230, reservation 000828.",
+   "shots": ["reports/Quote-Validation/shots/p4-Q1-pdf-error.png", "reports/Quote-Validation/shots/p3-Q1-markup-after.png"]
+  },
+  {
+   "id": "QT-10", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "document"],
+   "summary": "Printed quotation shows no cancellation policy - the hotel's 14-21 / 7-13 / 6-day charges are only in the system",
+   "description": "Steps: QT-000229 > Document. The hotel line carries the contract's policy (from 28 Mar 2027 one night AED 1,134; from 5 Apr 50%; from 12 Apr 100%) and the tours have free cancellation until 15 Apr.\nActual: the document only says 'Cancellation and amendment charges apply as per each supplier's fare rules' - the agent cannot see the dates or amounts.\nExpected: show each service's cancellation policy (dates and charges) on the quotation, as the agent needs it to sell.\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p4-Q1-pdf-error.png"]
+  },
+  {
+   "id": "QT-11", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "follow-up"],
+   "summary": "Quotes 'Follow-up Due' keeps Booked / Accepted quotes - QT-000192 (Booked) is listed and QT-000229 (Booked) keeps its 28 Dec follow-up",
+   "description": "Steps: 1. QT-000229: Add Follow-up (next 28 Dec 2026, Amrat), then Accepted > Convert to Reservation (000828) - quote is Booked. 2. Quotes list > Follow-up Due.\nActual: Follow-up Due shows QT-000192 'Booked / Accepted' (follow-up 21 Dec). QT-000229 still shows 'Next follow-up 28 Dec 2026 · Amrat' after it was booked, so it will appear as due too.\nExpected: booking or cancelling a quote closes its open follow-ups; Follow-up Due lists only open quotes. (Same issue as enquiries, KAN-372.)\nRecords: QT-000229, QT-000192.",
+   "shots": ["reports/Quote-Validation/shots/p6-list-1920.png"]
+  },
+  {
+   "id": "QT-12", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "follow-up", "ux"],
+   "summary": "Add Follow-up: 'Outcome' only offers the quote statuses (Quoted / Cancelled / Accepted) - no call result such as No answer, Call back, Thinking, Price too high",
+   "description": "Steps: QT-000229 > Follow-ups > Add Follow-up > Outcome.\nActual: the list is Quoted, Cancelled, Accepted - the same as the status chip. A sales user who called the agent cannot record what happened (no answer, will call back, price too high...).\nExpected: follow-up outcomes that describe the call / mail, kept apart from the quote status (or both).\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p3-Q1-f1-filled.png"]
+  },
+  {
+   "id": "QT-13", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "document", "children"],
+   "summary": "Printed quotation shows only '4 pax' - no adults / children split or ages, and 'Per person (4 pax)' averages children with adults",
+   "description": "Steps: QT-000229 (2 adults + children 5 and 11, hotel and tours priced with child rates) > Document.\nActual: 'Travellers 4 pax', lines say '4 guests' / '4 travellers', and 'Per person (4 pax) AED 1,906.47' (total / 4).\nExpected: '2 adults, 2 children (5, 11)' and, if a per-person line is shown, a price per adult / per child or no per-person average for mixed parties.\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p4-Q1-pdf-error.png"]
+  },
+  {
+   "id": "QT-14", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "versions", "ux"],
+   "summary": "Quote Versions list shows no price - the user cannot see what each version cost before 'Bring Back'",
+   "description": "Steps: QT-000229 > Versions: V1 (3 services, AED 7,625.88), V2 (4 services, AED 8,356.68), V3/V4 auto-saved by Bring Back.\nActual: columns are Version, Remarks, Services (count), Saved (date only) - no total / sell, no time. To compare the proposal the client saw with the current one the user has to Bring Back each version.\nExpected: show Total sell (and margin) and the time per version.\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p3-Q1-bb2-after.png"]
+  },
+  {
+   "id": "QT-15", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "pricing", "ux"],
+   "summary": "Edit Markup: 'Complete breakup' and Margin do not move while markups are typed - they stay at the old values until Save",
+   "description": "Steps: QT-000229 > Pricing > Edit Markup > type 12 / 20 / 20 %.\nActual: the table rows and Total row update (Total sell AED 7,625.88), but the Complete breakup box beside it still shows Grand total AED 6,507.90 and Margin AED 0.00 until Save.\nExpected: the breakup and margin follow the typed values, so the user sees the result before saving.\nRecord: QT-000229.",
+   "shots": ["reports/Quote-Validation/shots/p3-Q1-markup-typed.png"]
+  },
+  {
+   "id": "QT-16", "priority": "Low", "epic": "KAN-13", "labels": ["quotes", "form", "ux"],
+   "summary": "Add Quote: Date is empty - every new quote needs today's date typed by hand ('Date is required')",
+   "description": "Steps: Quotes > Add Quote.\nActual: Date* is empty (placeholder DD MMM YYYY); saving without it gives 'Date is required'. Copy quote fills it with today, Add Quote does not.\nExpected: default the quote date to today (company time zone).\nRecord: QT-000229 form.",
+   "shots": ["reports/Quote-Validation/shots/p1-N0-after.png"]
+  }
+ ]
+}
