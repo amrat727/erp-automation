@@ -10,7 +10,7 @@ Run every script from the repository root (paths like `reports/...` and `playwri
 | `evidence/` | Take bug / fix screenshots for the report and Linear (read-only) | `ONLY=BUG-09 node scripts/evidence/evidence-core-fixes.mjs` |
 | `data/` | Create / block the standing QA test data (B2B agent) | `node scripts/data/block-agent.mjs 33` |
 | `probes/` | One-off checks used while investigating a screen or a bug (read-only unless stated in the file) | `node scripts/probes/probe-header.mjs` |
-| `lib/` | `probe-lib.mjs` - opens a logged-in browser that BLOCKS every save unless `allowWrites: true` | imported by the scripts above |
+| `lib/` | `probe-lib.mjs` - opens a logged-in browser that BLOCKS every save unless `allowWrites: true`; `api-get.mjs` - read-only API GETs (`MAX=2000 node scripts/lib/api-get.mjs reservations/829`); `b2b-lib.mjs` - agent-portal session | imported by the scripts above |
 | `jira/` | Raise bugs, search, add comments, map API failures to PAPI bugs | `JQL='project = KAN' node scripts/jira/search.mjs` |
 | `seed/` | Create the realistic DMC company data from `data/real-company/` | `node scripts/seed/seed-suppliers.mjs` |
 | `<module>-validation/` | Real-user validation runs of one module (accounts, enquiry, quote, reservation); results go to `reports/<Module>-Validation/` | `ID=829 node scripts/reservation-validation/p7-status.mjs` |

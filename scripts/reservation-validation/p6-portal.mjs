@@ -1,5 +1,5 @@
 // Read-only: agent portal (Sahil Chauhan) Bookings list and the booking REF, to compare with the ERP.
-import { b2b } from './b2b-lib.mjs';
+import { b2b } from '../lib/b2b-lib.mjs';
 import fs from 'fs';
 const REF = process.env.REF || '000829', TAG = process.env.TAG || 'R2';
 const { browser, page } = await b2b();

@@ -1,5 +1,5 @@
 // B2B portal (agent Sahil Chauhan): header "Send an enquiry" > New Enquiry > fill like an agent > Send Enquiry. Then My Enquiries.
-import { b2b } from './b2b-lib.mjs';
+import { b2b } from '../lib/b2b-lib.mjs';
 import { clean, rec, typeDate } from './lib.mjs';
 import fs from 'fs';
 const S = 'reports/Enquiry-Validation/shots/'; const out = {};
