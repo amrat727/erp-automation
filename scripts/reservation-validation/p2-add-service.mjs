@@ -8,7 +8,7 @@ import fs from 'fs';
 const { DOC = 'quotes', ID, KIND = 'hotel', FROM: FROM_S, TO: TO_S, DATE, PICK, TAG = `${DOC}-${ID}-${KIND}` } = process.env;
 const { browser, page, log, api } = await session(); await page.setViewportSize({ width: 1500, height: 1700 });
 const vis = l => l.filter({ visible: true }); const out = { DOC, ID, KIND };
-async function setGuests(LBL, POPTXT) { const lbl = vis(page.getByText(LBL, { exact: true })).first(); const box = await lbl.boundingBox(); await page.mouse.click(box.x + 200, box.y + 40); await page.waitForTimeout(1500);
+async function setGuests(LBL, POPTXT) { const lbl = vis(page.getByText(new RegExp('^' + LBL + '$', 'i'))).first(); if (!(await lbl.count())) return; const box = await lbl.boundingBox(); await page.mouse.click(box.x + 200, box.y + 40); await page.waitForTimeout(1500);
       const pop = vis(page.locator('div')).filter({ has: page.getByRole('button', { name: 'Done', exact: true }) }).filter({ hasText: POPTXT }).last();
       const stepper = async (label, target) => { const inp = pop.getByRole('textbox', { name: label }).or(pop.getByLabel(label)).first(); for (let k = 0; k < 8; k++) { const v = +(await inp.inputValue()); if (v === target) break; await pop.getByRole('button', { name: (v < target ? 'Increase ' : 'Decrease ') + label }).first().click().catch(async () => { await inp.fill(String(target)); }); await page.waitForTimeout(400); } };
       await stepper('Adults', ADULTS); await stepper('Children', AGES.length); await page.waitForTimeout(800);
@@ -26,7 +26,7 @@ try {
   out.searchUrl = page.url(); out.searchBanner = clean(await page.locator('main').last().innerText()).slice(0, 300);
   if (KIND === 'hotel') {
     const FROM = new Date(FROM_S + 'T12:00:00'), TO = new Date(TO_S + 'T12:00:00');
-    await vis(page.getByPlaceholder('Enter city')).first().click(); await page.keyboard.type('Dubai', { delay: 60 });
+    await vis(page.getByPlaceholder(/^(Enter|Search) city$/)).first().click(); await page.keyboard.type('Dubai', { delay: 60 });
     await page.getByRole('option', { name: 'Dubai' }).first().click({ timeout: 30000 });
     await vis(page.getByPlaceholder('Check-in – Check-out')).first().click(); await page.waitForTimeout(800);
     for (let i = 0; i < monthsAhead(FROM); i++) await page.getByRole('button', { name: 'Next month' }).click();
@@ -35,17 +35,18 @@ try {
     await page.getByRole('gridcell', { name: String(TO.getDate()), exact: true }).first().click(); await page.waitForTimeout(800);
     if (await vis(page.getByPlaceholder('Select nationality')).count()) { const n = vis(page.getByPlaceholder('Select nationality')).first(); out.nationalityPrefill = await n.inputValue(); if (!out.nationalityPrefill) { await n.click(); await page.keyboard.type(process.env.NAT || 'India', { delay: 50 }); await page.waitForTimeout(1500); await page.getByRole('option', { name: new RegExp('^' + (process.env.NAT || 'India')) }).first().click(); } }
 
-    await setGuests('Rooms & Guests', 'Room 1');
+    if (process.env.SKIPGUESTS !== '1') await setGuests('Rooms & Guests', 'Room 1');
     
     out.paxShown = clean(await vis(page.locator('main')).last().innerText()).match(/\d+ (adults?|guests?|rooms?)[^\n]{0,40}/gi);
     const sr = page.waitForResponse(r => /\/hotel\/search/.test(r.url()), { timeout: 150000 });
     await page.getByRole('button', { name: 'Search Hotels' }).click(); out.searchStatus = (await sr).status(); await page.waitForTimeout(8000);
     await shot(page, `p4-${TAG}-results`);
     const names = await vis(page.locator('main h6, main h5, main [class*=title]')).allInnerTexts(); out.hotels = [...new Set(names.map(s => s.trim()).filter(s => s.length > 3))].slice(0, 25);
-    const pickName = out.hotels.find(h => PICK && new RegExp(PICK, 'i').test(h)) || null; out.picked = pickName;
+    const pickName = out.hotels.find(h => PICK && new RegExp(PICK, 'i').test(h)) || (PICK ? (await vis(page.locator('main').getByText(new RegExp('^' + PICK + '.*', 'i'))).first().innerText().catch(() => null)) : null); out.picked = pickName;
     const name = pickName ? vis(page.locator('main').getByText(pickName, { exact: true })).first() : null;
     const card = name ? name.locator('xpath=ancestor::*[.//button[normalize-space(.)="Add to Itinerary"] or .//button[starts-with(normalize-space(.),"See ")]][1]') : page.locator('main');
-    const see = vis(card.getByRole('button', { name: /^See [0-9]+ rooms?/ })).first(); if (await see.count()) { await see.click(); await page.waitForTimeout(2500); }
+    const see = vis(card.getByRole('button', { name: /^See [0-9]+ rooms?/i })).first(); if (await see.count()) { await see.click(); await page.waitForTimeout(2500); }
+    await shot(page, `p4-${TAG}-rooms`); out.roomButtons = [...new Set(await vis(card.getByRole('button')).allInnerTexts())].slice(0, 30);
     out.roomOffers = (await vis(card.getByRole('button', { name: 'Add to Itinerary', exact: true })).evaluateAll(e => e.map(b => { let p = b; for (let k = 0; k < 6 && p; k++) { p = p.parentElement; if (p && /Policy/.test(p.innerText)) break; } return (p ? p.innerText : '').replace(/\s+/g, ' ').slice(0, 260); }))).slice(0, 12);
     const ri = process.env.ROOMPICK ? Math.max(0, out.roomOffers.findIndex(t => new RegExp(process.env.ROOMPICK, 'i').test(t))) : 0; out.roomIndex = ri;
     const btn = vis(card.getByRole('button', { name: 'Add to Itinerary', exact: true })).nth(ri);

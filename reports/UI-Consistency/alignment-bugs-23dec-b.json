@@ -1,0 +1,21 @@
+{
+ "note": "Column alignment check (second part), DMC ERP, 23 Dec 2026, 1500 px - screens added since 15 Dec.",
+ "bugs": [
+  {
+   "id": "ALN-03",
+   "priority": "Low",
+   "epic": "KAN-7",
+   "labels": [
+    "ui",
+    "alignment",
+    "operations"
+   ],
+   "summary": "Allowance Rates and Allowance Sheets show money left-aligned like text (\"1,000,000.00\", Total) - every other amount column in the system is right-aligned",
+   "description": "Operations > Allowance Rates: the Amount column (e.g. 1,000,000.00, 150.00, 100.00) is left-aligned under a left-aligned heading. Operations > Allowance Sheets: the Total column is the same.\nEverywhere else (Agent Invoices Total, Trial Balance, Agent / Supplier Balances, Payables) amounts are right-aligned so the decimals line up and totals can be compared down the column.\nExpected: Amount and Total right-aligned with a right-aligned heading.\nAlso: the 21 px heading-vs-value offset of KAN-430 is on these screens added since 15 Dec too: /realizations, /contacttype, /vehiclecategories, /system/assignment-rules, /operations/equipment, /operations/allowance-sheets, /operations/allowance-rates, /operations/bulk-service-update, /operations/bulk-close, /financereports/trial-balance, /financereports/agent-balances, /financereports/supplier-balances.",
+   "shots": [
+    "reports/UI-Consistency/alignment-shots/operations_allowance_rates-1500.png",
+    "reports/UI-Consistency/alignment-shots/operations_allowance_sheets-1500.png"
+   ]
+  }
+ ]
+}

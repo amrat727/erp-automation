@@ -1,0 +1,32 @@
+{
+ "note": "System-wide Audit History check, DMC ERP, 23 Dec 2026 - screens that change data but have no Audit History (owner rule: every change on every screen must be captured). Read-only crawl, results in reports/Audit-History/crawl-23dec.json.",
+ "bugs": [
+  {
+   "id": "AUD-06",
+   "priority": "High",
+   "epic": "KAN-7",
+   "labels": ["audit-history", "finance"],
+   "summary": "Finance: 8 screens that post or change money have no Audit History - Agent Wallet vs GL, Payables, Payables Accrual, Supplier Statements, Refund Payouts, Receivables, External Payments, Journal Approvals",
+   "description": "Checked 23 Dec 2026: no Audit History button on the list or on a record of these screens, although each one changes accounting data on a LIVE ledger:\n1. Agent Wallet vs GL - Setup, Opening Balances, Post Now\n2. Payables - pay a supplier / staff\n3. Payables Accrual - Accrue month end\n4. Supplier Statements - Reconcile\n5. Refund Payouts - pay out agent refunds\n6. Receivables - agent account set-up and receipts from the agent page\n7. External Payments - Upload File creates payments\n8. Journal Approvals - approve / reject journals\nWhy it matters: who posted an accrual, reconciled a statement, approved a journal or paid out a refund cannot be found from the screens - an auditor's first question.\nExpected: an Audit History (old -> new, user, time) on each of these screens, like Journals, Agent Invoices and Bank Reconciliation have.",
+   "shots": ["reports/Audit-History/shots-23dec/no-audit-walletposting.png", "reports/Audit-History/shots-23dec/no-audit-payablesaccrual.png", "reports/Audit-History/shots-23dec/no-audit-journalapprovals.png", "reports/Audit-History/shots-23dec/no-audit-externalpayments.png"]
+  },
+  {
+   "id": "AUD-07",
+   "priority": "Medium",
+   "epic": "KAN-7",
+   "labels": ["audit-history", "operations"],
+   "summary": "Operations: 11 screens have no Audit History - Vehicle Categories, Assignment Rules, Run-sheet, Equipment, Allowance Sheets, Allowance Rates, Operations Settings, Bulk Service Update, Bulk Close, Bulk Reprice, Reservation Upload",
+   "description": "Checked 23 Dec 2026: no Audit History button on any of these Operations screens:\nVehicle Categories (Add / edit), Assignment Rules (Add Rule, priorities), Run-sheet (assign driver / vehicle / guide, Notify), Equipment (Add, Issue, transfer, return), Allowance Sheets (Build, approve, post, discard), Allowance Rates (Add Rate), Operations Settings (Edit), Bulk Service Update (Save), Bulk Close (Close selected), Bulk Reprice, Reservation Upload (Create Reservations). The bulk screens only have a 'Past runs' list, not a change history.\nSome of these changes ARE stored by the system (assignment rule 4 'Airport transfer - Dubai 1-3 pax' and allowance rates have audit entries in the data) but no screen shows them.\nWhy it matters: who assigned or changed a driver on a job, changed a rule priority or approved an allowance sheet (money paid to staff) cannot be traced.\nExpected: Audit History on every Operations screen, like Resources / Resource Mapping have.",
+   "shots": ["reports/Audit-History/shots-23dec/no-audit-operations-equipment.png", "reports/Audit-History/shots-23dec/no-audit-system-assignment-rules.png", "reports/Audit-History/shots-23dec/no-audit-operations-allowance-sheets.png", "reports/Audit-History/shots-23dec/no-audit-vehiclecategories.png", "reports/Audit-History/shots-23dec/no-audit-operations-run-sheet.png"]
+  },
+  {
+   "id": "AUD-08",
+   "priority": "Medium",
+   "epic": "KAN-7",
+   "labels": ["audit-history", "operations", "resources"],
+   "summary": "Resource changes not captured: radio 'Motorola Radio R7 #01' issued, transferred and returned - only 'Created' logged; driver Farhan Siddiqui's e-mail, working hours, base city and operating days edited 22-23 Dec - nothing logged",
+   "description": "Records (DMC, our own test records):\n- Asset 88 'Motorola Radio R7 #01' (Hand Radio): 22-23 Dec issued to guide Svetlana Orlova, transferred to driver Farhan Siddiqui, returned (now Free). Its audit trail has 1 entry: 'Amrat created Motorola Radio R7 #01'. Issue / transfer / return are not recorded anywhere (Assets Audit History has no entry either).\n- Driver 76 Farhan Siddiqui: 22-23 Dec edited e-mail, working hours 07:00-19:00, base city Dubai and operating days Mon-Sun through the Personnel screen. His trail ends on 18 Dec - none of these edits is recorded.\nWhy it matters: who holds a radio / equipment and who changed a driver's working hours (which drive assignment warnings) must be traceable.\nExpected: 'Amrat issued Motorola Radio R7 #01 to Svetlana Orlova', '... transferred to Farhan Siddiqui', '... returned', and 'Amrat updated Farhan Siddiqui - Working hours: - -> 07:00-19:00, Base: - -> Dubai, Operating days: - -> Mon-Sun, Email: ...'.",
+   "shots": ["reports/Audit-History/shots-23dec/no-audit-operations-equipment.png"]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "note": "Found on DMC, 23 Dec 2026, Agent module validation run as a real sales / reservations user (ERP screens, user Amrat). Records: agent AG-00832 Blue Lagoon Travels Pvt Ltd (Mumbai; USD default, AED second currency, credit USD 20,000, 2 contacts, 10 products, market Indian Subcontinent, Sahil Chauhan may sign in on its behalf); reservation 000833 'Mehta Family - Dubai Feb 2027' (Bastakiya Courtyard, Confirmed BCH-60417); agent invoice INV-2026-00036 USD 411.71.",
+ "bugs": [
+  {
+   "id": "AG-01",
+   "priority": "Medium",
+   "epic": "KAN-10",
+   "labels": ["agent", "form", "input"],
+   "summary": "Payment days box ignores typing: click it and type 30 -> it stays 0 (Add Agent 'Number of days', Add Currency 'Days')",
+   "description": "Steps: 1. Agents > Add Agent. 2. Click the 'Number of days' box under Payment due (it shows 0) and type 30.\nActual: the box still shows 0. Pressing Backspace and typing 15 also leaves 0. Only select-all (Ctrl+A) and then typing works. Same on agent 832 > Financials > Edit > Add Currency > Days: click, Backspace -> 0, type 30 -> 0.\nResult: a sales user who simply clicks and types saves the agent with 0-day payment terms without noticing.\nExpected: typing into the box replaces / edits the number like any other number field.",
+   "shots": ["reports/Agent-Validation/shots/p9-add-agent-days-typing.png", "reports/Agent-Validation/shots/p9-days-typing.png"]
+  },
+  {
+   "id": "AG-02",
+   "priority": "Medium",
+   "epic": "KAN-10",
+   "labels": ["agent", "validation"],
+   "summary": "Agent name accepts and saves 157 characters - the 150-character limit is not applied on Add / Edit Agent",
+   "description": "Steps: Agent AG-00832 > Overview > Edit > Agent name = 'Blue Lagoon Travels and Tours Private Limited - Andheri East Head Office for Corporate, Leisure, MICE and Destination Wedding Travel Services in Mumbai India' (157 characters) > Save.\nActual: no message; the name is saved (PUT /agent/agents/832 200) and shown in the header and Audit History. (Name was put back afterwards.)\nExpected: name limit 150 everywhere (owner rule) - the box stops at 150 or Save says 'Up to 150 characters'.",
+   "shots": ["reports/Agent-Validation/shots/p6-longname-filled.png", "reports/Agent-Validation/shots/p6-longname-after.png"]
+  },
+  {
+   "id": "AG-03",
+   "priority": "Medium",
+   "epic": "KAN-10",
+   "labels": ["agent", "validation", "email"],
+   "summary": "Two agents can have the same e-mail: Blue Lagoon (AG-00832) saved with Corniche Corporate Travel's (AG-00762) e-mail, no warning",
+   "description": "Steps: Agent AG-00832 > Overview > Edit > Email = amratchoudhary727+agent.corniche-corporate@gmail.com (the e-mail of AG-00762 Corniche Corporate Travel LLC) > Save.\nActual: saved without any message; both agents now had the same e-mail (put back afterwards). The Agents list already shows many agents sharing rahul.iyer@example.invalid.\nWhy it matters: the agent e-mail receives confirmations, invoices, statements and portal sign-in mails - one agency would receive another agency's documents.\nExpected: 'This e-mail is already used by AG-00762 Corniche Corporate Travel LLC' (block, or at least warn and let the user decide).",
+   "shots": ["reports/Agent-Validation/shots/p6-dupemail-filled.png", "reports/Agent-Validation/shots/p6-dupemail-after.png"]
+  },
+  {
+   "id": "AG-04",
+   "priority": "Medium",
+   "epic": "KAN-10",
+   "labels": ["agent", "picker", "reservation", "quote"],
+   "summary": "Agent pickers show two identical 'Blue Lagoon Travels Pvt Ltd' lines with no code or city - picking the wrong one silently switches the booking to AED",
+   "description": "Agents AG-00769 and AG-00832 are both called 'Blue Lagoon Travels Pvt Ltd' (allowed - KAN-95; the Agent name tooltip even says 'the code tells them apart').\nSteps: Reservations > Add Reservation > Agent > type 'Blue Lagoon' (same in Quotes > Add Quote).\nActual: the list shows 'Blue Lagoon Travels Pvt Ltd' twice and nothing else - no code, city or e-mail. Line 1 (AG-00769) fills Currency = UAE Dirham, line 2 (AG-00832) fills US Dollar. The user cannot know which agency they picked.\nExpected: each line shows the code and city, e.g. 'Blue Lagoon Travels Pvt Ltd - AG-00832 · Mumbai' (the portal's Work as Another Agent list already shows the code).",
+   "shots": ["reports/Agent-Validation/shots/p10-res-agent-pick0.png", "reports/Agent-Validation/shots/p10-res-agent-pick1.png"]
+  },
+  {
+   "id": "AG-05",
+   "priority": "Medium",
+   "epic": "KAN-10",
+   "labels": ["agent", "credit", "ledger", "finance"],
+   "summary": "Agent Ledger stays empty although the credit line is used: invoice INV-2026-00036 (USD 411.71) lowers available credit to 19,588.29 but no Ledger line explains it",
+   "description": "Steps: 1. Reservation 000833 for agent AG-00832 (Bastakiya Courtyard, USD 411.71) confirmed. 2. Accounting > Invoice > Post Invoice -> INV-2026-00036. 3. Agent AG-00832 > Financials.\nActual: 'Credit: 19,588.29 USD available of 20,000.00 USD' (used 411.71 - correct), but Ledger (All accounts / Credit) says 'There are no records in Ledger'.\nThe Ledger tooltip says 'Every wallet and credit movement, shared live with the agent portal'. For agent 761 the Ledger does list portal booking charges, so only ERP-invoiced bookings are missing.\nExpected: a Credit line 'Invoice INV-2026-00036 - 000833 Mehta Family  -411.71 USD' with a running balance.",
+   "shots": ["reports/Agent-Validation/shots/p10-m2-agent-financials.png", "reports/Agent-Validation/shots/p10-ledger-761.png", "reports/Reservation-Validation/shots/p4-AG1-inv-after.png"]
+  },
+  {
+   "id": "AG-06",
+   "priority": "Medium",
+   "epic": "KAN-10",
+   "labels": ["agent", "edit"],
+   "summary": "Account manager cannot be changed after the agent is created - greyed out in Edit, while its tooltip says 'Changed from Edit Agent'",
+   "description": "Steps: Agent AG-00832 > Overview > Edit.\nActual: Account manager (Amrat) is greyed out and cannot be changed; its (i) says 'Changed from Edit Agent' - but this IS Edit Agent, and there is no other place to change it.\nWhy it matters: when a sales person leaves or accounts are reshuffled, the agent's account manager (who receives its credit-limit requests) must be moved to someone else.\nExpected: Account manager can be changed in Edit (and the change kept in Audit History).",
+   "shots": ["reports/Agent-Validation/shots/p6-portal-on-filled.png"]
+  },
+  {
+   "id": "AG-07",
+   "priority": "Medium",
+   "epic": "KAN-10",
+   "labels": ["agent", "status"],
+   "summary": "Blocking an agent that is in use gives no warning - Blue Lagoon blocked with a confirmed booking, USD 411.71 due and an on-behalf grant (Deactivate does warn: 'Still in use, 9 records')",
+   "description": "Steps: Agent AG-00832 (reservation 000833 Confirmed, invoice INV-2026-00036 unpaid, Sahil Chauhan may sign in on its behalf) > Overview > Edit > Status = Blocked > Save.\nActual: saved at once, no message. The agent disappears from the Add Reservation / Add Quote pickers and from the portal's Work as Another Agent list.\nBy contrast the Active switch in the list asks 'Deactivate Agent? Still in use - 9 records (Agent Notifications 6, Agent Invoice 1, Agent On Behalf Grant 1, Reservation 1)'.\nExpected (owner rule: deactivating something in use should prompt): Blocked shows the same 'still in use' prompt and lets the user decide. (Agent was approved again afterwards.)",
+   "shots": ["reports/Agent-Validation/shots/p6-block-filled.png", "reports/Agent-Validation/shots/p16-deactivate.png", "reports/Agent-Validation/shots/p15-blocked-res-picker.png"]
+  },
+  {
+   "id": "AG-08",
+   "priority": "Low",
+   "epic": "KAN-10",
+   "labels": ["agent", "audit-history"],
+   "summary": "Access tab Save writes a 'Portal menus' Audit History entry listing all 13 menus although no menu was changed - and the agent is saved twice per click",
+   "description": "Steps: Agent AG-00832 > Access > Edit > tick 10 products, set Markets / Allotment markets = Indian Subcontinent (Portal menus untouched) > Save.\nActual: the calls are PUT /agent/agents/832/products, then PUT /agent/agents/832 TWICE. History shows 'Amrat updated Blue Lagoon Travels Pvt Ltd - Portal menus: Bookings, Quotations, Trip Builder, Wallet & Finance, Reports, ... Cart' with no old -> new value, as if the menus had been changed. Also 'created market Indian Subcontinent' / 'created allotment Indian Subcontinent' do not say which field (Markets / Allotment markets).\nExpected: one save; only real changes logged, old -> new; 'Markets: + Indian Subcontinent', 'Allotment markets: + Indian Subcontinent'.",
+   "shots": ["reports/Agent-Validation/shots/p7-a1-tab-access.png"]
+  },
+  {
+   "id": "AG-09",
+   "priority": "Low",
+   "epic": "KAN-10",
+   "labels": ["agent", "ui"],
+   "summary": "Access > Edit: product counter stays '0 of 25 on' and 'This agent has no hotels... Switch one on under Products first' while 10 products are ticked - updates only after Save",
+   "description": "Steps: Agent AG-00832 (no products yet) > Access > Edit > tick Hotel, Resort, UAE Tourist Visa, City Tour, Desert Safari, Theme Park, Attraction Ticket, Dhow Cruise, Private Transfer, Shared Transfer.\nActual: the tiles show ticks, but the header still says '0 of 25 on' and Products & suppliers still says 'This agent has no hotels, activities or transfers to search. Switch one on under Products first.' After Save it shows '10 of 25 on' and the supplier rows.\nExpected: counter and Products & suppliers update as products are ticked, so the user can set suppliers in the same edit.",
+   "shots": ["reports/Agent-Validation/shots/p5-access-filled.png", "reports/Agent-Validation/shots/p5-access-after.png"]
+  },
+  {
+   "id": "AG-10",
+   "priority": "Low",
+   "epic": "KAN-10",
+   "labels": ["agent", "tooltip"],
+   "summary": "'Portal access' (i) says two different things: Add Agent - 'a login ID and temporary password are emailed once approved'; Overview - only 'can use the portal (with Portal login allowed on the Access tab)'",
+   "description": "Add Agent > Portal access (i): 'On: a login ID and temporary password are emailed to the agent's email once it's approved. It sets its own password at its first sign-in.'\nAgent > Overview > Portal access (i): 'On - this agent's people can use the agent portal (with Portal login allowed on the Access tab).'\nWhen Portal access was switched on for the approved agent AG-00832 from Overview nothing was e-mailed (loginId empty, portalCredentialsSentAt empty). The Access tab calls the switch 'Allow sign-in', not 'Portal login'.\nExpected: one explanation of what the switch does in both places, with the same names as the screen ('Allow sign-in').",
+   "shots": ["reports/Agent-Validation/shots/p17-add.png", "reports/Agent-Validation/shots/p6-portal-on-filled.png"]
+  },
+  {
+   "id": "AG-11",
+   "priority": "Low",
+   "epic": "KAN-10",
+   "labels": ["agent", "tooltip"],
+   "summary": "Access > Portal menus: Bookings, Quotations, Wallet & Finance and Reports have no (i) - the other 9 menus have one",
+   "description": "Agent AG-00832 > Access (view and Edit) > Portal menus.\nActual: Cart, Trip Builder, My quotations, Package Builder, Savings, AI Assistant, Disruptions, Sub-Agents & markup earnings and Markup have an (i); Bookings, Quotations, Wallet & Finance and Reports have none.\nExpected: every menu explains what the agent loses when it is switched off.",
+   "shots": ["reports/Agent-Validation/shots/p5-access-after.png"]
+  }
+ ]
+}

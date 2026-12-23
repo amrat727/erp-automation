@@ -24,7 +24,7 @@ const pickDay = async (iso) => {
 const combo = async (ph, typed, re, key) => {
   const c = vis(page.getByPlaceholder(ph)).first(); await c.click(); if (typed) await page.keyboard.type(typed, { delay: 50 });
   await page.waitForTimeout(1800); out[key] = (await vis(page.getByRole('option')).allInnerTexts()).slice(0, 12);
-  await vis(page.getByRole('option')).filter({ hasText: new RegExp(re, 'i') }).first().click(); await page.waitForTimeout(1000);
+  await vis(page.getByRole('option')).filter({ hasText: new RegExp(re, 'i') }).nth(key === 'agentOptions' ? +(S.agentIdx || 0) : 0).click(); await page.waitForTimeout(1000);
 };
 try {
   await page.goto('/reservations/new'); await vis(page.getByPlaceholder('Arrival – Departure')).first().waitFor({ timeout: 120000 }); await page.waitForTimeout(3000);

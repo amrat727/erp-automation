@@ -1,0 +1,14 @@
+{
+ "note": "Audit History check, DMC, 23 Dec 2026. Confirmed by the user by hand and by the 14-15 Dec crawl (reports/Audit-History/AUDIT-HISTORY.md rows 102-113) and a re-check on 23 Dec.",
+ "bugs": [
+  {
+   "id": "AUD-CMS",
+   "priority": "Medium",
+   "epic": "KAN-7",
+   "labels": ["audit-history", "content-studio", "portal-cms"],
+   "summary": "Content Studio: 10 of 12 screens have no Audit History - changes to what every agent sees on the portal (offers, deals, branding, login slider, checkout fields...) leave no trace",
+   "description": "Screens (Content Studio menu) with NO Audit History button, list or record level, although they save data that is shown live on the agent portal:\n1. Overview\n2. Sponsored Offers (Add, Unpublish, Delete offers - 3 live offers today)\n3. Deal Cards\n4. Login Slider (photos)\n5. Branding (Edit: logo, colours)\n6. Listing Layout\n7. Package Options\n8. Checkout Fields\n9. Scheduler\n10. Storefront\nOnly Documents and Email Templates have an Audit History - and both show the SAME 49 entries, so it is not filtered by screen.\nWhy it matters: who unpublished or deleted an offer, changed the portal logo or a checkout field, and when, cannot be found. On 18 Dec all 5 CMS areas were changed and restored (KAN-320..322) and none of it is traceable.\nExpected: an Audit History on every Content Studio screen (old -> new, user, time), like the other modules; Documents and Email Templates each showing only their own changes.\nFound 14-15 Dec in the system-wide audit crawl but not raised then (my miss); confirmed again 23 Dec.",
+   "shots": ["reports/Audit-History/shots-23dec/no-audit-portal-cms-offers.png", "reports/Audit-History/shots-23dec/no-audit-portal-cms-branding.png", "reports/Audit-History/shots/documents-0.png", "reports/Audit-History/shots/email-templates-0.png"]
+  }
+ ]
+}

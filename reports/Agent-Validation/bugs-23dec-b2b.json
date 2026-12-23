@@ -1,0 +1,23 @@
+{
+ "note": "Found on the B2B agent portal, 23 Dec 2026, Agent module validation: agent portal user Sahil Chauhan working as agent AG-00832 Blue Lagoon Travels Pvt Ltd (Work as Another Agent). ERP records: reservation 000833, invoice INV-2026-00036 USD 411.71, credit limit USD 20,000.",
+ "bugs": [
+  {
+   "id": "AGB-01",
+   "priority": "Medium",
+   "epic": "PB2B-4",
+   "labels": ["credit", "agent"],
+   "summary": "Portal shows 'Available to spend $20,000.00' / header credit $20,000 while the ERP shows 19,588.29 available - the invoiced booking 000833 (USD 411.71) is not taken off",
+   "description": "Steps: 1. ERP: agent AG-00832 credit USD 20,000; reservation 000833 confirmed and invoiced (INV-2026-00036, USD 411.71). ERP Financials: 'Credit: 19,588.29 USD available of 20,000.00 USD', API credit used 411.71. 2. Portal: Sahil Chauhan > Account menu > Work as Another Agent > Blue Lagoon Travels Pvt Ltd > Dashboard.\nActual: header 'available credit $20,000.00'; Dashboard 'DUE TO PAY $411.71 On 1 booking' and right beside it 'AVAILABLE TO SPEND $20,000.00 Incl. $20,000.00 credit'.\nExpected: same figure as the ERP - $19,588.29 available (owner rule: the outstanding amount must never exceed the limit, so the agent must see what is really left).",
+   "shots": ["reports/Agent-Validation/shots/p13-behalf-home.png", "reports/Agent-Validation/shots/p10-m2-agent-financials.png"]
+  },
+  {
+   "id": "AGB-02",
+   "priority": "Low",
+   "epic": "PB2B-4",
+   "labels": ["ui", "dashboard"],
+   "summary": "Dashboard greeting uses the first word of the agency name: 'Good afternoon, Blue' for Blue Lagoon Travels Pvt Ltd",
+   "description": "Steps: portal, Work as Another Agent > Blue Lagoon Travels Pvt Ltd > Dashboard.\nActual: 'Good afternoon, Blue'. The main agent login of an agency carries the company name, so every agency sees a cut company word (e.g. 'Good afternoon, Desert', 'Good afternoon, Thames').\nExpected: the person's first name when there is one, otherwise the full agency name ('Good afternoon, Blue Lagoon Travels').",
+   "shots": ["reports/Agent-Validation/shots/p13-behalf-home.png"]
+  }
+ ]
+}

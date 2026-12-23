@@ -1,0 +1,38 @@
+{
+ "note": "Column alignment check, DMC ERP, 23 Dec 2026, 1500 px wide, every list screen of the menu (56 lists measured). Measured in the browser: where the heading text starts vs where the values in that column start (median of the first 6 rows). Script scripts/agent-validation/align-sweep.mjs, results reports/UI-Consistency/Column-Alignment-23Dec2026.json.",
+ "bugs": [
+  {
+   "id": "ALN-01",
+   "priority": "Medium",
+   "epic": "KAN-7",
+   "labels": [
+    "ui",
+    "alignment",
+    "lists"
+   ],
+   "summary": "Lists: column headings do not line up with their values on 55 of 56 list screens - heading text starts 21 px to the right of the values (the small icon before each heading pushes it)",
+   "description": "What the user sees: in every list the heading text (Name, Email, Country, Ref, Agent...) starts about 21 px to the right of the values under it, because the small icon (#, Tt, envelope, globe...) in front of the heading takes the first 21 px while the values start at the cell edge. Columns with a badge or avatar in the cell (agent Name, package Name) go the other way: the value text starts 15-17 px to the right of the heading.\nMeasured on 55 of 56 list screens (only Refund Payouts is aligned). 164 columns off by 21 px, others by 7-13 px.\nExpected: heading text and values start on the same line in every column (e.g. icon outside the text line or values indented by the same amount) - as on Refund Payouts; numbers/amounts right-aligned under a right-aligned heading.\nScreens and columns (offset = values minus heading, px):\n/companies: Name -21, Email -21\n/currency: Name -21, Symbol -21\n/roles: Name -21\n/languages: Name -21\n/themes: Name -21\n/feedback-questions: Group -21, Order -21, Question -21, Asks about -21, Answer -12, Languages -12\n/status: Name -7, Behaves as -21, Applies to -13\n/sales-channels: Name -21, Description -21, Agent -21\n/countries: Name -21\n/states: Name -21, Country -21\n/cities: Name -21, Country -21, State -21\n/markets: Name -21, Countries -13\n/desk-locations: Name -21, Partner hotels -13, Agents -21\n/landmarks: Name -21, Description -21, City -21, Latitude -21, Longitude -21\n/provinces: Name -21, Country -21, City -21\n/airports: Name -21, City -21, Country -21\n/producttype: Name -21, Description -21, Product -21\n/productclass: Name -21, Description -21, Product Type -21\n/roomtypes: Name -21\n/viewtypes: Name -21\n/roomcategories: Name -21\n/supplements: Name -21, Product -21, Sequence -21\n/allotments: Name -21, Configuration -21\n/addons: Name -21, Product -21, Image -21\n/amenities: Name -21\n/resourcetypes: Name -21, Resource Class -13, Used on services -21, Run-sheet order -21\n/resources/personnel: Name -21, Type -21, Supplier -21, Next expiry -21\n/resources/assets: Name -21, Type -21, Supplier -21, Next expiry -21\n/resourcemapping: Source resource -21, Target resource -21, Primary -13\n/organization/branches: Name -21, City -21\n/organization/departments: Name -21\n/suppliers: Code -21, Name -21, City -21, Product types -21\n/packages: Type -12, From -21, To -21, Currency -21, Book before -21, Published +26\n/agents: Code -21, Name +17, Email -21, Country -21, Sales channel -7, Status -7\n/quotes: Ref -21, Name -21, Status -7, Date -21, Agent -21, Next follow-up -21\n/reservations: Ref -21, Name -21, Products +7, Arrival -21, Departure -21, Agent -21\n/journals: Number -21, Date -21, Source -21, Narration -21, Reference -21, Status -12\n/contravouchers: Number -21, Date -21, Narration -21, Reference -21, Status -12\n/bankreconaccounts: Name -21, Currency -21, GL accounts -13, Realization modes -21, Bank charges -21, Last statement -21, Active -12\n/agentinvoices: Number -21, Type -21, Date -21, Agent -21, Reservation -21, Status -12\n/supplierinvoices: Number -21, Type -21, Date -21, Due -21, Supplier -21, Reservation -21, Status -12\n/walletposting: Currency -21\n/accountgroup: Name -21, Parent Group -21, Group Class -21, Group Priority -21\n/chartofaccounts: Code -21, Name -21, Classification -21, Currency -21, Group -21, Type -8\n/exchangetypes: Name -21\n/exchangerates: Exchange Type -21, From -21, To -21, Rate -21, Effective Date -21, To Date -21\n/financialperiods: Period -21, Dates -21, Receivable -12, Payable -12, General ledger -12\n/servicetypeaccounts: Product -21, Service Type -21\n/tax: Name -21, Factor -21, Tax-In Account -21, Tax Type -21\n/taxdetail: Tax -21, State -21, Service Type -21, From Date -21, Range To -21, Value -21\n/users: Username -21, Name -21, Email -21, Role -21, Designation -21\n/restrictions: Name -21, Modules -21\n/portal-cms/emails: Email -21, Recipient -21, Subject -21, Status -7\n/contracts: Contract -21, Supplier -21, Service -21, Valid -21\n/enquiries: Ref -21, Customer -21, About -21, Assigned to -21, Status -7",
+   "shots": [
+    "reports/UI-Consistency/alignment-shots/agents-1500.png",
+    "reports/UI-Consistency/alignment-shots/reservations-1500.png",
+    "reports/UI-Consistency/alignment-shots/agentinvoices-1500.png",
+    "reports/UI-Consistency/alignment-shots/packages-1500.png"
+   ]
+  },
+  {
+   "id": "ALN-02",
+   "priority": "Low",
+   "epic": "KAN-7",
+   "labels": [
+    "ui",
+    "alignment",
+    "lists"
+   ],
+   "summary": "Room Types list: Default, Adults, Children, Infants, Total, Ex-bed and Sharing values are centred under left-aligned headings - they float in the middle of the column",
+   "description": "Core > Room Types list (10 rows).\nActual: headings Default, Adults, Children, Infants, Total, Ex-bed, Sharing are left-aligned (with an icon), but their values (Yes / -, 2, 0, 4...) are centred in the column, so e.g. \"Yes\" under Default and \"Yes\" under Sharing sit 10-14 px away from where the heading text starts and look as if they belong to the next column.\nExpected: values aligned the same way as their heading (counts right- or centre-aligned with a heading aligned the same way).",
+   "shots": [
+    "reports/UI-Consistency/alignment-shots/roomtypes-1500.png"
+   ]
+  }
+ ]
+}

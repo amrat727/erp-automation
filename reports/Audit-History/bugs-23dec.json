@@ -1,0 +1,50 @@
+{
+ "note": "System-wide Audit History check, DMC ERP, 23 Dec 2026 (read-only crawl of every screen + record pages of the records made 20-23 Dec, compared with the audit trail of each record). Owner rule: every change on every screen must be captured. Results: reports/Audit-History/crawl-23dec.json, AUDIT-HISTORY-23Dec2026.md.",
+ "bugs": [
+  {
+   "id": "AUD-01",
+   "priority": "Medium",
+   "epic": "KAN-14",
+   "labels": ["audit-history", "reservation", "travellers"],
+   "summary": "Travellers added on a reservation are never in its Audit History - 000828 (4 travellers) and 000829 (2) show no traveller entry at all",
+   "description": "Steps: Reservation 000828 > Travellers > Add Traveller x4 (title, name, date of birth, lead, e-mail, mobile) on 23 Dec; 000829 > 2 travellers.\nActual: the reservation History (21 entries for 000828, 17 for 000829) has the reservation, room set-up, lines, confirmations, invoice, receipt and supplier payment - but not one entry for the travellers (who was added, name / DOB changed, lead changed). The same is true in the audit data with child records included.\nWhy it matters: guest names and dates of birth go on vouchers, visas and supplier lists; a wrong name must be traceable to who typed or changed it.\nExpected: 'Amrat added traveller Mr Rajesh Sharma (lead, DOB 12 Mar 1985)', and every later change old -> new. Related: KAN-405 (same gap for B2B bookings).",
+   "shots": ["reports/Audit-History/shots-23dec/reservation-828-1.png"]
+  },
+  {
+   "id": "AUD-02",
+   "priority": "Medium",
+   "epic": "KAN-12",
+   "labels": ["audit-history", "package"],
+   "summary": "Package screen has no history of ONE package: the Audit History on packages 104, 105 and 106 shows the same 141 changes of all packages; cancellation rules shown as 'PackageCancellationRule, PackageCancellationRule'",
+   "description": "Steps: open package 104 (Old Dubai Heritage Escape), then 105, then 106 > Audit History.\nActual: all three open the same list - 141 changes of every package (the newest entries belong to 106 and 105 even on 104). There is no way to see the history of the package you are on. In the 'created' entries the cancellation rules are shown as 'Cancellation rules: PackageCancellationRule, PackageCancellationRule' (an internal class name) instead of the rules (e.g. '30+ days: 0%, 15-29 days: 50%, 0-14 days: 100%').\nExpected: a History on the package showing only its own changes (like Agent / Supplier / Reservation), and cancellation rules written out.",
+   "shots": ["reports/Audit-History/shots-23dec/package-104-0.png", "reports/Audit-History/shots-23dec/package-105-0.png"]
+  },
+  {
+   "id": "AUD-03",
+   "priority": "Low",
+   "epic": "KAN-7",
+   "labels": ["audit-history", "regression"],
+   "summary": "Audit History again says 'updated this record' / 'inactivated this record' without the record's name - Room Categories, Exchange Rates, Tax Detail, Accounting Settings, Feedback Questions, Enquiries (KAN-274 is closed as fixed)",
+   "description": "Found 23 Dec on these Audit History lists:\n- Room Categories: 'Amrat inactivated this record', 'Amrat reactivated this record' (22 Dec)\n- Exchange Rates: 'Amrat inactivated this record' x3, 'Amrat updated this record - To date 31 Jan 2028' (18 Dec) - which rate (currency pair)?\n- Tax Detail, Accounting Settings, Feedback Questions: 'this record'\n- Enquiries (list and record History): every update says 'Amrat updated this record'.\nIn a list-level history with dozens of records, an entry without the record's name cannot be used.\nExpected: the record's name in every entry ('Amrat inactivated Grand Deluxe Plus', 'Amrat updated USD -> AED Corporate Rate', 'Amrat updated ENQ-000030 Rohan Mehta'). KAN-274 fixed this earlier for other screens.",
+   "shots": ["reports/Audit-History/shots-23dec/room-category-0.png", "reports/Audit-History/shots-23dec/exchange-rate-0.png", "reports/Audit-History/shots-23dec/tax-detail-0.png"]
+  },
+  {
+   "id": "AUD-04",
+   "priority": "Low",
+   "epic": "KAN-7",
+   "labels": ["audit-history", "enquiry"],
+   "summary": "Enquiry History shows internal numbers and codes: 'Agent 831', 'Quote 227', 'Reservation 827', 'Assigned user 33', 'Author user 33', status 'InProgress', file '091f5731...pdf', 'Size bytes 722'",
+   "description": "Steps: Enquiries > ENQ-000030 (Rohan Mehta) > History (13 changes).\nActual: 'Agent 831' (should be Rohan Mehta AG-00831), 'Quote 227' (QT-000227), 'Reservation 827' (000827), 'Assigned user 33' / 'Created by user 33' / 'Author user 33' / 'Uploaded by user 33' (Amrat), 'Enquiry 30', status 'New -> InProgress' (screen says In progress), attachment 'File 091f573117844f6894a308b87f6ac069.pdf' and 'Size bytes 722'. ENQ-000032 also shows source 'WalkIn' / 'WhatsApp'.\nExpected: names and references as on the screen (Rohan Mehta, QT-000227, 000827, Amrat, In progress, Walk-in), file name only, size as '722 B'. Same family as KAN-273.",
+   "shots": ["reports/Audit-History/shots-23dec/enquiry-30-1.png"]
+  },
+  {
+   "id": "AUD-05",
+   "priority": "Medium",
+   "epic": "KAN-7",
+   "labels": ["audit-history", "regression"],
+   "summary": "Excursion Setup still has no Audit History (raised in KAN-276, which is closed)",
+   "description": "Core > Product > Excursion Setup: options, time slots and settings can be added, changed and deleted, but there is no Audit History button on the list or on a record (checked 23 Dec 2026; KAN-276 listed it on 15 Dec and is now Complete). The other screens of KAN-276 (Service Accounts, Amendment Requests, Configurations, Bank Reconciliation) now have one.\nExpected: Audit History like every other Core screen.",
+   "shots": []
+  }
+ ]
+}
