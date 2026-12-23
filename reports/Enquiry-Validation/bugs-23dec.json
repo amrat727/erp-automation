@@ -1,0 +1,101 @@
+{
+ "note": "Found on DMC, 23 Dec 2026, Enquiry end-to-end validation (real-user steps through the ERP screens and the B2B agent portal). Customer e-mails end in @example.invalid so no real mail goes out. Records are kept and listed in reports/Enquiry-Validation/records.json.",
+ "bugs": [
+  {
+   "id": "ENQ-01", "priority": "High", "epic": "KAN-15", "labels": ["enquiries", "data-flow", "business-rule"],
+   "summary": "Enquiries: reply to an agent-portal enquiry is e-mailed to the agent's own client instead of the agent",
+   "description": "Steps: 1. In the B2B portal (agent Sahil Chauhan) click 'Send an enquiry' and send one for the agent's client Vikram Rao (vikram.rao@example.invalid) - ERP gets ENQ-000036, Source 'Agent portal', Agent 'Sahil Chauhan'. 2. In ERP open ENQ-000036 > Reply to customer > type the offer with our rates > Send Reply.\nActual: the conversation shows 'to vikram.rao@example.invalid' and the reply (sentTo) is addressed to the agent's end customer. The DMC writes directly to the agent's client, with the DMC's prices.\nExpected: for an agent enquiry the reply goes to the agent (agent's e-mail / portal), never to the agent's client. A DMC must not go around its agent.\nRecord: ENQ-000036.",
+   "shots": ["reports/Enquiry-Validation/shots/p2-E4a-2-reply.png", "reports/Enquiry-Validation/shots/b2b-E4-reply-seen.png"]
+  },
+  {
+   "id": "ENQ-02", "priority": "High", "epic": "KAN-15", "labels": ["enquiries", "ux"],
+   "summary": "Enquiries: 'Reply to customer' looks sent but the e-mail is never delivered - no error, no 'not sent' mark",
+   "description": "Steps: open ENQ-000030 > Reply to customer > type a reply > Send Reply.\nActual: the reply appears in the conversation as 'to rohan.mehta@example.invalid' and the screen says 'Emailed within a few minutes using the Reply to an enquiry template'. More than an hour later the reply still has no sent time (notifiedAt empty). The company mailbox refuses the sign-in (Quote > Document > E-mail shows: 'Microsoft 365 (smtp.office365.com) refused the sign-in ... 535 5.7.139 Authentication unsuccessful'), so the enquiry reply was never sent - but the enquiry screen never says so.\nExpected: show whether each reply was sent; when the e-mail fails, mark the reply 'Not sent' with the reason and a 'Send again' action, like the quote e-mail does.\nRecords: ENQ-000030 reply of 23 Dec 11:53, ENQ-000036 reply of 12:49.",
+   "shots": ["reports/Enquiry-Validation/shots/p2-E1a-final.png", "reports/Enquiry-Validation/shots/p5-E1-email-compose.png"]
+  },
+  {
+   "id": "ENQ-03", "priority": "Medium", "epic": "KAN-15", "labels": ["enquiries", "validation"],
+   "summary": "Add Enquiry: 'Travel to' before 'Travel from' shows a red error but Save still works and the end date is silently dropped",
+   "description": "Steps: Enquiries > Add Enquiry > Source Phone, customer Sara Thomas, subject 'Dubai city break', Travel from 14 Feb 2027, Travel to 10 Feb 2027 > Save.\nActual: the Travel to field is red with 'Earliest is 14 Feb 2027', yet Save is accepted and ENQ-000033 is created with Travel from 14 Feb 2027 and NO travel-to date. The user is not told the date was thrown away.\nExpected: Save is blocked while a field shows an error (the same way 'Customer name is required' blocks it).\nRecord: ENQ-000033 (closed afterwards).",
+   "shots": ["reports/Enquiry-Validation/shots/p1-N2-form.png", "reports/Enquiry-Validation/shots/p1-N2-after-save.png"]
+  },
+  {
+   "id": "ENQ-04", "priority": "Medium", "epic": "KAN-15", "labels": ["enquiries", "business-rule"],
+   "summary": "Enquiries: a Won enquiry (with a reservation) can be set back to New with no warning - it looks saved, then silently returns to Won",
+   "description": "Steps: open ENQ-000030 (Won, linked to reservation 000827) > status menu > New.\nActual: no warning or confirmation; the server answers OK and the page shows 'New'. Opening the enquiry again shows 'Won' - the change was silently undone. Lost is offered the same way.\nExpected: once an enquiry has a booking, either lock the status (Won) with a message such as 'This enquiry has reservation 000827', or ask for confirmation - never show a change that was not kept.\nRecord: ENQ-000030.",
+   "shots": ["reports/Enquiry-Validation/shots/p2-E1-wonback-live-1-status.png", "reports/Enquiry-Validation/shots/p2-E1-reload-final.png"]
+  },
+  {
+   "id": "ENQ-05", "priority": "Medium", "epic": "KAN-15", "labels": ["enquiries", "data-flow"],
+   "summary": "Create Client from an enquiry: the new client has no product access and is On hold, so the quote and the booking from the same enquiry fail",
+   "description": "Steps: ENQ-000030 (direct customer Rohan Mehta) > Create Client > Add Agent form > fill required fields > Save ('Client created and set on ENQ-000030', agent AG-00831). Then Create Quote > Itinerary > Product Search.\nActual: 1) The quote says 'This agent has no Flight, Hotel or Activity product access configured - grant it under this agent's Product Access before adding one here.' 2) Create Reservation is refused: 'This agent is on hold and can't take new bookings until approved.' The user has to leave the enquiry, open the agent, switch on products and approve it by hand.\nExpected: a client made from an enquiry is ready to quote and book (default product access from the company settings, status Approved or a clear choice on the form), or the Create Client form says what is still needed.\nRecords: agent AG-00831 Rohan Mehta, QT-000227.",
+   "shots": ["reports/Enquiry-Validation/shots/p3-create-client-dialog.png", "reports/Enquiry-Validation/shots/p4-agent831-access-edit.png"]
+  },
+  {
+   "id": "ENQ-06", "priority": "Medium", "epic": "KAN-15", "labels": ["enquiries", "business-rule"],
+   "summary": "Add Enquiry: children are only a number - no child ages, which every hotel and activity price needs",
+   "description": "Steps: Add Enquiry > Children 2 (walk-in Khalid Al Mansoori, children 6 and 9).\nActual: no age field appears for each child; ENQ-000032 stores only 'children: 2'. Quotes and reservations made from the enquiry cannot price the children (child rates depend on age), so the ages end up only in the free text.\nExpected: one age field per child (as in Product Search and the B2B search), carried into Create Quote / Create Reservation.\nRecord: ENQ-000032.",
+   "shots": ["reports/Enquiry-Validation/shots/p1-E3-form.png"]
+  },
+  {
+   "id": "ENQ-07", "priority": "Medium", "epic": "KAN-15", "labels": ["enquiries", "data-flow"],
+   "summary": "Enquiries: creating and publishing the quote leaves the enquiry 'In progress' - it never moves to Quoted (while Won is set automatically)",
+   "description": "Steps: ENQ-000030 > Create Quote (QT-000227) > add hotel, desert safari, dhow cruise > Publish.\nActual: the quote is Published and linked ('From ENQ-000030'), but the enquiry stays 'In progress' and the Quoted tab stays (0). The user must change it by hand. Creating the reservation, on the other hand, sets the enquiry to Won automatically.\nExpected: the enquiry moves to Quoted when its quote is published or sent, so the Quoted tab and the dashboard are right.\nRecords: ENQ-000030, QT-000227.",
+   "shots": ["reports/Enquiry-Validation/shots/p5-E1-publish-after.png", "reports/Enquiry-Validation/shots/p2-E1b-final.png"]
+  },
+  {
+   "id": "ENQ-08", "priority": "Medium", "epic": "KAN-15", "labels": ["enquiries", "ui"],
+   "summary": "Enquiries list: the enquiry number, Received and Follow-up are cut off ('ENQ-...', '23 Dec 202...') at 1366 and 1500 px",
+   "description": "Steps: open Enquiries > All at 1366 px or 1500 px wide.\nActual: the Ref column shows 'ENQ-...' for every row, Received shows '23 Dec 202...' and Follow-up '24 Dec 2...'. At 1920 px Received ('23 Dec 2026, 12:48 PM GMT+9') is still cut. The reference is the one thing a user needs to read in this list.\nExpected: Ref and dates always readable (fixed minimum width, or shorter date format in the list).",
+   "shots": ["reports/Enquiry-Validation/shots/p6-list-1366.png", "reports/Enquiry-Validation/shots/p6-list-all.png", "reports/Enquiry-Validation/shots/p6-list-1920.png"]
+  },
+  {
+   "id": "ENQ-09", "priority": "Low", "epic": "KAN-15", "labels": ["enquiries", "validation"],
+   "summary": "Add Enquiry accepts travel dates in the past (1-5 Dec 2026 on 23 Dec 2026)",
+   "description": "Steps: Add Enquiry > Travel from 01 Dec 2026, Travel to 05 Dec 2026 > Save.\nActual: saved as ENQ-000034 without a warning.\nExpected: travel dates in the past are refused or at least warned about.\nRecord: ENQ-000034 (closed afterwards).",
+   "shots": ["reports/Enquiry-Validation/shots/p1-N3-form.png"]
+  },
+  {
+   "id": "ENQ-10", "priority": "Low", "epic": "KAN-15", "labels": ["enquiries", "validation"],
+   "summary": "Add Enquiry accepts 3 infants with 1 adult",
+   "description": "Steps: Add Enquiry > Adults 1, Infants 3 > Save.\nActual: saved as ENQ-000035.\nExpected: infants cannot be more than adults (each infant travels on an adult's lap - hotels and airlines allow one per adult).\nRecord: ENQ-000035 (closed afterwards).",
+   "shots": ["reports/Enquiry-Validation/shots/p1-N9-form.png"]
+  },
+  {
+   "id": "ENQ-11", "priority": "Low", "epic": "KAN-15", "labels": ["enquiries", "ui-text"],
+   "summary": "Create Reservation from an enquiry asks to move the quote to status 'Quote Reserv', which the quote's status menu does not offer",
+   "description": "Steps: ENQ-000030 (quote QT-000227 Quoted) > Create Reservation.\nActual: 'Quote \"Mehta honeymoon - Dubai 10-14 Feb 2027\" is Quoted. Move it to a status that allows reservation (Quote Reserv) before converting it.' The quote's status menu only offers Quoted, Cancelled and Accepted; choosing Accepted works.\nExpected: the message names a status the user can actually pick (here: Accepted).\nRecords: ENQ-000030, QT-000227.",
+   "shots": ["reports/Enquiry-Validation/shots/p5-E1-quote-status-menu.png"]
+  },
+  {
+   "id": "ENQ-12", "priority": "Low", "epic": "KAN-15", "labels": ["enquiries", "data-flow"],
+   "summary": "Create Client from an enquiry fills only the name - the enquiry's e-mail and phone are not carried to the Add Agent form; channel is fixed to B2B",
+   "description": "Steps: ENQ-000030 (Rohan Mehta, rohan.mehta@example.invalid, +91 98200 45871) > Create Client.\nActual: Add Agent opens with only 'Rohan Mehta'; Email (required) is empty and the phone is lost; Sales channel is greyed at B2B for a direct (B2C) customer.\nExpected: name, e-mail and phone come from the enquiry; the channel fits a direct customer.\nRecord: AG-00831.",
+   "shots": ["reports/Enquiry-Validation/shots/p3-create-client-dialog.png"]
+  },
+  {
+   "id": "ENQ-13", "priority": "Low", "epic": "KAN-15", "labels": ["quotes", "ux"],
+   "summary": "Quote from an enquiry: Document > E-mail 'To' and Send to Customer 'Customer email' are empty although client and enquiry have the e-mail",
+   "description": "Steps: QT-000227 (from ENQ-000030, client Rohan Mehta, rohan.mehta@example.invalid) > Document > E-mail; and > Send to Customer.\nActual: 'To' is empty and 'Customer email' is empty; the user must type the address again.\nExpected: pre-filled with the client's / enquiry's e-mail.\nRecord: QT-000227.",
+   "shots": ["reports/Enquiry-Validation/shots/p5-E1-email-compose.png", "reports/Enquiry-Validation/shots/p5-E1-send-to-customer.png"]
+  },
+  {
+   "id": "ENQ-14", "priority": "Low", "epic": "KAN-15", "labels": ["quotes", "ux"],
+   "summary": "Quote > Add product > Search hotels: Guest Nationality is empty although the quote's client has nationality India",
+   "description": "Steps: QT-000227 (client AG-00831, nationality India) > Itinerary > Product Search > Hotel > Dubai, 10-14 Feb 2027 > Search Hotels.\nActual: 'Guest nationality is required' - the field is empty.\nExpected: pre-filled with the client's nationality (the user can still change it).\nRecord: QT-000227.",
+   "shots": ["reports/Enquiry-Validation/shots/p4-E1-hotel-error.png"]
+  },
+  {
+   "id": "ENQ-15", "priority": "Low", "epic": "KAN-15", "labels": ["enquiries", "ui"],
+   "summary": "Enquiries list: follow-up dates still shown on Won and Closed enquiries",
+   "description": "Steps: Enquiries > All.\nActual: ENQ-000030 (Won) and ENQ-000032 (Closed) still show the follow-up chip '24 Dec 2026' like open work.\nExpected: no follow-up (or a 'done' look) once the enquiry is Won, Lost or Closed.",
+   "shots": ["reports/Enquiry-Validation/shots/p6-list-all.png"]
+  },
+  {
+   "id": "ENQ-16", "priority": "Low", "epic": "KAN-15", "labels": ["dashboard", "calculation"],
+   "summary": "Dashboard > Enquiries: 'What they're about' makes a separate type for every product combination, and 'Answered' counts an enquiry nobody replied to",
+   "description": "Steps: Dashboard > Enquiries tab (period 25 Sep - 23 Dec 2026).\nActual: 1) Types read 'Other 8', 'Hotel 3', 'Hotel, activity 1', 'Hotel, transfer, activity 1' - each combination is its own type and the hotel in them is not counted under Hotel. 2) 'Answered 2' includes ENQ-000031, which has no reply at all (it is only In progress).\nExpected: count each product once per enquiry (Hotel 5, Activity 2, Transfer 1 ...), and Answered = enquiries with at least one reply.",
+   "shots": ["reports/Enquiry-Validation/shots/p6-dashboard-enquiries.png"]
+  }
+ ]
+}

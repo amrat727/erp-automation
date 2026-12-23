@@ -1,5 +1,5 @@
-// Raises the Accounts validation bugs (reports/Accounts-Validation/bugs-23dec.json) in KAN under epic KAN-7 (or bug.epic),
-// assigned to Sahil, screenshots attached. Skips bugs already in reports/Accounts-Validation/jira-map.json.
+// Raises validation bugs from a plan JSON ({note?, bugs:[{id,summary,description,priority,epic?,labels?,shots?}]}) in PROJECT (default KAN, parent bug.epic or KAN-7),
+// assigned to Sahil, screenshots attached. Skips bugs already in MAP (default reports/Accounts-Validation/jira-map.json).
 //   node scripts/jira/raise-accounts-bugs.mjs reports/Accounts-Validation/bugs-23dec.json
 import fs from 'fs';
 import path from 'path';
@@ -10,12 +10,12 @@ const SAHIL = '712020:70aa416e-9239-4f68-b1b5-6bfbc12897cc';
 const auth = 'Basic ' + Buffer.from(`${env.JIRA_EMAIL}:${env.JIRA_API_TOKEN}`).toString('base64');
 const api = async (m, p, b) => { const r = await fetch(BASE + p, { method: m, headers: { Authorization: auth, Accept: 'application/json', ...(b ? { 'Content-Type': 'application/json' } : {}) }, body: b ? JSON.stringify(b) : undefined }); const t = await r.text(); let d; try { d = JSON.parse(t); } catch { d = t; } return { ok: r.ok, status: r.status, data: d }; };
 const adf = text => ({ type: 'doc', version: 1, content: text.split('\n').filter(l => l.trim()).map(l => ({ type: 'paragraph', content: [{ type: 'text', text: l }] })) });
-const MAP = 'reports/Accounts-Validation/jira-map.json';
+const MAP = process.env.MAP || 'reports/Accounts-Validation/jira-map.json';
 const map = fs.existsSync(MAP) ? JSON.parse(fs.readFileSync(MAP, 'utf8')) : { bugs: {} };
 const plan = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 for (const b of plan.bugs) {
   if (map.bugs[b.id]) continue;
-  const desc = b.description + '\nFound on DMC, 23 Dec 2026, accounts validation run (real-user steps through the ERP screens). Records are realistic and stay in the books.';
+  const desc = b.description + '\n' + (plan.note || 'Found on DMC, 23 Dec 2026, accounts validation run (real-user steps through the ERP screens). Records are realistic and stay in the books.');
   const fields0 = { project: { key: KEY }, issuetype: { name: 'Bug' }, summary: b.summary.slice(0, 254), description: adf(desc), labels: ['automation', ...(b.labels || [])], priority: { name: b.priority } }; const fields = (b.epic || KEY === 'KAN') ? { ...fields0, parent: { key: b.epic || 'KAN-7' } } : fields0;
   let r = await api('POST', '/rest/api/3/issue', { fields: { ...fields, assignee: { accountId: SAHIL } } });
   if (!r.ok && /assignee/i.test(JSON.stringify(r.data))) r = await api('POST', '/rest/api/3/issue', { fields });

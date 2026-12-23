@@ -1,0 +1,23 @@
+{
+ "note": "Found on DMC, 23 Dec 2026, Enquiry end-to-end validation: agent portal side (agent Sahil Chauhan, company dmc). Customer e-mails end in @example.invalid.",
+ "bugs": [
+  {
+   "id": "ENQ-B1", "priority": "Medium", "labels": ["enquiries", "business-rule"],
+   "summary": "Send an enquiry (agent portal): no child ages and no infants - only an Adults / Children count",
+   "description": "Steps: portal header > Send an enquiry > New Enquiry > Children 1.\nActual: no age field for the child and no Infants field; the agent has to write the age in the message ('child is 7 years old'). ERP receives only 'children: 1' (ENQ-000036).\nExpected: Infants field and one age per child, as in the portal's own hotel and activity search.\nRecord: ENQ-000036.",
+   "shots": ["reports/Enquiry-Validation/shots/b2b-E4-form.png"]
+  },
+  {
+   "id": "ENQ-B2", "priority": "Low", "labels": ["enquiries", "data-flow"],
+   "summary": "Portal enquiry reaches the ERP with no subject and 'Looking for' in lower case - ERP list shows only 'hotel' in About",
+   "description": "Steps: portal > Send an enquiry > Looking for 'Hotel' > Send Enquiry (ENQ-000036). ERP > Enquiries.\nActual: Subject is empty (the ERP form makes Subject required), product is stored as 'hotel'; the ERP list's About column shows just 'hotel' (same for ENQ-000029). Editing it in the ERP forces the user to invent a subject.\nExpected: the portal sends a subject (e.g. built from customer, destination and dates) and the product in the same form as the ERP ('Hotel').\nRecords: ENQ-000036, ENQ-000029.",
+   "shots": ["reports/Enquiry-Validation/shots/p6-list-all.png", "reports/Enquiry-Validation/shots/b2b-E4-form.png"]
+  },
+  {
+   "id": "ENQ-B3", "priority": "Low", "labels": ["enquiries", "ux"],
+   "summary": "My Enquiries (agent portal): the agent can read the DMC's answer but cannot reply to it",
+   "description": "Steps: ERP replies to ENQ-000036 ('Shall we hold it?'). Portal > Send an enquiry > My Enquiries > ENQ-000036.\nActual: the answer is shown ('Our team ...'), the tile says '1 answered', but there is no reply box or button - the agent must send a new enquiry or e-mail to answer 'yes, hold it'.\nExpected: a reply box on the enquiry so the conversation stays in one place.\nRecord: ENQ-000036.",
+   "shots": ["reports/Enquiry-Validation/shots/b2b-E4-reply-seen.png"]
+  }
+ ]
+}
