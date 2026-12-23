@@ -135,8 +135,9 @@ test.describe('Remember me', () => {
     await expect(login.rememberMe).toBeChecked();
     await expect(login.password).toHaveValue('');     // password must never be remembered
 
-    // "Change company" brings back the empty Code box (was an X on a chip before 9 Dec 2026)
-    await page.getByRole('button', { name: 'Change company' }).click();
+    // "Change" brings back the empty Code box (was an X on a chip before 9 Dec 2026;
+    // the button was labelled "Change company" until 23 Dec 2026)
+    await page.getByRole('button', { name: 'Change', exact: true }).click();
     await expect(login.companyCode).toBeVisible();
     await expect(login.companyCode).toHaveValue('');
   });
