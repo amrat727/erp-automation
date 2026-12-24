@@ -1,0 +1,25 @@
+[
+ {
+  "key": "KAN-275",
+  "result": "fixed",
+  "comment": "Retest on DMC (build after d6d347b6), real user: PASS, both reported problems are gone.\nUsers (18 Dec): the 'Theme bg patten 5' line no longer appears.\nAgents (23 Dec, agent AG-00832 Blue Lagoon Travels): each credit-limit change is logged ONCE, old -> new with the note, formatted as money (e.g. USD 15,000.00).\nSmall leftovers seen during the retest (not part of this ticket's two problems): the agent's create entry shows the limit unformatted ('15000' while changes show 'USD 15,000.00'); the old Users entries now read only 'Sahil updated Sahil' / 'System updated Amrat' with no field under them.",
+  "shots": []
+ },
+ {
+  "key": "KAN-205",
+  "result": "fixed",
+  "comment": "Retest 23 Dec 2026 on DMC (agent AG-00832 Blue Lagoon Travels, Agent > Access), real user: PASS.\nPortal menus has no 'Book' group any more.\nProducts uses the new grouped tile picker; the Combined products 'Flight + Accommodation' and 'Multi-center' sit under Flight and are offered only with a Flight product.\nBase products (checked 10 Dec): Cruise (CS) and Rail (RL) present, Deals and Guide gone.\nNot checkable: Company > Mapping > Base products needs a Platform Admin login (the test admin Amrat is Company Admin).",
+  "shots": [
+   "reports/Agent-Validation/shots/p2-832-Access.png"
+  ]
+ },
+ {
+  "key": "KAN-394",
+  "result": "fixed",
+  "comment": "Retest 25 Dec 2026 on DMC (after the 24 Dec fix), Reservation > Accounting > Invoice, read only (nothing posted): PASS.\nThe Raise Agent Invoice form now fills the Due date from the agent's payment terms:\n- 000828, Arabian Gulf Holidays LLC, '30 days after invoice': Invoice date 25 Dec 2026, Due date 24 Jan 2027 (= +30 days).\n- 000833, Blue Lagoon Travels, '7 days before arrival': Due date 03 Feb 2027 (same as the date the server saved on 23 Dec).\nThe Due date stays editable.",
+  "shots": [
+   "scratch/kan394/res-828-invoice-form.png",
+   "scratch/kan394/res-833-invoice-form.png"
+  ]
+ }
+]
