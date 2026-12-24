@@ -1,0 +1,14 @@
+{
+ "note": "Found on DMC, 25 Dec 2026, while retesting KAN-275 (now Complete) as a real user (ERP screens, user Amrat). Checked read only, nothing saved.",
+ "bugs": [
+  {
+   "id": "KAN275-LEFTOVERS",
+   "summary": "Audit History leftovers from KAN-275: credit limit shown unformatted ('15000') on the create entry; Users entries 'Sahil updated Sahil' with nothing under them",
+   "priority": "Low",
+   "epic": "KAN-18",
+   "labels": ["audit-history", "agent", "users", "ui-text"],
+   "description": "Two small Audit History problems left after KAN-275 was fixed.\n1) Agent > AG-00832 Blue Lagoon Travels > History: the entry 'Amrat created currency US Dollar' (23 Dec 2026, 06:45 PM) shows 'Credit limit 15000'. Every later change on the same agent shows the money format with currency, e.g. 'USD 15,000.00'.\nExpected: the create entry uses the same money format (USD 15,000.00), so the trail reads the same everywhere.\n2) System > User > Audit History: entries such as 'Sahil updated Sahil' (09 Dec 2026, 03:25 AM) show no field and no value under them. Since KAN-275 the hidden display setting ('Theme bg patten') is no longer listed, but the entry itself still appears, empty. Same for the 4 'System updated Amrat' entries of 07 Dec.\nExpected: when nothing readable changed, leave the entry out of the audit trail (or say what changed in words).\nScreenshots: agent-832-create-entry.png (the 15000 entry outlined), users-empty-entry.png (the empty 03:25 AM entry is the third one in the 09 Dec group).",
+   "shots": ["scratch/kan275-leftovers/agent-832-create-entry.png", "scratch/kan275-leftovers/users-empty-entry.png"]
+  }
+ ]
+}
