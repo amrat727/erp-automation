@@ -1,0 +1,24 @@
+[
+ {
+  "key": "KAN-249",
+  "result": "fixed",
+  "comment": "Retested 23 Dec 2026 on DMC as a real user: PASS in the ERP.\nTransfer product 'Private Transfer Dubai - Sedan' tagged with 5 landmarks; its contract has the Route prices grid (seasons Contract period Jan-May and Summer Jun-Dec).\nTyping A to B fills B to A; a different return price shows amber; the diagonal is disabled; seasons can't overlap.\nERP Product Search (agent Blue Lagoon, USD) prices every route from the grid: DXB to Burj Khalifa 2 pax AED 150 = USD 40.84; Burj Khalifa to DXB (own return price) AED 175 = USD 47.65; 4 pax = 2 sedans AED 300 = USD 81.69; Summer season AED 120 = USD 32.68; an empty cell (The Dubai Mall to Palm Jumeirah) is not offered.\nNot checked in this retest: the B2B agent portal and the 390 px phone view.",
+  "shots": [
+   "reports/Contract-Validation/shots/k249-grid-filled.png",
+   "reports/Contract-Validation/shots/k249-summer-grid.png",
+   "reports/Contract-Validation/shots/k249-search-dxb-bk.png",
+   "reports/Contract-Validation/shots/k249-search-dxb-bk-4pax.png",
+   "reports/Contract-Validation/shots/k249-search-mall-palm.png"
+  ]
+ },
+ {
+  "key": "KAN-250",
+  "result": "fixed",
+  "comment": "Retested 23 Dec 2026 on DMC as a real user: PASS.\nOn the Bastakiya Courtyard Hotel contract, 'Copy Normal Rates' creates 42 group rows; 'Group from (rooms)' is required (a warning shows without it).\nWith Group from 4: 3 rooms are priced at the normal rate (USD 205.85 per room); 4 rooms get the group rate (USD 174.98 per room) with the condition 'Group rate - for bookings of 4 rooms or more.'\n5 rooms could not be tried: the allotment has 4 Courtyard rooms a night.\nNot checked: Rate Check (owner said skip) and Excel import/export.",
+  "shots": [
+   "reports/Contract-Validation/shots/k250-group-copied.png",
+   "reports/Contract-Validation/shots/k250-group-filled.png",
+   "reports/Contract-Validation/shots/k250-rooms-popover.png"
+  ]
+ }
+]
