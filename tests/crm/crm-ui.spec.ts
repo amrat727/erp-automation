@@ -24,7 +24,9 @@ test.describe('Enquiries', () => {
     await page.locator('nav, aside').first().getByRole('button', { name: 'Enquiries', exact: true }).click({ timeout: 90_000 });
     await expect(page).toHaveURL(/\/enquiries$/);
     // 10 Dec: "New enquiry" is now "Add Enquiry"; the search box and the Source / Assigned to / Follow-up filters were replaced by one "Agent" filter
-    for (const b of ['Add Enquiry', 'Audit History', 'Columns']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+    // 24 Dec: the Columns button now says how many are hidden ("Columns, 3 hidden")
+    for (const b of ['Add Enquiry', 'Audit History']) await expect(visible(page.getByRole('button', { name: b, exact: true })), b).toBeVisible();
+    await expect(visible(page.getByRole('button', { name: /^Columns/ })), 'Columns').toBeVisible();
     await expect(page.locator('main').getByRole('combobox', { name: 'Agent' })).toBeVisible();
   });
 

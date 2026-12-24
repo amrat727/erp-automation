@@ -172,6 +172,13 @@ export class MasterListPage {
   }
 }
 
+/*
+ * Writes the app sends by itself that are NOT ERP data: still blocked (never reach the server),
+ * but not counted as "the test tried to save".
+ * 24 Dec 2026: the AI assistant ("Ask Cabin Crew") sends PUT /ai/history when a screen opens.
+ */
+const NOT_DATA_WRITES = /\/ai\/history(\?|$)/;
+
 /** Block every save/update/delete request -> the test can NEVER change data. */
 export async function blockWrites(page: Page, allow?: RegExp): Promise<string[]> {
   const blocked: string[] = [];
@@ -179,7 +186,7 @@ export async function blockWrites(page: Page, allow?: RegExp): Promise<string[]>
     const r = route.request();
     // `allow` = read-only POSTs that save nothing (e.g. the contract "rate-quote" price check)
     if (['POST', 'PUT', 'DELETE', 'PATCH'].includes(r.method()) && !/negotiate|\/auth\//.test(r.url()) && !(allow && allow.test(r.url()))) {
-      blocked.push(`${r.method()} ${r.url()}`);
+      if (!NOT_DATA_WRITES.test(r.url())) blocked.push(`${r.method()} ${r.url()}`);
       return route.abort();
     }
     return route.continue();

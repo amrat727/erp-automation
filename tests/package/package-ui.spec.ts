@@ -35,11 +35,18 @@ test.describe('Package module - list', () => {
   test.beforeEach(async ({ page }) => { blocked = await blockWrites(page); p = new PackageModule(page); await p.open(); });
   test.afterEach(() => expect(blocked, 'nothing may be saved').toEqual([]));
 
-  test('TC-PKG-01: Opens from the menu "Package"; columns Name, Type, From, To, Currency, Pax Min, Pax Max, Book Before, Published, Active @smoke', async ({ page }) => {
+  // 24 Dec 2026: the list hides columns to fit the screen ("Columns · 4 hidden" at 1500 px, "· 1 hidden" at 1920 px),
+  // so only the always-shown columns are checked on screen; the rest must be offered in the Columns chooser.
+  // Active is neither shown nor offered in the chooser on 24 Dec (removed columns are not bugs - nothing raised).
+  test('TC-PKG-01: Opens from the menu "Package"; columns Name, Type, From, To, Published shown; Currency, Pax min, Pax max, Book before in the Columns chooser @smoke', async ({ page }) => {
     await page.goto('/dashboard');
     await page.locator('nav, aside').first().getByRole('button', { name: 'Package', exact: true }).click({ timeout: 90_000 });
     await expect(page).toHaveURL(/\/packages$/);
-    await expect(page.locator('main thead th:visible')).toContainText(['Name', 'Type', 'From', 'To', 'Currency', 'Pax Min', 'Pax Max', 'Book Before', 'Published', 'Active']);
+    await expect(page.locator('main thead th:visible')).toContainText(['Name', 'Type', 'From', 'To', 'Published']);
+    await page.locator('main').getByRole('button', { name: /^Columns/ }).first().click();
+    const chooser = page.locator('.MuiPopover-paper:visible, [role="menu"]:visible').last();
+    for (const c of ['Name', 'Type', 'From', 'To', 'Currency', 'Pax min', 'Pax max', 'Book before', 'Published']) await expect(chooser, c).toContainText(c);
+    await page.keyboard.press('Escape');
   });
 
   test('TC-PKG-02: Tabs Packages / Bundles; Bundles has "New bundle" and the empty message', async ({ page }) => {

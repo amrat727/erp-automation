@@ -22,13 +22,14 @@ test.describe('Portal CMS', () => {
   let blocked: string[];
   test.beforeEach(async ({ page }) => { blocked = await blockWrites(page); });
 
-  test('TC-CMS-01: Menu Portal CMS lists its 11 screens; Overview shows what agents see, what needs attention and the content areas @smoke', async ({ page }) => {
+  // 24 Dec 2026: the menu "Portal CMS" is now "Content Studio" (same /portal-cms/* addresses) and has a 12th screen, Branding
+  test('TC-CMS-01: Menu Content Studio lists its 12 screens; Overview shows what agents see, what needs attention and the content areas @smoke', async ({ page }) => {
     await page.goto('/dashboard');
     const nav = page.locator('nav, aside').first();
-    await nav.getByRole('button', { name: 'Portal CMS', exact: true }).click({ timeout: 90_000 });
-    for (const s of ['Overview', 'Sponsored Offers', 'Deal Cards', 'Login Slider', 'Listing Layout', 'Package Options', 'Documents', 'Checkout Fields', 'Email Templates', 'Scheduler', 'Storefront'])
+    await nav.getByRole('button', { name: 'Content Studio', exact: true }).click({ timeout: 90_000 });
+    for (const s of ['Overview', 'Sponsored Offers', 'Deal Cards', 'Login Slider', 'Branding', 'Listing Layout', 'Package Options', 'Documents', 'Checkout Fields', 'Email Templates', 'Scheduler', 'Storefront'])
       await expect(nav.getByRole('button', { name: s, exact: true }), s).toBeVisible();
-    await go(page, '/portal-cms/overview', /^Portal CMS/);
+    await go(page, '/portal-cms/overview', /^Content Studio/);
     for (const h of ['What agents see now', 'Needs attention', 'Content areas']) await expect(page.getByRole('heading', { name: h }).first(), h).toBeVisible();
   });
 

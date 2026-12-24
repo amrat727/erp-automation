@@ -26,9 +26,10 @@ test.describe('Journals', () => {
     return dlg;
   };
 
-  test('TC-JRN-01: Opens from menu Core > Accounts > Transactions > Journals @smoke', async ({ page }) => {
+  // 24 Dec 2026: Accounts moved out of Core into the top-level menu "Finance"
+  test('TC-JRN-01: Opens from menu Finance > Transactions > Journals @smoke', async ({ page }) => {
     await page.goto('/dashboard');
-    for (const b of ['Core', 'Accounts', 'Transactions', 'Journals']) await page.getByRole('button', { name: b, exact: true }).click({ timeout: 60_000 });
+    for (const b of ['Finance', 'Transactions', 'Journals']) await page.getByRole('button', { name: b, exact: true }).click({ timeout: 60_000 });
     await expect(page).toHaveURL(/\/journals$/);
     await expect(page.getByRole('heading', { name: 'Journals' })).toBeVisible({ timeout: 60_000 });
   });
@@ -333,7 +334,7 @@ test.describe('Supplier Invoices', () => {
 // ======================= REFUND PAYOUTS =======================
 test('TC-REF-01: Refund Payouts page shows content (list or empty message), not a blank page', async ({ page }) => {
   await page.goto('/dashboard');
-  for (const b of ['Core', 'Accounts', 'Transactions', 'Refund Payouts']) await page.getByRole('button', { name: b, exact: true }).click({ timeout: 60_000 });
+  for (const b of ['Finance', 'Transactions', 'Refund Payouts']) await page.getByRole('button', { name: b, exact: true }).click({ timeout: 60_000 });   // 24 Dec: Accounts moved to "Finance"
   await expect(page).toHaveURL(/\/refundpayouts$/);
   await page.waitForTimeout(10_000);                                 // give the slow server time
   const body = (await page.locator('main').innerText()).replace(/Nexgenpilot © \d{4}\. All rights reserved\.|v\d+\.\d+\.\d+/g, '').trim();

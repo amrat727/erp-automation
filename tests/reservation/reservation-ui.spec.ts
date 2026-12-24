@@ -57,9 +57,11 @@ test.describe('Reservation - list', () => {
     await page.goto('/dashboard');
     await page.locator('nav, aside').first().getByRole('button', { name: 'Reservation', exact: true }).click({ timeout: 90_000 });
     await expect(page).toHaveURL(/\/reservations$/);
-    for (const b of ['All', 'Arriving Today', 'Arriving in 7 Days', 'Travelling Now', 'Storefront', 'Add Reservation', 'Audit History', 'Columns'])
+    for (const b of ['All', 'Arriving Today', 'Arriving in 7 Days', 'Travelling Now', 'Storefront', 'Add Reservation', 'Audit History'])
       await expect(visible(page.locator('main').getByRole('button', { name: b, exact: true })), b).toBeVisible({ timeout: 60_000 });
     await expect(visible(page.locator('main').getByRole('button', { name: /^Amendment Requests/ }))).toBeVisible();
+    // 24 Dec: the Columns button now says how many are hidden ("Columns, 3 hidden")
+    await expect(visible(page.locator('main').getByRole('button', { name: /^Columns/ })), 'Columns').toBeVisible();
   });
 
   test('TC-RES-02: Columns Ref, Name, Status, Products, Arrival, Departure, Agent, Type, Currency, Active (Columns menu offers the same)', async ({ page }) => {
