@@ -1,0 +1,22 @@
+{
+  "lane": "Fork 3 - stacked pricing P1-P8 (27 Dec 2026)",
+  "hotel": { "supplier": 603, "name": "Al Ras Heritage Inn", "contract": 236, "rooms": { "Superior 230": "AED 100/night dbl", "Deluxe 231": "AED 150/night dbl" }, "allotment": 52 },
+  "priceRules": [
+    { "id": 24, "code": "HTL-AGH-APR10", "agent": 807, "type": "Percentage 10", "validity": "01-14 Apr 2027", "row": "P1", "state": "DELETED (204) 27 Dec" },
+    { "id": 25, "code": "HTL-BLT-APR10", "agent": 832, "type": "Percentage 10", "validity": "01-14 Apr 2027", "row": "P7 (USD agent)", "state": "DELETED (204) right after the search" },
+    { "id": 27, "code": "HTL-AGH-FIX15", "agent": 807, "type": "Amount 15 (AED)", "validity": "01-14 Apr 2027", "row": "P5", "state": "DELETED (204) 27 Dec" }
+  ],
+  "bookings": [
+    { "reservation": "000854", "id": 854, "confirmation": "PH261226-J34AS4", "checkout": "chk_98", "payment": "ldg_211", "agent": "AG-00807 (worked as by Sahil)", "guests": "Mr Arjun Nair, Mrs Kavya Nair", "ref": "AGH-NAIR-APR27", "stay": "5-7 Apr 2027 Superior BB", "price": "AED 220", "service": 611,
+      "cancel": "portal cancel failed (PB2B-102 repro, AMD-78 Failed) -> cancelled in ERP header status; refund AED 220 to credit line, charge 0", "state": "CANCELLED" }
+  ],
+  "agent807Changes": {
+    "markets": "[] -> [90 Indian Subcontinent] -> RESTORED [] (API marketIds [] / allotmentMarketIds [])",
+    "portalAccess": "apiAccessEnabled false -> true -> RESTORED false",
+    "onBehalf": "Sahil Chauhan (761) added as delegate id 20 -> RESTORED (delegates [])"
+  },
+  "markups": "none saved - PUT /markup refused 403 on_behalf_blocked; GET /markup = []",
+  "subAgent": "not created - Add Sub-Agent requires Sign-in ID + Password (credential): left to the user",
+  "jira": ["KAN-516", "PB2B-107", "PB2B-102 (reproduced, existing)"],
+  "notTouched": "rule 26 HTL-BLT-EASTER10 (fork 4), agents 832/761/819 settings, bookings 849-853/855-859"
+}

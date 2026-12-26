@@ -1,0 +1,114 @@
+# Setup combination matrix: result (27 Dec 2026)
+
+**Why:** on the 27 Dec voice call the user pointed out that every module had been tested on its own, never as a whole chain. This run builds that chain on a fresh hotel and crosses the setups:
+
+Supplier → rooms → contract → allotment → agent → add-ons / promotions / price rules → booking on B2B and ERP.
+
+Everything was set up through the ERP screens, and the result checked where a user sees it: the B2B portal, the ERP Product Search, the reservation and the documents.
+
+**Data (DMC, realistic):** hotel **Al Ras Heritage Inn** (supplier 603, DXB-196, Deira) with these records:
+
+| Record | What it is |
+|---|---|
+| Room 230 | Superior Room |
+| Room 231 | Deluxe Creek View Room |
+| Contract 236 | All markets, 1 Mar–30 Apr 2027 |
+| Contract 237 | May, Indian Subcontinent only |
+| Contract 238 | June, GCC only |
+| Contract 239 | July, left in Draft on purpose |
+| Allotments 52–55 | One per contract |
+
+**How:** the work ran in 6 lanes: the main session plus 5 parallel agents, each with its own stay dates and its own B2B agent. Details for each lane are in the results-*.md files next to this one.
+
+## Totals
+
+| Group | Rows | Pass | Fail | Blocked / skipped | File |
+|---|---|---|---|---|---|
+| Base (U1, U2, C1–C3, C8, C11, R search) | 10 | 10 (C1–C3 only because the default guest nationality matched; see PB2B-110) | 0 | 0 | results-base.md |
+| Markets C1–C13 | 15 | 7 | 8 (one root cause) | – | results-markets.md |
+| On request / Blocked R1–R9 | 9 | 6 + 1 partly | 2 (R1 partly, R3) | – | results-onrequest.md |
+| Stacked pricing P1–P8 | 8 | 3 (P1 price, P6, P7) | P1 breakdown | P2–P4 blocked, P8 skipped | results-pricing.md |
+| Promotions PR1–PR10 | 11 | 5 | 4 + 2 owner questions | – | results-promotions.md |
+| Add-ons A1–A8 + UI X1–X3 | 11 | 8 | 2 UI | A6 infant part | results-addons-ui.md |
+
+C11 (supplier Blocked) was run in the main session: hidden on B2B and in the ERP Product Search while Blocked, back as soon as it was Approved again. **PASS.**
+
+## What is broken (biggest first)
+
+1. **Agent markets are ignored** (PB2B-110, KAN-520, High). B2B and the ERP Product Search take the market only from the guest nationality. The Markets / Allotment markets on the agent's Access tab do nothing. So a GCC agent sees India-only contracts, and an agent with no markets sees everything. This is the same root cause as PB2B-70.
+2. **On request flow is not safe** (KAN-515 Highest, KAN-519 Highest, PB2B-103/104, KAN-514, PB2B-105):
+   - When the hotel declines, the reservation stays On Request and the agent's credit is kept.
+   - Cancelling an On request booking gives no credit back.
+   - B2B shows no "On request" label before booking, hands out a voucher, and e-mails "Booking confirmed" before the hotel confirms.
+   - The agent gets no notice when the hotel confirms or declines.
+3. **The reservation doesn't show WHICH rule, markup or promotion applied** (KAN-516 High, KAN-517, KAN-526, KAN-521):
+   - The price is right, but the price rule isn't named and the markup is saved as 0.
+   - Of two stacked promotions, only one ID is kept, with no type or %.
+   - A date change keeps the old promotion ID.
+   - Free items from a promotion (transfer, extras) are lost after booking.
+4. **Promotion stacking is the wrong way round:** "Non-cumulative" gives 85.50 and "Cumulative" gives 85.00. The B2B "was" price is wrong with promotions plus a price rule (PB2B-108). The tooltip doesn't explain the choice (KAN-518).
+5. **Smaller items:**
+   - "Once per stay" extras are shown as "per room" (KAN-522).
+   - The credit note has no add-ons (KAN-523).
+   - The extras total on B2B is 1 cent off (PB2B-111).
+   - Blocking a room mid-search gives the message "price expired" (PB2B-106).
+   - Cancelled bookings give a voucher again (PB2B-109, a return of PB2B-28).
+   - Markup page while working as an agent (PB2B-107).
+   - Two column-width problems at 1366 (KAN-524, KAN-525).
+
+**Fixed and confirmed on retest:** KAN-240 (On request now shown on B2B), KAN-412 (add-ons on the documents), KAN-410 (extras changes audited). Comments were added to those tickets.
+
+## Jira raised in this run (label `setup-matrix`): 22
+
+- **KAN:** 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526
+- **PB2B:** 103, 104, 105, 106, 107, 108, 109, 110, 111
+- **Comments on existing tickets:** KAN-240, KAN-393, KAN-410, KAN-412, KAN-516, PB2B-87, PB2B-88, PB2B-89, PB2B-102
+
+## Owner questions
+
+1. **Markets:** should the agent's Markets decide the rates, or the guest nationality? (The bugs follow the 18 Dec rule: agent Markets.)
+2. May an allotment be linked to a Draft contract? (The screen allows it.)
+3. When a hotel declines an On request booking, should the ERP user pick Failed or Cancelled? Should the reservation then close by itself?
+4. Should confirming an On request booking use a room from the allotment? (Today it uses none.)
+5. Should the agent's credit be charged before the hotel confirms an On request room?
+6. **Markup order:** price rule → agent markup → sub-agent markup. Should each go on top of the last (100 → 133.10) or each on the base price (130)?
+7. Should a fixed-amount price rule be added per night or per stay? (Today: once per stay.)
+8. Should staff "working as" an agent be able to cancel that agent's bookings and set its markups?
+9. Which promotion stacking setting should give 10% + 5% = 85 (15% off)?
+10. **Stay 3 Pay 2 + 10%:** free night first (180) or both on the full price (170)?
+11. Should promotions come off the cost before the price rule is added? (That is what happens today.)
+12. Should a room with 0 infants in its occupancy still accept one baby?
+13. Is the checkout wording "9 traveller details to fill" (for 2 adults) intended?
+
+## For the user (not Jira)
+
+- **To finish P2–P4 (markup on markup on markup):**
+  1. Give **Arabian Gulf Holidays LLC (807)** a B2B portal login.
+  2. Create one **sub-agent** under it. You set the passwords.
+
+  The portal only accepts markups from the agent's own login, so "working as" the agent can't save one.
+- **Booking 000850 (Iyer)** is stuck On Request and holds **USD 40.84** on Blue Lagoon's credit until KAN-515 is fixed. It can't be cancelled anywhere today.
+- **Missing fields:**
+  - The Change Status dialog has no field for the hotel's confirmation number.
+  - The B2B booking page names the add-ons but not their prices.
+  - Extras have no supplier cost (already told 23 Dec).
+
+## Clean-up (confirmed through the API)
+
+- **Bookings:** all cancelled and refunded except 000850 (see above). 000849 and 000851 were cancelled without a credit refund (KAN-519).
+- **Rooms and agents:** allotment 52 is back to its starting days. Agents 807 and 819 are back to their starting setup. Blue Lagoon (832) and Sahil (761) were never changed.
+- **Price rules:** list empty.
+- **Promotions:** 65–78 are in Draft.
+- **Extras and add-ons:** extras removed from supplier 603. Core add-ons 55–57 kept as master data.
+- **Contracts:** 236–238 approved, 239 Draft, and the stray child band removed from 237–239.
+- **Kept on purpose** as realistic matrix data: the hotel, rooms, contracts, allotments and promotions (Draft).
+
+## Files
+
+- SCENARIOS.md: the full matrix
+- results-*.md: one per group
+- records*.json: everything created
+- shots/: screenshots, not committed, because they show agent and booking details
+- **Scripts:**
+  - erp-automation/scripts/setup-matrix/
+  - b2b-automation/scratch/mx27/

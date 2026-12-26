@@ -1,0 +1,7 @@
+{"note":"Found on DMC, 27 Dec 2026, setup-matrix validation (fork 5: supplier add-ons), B2B portal as Blue Lagoon Travels (AG-00832, Work as Another Agent). Supplier Al Ras Heritage Inn (603), stay 25-27 Apr 2027.",
+"bugs":[
+{"id":"MX-A-03","priority":"Low","labels":["setup-matrix","supplier-extras","pricing"],
+"summary":"Extras panel \"Price with extras\" is 1 cent higher than the room price shown after Apply and charged at checkout ($291.36 vs $291.35; $250.52 vs $250.51)",
+"description":"Screen: B2B > Hotels > Dubai 25-27 Apr 2027, 2 adults > Al Ras Heritage Inn > Deluxe Creek View Room > Add extras.\nSteps: 1) Room price $217.84 (includes the mandatory Dhow Creek Dinner Cruise). 2) Add extras: tick Airport Transfer (+ $32.68) and Early Check-in (+ $40.84). 3) Read \"Price with extras\", press Apply, read the room price, go to checkout.\nExpected: one price everywhere.\nActual: panel says \"Price with extras $ 291.36\" (217.84 + 32.68 + 40.84); after Apply the room shows $ 291.35 and checkout and the booking (000852) charge $ 291.35. With only the transfer: panel $ 250.52, room and checkout $ 250.51. The panel adds rounded USD parts, the room converts the AED total once (AED 1,070 / 920). Small, but the agent sees two different totals for the same choice.",
+"shots":["reports/Setup-Matrix-Validation/shots/X-b2b-1366-extras-picked.png","reports/Setup-Matrix-Validation/shots/X-b2b-1366-checkout.png"]}
+]}

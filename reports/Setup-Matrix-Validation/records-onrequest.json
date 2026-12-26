@@ -1,0 +1,18 @@
+{
+  "fork": "2 - On request / Blocked (R1-R9)",
+  "date": "2026-12-27",
+  "agent": "AG-00832 Blue Lagoon Travels (Work as Another Agent from Sahil)",
+  "hotel": "Al Ras Heritage Inn - supplier 603, contract 236, allotment 52 (Deluxe 231, Superior 230)",
+  "bookings": [
+    { "row": "R1/R2", "booking": "000849", "reservation": 849, "conf": "PH261226-89G52T", "guests": "Mr Arjun Kapoor / Mrs Neha Kapoor", "room": "Deluxe 10-12 Mar 2027", "amount": "USD 81.69", "path": "On Request -> Confirmed (supplier) -> Cancelled", "final": "Cancelled; B2B shows 'Nothing was charged' + 'Payment due $81.69' (KAN-519)" },
+    { "row": "R3", "booking": "000850", "reservation": 850, "conf": "PH261226-FZ4Q6E", "guests": "Mr Vikram Iyer / Mrs Lakshmi Iyer", "room": "Deluxe 11-12 Mar 2027", "amount": "USD 40.84", "path": "On Request -> line Failed (supplier declined)", "final": "STUCK: reservation On Request, line Failed; ERP offers only Failed/Pending, B2B cancel buttons disabled; USD 40.84 still on credit (KAN-515)" },
+    { "row": "R4", "booking": "000851", "reservation": 851, "conf": "PH261226-KPY5NV", "guests": "Mr Rahul Nair / Mrs Anita Nair", "room": "Deluxe 9-12 Mar 2027 (9 open, 10-11 on request)", "amount": "USD 122.53", "path": "On Request -> Cancelled", "final": "Cancelled; no credit refund shown (KAN-519)" },
+    { "row": "R8", "booking": "000853", "reservation": 853, "conf": "PH261226-DZJUQZ", "guests": "Mr Sandeep Rao / Mrs Kavya Rao", "room": "Deluxe 22-23 Mar 2027", "amount": "USD 40.84", "path": "Confirmed -> stayed Confirmed through block -> Cancelled", "final": "Cancelled, USD 40.84 refunded to credit line, credit note issued" },
+    { "row": "R7 (accidental, 1st run)", "booking": "000855", "reservation": 855, "conf": "PH261226-R4KL3Y", "guests": "Mr Manish Joshi / Mrs Pooja Joshi", "room": "Deluxe 21-23 Mar 2027", "amount": "USD 81.69", "path": "Confirmed (block not applied - ERP session expired) -> Cancelled", "final": "Cancelled, USD 81.69 refunded to credit line" }
+  ],
+  "allotmentEdits": [
+    { "row": "R7", "range": "Deluxe 05-06 Mar 2027", "set": "Stop sale", "restoredBy": "R9 unblock (units 3, sale none)", "verified": "API: max 3, bal 3, not blocked" },
+    { "row": "R8", "range": "Deluxe 21-23 Mar 2027", "set": "Stop sale", "restoredBy": "R9 unblock (units 3, sale none)", "verified": "API: max 3, consumption kept while bookings live, bal 3 after cancels" }
+  ],
+  "allotmentFinalCheck": "API 27 Dec: 1-24 Mar 2027 identical to original - Superior 6/6 every day; Deluxe 3/3 except 10-12 On request (0), 15-17 Stop sale, 20 Mar no day; consumed 0 everywhere"
+}
