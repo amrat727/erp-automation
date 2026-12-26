@@ -10,7 +10,7 @@ Plan: [scenarios.md](scenarios.md). Details: findings-A.md, findings-BC.md, find
 - **Big problem 1:** the ERP back office (Product Search) ignores price rules for hotels. Bastakiya shows 420 with margin 0, but Simulate says 462 (KAN-492, High).
 - **Big problem 2:** if you change a rule's value (10% to 12%), Audit History does not record it (KAN-498, High).
 - The B2B portal works well: percent, amount, commission, rounding, filters, dates and priority all gave the right price.
-- **Verdict:** the screen and the portal mostly work. It is not ready for real use until the back office applies the rules and value changes are audited. 22 bugs raised (21 KAN + 1 PB2B).
+- **Verdict:** the screen and the portal mostly work. It is not ready for real use until the back office applies the rules and value changes are audited. 23 bugs raised (22 KAN + 1 PB2B).
 
 ## 2. Coverage
 
@@ -30,7 +30,7 @@ Plan: [scenarios.md](scenarios.md). Details: findings-A.md, findings-BC.md, find
 - The list opens, sorts, pages and has Edit / Delete / Audit History on each row.
 - A rule saves, and opening it again shows exactly what was typed.
 - Edit, switch off and switch on all save correctly.
-- Delete on screen asks for a clear confirmation and removes the rule.
+- Delete on screen removes the rule - but deleting is not allowed in Pilot (deactivate only), so this is bug KAN-513.
 - Audit History records Created, Inactivated, Reactivated and Removed, with user and time.
 - Many bad inputs are refused with a clear message: 1000%, Booked from after until, min above max, negative min, duplicate code, bad code characters, priority -1.
 - HTML in the description is shown as plain text (safe).
@@ -68,6 +68,7 @@ Plan: [scenarios.md](scenarios.md). Details: findings-A.md, findings-BC.md, find
 | KAN-510 | Low | Simulate without agent: "Something went wrong" toast, field not marked |
 | KAN-511 | Low | Simulate dialog doesn't match the form (city free text, "None" vs "Any", button place) |
 | KAN-512 | Low | Type dropdown has no accessible label |
+| KAN-513 | **High** | Price rules can be deleted; the system rule is deactivate only |
 | PB2B-102 | Medium | Portal cancel while "Working as" an agent: promised "Cancelled now", then fails (AMD-73 Failed) |
 
 Activities in the ERP: same problem as KAN-492, followed in the KAN-194 retest.
