@@ -1,0 +1,32 @@
+[
+ {
+  "result": "new", "priority": "High", "epic": "KAN-12", "labels": ["package", "pricing", "margin"],
+  "summary": "Contracted package is sold at contract cost - no markup, margin AED 0.00 (agent booking 000839: cost 2,788.80 = sell 2,788.80; ERP booking 000831: cost 1,331.40 = sell)",
+  "description": "Found on DMC, 26 Dec 2026, Package retest.\nSteps: 1. Package 90 'Dubai City & Desert Explorer 3 Nights - March 2027' (Contracted, 'Pricing: From contracts at search'). 2. Agent Sahil Chauhan books it on the agent portal for 17-20 Mar 2027, 2 adults, Heritage Suite upgrade: AED 2,788.80 -> reservation 000839. 3. ERP > Reservation 000839 > Summary.\nActual: Summary shows 'Margin AED 0.00 - 0.0% of sell'. Every line is saved with sell = cost and markup 0: Heritage Suite 2,126.25 / 2,126.25, private sedan 189.00 / 189.00, city tour 199.50 / 199.50, desert safari 274.05 / 274.05. The agent pays exactly the net contract price.\nThe same happens in the ERP: reservation 000831 made From a Package 105 (Contracted, Rove Downtown) has Rover Room 882 / 882, transfer 115.50 / 115.50, Burj Khalifa 333.90 / 333.90 - margin 0.\nThe same products added by hand get a margin: reservation 000836 private sedan cost 189.00, sell 315.09; quote QT-000234 Courtyard Room cost 1,855.56, sell 2,818.76.\nExpected: a Contracted package is priced from the contract cost plus the company's price rules / agent markup, like the same products sold on their own. The company should not sell packages at zero margin.\nRecords: 000839, 000831 (packages 90, 105). Related: KAN-299 (Static fixed price, fixed), KAN-233 (B2B hotel cost = sell).",
+  "shots": ["reports/Package-Validation/26dec/shots/r6-839-summary.png", "reports/Package-Validation/26dec/shots/r6-839-itinerary.png"]
+ },
+ {
+  "result": "new", "priority": "Medium", "epic": "KAN-12", "labels": ["package", "documents", "b2b"],
+  "summary": "Package booked by an agent: Booking confirmation prints the price of every service and no package line, although package 90 is set to 'Show product prices: No - package total only'",
+  "description": "Found on DMC, 26 Dec 2026, Package retest.\nSteps: 1. Package 90 (Contracted), Agent booking: 'Show product prices: No - package total only'. 2. Agent Sahil Chauhan books it on the agent portal -> reservation 000839. 3. ERP > 000839 > Documents > Booking confirmation > View.\nActual: CNF-000839 lists the four services with their own amounts (transfer AED 189.00, Heritage Suite 2,126.25, city tour 199.50, desert safari 274.05) and does not name the package at all.\nFor a package reservation made in the ERP this was fixed (KAN-398): CNF-000836 shows one line 'Old Dubai Heritage Escape 3 Nights - April 2027 x 3 guests AED 4,350.00' and the services as 'Included'.\nExpected: the same package line and 'Included' services for a package booked on the agent portal.\nRecords: 000839 (agent portal), compare 000836 (ERP).",
+  "shots": ["reports/Package-Validation/26dec/shots/p3-r26-839-Booking_confirmation.png", "reports/Package-Validation/26dec/shots/p3-r26-836-Booking_confirmation.png"]
+ },
+ {
+  "result": "new", "priority": "Medium", "epic": "KAN-12", "labels": ["package", "documents", "vat", "b2b"],
+  "summary": "Package booked by an agent: Booking confirmation shows Tax AED 22.55 - the hotel's VAT (101.25) and the transfer's VAT (9.00) are left out",
+  "description": "Found on DMC, 26 Dec 2026, Package retest.\nSteps: agent Sahil Chauhan books package 90 on the agent portal -> reservation 000839 (Heritage Suite 3 nights AED 2,126.25 incl. taxes 101.25; private sedan AED 189.00 = 180 + 5% VAT; city tour 199.50; desert safari 274.05). ERP > Documents > Booking confirmation.\nActual: 'Subtotal AED 2,766.25, Tax AED 22.55, Total AED 2,788.80'. 22.55 is only the VAT inside the two tours (9.50 + 13.05). The hotel and transfer lines are saved with sell tax 0, although the booked hotel rate says 'taxes 101.25' and 'Rates are net... 5% VAT is charged on top'.\nExpected: Tax about AED 132.80 (22.55 + 101.25 + 9.00) and the matching subtotal; the hotel and transfer lines keep their VAT.\nRecord: 000839.",
+  "shots": ["reports/Package-Validation/26dec/shots/p3-r26-839-Booking_confirmation.png"]
+ },
+ {
+  "result": "new", "priority": "Low", "epic": "KAN-12", "labels": ["package", "upgrades", "excursion"],
+  "summary": "Package excursion upgrade list offers 107 attractions from Abu Dhabi, Sharjah and Ras Al Khaimah (Ferrari World, SeaWorld Yas, Ice Land...) for a Burj Khalifa ticket in a Dubai-only package - and no other Burj Khalifa ticket",
+  "description": "Found on DMC, 26 Dec 2026, Package retest (KAN-402 covers the same problem for transfers).\nSteps: Package 105 'Dubai Stopover 2 Nights - Rove Downtown' (city Dubai only) > Upgrades > Excursion 'Burj Khalifa At the Top - Levels 124 & 125 (Non-prime hours)' > Upgrade products.\nActual: the list has 107 theme-park tickets: Ferrari World Abu Dhabi (7), Warner Bros. World Abu Dhabi, SeaWorld Yas Island, Yas Waterworld, Louvre Abu Dhabi, Al Montazah Parks Sharjah, Ice Land Water Park Ras Al Khaimah, annual passes, private cabanas... None of them is a Burj Khalifa ticket (prime hours / level 148), which is what an agent would upgrade to.\nExpected: like the tooltip says ('the same supplier's better rooms, vehicles or tickets'), only better tickets of the same product / supplier in the package's cities.\nRecord: package 105.",
+  "shots": ["reports/Package-Validation/26dec/shots/r1-105-upgrades.png"]
+ },
+ {
+  "result": "new", "priority": "Low", "epic": "KAN-12", "labels": ["package", "tooltip"],
+  "summary": "Package: 8 fields have no (i) tooltip - Cities, Base price, Price basis, Upload Images (Add / Edit Package), Upgrade rooms, Upgrade products (Upgrades), City, Partner (Alternates)",
+  "description": "Found on DMC, 26 Dec 2026, Package retest. Every other field on the Package screens has an (i) (29 on Add Package, 23 on Edit, 5 on the list).\nMissing:\n- Add Package and Edit Package: Cities, Base price, Price basis, Upload Images.\n- Package > Upgrades: Upgrade rooms, Upgrade products (only 'Meal plan upgrades' has one).\n- Package > Alternates: City, Partner.\nBase price and Price basis especially need one: it is not said whether the price includes VAT, or what 'per package' means for the number of travellers.\nRecords: packages 104, 105.",
+  "shots": ["reports/Package-Validation/26dec/shots/r7-add-form.png", "reports/Package-Validation/26dec/shots/r1-105-upgrades.png"]
+ }
+]

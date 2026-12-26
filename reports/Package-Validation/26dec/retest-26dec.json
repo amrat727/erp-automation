@@ -1,0 +1,144 @@
+[
+ {
+  "key": "KAN-301",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): package list at 1366 px and 1920 px - every name is shown in full (e.g. 'Dubai Marina Getaway 4 Nights - Eid Holidays 2027 (Premium)'), city and nights next to it. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r1-list-1366.png"
+  ]
+ },
+ {
+  "key": "KAN-302",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): new reservation 000836 From a Package 104, 2 adults + 1 child - the hotel is kept (Courtyard Room, 1 x Triple, BB) with transfer, city tour and dhow cruise. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r8-836-itinerary-1920.png"
+  ]
+ },
+ {
+  "key": "KAN-398",
+  "result": "reopen",
+  "comment": "Retest 26 Dec 2026 (DMC): PART FIXED. Booking confirmation is fixed - CNF-000836 (new reservation from Static package 104, 'package total only') shows one line 'Old Dubai Heritage Escape 3 Nights - April 2027 x 3 guests AED 4,350.00' and every service as 'Included'. Still wrong: the Agent invoice and the Customer invoice of 000836 list every service with its own price (Courtyard Room AED 2,783.30, transfer 315.09, city tour 455.13, dhow cruise 796.48); the ticket asked for the agent invoice to show the package line too. A package booked on the agent portal (000839) also shows per-service prices on its confirmation - raised as KAN-463.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/p3-r26-836-Booking_confirmation.png",
+   "reports/Package-Validation/26dec/shots/p3-r26-836inv-Agent_invoice.png",
+   "reports/Package-Validation/26dec/shots/p3-r26-836inv-Customer_invoice.png"
+  ]
+ },
+ {
+  "key": "KAN-399",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): new quote QT-000234 for 3 adults, Add Package 104 - hotel '3A · 1 room' Triple at cost AED 1,855.56; total cost 2,863.56, sell 4,350.00 (fixed price), margin 1,486.44 (34%). Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/p7-q234-after.png"
+  ]
+ },
+ {
+  "key": "KAN-400",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): reservation 000836 (2 adults + 1 child) - voucher 'Courtyard Room · 1 x Triple' and LPO-000836-586 'Occupancy Triple', with the note '2 adult(s) pay the Double rate; the child(ren) are charged by the child policy'. Same room type everywhere. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/p3-r26-836-LPO_purchase_order_.png"
+  ]
+ },
+ {
+  "key": "KAN-401",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): package 105 - added transfer upgrade and alternate hotel Creekside Heritage Hotel. Audit History now shows 'Amrat updated service DXB Airport to Downtown / Marina Hotels - Seat in Coach - Upgrade products' and 'Amrat created alternate Creekside Heritage Hotel' (category, city, package, supplier). Fixed. Note: the upgrade entry shows ids '97 -> 95' instead of product names - added to KAN-273.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r3-audit.png"
+  ]
+ },
+ {
+  "key": "KAN-273",
+  "result": "reopen",
+  "comment": "Retest 26 Dec 2026 (DMC), Package part: cancellation rules are now readable ('30-15 days before: 25%, 14-7 days before: 50%, 6-0 days before: 100%' -> '20%'), good. Still raw: package 105 > Upgrades change is logged as 'Upgrade products 97 -> 95' - product ids instead of names (95 = 'DXB Airport to Dubai Hotel - Private Sedan'). Also the create entry of Contracted package 105 says 'Pricing type: Dynamic' - an internal value that clashes with the package type 'Dynamic'. Old entries (23 Dec) still show 'PackageCancellationRule, PackageCancellationRule'.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r3-audit.png"
+  ]
+ },
+ {
+  "key": "KAN-402",
+  "result": "reopen",
+  "comment": "Retest 26 Dec 2026 (DMC): package 105 > Upgrades > transfer 'DXB Airport to Downtown / Marina Hotels - Seat in Coach' > Upgrade products. 'AUH Airport to Abu Dhabi Hotel' is gone, but 'Dubai Hotel to Abu Dhabi Hotel - Private Sedan' (another route, from a hotel to another emirate) is still offered next to 'DXB Airport to Dubai Hotel - Private Sedan / Private Van'. The excursion list has the same problem - raised as KAN-465.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r2-105-transfer-options.png"
+  ]
+ },
+ {
+  "key": "KAN-403",
+  "result": "reopen",
+  "comment": "Retest 26 Dec 2026 (DMC): reservation 000836 Itinerary at 1500 px - Product / Room is readable now (Courtyard Room), but MEAL · RATE (1068-1164 px) and COST · AED (1164-1288 px) are now underneath the sticky SELL · AED and STATUS columns: the meal plan and the cost cannot be seen without scrolling the grid sideways. Partner and product of the other lines are cut ('Bastakiya Courty...', 'DXB Airport to D...'). At 1920 px all columns show.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r8-836-itinerary-1500.png",
+   "reports/Package-Validation/26dec/shots/r8-836-itinerary-1920.png"
+  ]
+ },
+ {
+  "key": "PB2B-72",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): agent booked package 90 on the portal -> ERP reservation 000839. Transfer line has pick-up 'DXB Terminal 3', drop-off 'Bastakiya Courtyard Hotel', time 15:15, flight AI 995, as typed at checkout. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r5-checkout-filled.png",
+   "reports/Package-Validation/26dec/shots/r6-839-itinerary.png"
+  ]
+ },
+ {
+  "key": "PB2B-73",
+  "result": "keep",
+  "comment": "Retest 26 Dec 2026 (DMC), reservation 000839 (package 90 booked by agent): both tours are Confirmed with supplier Arabian Dunes Tours and their contracts, and the hotel line has its name and cancellation rules now. Still broken: the hotel ('Partner: Contracted') and the transfer are saved WITHOUT supplier and contract (supplierId and serviceContractId empty; on 000836 made in the ERP they are 547/217 and 404/183). Result: Documents > LPO gives purchase orders only for the two tours - NO LPO for Bastakiya Courtyard Hotel and none for Desert Falcon Chauffeur Services, so the hotel and the transfer company are never told.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r6-839-itinerary.png",
+   "reports/Package-Validation/26dec/shots/p3-r26-839-LPO_purchase_order_.png"
+  ]
+ },
+ {
+  "key": "PB2B-74",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): after paying by credit line the screen says 'Booking confirmed - Confirmed with the supplier' and the ERP reservation 000839 is Confirmed with all 4 services Confirmed. Message and status match. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r5-booked.png"
+  ]
+ },
+ {
+  "key": "PB2B-75",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): package 90 for 17-20 Mar 2027 - checkout says 'TRAVEL 17 - 20 Mar 2027, 3 nights'. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r5-checkout-empty.png"
+  ]
+ },
+ {
+  "key": "PB2B-76",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): ERP reservation 000839 > Travellers: Mr Vikram Rao (lead) and Mrs Ananya Rao are each on all 4 services (hotel, transfer, both tours). Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r6-839-travellers.png"
+  ]
+ },
+ {
+  "key": "PB2B-77",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): 'Upgrade your stay' shows 'Heritage Suite - Room only - Upgrade (+AED 992.25)' before the agent chooses it. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r5-upgrade-dialog.png"
+  ]
+ },
+ {
+  "key": "PB2B-78",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): Dynamic package 92 published, agent Sahil Chauhan (no Package Builder) searches Dubai 10-13 Apr 2027 -> '0 packages available'; the Dynamic package is no longer offered. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r5-april-results.png"
+  ]
+ },
+ {
+  "key": "PB2B-79",
+  "result": "fixed",
+  "comment": "Retest 26 Dec 2026 (DMC): checkout Title is empty and required for each traveller (options Mr, Mrs, Ms, Miss, Master); chose Mr and Mrs, the ERP saved 'Mr Vikram Rao' and 'Mrs Ananya Rao'. Fixed.",
+  "shots": [
+   "reports/Package-Validation/26dec/shots/r5-checkout-empty.png",
+   "reports/Package-Validation/26dec/shots/r6-839-travellers.png"
+  ]
+ }
+]
