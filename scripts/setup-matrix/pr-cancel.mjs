@@ -3,7 +3,7 @@ import { session, shot, clean } from './lib.mjs';
 const ID = process.argv[2], GUARD = new RegExp(process.argv[3]), MODE = process.env.MODE || 'look'; const vis = l => l.filter({ visible: true });
 const { browser, page, api } = await session({ allowWrites: MODE === 'cancel' }); await page.setViewportSize({ width: 1600, height: 1300 });
 await page.goto('/reservations/' + ID); await page.waitForTimeout(15000);
-const body = clean(await page.locator('body').innerText()); const i0 = body.indexOf('By Sahil'); const head = body.slice(Math.max(0, i0 - 200), i0 + 200); console.log('HEAD', head.replace(/\n/g, ' '));
+const body = clean(await page.locator('body').innerText()); const i0 = body.indexOf(process.env.ANCHOR || 'By Sahil'); const head = body.slice(Math.max(0, i0 - 200), i0 + 200); console.log('HEAD', head.replace(/\n/g, ' '));
 if (!GUARD.test(head)) { console.log('guard: wrong reservation'); await browser.close(); process.exit(1); }
 await vis(page.getByRole('button', { name: 'Status: Confirmed. Change status', exact: true })).first().click(); await page.waitForTimeout(2000);
 console.log('OPTIONS', (await vis(page.locator('[role=menuitem],[role=option],[role=dialog] button')).allInnerTexts()).map(clean).join(' | '));
