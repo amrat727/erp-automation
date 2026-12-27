@@ -28,7 +28,7 @@ Everything was set up through the ERP screens, and the result checked where a us
 | Markets C1–C13 | 15 | 7 | 8 (one root cause) | – | results-markets.md |
 | On request / Blocked R1–R9 | 9 | 6 + 1 partly | 2 (R1 partly, R3) | – | results-onrequest.md |
 | Stacked pricing P1–P8 | 8 | 3 (P1 price, P6, P7) | P1 breakdown | P8 skipped | results-pricing.md |
-| Markup chain P2–P4 (run 27 Dec with 807's own login + sub-agent) | 18 checks | 7 (all prices right; layers stack 100 → 133.10) | 11 (documents, reservation, accounts) | – | results-p2p4.md |
+| Markup chain P2–P4 + PR8 (run 27 Dec with 807's own login + sub-agent) | 29 checks | 11 (all prices right; layers stack 100 → 133.10; promotions come off first) | 18 (documents, reservation, accounts, "was" price) | – | results-p2p4.md |
 | Promotions PR1–PR10 | 11 | 5 | 4 + 2 owner questions | – | results-promotions.md |
 | Add-ons A1–A8 + UI X1–X3 | 11 | 8 | 2 UI | A6 infant part | results-addons-ui.md |
 
@@ -67,10 +67,10 @@ C11 (supplier Blocked) was run in the main session: hidden on B2B and in the ERP
 
 **Fixed and confirmed on retest:** KAN-240 (On request now shown on B2B), KAN-412 (add-ons on the documents), KAN-410 (extras changes audited). Comments were added to those tickets.
 
-## Jira raised in this run (label `setup-matrix`): 32
+## Jira raised in this run (label `setup-matrix`): 34
 
 - **KAN:** 514–526, plus 527, 528, 529 from P2–P4
-- **PB2B:** 103–111, plus 112–118 from P2–P4
+- **PB2B:** 103–111, plus 112–118 from P2–P4 and 119–120 from PR8
 - **Comments on existing tickets:** KAN-240, KAN-393, KAN-410, KAN-412, KAN-516 (twice), PB2B-87, PB2B-88, PB2B-89, PB2B-102
 
 ## Owner questions
@@ -102,7 +102,7 @@ C11 (supplier Blocked) was run in the main session: hidden on B2B and in the ERP
 
 - **Bookings:** all cancelled and refunded except 000850 (see above). 000849 and 000851 were cancelled without a credit refund (KAN-519).
 - **Rooms and agents:** allotment 52 is back to its starting days. Agents 807 and 819 are back to their starting setup. Blue Lagoon (832) and Sahil (761) were never changed.
-- **Price rules:** none active. P2–P4 rule 28 (HTL-AGH-APR10B) is switched off, not deleted.
+- **Price rules:** none active. Rule 28 (HTL-AGH-APR10B, P2–P4) and rule 29 (HTL-AGH-EASTER10, PR8) are switched off, not deleted. PR8 booking 000867 cancelled; promotions 68 and 70 back to Draft.
 - **P2–P4:**
   - Bookings 000864 and 000866 cancelled and refunded; 807 credit back to 4,183.82.
   - All portal markups cleared; sub-agent credit limit back to 0.

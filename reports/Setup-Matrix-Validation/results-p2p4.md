@@ -67,3 +67,31 @@ Booking P2: res 000864 / PH261227-Q9VR3K, Mr Karan Malhotra + Mrs Neha Malhotra,
 - ERP 000866: sub-agent name (Testing / amrattest) appears nowhere; Client reference empty (TST-P4-SUBAG lost)
 - Cancel as sub-agent: goes as request "AMD-91" ("Sub-agents' cancellations and changes go to our team as a request"), estimate free
 - Clean-up: sub-agent Markup set back (typing 0 refused "A markup must be above 0"; empty box saves = No markup)
+
+## PR8: promotions + our rule + agent markup (27 Dec, Arabian Gulf's own login)
+
+Setup:
+- Promotions 68 "Al Ras Easter Week 10%" and 70 "Al Ras Easter Extra 5%" approved again for 19 Apr.
+- Price rule **29 HTL-AGH-EASTER10** (+10 %, 807, Al Ras, 19-20 Apr).
+- 807 markup: My Customers Hotels 10 % and All Sub-Agents Hotels 10 %.
+- Stay: Superior, 19-20 Apr 2027, 2 adults, India. Contract cost AED 100.
+
+| Check | Expected | Actual | Result | Jira |
+|---|---|---|---|---|
+| Order of layers | promotions on cost, then rule, then markup: 100 → 90 → 85.50 → 94.05 → 103.455 | Room row **103.45 / Cost 94.05**; Deluxe 155.19 / 141.08 | PASS (order) | owner Q11 |
+| Rounding | 103.46 (half up, as the rule does 141.075 → 141.08) | 103.45 | FAIL (low) | PB2B-120 |
+| "Was" price | 121.00, save 17.55 | 119.41, save 15.96 (card 108.55 / 14.50) | FAIL | PB2B-108 (comment) |
+| Card vs row | same basis | card 94.05, row 103.45 | FAIL | PB2B-115 (comment) |
+| Checkout | 94.05, both promotions listed | 94.05, both listed with savings, board "Breakfast" shown | PASS | – |
+| Credit | −94.05 | 4,183.82 → 4,089.77 | PASS | – |
+| B2B booking page | promotions still listed | only "Breakfast" | FAIL | PB2B-119 |
+| ERP 000867 | cost 85.50 / sell 94.05 / margin 8.55, both promotions, rule, markup | Money right. Price Detail: Promotion ID 68 only, Markup None/0, rule not named | FAIL | KAN-517, KAN-516, KAN-528 (comments) |
+| Customer invoice | 103.45 | 94.05 | FAIL | PB2B-112 (comment) |
+| Your reference "AGH-PR8-PROMO" | kept | lost | FAIL | PB2B-113 (comment) |
+| Cancel on portal | free, refund 94.05 | free, "AED 94.05 refunded to your credit line", credit back to 4,183.82 | PASS | – |
+
+PR8 clean-up:
+- Booking 000867 cancelled (PH261227-KRXK4Z, Mr Suresh / Mrs Lakshmi Pillai).
+- Rule 29 switched off (not deleted).
+- Promotions 68 and 70 back to Draft.
+- Both 807 markups cleared.
