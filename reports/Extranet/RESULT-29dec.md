@@ -45,7 +45,7 @@ User "Group", tested in two access groups (switched with the owner's OK, back in
 
 PAPI-186 (rights ignored by the server) is fixed and closed. New: PAPI-202, the View right isn't checked for suppliers, contracts, agents, packages and quotes.
 
-Owner, 29 Dec: supplier invoices are handled in the Accounts section. Checked: Finance > Transactions > Supplier Invoices lists posted invoices and has "Enter Supplier Invoice", but loads no portal invoices. Those are only on the Supplier page.
+Owner, 29 Dec: supplier invoices are handled in the Accounts section. Checked: Finance > Transactions > Supplier Invoices lists posted invoices and has "Enter Supplier Invoice", but loads no portal invoices. Those are only on the Supplier page (KAN-567).
 
 ## New bugs
 | Jira | Priority | Bug |
@@ -53,6 +53,7 @@ Owner, 29 Dec: supplier invoices are handled in the Accounts section. Checked: F
 | KAN-561 | Highest | Booked portal invoice stays in To Be Invoiced: can be paid twice. Tours and hotels. Also wrong "Cost by Product" and a double cost in the January accrual preview |
 | KAN-564 | High | Pay Supplier refused when the supplier's department (Ground Handling) isn't allowed on the accounts. Cause proven: works with "Operations" |
 | PAPI-202 | High | User without the View right can read contract rates, supplier IBAN, agents, packages and quotes through the API |
+| KAN-567 | High | Finance > Supplier Invoices doesn't show invoices sent from the portal |
 | KAN-562 | High | Dhow cruise cost posted to 5100 Hotel Costs |
 | PEXT-20 | High | Unconfirmed booking can be invoiced |
 | PEXT-21 | High | Booking shows GBP, invoice only takes AED |
