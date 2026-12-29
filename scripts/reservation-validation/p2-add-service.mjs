@@ -57,7 +57,15 @@ try {
     await vis(page.getByPlaceholder('Enter destination')).first().click(); await page.keyboard.type('Dubai', { delay: 60 });
     await page.getByRole('option', { name: /Dubai/ }).first().click({ timeout: 30000 });
     await typeDate(page, vis(page.getByPlaceholder('DD MMM YYYY')).last(), DATE);
-    await setGuests('Participants', 'Adults');
+    { // 29 Dec: the box is pre-filled from the reservation and closes with "Apply"
+      const L = vis(page.getByText(/^Participants$/)).first(); const b = await L.boundingBox(); await page.mouse.click(b.x + 200, b.y + 34); await page.waitForTimeout(1200);
+      const pop = vis(page.locator('div')).filter({ has: page.getByRole('button', { name: 'Apply', exact: true }) }).filter({ hasText: 'Adults' }).last();
+      out.popover = clean(await pop.innerText()); out.popInputs = await pop.locator('input').evaluateAll(e => e.map(x => (x.getAttribute('aria-label') || x.placeholder || '?') + '=' + x.value));
+      const ageIn = pop.locator('input[aria-label*="age" i], input[placeholder*="age" i]');
+      for (let i = 0; i < Math.min(AGES.length, await ageIn.count()); i++) { await ageIn.nth(i).fill(String(AGES[i])); await page.keyboard.press('Tab'); await page.waitForTimeout(300); }
+      out.popInputsAfter = await pop.locator('input').evaluateAll(e => e.map(x => (x.getAttribute('aria-label') || x.placeholder || '?') + '=' + x.value));
+      await page.screenshot({ path: `reports/Reservation-Validation/shots/p2-${TAG}-guests.png` });
+      await pop.getByRole('button', { name: 'Apply', exact: true }).click(); await page.waitForTimeout(800); }
     const sr = page.waitForResponse(r => /activit/i.test(r.url()) && /search/i.test(r.url()), { timeout: 150000 });
     await page.getByRole('button', { name: 'Search Activities' }).click(); out.searchStatus = (await sr).status(); await page.waitForTimeout(9000);
     await shot(page, `p4-${TAG}-results`);
