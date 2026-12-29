@@ -55,8 +55,8 @@ async function sendInvoice(f: Record<string, string | undefined>, file?: { name:
   return ctx.post('supplier/invoices', { multipart, failOnStatusCode: false });
 }
 const invoice = (over: Record<string, string | undefined> = {}) => ({
-  supplierReference: `AO-INV-2027-${RUN}`, invoiceDate: today(), dueDate: plusDays(30), currency: 'GBP',
-  netAmount: '73.25', taxAmount: '0', source: 'manual', notes: 'Dhow dinner cruise, 2 adults', submittedBy: 'Layla Mansour, Accounts', ...over,
+  supplierReference: `AO-INV-2027-${RUN}`, invoiceDate: today(), dueDate: plusDays(30), currency: 'AED', // since 29 Dec only the supplier's own currency is accepted (PEXT-16)
+  netAmount: '360.00', taxAmount: '0', source: 'manual', notes: 'Dhow dinner cruise, 2 adults', submittedBy: 'Layla Mansour, Accounts', ...over,
 });
 
 test.beforeAll(async () => {
@@ -301,7 +301,7 @@ test.describe('H. Invoices', () => {
   });
   test('H2 valid invoice with PDF is accepted; same file comes back (H10)', async () => {
     test.skip(!WRITES_ON, 'write');
-    const file = pdf(`Arabian Oryx Tourism LLC - Invoice AO-INV-2027-${RUN} - Booking 000816 - GBP 73.25`);
+    const file = pdf(`Arabian Oryx Tourism LLC - Invoice AO-INV-2027-${RUN} - Booking 000816 - AED 360.00`);
     const r = await sendInvoice(invoice({ reservationId: String(res816) }), { name: `AO-INV-2027-${RUN}.pdf`, mimeType: 'application/pdf', buffer: file });
     expect(r.status(), await r.text()).toBeLessThan(300);
     const mine = rows(await (await get('/supplier/invoices')).json()).find((i: any) => i.number === `AO-INV-2027-${RUN}`);
@@ -316,13 +316,15 @@ test.describe('H. Invoices', () => {
   test('H4 PEXT-7: a second invoice for the same booking is refused or flagged', async () => {
     test.skip(!WRITES_ON, 'write');
     const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-B`, reservationId: String(res816) }));
-    expect(r.status(), 'second invoice for booking 000816 accepted').toBe(400);
+    const t = await r.text();
+    expect([400, 409], `second invoice for booking 000816: ${r.status()} ${t.slice(0, 200)}`).toContain(r.status());
+    expect(t, 'refused for the wrong reason').not.toMatch(/currenc/i);
   });
   test('H5 PEXT-7: amount different from the booking cost is refused or flagged', async () => {
     test.skip(!WRITES_ON, 'write');
-    const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-C`, netAmount: '80.00' }));
+    const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-C`, netAmount: '400.00', reservationId: String(res816) }));
     const j = await body(r);
-    expect(r.status() === 400 || /differ|mismatch|cost/i.test(JSON.stringify(j)), 'GBP 80.00 vs cost 73.25 accepted without a flag').toBe(true);
+    expect(r.status() === 400 || /differ|mismatch|cost/i.test(JSON.stringify(j)), `AED 400.00 vs contract cost 360.00 accepted without a flag: ${JSON.stringify(j).slice(0, 200)}`).toBe(true);
   });
   const bad: [string, Record<string, string | undefined>][] = [
     ['no number', { supplierReference: '' }], ['number of spaces', { supplierReference: '   ' }], ['no date', { invoiceDate: undefined }],
@@ -337,7 +339,8 @@ test.describe('H. Invoices', () => {
       const num = over.supplierReference ?? `AO-INV-2027-${RUN}-V${bad.findIndex(b => b[0] === name)}`;
       const r = await sendInvoice(invoice({ ...over, supplierReference: num }));
       const t = await r.text(); noStackTrace(t);
-      if (name.startsWith('note')) expect([201, 200, 400]).toContain(r.status()); else expect(r.status(), `${name}: ${t.slice(0, 150)}`).toBe(400);
+      if (name.startsWith('note')) expect([201, 200, 400]).toContain(r.status()); else { expect(r.status(), `${name}: ${t.slice(0, 150)}`).toBe(400); if (!name.startsWith('currency')) expect(t, `${name}: refused for the wrong reason`).not.toMatch(/one of your currencies/i); }
+      console.log(`[${name}] ${r.status()} ${t.slice(0, 160)}`);
     });
   }
   test('H8 file types: docx / fake pdf / 11 MB refused', async () => {
@@ -348,7 +351,7 @@ test.describe('H. Invoices', () => {
       { name: 'invoice-large.pdf', mimeType: 'application/pdf', buffer: Buffer.concat([pdf('large'), Buffer.alloc(11 * 1024 * 1024, 32)]) },
     ];
     const out: string[] = [];
-    for (const [i, f] of files.entries()) { const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-F${i}` }), f); out.push(`${f.name} ${r.status()}`); }
+    for (const [i, f] of files.entries()) { const r = await sendInvoice(invoice({ supplierReference: `AO-INV-2027-${RUN}-F${i}` }), f); console.log(`[file ${f.name}] ${r.status()} ${(await r.text()).slice(0, 160)}`); out.push(`${f.name} ${r.status()}`); }
     expect(out.filter(x => !/ (400|413|415)$/.test(x)), out.join(' | ')).toEqual([]);
   });
   test('H13 script text in the note is stored as text', async () => {
