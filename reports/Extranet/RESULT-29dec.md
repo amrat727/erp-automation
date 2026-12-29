@@ -48,6 +48,7 @@ API suite: 69 tests, 57 passed, 10 failed, 2 skipped. 9 failures are known bugs,
 | KAN-565 | Medium | Redeemed + invoiced service can be cancelled with no warning |
 | KAN-566 | Medium | Payment history doesn't say which invoice was settled |
 | PEXT-24 | Medium | "Allotment left" counts released rooms: 1,815 in the portal, 1,715 in the ERP |
+| PB2B-131 | Medium | B2B checkout hides Country, City and Address again (PB2B-65 came back) |
 | PEXT-23 | Low | Two approved hotel invoices show "No booking linked" |
 
 ## Old bugs checked again
@@ -71,4 +72,4 @@ Still there: PEXT-1, 4, 7, 8, 9 (old bookings), 14, 15, 17, 18, 19, KAN-324, KAN
 - Two different ERP users answering at once (only one ERP login available)
 
 ## Test records left on DMC
-000887 (cancelled, PI-2026-00013, AED 340 of 540 still open after PAY-2026-00004), 000888 (one line cancelled, one Pending), 000889 (cruise confirmed, hotel line cancelled free), 000891 (Bastakiya 3-6 Jan, confirmed, invoiced, AED 1,516 open), 000892 (B2B, cancelled free), 000890 (B2B, cancelled free). AO-INV-2026-0188 is rejected for both bookings.
+000887 (cancelled, PI-2026-00013, AED 340 of 540 still open after PAY-2026-00004), 000888 (one line cancelled, one Pending), 000889 (cruise confirmed, hotel line cancelled free), 000891 (Bastakiya 3-6 Jan, confirmed, invoiced, AED 1,516 open), 000892 and 000893 (B2B, cancelled free), 000890 (B2B, cancelled free). AO-INV-2026-0188 is rejected for both bookings.
