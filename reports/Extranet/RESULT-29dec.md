@@ -45,6 +45,8 @@ User "Group", tested in two access groups (switched with the owner's OK, back in
 
 PAPI-186 (rights ignored by the server) is fixed and closed. New: PAPI-202, the View right isn't checked for suppliers, contracts, agents, packages and quotes.
 
+Owner, 29 Dec: supplier invoices are handled in the Accounts section. Checked: Finance > Transactions > Supplier Invoices lists posted invoices and has "Enter Supplier Invoice", but loads no portal invoices. Those are only on the Supplier page.
+
 ## New bugs
 | Jira | Priority | Bug |
 |---|---|---|
