@@ -29,7 +29,7 @@ try {
     await vis(page.getByPlaceholder(/^(Enter|Search) city$/)).first().click(); await page.keyboard.type('Dubai', { delay: 60 });
     await page.getByRole('option', { name: 'Dubai' }).first().click({ timeout: 30000 });
     await vis(page.getByPlaceholder('Check-in – Check-out')).first().click(); await page.waitForTimeout(800);
-    for (let i = 0; i < monthsAhead(FROM); i++) await page.getByRole('button', { name: 'Next month' }).click();
+    for (let i = 0; i < +(process.env.NEXTCLICKS ?? monthsAhead(FROM)); i++) await page.getByRole('button', { name: 'Next month' }).click();
     await page.getByRole('gridcell', { name: String(FROM.getDate()), exact: true }).first().click();
     for (let i = 0; i < monthsAhead(TO) - monthsAhead(FROM); i++) await page.getByRole('button', { name: 'Next month' }).click();
     await page.getByRole('gridcell', { name: String(TO.getDate()), exact: true }).first().click(); await page.waitForTimeout(800);
