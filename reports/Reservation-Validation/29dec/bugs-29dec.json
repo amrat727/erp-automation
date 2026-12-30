@@ -1,0 +1,367 @@
+{
+ "note": "Found on DMC, 29-30 Dec 2026, Reservation module re-validation after the v1.0.2 redesign, as a real reservations user (ERP screens, user Amrat). Record: reservation 000894 (Mr Rohan Desai, Arabian Gulf Holidays LLC, 12-16 Mar 2027, 2 adults + 1 child aged 8).",
+ "bugs": [
+  {
+   "id": "RS29-01",
+   "priority": "Medium",
+   "epic": "KAN-14",
+   "labels": [
+    "reservation",
+    "product-search",
+    "child-ages",
+    "v1.0.2"
+   ],
+   "summary": "Reservation > Product Search drops the child: hotel search opens with '1 room · 2 adults' and activities with '2 adults' on a 2 adults + 1 child reservation",
+   "description": "Steps: 1. Add Reservation: agent Arabian Gulf Holidays LLC, 12-16 Mar 2027, Pax Wise, Adult 2, Child 1, Build Now, Save -> 000894. 2. The booking opens with the Add product panel; later also Itinerary > Product Search > Hotel, and > Activity.\nActual: Rooms & guests says '1 room · 2 adults' (Children 0) and the hotel search request goes out with children 0; Activity Participants says '2 adults' (Children 0). The user must add the child and the age again by hand, or prices are wrong (child not charged / wrong room).\nExpected: the search starts with the reservation's party: 2 adults + 1 child, and asks the child's age (or takes it from the child traveller).\nRelated: KAN-380 fixed the same for Quotes (adults), but children are still dropped and the reservation screen has the same problem.\nRecord: 000894.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/N1-after-save.png",
+    "reports/Reservation-Validation/29dec/shots/N1-hotel-guests-before.png",
+    "reports/Reservation-Validation/29dec/shots/N1-act-search-guests-before.png"
+   ]
+  },
+  {
+   "id": "RS29-02",
+   "priority": "High",
+   "epic": "KAN-14",
+   "labels": [
+    "reservation",
+    "itinerary-grid",
+    "v1.0.2"
+   ],
+   "summary": "Reservation Itinerary > Add Product (new grid line): the Product list always says 'Nothing matches' - no product can be added this way, while Product Search finds them",
+   "description": "Steps: 1. Reservation 000894 > Itinerary > Add Product (adds a 'New' line in the grid). 2. Date 14 Mar 2027, Type Desert Safari, City Dubai, Partner Arabian Dunes Tours (or Al Wasl Desert Adventures LLC). 3. Open Product.\nActual: 'Nothing matches'. Same for Type City Tour (Arabian Dunes Tours) and Dhow Cruise (Arabian Dunes Tours). The Partner list offers these partners for the type, but no product is listed, so the line can never be saved.\nExpected: the products of that partner and type (e.g. Morning Desert Safari with Dune Bashing, Evening Desert Safari with BBQ Dinner).\nProof the products exist: Itinerary > Product Search > Activity, Dubai, 14 Mar 2027, 2 adults + 1 child finds 7 activities, including 2 desert safaris from Arabian Dunes Tours and 1 from Al Wasl Desert Adventures LLC (added this way as line 692).\nRecord: 000894.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/N1-safari2-row-filled.png",
+    "reports/Reservation-Validation/29dec/shots/N1-safari-row-filled.png",
+    "reports/Reservation-Validation/29dec/shots/N1-act-search-results.png"
+   ]
+  },
+  {
+   "id": "RS29-03",
+   "priority": "Low",
+   "epic": "KAN-14",
+   "labels": [
+    "reservation",
+    "ui-text",
+    "v1.0.2"
+   ],
+   "summary": "Add Reservation / Summary: the 'Reservation for' field shows the placeholder 'Actual Name' - label and placeholder don't match",
+   "description": "Steps: Reservations > Add Reservation > Additional section (also Summary > Edit on 000894).\nActual: label 'Reservation for', placeholder 'Actual Name'. Its own (i) tooltip calls it 'Who the booking is actually for, usually the lead traveller's name'.\nExpected: placeholder in the same words as the label, e.g. 'Lead traveller name'.\nRecord: Add Reservation form, 000894.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/add-form.png"
+   ]
+  },
+  {
+   "id": "RS29-04",
+   "priority": "Medium",
+   "labels": [
+    "reservation",
+    "itinerary-grid",
+    "v1.0.2"
+   ],
+   "summary": "Reservation > confirmed line says 'this line can't be changed here' but its Cost and Sell boxes still accept typing",
+   "description": "Steps: Reservation 000894 > Itinerary. Lines 669 (hotel) and 692 (safari) are Confirmed: the lock icon says 'Confirmed with the supplier — this line can't be changed here', Remove and Move-day are disabled.\nActual: the Cost and Sell boxes of both lines are still normal inputs - typing a new Sell changes the box (nothing was saved in our test). The user is told the line is locked, but the screen lets them edit the price.\nExpected: on a locked confirmed line, Cost and Sell are read-only (or show why/how a price change is allowed, e.g. through an amendment with a supporting document as the Booking type tooltip says).\nRecord: 000894.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-894-line0-expanded.png",
+    "reports/Reservation-Validation/29dec/shots/B-894-line1-expanded-tips.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-05",
+   "priority": "Medium",
+   "labels": [
+    "reservation",
+    "reservations-list",
+    "v1.0.2"
+   ],
+   "summary": "Reservations list: 'Storefront' quick filter shows 0 bookings although 84 rows carry the 'Booked in Agent portal' storefront icon",
+   "description": "Steps: Reservations list > quick filter Storefront (also together with 'Arriving in 7 Days').\nActual: 0 rows. 84 of the 473 bookings show the storefront icon with tooltip 'Booked in Agent portal' (e.g. 000931, 000912, 000910, 000875). 000875 arrives 04 Jan and has the icon, yet 'Arriving in 7 Days' + Storefront = 0.\nExpected: the Storefront filter lists the bookings made on the agent portal (the ones with the storefront icon). If Storefront means something else, the filter needs a tooltip saying what it shows - none of the quick filters has one.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-toggle-storefrontOn.png",
+    "reports/Reservation-Validation/29dec/shots/B-list-filter-Storefront.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-06",
+   "priority": "Medium",
+   "labels": [
+    "reservation",
+    "reservations-list",
+    "layout",
+    "v1.0.2"
+   ],
+   "summary": "Reservations list at 1366 px with all columns shown: Currency and Share columns are off-screen with no scrollbar, long names cut with no tooltip (KAN-397 seen again)",
+   "description": "Steps: Reservations list > Columns > Show All, screen 1366 px wide (also 1500 / 1700 px).\nActual: at 1366 the table is 1,299 px wide in a 1,118 px area: Currency and the Share column are outside the screen for every row and there is no visible scrollbar to reach them. Names and agents are cut with '…' and hovering shows no full text (e.g. 'Al Suwaidi family reunion - Dubai, 23-25 Mar …'). At 1500 with a header filter on, Name and Agent are cut ('Mr Rohan Desai - D…', 'Arabian Gulf Holid…') and the Type 'All' filter box sits over the Currency header. At 1700 Name and Agent are still cut. At 1920 it is fine. With the default columns there is also a 6 px horizontal overflow.\nExpected: all chosen columns reachable (scrollbar or wrap) and the full text shown on hover. KAN-397 (Complete) fixed the default view only.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-list3-all-1366.png",
+    "reports/Reservation-Validation/29dec/shots/B-list-err-filters.png",
+    "reports/Reservation-Validation/29dec/shots/B-list3-all-1920.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-07",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "reservations-list",
+    "sorting",
+    "v1.0.2"
+   ],
+   "summary": "Reservations list sorting: Type sorts the wrong way round and Currency Z–A gives SAR, INR, GBP… with USD not first; date columns say 'Sorted A–Z'",
+   "description": "Steps: Reservations list > Columns: show Type and Currency > click the column headers.\nActual: Type A–Z puts Private first and Z–A puts the Group booking first (reversed). Currency Z–A gives SAR, SAR, INR, INR, GBP… and the 32 USD bookings are not at the top - it seems to sort on something other than the code shown. Date columns (Arrival, Departure) say 'Sorted A–Z / Z–A' instead of oldest/newest.\nExpected: alphabetical order of the text shown (Group before Private on A–Z; USD first on Z–A), and date wording for date columns.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-sort-Type-AZ.png",
+    "reports/Reservation-Validation/29dec/shots/B-sort-Type-ZA.png",
+    "reports/Reservation-Validation/29dec/shots/B-sort-Currency-ZA.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-08",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "itinerary-grid",
+    "v1.0.2"
+   ],
+   "summary": "Reservation Itinerary: 'Re-price All' is enabled when every line is already confirmed - its own tooltip says it re-prices the lines not yet confirmed",
+   "description": "Steps: Reservation 000894 (both lines Confirmed) > Itinerary.\nActual: 'Re-price All' is enabled. Its tooltip says it re-prices 'the lines not yet confirmed' - there are none.\nExpected: disabled (with a hint 'All lines are confirmed') when no line can be re-priced.\nRecord: 000894.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-894-summary.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-09",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "reservations-list",
+    "v1.0.2"
+   ],
+   "summary": "Reservations list: the button says 'Amendments' or 'Amendment Requests' depending on screen width, and its badge count (2-3) doesn't match the requests listed (1 'To quote')",
+   "description": "Steps: Reservations list at 1366, 1500 and 1700 px; click the button.\nActual: label 'Amendments' at 1366/1500 px, 'Amendment Requests' at 1700 px; the sidebar and the page title say 'Amendment Requests'. The badge showed 2 (once 3) while the page's 'To quote' filter listed one request (AMD-91 for 000866). The page shows a loading skeleton for more than 5 s.\nExpected: one name everywhere, and a badge that counts what the user will find on opening (or a tooltip saying what it counts).",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-list-amendments.png",
+    "reports/Reservation-Validation/29dec/shots/B-list-amendments-page.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-10",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "tooltips",
+    "v1.0.2"
+   ],
+   "summary": "Reservation screens: missing (i) tooltips - Travel dates, Agent, Currency, Reservation name, Branch, Department, Adults/Children/Infants, Pax Wise, tab headers, list quick filters; Share icons have no styled tooltip",
+   "description": "Steps: Reservation 000894 Summary (view + Edit), tab headers, and the Reservations list.\nActual: no (i) on Travel dates, Agent, Currency, Reservation name, Branch, Department, Adults / Children / Infants, the Pax Wise chip (and Pax range on old booking 000828). No tooltip on the tabs (Summary, Itinerary, Travellers, Pricing, Accounting, Emails, Feedback) or on the 'Due' badge of Accounting. None of the list quick filters (Arriving Today, Arriving in 7 Days, Travelling Now, Closed, Storefront) explains what it shows; Closed and Storefront stack as toggles while 'All' stays highlighted. Header and row Share icons only have the browser's plain title, unlike the other icons.\nExpected: every field and filter has the same (i) / styled tooltip as the rest of the screen (Exchange type, Booking type, Client reference etc. already do).",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-894-edit-form.png",
+    "reports/Reservation-Validation/29dec/shots/B-list-filter-Storefront.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-11",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "layout",
+    "v1.0.2"
+   ],
+   "summary": "Reservation header: the title breaks in the middle of the date ('…12-' / '16 Mar 2027')",
+   "description": "Steps: open reservation 000894 'Mr Rohan Desai - Dubai family break, 12-16 Mar 2027' at 1500 px.\nActual: the header title wraps inside the date range: '…12-' on one line and '16 Mar 2027' on the next.\nExpected: the date range kept together (no break inside it) or the title shortened with the full name on hover.\nRecord: 000894.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-894-summary.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-12",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "reservations-list",
+    "v1.0.2"
+   ],
+   "summary": "Reservations list paging: rows-per-page offers '473' (the total) instead of 'All', and there is no first / last page or page jump on 48 pages",
+   "description": "Steps: Reservations list > rows per page; page buttons.\nActual: choices 5/10/25/50/100/250 and '473' - the current total shown as a number instead of 'All'. With 10 rows there are 48 pages but only Previous / Next: no first, last or go-to-page.\nExpected: 'All' as the label, and first/last (or a page number box) for long lists.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/B-list-err-paging.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-13",
+   "priority": "High",
+   "labels": [
+    "reservation",
+    "documents",
+    "invoice",
+    "v1.0.2"
+   ],
+   "summary": "Agent invoice and Booking confirmation documents show Total / Net payable AED 4,573 (including the cancelled hotel line) for a booking and invoice of AED 2,809 - amount in words says 4,573 too",
+   "description": "Steps: 000894 > Documents > Agent invoice (INV-2026-00045), and > Booking confirmation.\nActual (agent invoice): Subtotal AED 4,375, Tax 198, Total AED 4,573, 'Net payable AED 4,573', 'Amount in words: Four thousand five hundred seventy-three UAE dirhams only'; then 'Cancelled services (not charged) - AED 1,764', Balance due AED 2,809. The cancelled hotel line is listed as 'Cancelled — credited below' although no credit note exists. Booking confirmation: Total AED 4,573 (tax 198 still includes the cancelled line's 84), minus cancelled 1,764, Balance due 2,809.\nExpected: the posted invoice is AED 2,809 (net 2,695 + VAT 114), so Total, Net payable and the amount in words must all say AED 2,809; a cancelled-free line is either left out or shown at 0. An agent reading 'Net payable 4,573' will dispute the invoice; the amount in words is wrong on a legal document.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-doc-agent-invoice.png",
+    "reports/Reservation-Validation/29dec/shots/A-doc-booking-confirmation.png",
+    "reports/Reservation-Validation/29dec/shots/A-acc-post-invoice-posted.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-14",
+   "priority": "Medium",
+   "labels": [
+    "reservation",
+    "documents",
+    "invoice",
+    "v1.0.2"
+   ],
+   "summary": "Agent invoice document has no due date - INV-2026-00045 is due 29 Jan 2027 on screen but the printed invoice doesn't say when to pay",
+   "description": "Steps: 000894 > Accounting > the invoice INV-2026-00045 shows due date 29 Jan 2027 (30-day terms, KAN-394 fixed). Documents > Agent invoice.\nActual: the document shows invoice number and date but no due date anywhere.\nExpected: 'Due date 29 Jan 2027' printed on the invoice.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-doc-agent-invoice.png",
+    "reports/Reservation-Validation/29dec/shots/A-acc-post-invoice-dialog.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-15",
+   "priority": "Medium",
+   "labels": [
+    "reservation",
+    "documents",
+    "meal-plan",
+    "v1.0.2"
+   ],
+   "summary": "Booking confirmation and Itinerary documents don't show the hotel meal plan - Room Only and Bed & Breakfast lines read the same 'Bastakiya Courtyard Hotel · Courtyard Room'; itinerary also lists the cancelled hotel",
+   "description": "Steps: 000894 > Documents > Booking confirmation, and > Itinerary.\nActual: both hotel lines read only 'Bastakiya Courtyard Hotel · Courtyard Room' - the customer can't see that breakfast is included (the voucher and LPO do show 'Bed & breakfast'). The Itinerary also lists the cancelled Room Only hotel ('Hotel · CANCELLED') in the trip plan, next to the active one. The safari shows no time.\nExpected: meal plan (and room count) on each hotel line of customer documents; cancelled services left out of the customer itinerary (or clearly separated).\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-doc-booking-confirmation.png",
+    "reports/Reservation-Validation/29dec/shots/A-doc-itinerary.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-16",
+   "priority": "Medium",
+   "labels": [
+    "reservation",
+    "documents",
+    "lpo",
+    "v1.0.2"
+   ],
+   "summary": "LPO of a cancelled hotel line still reads 'New Hotel booking / Confirmed' with the old confirmation and price - the hotel could hold a room that was cancelled",
+   "description": "Steps: line 669 cancelled (status Cancelled, no charge). 000894 > Documents > LPO, product = the cancelled Courtyard Room line.\nActual: LPO-000894-669 says 'New Hotel booking / Confirmed from allotments / free sale', BCH-71904, Room only, AED 1,764, with no cancelled marking. (The Service voucher of the same line correctly says 'Cancelled — this voucher is not valid'.)\nExpected: the LPO of a cancelled line is marked CANCELLED (a cancellation notice to the hotel) or can't be issued; the Documents product list should show which line is cancelled - today both hotel lines appear as the identical 'Bastakiya Courtyard Hotel · Courtyard Room · 12 Mar – 16 Mar 2027' with no line number, meal or status.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-doc-lpo-hotel-1st.png",
+    "reports/Reservation-Validation/29dec/shots/A-doc-voucher-hotel-1st.png",
+    "reports/Reservation-Validation/29dec/shots/A-docsx-combo1.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-17",
+   "priority": "High",
+   "labels": [
+    "reservation",
+    "product-search",
+    "activity",
+    "lpo",
+    "v1.0.2"
+   ],
+   "summary": "Activity added from Reservation > Product Search is saved without its contract: no LPO can be issued for the supplier ('an LPO needs a contracted supplier') and the invoice line gets no VAT",
+   "description": "Steps: 000894 > Itinerary > Product Search > Activity > Dubai, 14 Mar 2027 > Al Wasl Desert Adventures LLC - Evening Desert Safari with BBQ Dinner (contracted, priced AED 415) > Add. Line 692, confirmed AWD-30318.\nActual: the line is saved with serviceContractId null. Documents > LPO for this line: 'None of the chosen services has anything for those documents (an LPO needs a contracted supplier)' and the render returns 400. Raise invoice: the safari line has an empty tax and its tax amount box is disabled (hotel line gets UAE VAT 5% from its contract), so INV-2026-00045 bills the safari with no VAT.\nExpected: the activity keeps the contract it was priced from, so the LPO can be sent to Al Wasl and the contract's tax applies on the invoice.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-doc-lpo-safari.png",
+    "reports/Reservation-Validation/29dec/shots/A-acc-read-invoice-dialog.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-18",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "documents",
+    "lpo",
+    "v1.0.2"
+   ],
+   "summary": "Hotel LPO lacks guest names and child age, repeats the hotel name as 'Room type', and doesn't say it replaces the earlier confirmation",
+   "description": "Steps: 000894 > Documents > LPO for line 709 (Courtyard Room, Bed & Breakfast).\nActual: no guest names (only '2 adults, 1 child'), no child age (8), 'Room type: Bastakiya Courtyard Hotel · Courtyard Room' (hotel name repeated), 'New Hotel booking, Booked 29 Dec 2026' (the line was added 30 Dec) and nothing says it replaces BCH-71904. Meal plan is correct now (KAN-390 fixed).\nExpected: lead guest / guest names, child age, room type only ('Courtyard Room'), the right booked date, and 'Amendment - replaces BCH-71904' when a line replaces another.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-doc-lpo-hotel-2nd.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-19",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "audit-history",
+    "v1.0.2"
+   ],
+   "summary": "Reservation Audit History: two hotel lines get identical titles, Board shows the code 'BB', and every new line logs an extra 'Tax scheme Exclusive → Inclusive / Sell tax 0 → 114' change",
+   "description": "Steps: 000894 > Audit History after adding line 709 and cancelling line 669.\nActual: entries for 669 and 709 are both titled 'Bastakiya Courtyard Hotel · Courtyard Room' - you can't tell which line changed. Board shows 'BB' instead of 'Bed & breakfast'. Each new line logs a second entry 'Sell tax amount 0.00 → 114, Tax scheme Exclusive → Inclusive' right after it is created (the save is done in two steps), so it looks as if someone changed the tax.\nExpected: line number (and meal) in the title, readable meal-plan words, and one 'created' entry with the final values.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-audit-history.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-20",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "itinerary-grid",
+    "v1.0.2"
+   ],
+   "summary": "Reservation header still counts the cancelled hotel ('2 hotels') and the cancelled line keeps Cost/Sell 1,764 with no strike-through",
+   "description": "Steps: 000894 > cancel line 669 (no charge) > reload.\nActual: the header Products card shows 2 hotels; the cancelled row still shows Cost/Sell AED 1,764 in normal text. Totals correctly exclude it (2,809).\nExpected: header counts active services only (1 hotel, 1 activity), cancelled rows greyed / struck through or shown at 0.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-cancel669-after-reload.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-21",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "cancellation",
+    "v1.0.2"
+   ],
+   "summary": "Cancel-line dialog and Product detail show different cancellation policy dates (overlapping '19 Feb' boundary)",
+   "description": "Steps: 000894 > line 669 > status Cancelled (dialog), and > Product detail.\nActual: the cancel dialog table says 'Booking → 19 Feb: No charge', '19 Feb – 27 Feb: AED 441', '27 Feb – 06 Mar: 50%' (the boundary days belong to two rows). Product detail says 19–26 Feb, 27 Feb – 05 Mar, 06–12 Mar. The free-cancellation end shown elsewhere is 18 Feb 2027.\nExpected: one set of non-overlapping dates on both screens, so the user knows the charge for each day. (The dialog also has no field for a cancellation reason - reported to the owner separately.)\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-cancel669-dialog.png"
+   ],
+   "epic": "KAN-14"
+  },
+  {
+   "id": "RS29-22",
+   "priority": "Low",
+   "labels": [
+    "reservation",
+    "accounting",
+    "invoice",
+    "v1.0.2"
+   ],
+   "summary": "Raise agent invoice: line descriptions are just the product name (no meal plan, nights or dates), Post Invoice gives no success message, and Suppliers sub-tab rows don't name the supplier",
+   "description": "Steps: 000894 > Accounting > Agent > Invoice > Post Invoice; then Accounting > Suppliers.\nActual: invoice lines read only 'Bastakiya Courtyard Hotel · Courtyard Room' and 'Evening Desert Safari with BBQ Dinner' - no meal plan, nights or dates. After Post Invoice no toast appears (the invoice list does update to INV-2026-00045). Suppliers sub-tab shows '2 owing' (hotel 2,394, safari 415 - correct) but each row is labelled by product, without the supplier name (Al Wasl Desert Adventures LLC). The safari voucher shows the provider but no address or phone, while the hotel voucher has both.\nExpected: descriptive invoice lines, a 'Invoice posted' message, supplier names on the Suppliers tab, and supplier contact on every voucher.\nRecord: reservation 000894 - line 669 (Courtyard Room, Room Only, AED 1,764) cancelled free of charge on 30 Dec, replaced by line 709 (Courtyard Room, Bed & Breakfast, AED 2,394, BCH-71933); safari line 692 AED 415. Booking total AED 2,809. Agent invoice INV-2026-00045 posted for AED 2,809.",
+   "shots": [
+    "reports/Reservation-Validation/29dec/shots/A-acc-post-invoice-posted.png",
+    "reports/Reservation-Validation/29dec/shots/A-acc-post-suppliers-after.png",
+    "reports/Reservation-Validation/29dec/shots/A-doc-voucher-safari.png"
+   ],
+   "epic": "KAN-14"
+  }
+ ]
+}
