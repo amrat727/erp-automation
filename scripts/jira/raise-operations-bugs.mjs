@@ -2,7 +2,8 @@
 // (created once if missing), assigned to Sahil, with screenshots attached. Skips bugs already in the map.
 //   node scripts/jira/raise-operations-bugs.mjs reports/Operations/bugs-23dec.json
 // Plan: { "bugs": [ { "id": "OPS-UI-01", "summary": "...", "priority": "Low|Medium|High", "labels": [...],
-//                     "description": "line\nline", "shots": ["reports/.../x.png"] } ] }
+//                     "description": "line\nline", "shots": ["reports/.../x.png"],
+//                     "project": "PB2B", "parent": "PB2B-4" (both optional, for a B2B portal bug) } ] }
 import fs from 'fs';
 import path from 'path';
 const env = Object.fromEntries(fs.readFileSync('.env', 'utf8').split(/\r?\n/).filter(l => /^\w+=/.test(l)).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
@@ -24,14 +25,14 @@ if (!map.epic) {
 }
 for (const b of plan.bugs) {
   if (map.bugs[b.id]) continue;
-  const fields = { project: { key: KEY }, issuetype: { name: 'Bug' }, summary: b.summary, description: adf(b.description), parent: { key: map.epic }, labels: ['automation', 'operations', ...(b.labels || [])], priority: { name: b.priority } };
+  const fields = { project: { key: b.project || KEY }, issuetype: { name: 'Bug' }, summary: b.summary, description: adf(b.description), parent: { key: b.parent || map.epic }, labels: ['automation', ...(b.parent ? [] : ['operations']), ...(b.labels || [])], priority: { name: b.priority } };
   let r = await api('POST', '/rest/api/3/issue', { fields: { ...fields, assignee: { accountId: SAHIL } } });
   if (!r.ok && /assignee/i.test(JSON.stringify(r.data))) r = await api('POST', '/rest/api/3/issue', { fields });
   if (!r.ok) { console.log('BUG failed', b.id, r.status, JSON.stringify(r.data).slice(0, 300)); continue; }
   const key = r.data.key;
   for (const s of b.shots || []) {
     const fd = new FormData();
-    fd.append('file', new Blob([fs.readFileSync(s)], { type: 'image/png' }), path.basename(s));
+    fd.append('file', new Blob([fs.readFileSync(s)], { type: /\.pdf$/i.test(s) ? 'application/pdf' : 'image/png' }), path.basename(s));
     const a = await fetch(`${BASE}/rest/api/3/issue/${key}/attachments`, { method: 'POST', headers: { Authorization: auth, 'X-Atlassian-Token': 'no-check' }, body: fd });
     if (!a.ok) console.log('  attach failed', s, a.status);
   }

@@ -7,6 +7,8 @@
 // Run: node scripts/reports/operations-solution-testcases.cjs
 const fs = require('fs'), X = require('exceljs');
 const D = 'reports/Operations/';
+// Optional: RESULTS=<json> OUT=<xlsx> build a second workbook from other results (used for the detailed local copy)
+const RES = process.env.RESULTS || D + 'solution-results.json', OUT = process.env.OUT || D + 'Operations-Solution-Test-Cases.xlsx';
 const LEVELS = ['Basic', 'Advanced', 'Edge'];
 const PRI = { H: 'High', M: 'Medium', L: 'Low' };
 
@@ -21,7 +23,7 @@ for (const l of fs.readFileSync(D + 'solution-cases.txt', 'utf8').split(/\r?\n/)
   n[areaNo] = (n[areaNo] || 0) + 1;
   cases.push({ id: `OPS-${areaNo}-${String(n[areaNo]).padStart(3, '0')}`, area, level: p[0], type: p[1], pri: PRI[p[2]], title: p[3], steps: p[4], expected: p[5], ref: p[6] });
 }
-const results = fs.existsSync(D + 'solution-results.json') ? JSON.parse(fs.readFileSync(D + 'solution-results.json', 'utf8')) : {};
+const results = fs.existsSync(RES) ? JSON.parse(fs.readFileSync(RES, 'utf8')) : {};
 const gaps = fs.existsSync(D + 'solution-gaps.json') ? JSON.parse(fs.readFileSync(D + 'solution-gaps.json', 'utf8')) : [];
 const unknown = Object.keys(results).filter(k => !cases.some(c => c.id === k));
 if (unknown.length) throw Error('results for unknown test ids: ' + unknown);
@@ -51,7 +53,7 @@ if (unknown.length) throw Error('results for unknown test ids: ' + unknown);
     cases.map(c => { const r = results[c.id] || ['Not run', '', '']; return [c.id, c.area, c.level, c.type, c.pri, c.title, c.steps, c.expected, c.ref, r[0], r[1] || '', r[2] || '']; }));
   for (let i = 2; i <= cases.length + 1; i++) s.getCell('J' + i).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Not run,Passed,Failed,Blocked,Skipped"'] };
   if (gaps.length) add('Not in the document', ['No.', 'Area', 'What the document does not cover', 'Why it should be considered'], [6, 22, 70, 70], gaps);
-  await w.xlsx.writeFile(D + 'Operations-Solution-Test-Cases.xlsx');
+  await w.xlsx.writeFile(OUT);
   console.log('cases', cases.length, '|', LEVELS.map(l => l + ' ' + cnt(c => c.level === l)).join(', '), '|', areas.length, 'areas');
   console.log(areas.map(a => a + ' ' + cnt(c => c.area === a)).join(' | '));
 })();

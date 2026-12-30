@@ -55,3 +55,33 @@ Asked about closing, reopening, repricing (which e-mails the agent) and approvin
 - Before each bulk action read the selected rows: only our own bookings, for agents 807, 819 or 832.
 - Post one small sheet, check its journal entry balances, then reverse it if the screen offers that.
 - STILL NOT allowed: staff advances, payments and settlements; year-end, period close, revaluation; giving our own login or its group more rights (a missing right = "Blocked", say which right); Send to Customer; Notify to anyone but driver 76; passwords and ID numbers.
+
+## RESTART 30 Dec (all helpers were stopped by the usage limit before saving anything)
+- Write `result-<GROUP>.json` NOW with what you have already proven, and again after EVERY case. A verdict that exists only in your head is lost.
+- Your earlier log is `handover/log-<GROUP>.md`; the records you made are listed in `HANDOVER.md`. Reuse them, don't make new ones without need.
+- Five helpers run at a time. Save usage: don't print whole pages or big JSON, look at a screenshot only when the text can't answer, keep notes short.
+- A script that hangs on closing the browser: end with process.exit.
+
+## SECOND RESTART 30 Dec, 11:35 AM (new helpers take over the groups)
+- You are new to this group. Read in this order: this brief, your `input-<GROUP>.json`, your `result-<GROUP>.json` (verdicts so far, nextStep), then only the parts you need of `handover/log-<GROUP>.md`. Reuse the scripts in `scratch/p29-<GROUP>/` (read lib.mjs first).
+- "Blocked: not run" from last night means still to do. Replace it with a real verdict.
+- **Guard against record switching:** all helpers use one ERP login, and the ERP syncs its open tabs between logins, so the page can jump to ANOTHER booking while your script runs. Before every click that saves, read the visible header (reservation number, quote number or name) and stop if it isn't yours. Example: guard() in scripts/reservation-validation/p14-checks-29dec.mjs. Check afterwards through the API that only your record changed.
+- The login lasts about 2 hours. Blank page = expired: run `npx playwright test --project=setup` once in that repo.
+- Search Jira with GET/POST search only; if search.mjs fails, use POST /rest/api/3/search/jql with the login in .env. Never print the login.
+- Save usage: short outputs, no whole pages or big JSON, few screenshots read. Write the result file after every case.
+- Test fully: speed must not cost a check. Split long scripts into parts of about a minute.
+
+## FACTS 30 Dec, noon
+- Jira search that works: `node scratch/p29-O8/jq.mjs "words"` (search.mjs ignores words on the command line).
+- Company e-mail probably really sends now. Press nothing that can write to a person: no Notify, no Retry, no Send. Read the recipients first, or record "needs-ok".
+- Our login lacks "Reopen Closed Files", "Approve Allowance Sheets", "Post Allowances to Accounts". So close NO reservation: it can't be reopened. 000825 and 000910 are closed.
+- Company time zone is Asia/Calcutta.
+- Suppliers 404 (Desert Falcon) and 405 (Arabian Dunes) and a portal user of agent 807 have real gmail addresses. Creating a booking showed no e-mail; confirming or cancelling may send one. For new bookings use agent 819 or 832 and check the supplier's address before you confirm or cancel. Never print an access token.
+
+## THIRD START 30 Dec, 4:00 PM (last groups)
+- Raised today: KAN-596..652 and PB2B-132..137. List of titles: reports/Operations/bugs-30dec.json. Don't report one of them again: give its number as knownKey (numbers are in reports/Operations/jira-map.json, ids OPS-30-*).
+- Every new bug needs a screenshot that shows it, and steps, expected, actual.
+- Never add a hotel line from a non-refundable external supplier; use DMC's own contracts.
+- Don't touch agents, hotels or bookings with "TEST-AMRAT" in the name: not ours.
+- Owner questions already asked are in QUESTIONS-TONIGHT.md: don't repeat them.
+- The login ends about 2 hours after 4:02 PM. Several helpers share it: run the setup project only when your page is really expired.
