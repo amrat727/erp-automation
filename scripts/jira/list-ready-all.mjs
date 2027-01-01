@@ -1,5 +1,5 @@
 // Lists every KAN / PB2B issue in "Ready for Testing" with the automated test / screen named in its description.
-// Writes reports/Jira/ready-28dec.json.   node scripts/jira/list-ready.mjs
+// Writes reports/Jira/ready-2jan.json.   node scripts/jira/list-ready.mjs
 import 'dotenv/config';
 import fs from 'fs';
 
@@ -22,5 +22,5 @@ do {
   }
   next = d.nextPageToken;
 } while (next);
-fs.writeFileSync('reports/Jira/ready-28dec.json', JSON.stringify(out, null, 1));
+fs.writeFileSync('reports/Jira/ready-2jan.json', JSON.stringify(out, null, 1));
 for (const o of out) console.log(`${o.key} | ${o.epic} | test: ${o.test || '-'} | last: ${o.lastComment.slice(0, 120)}`);
