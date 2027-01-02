@@ -191,7 +191,8 @@ test.describe('Agent API: input that must be refused (each check cleans up a str
   test('create without an account manager is allowed (rule: it is optional)', async ({ api }) => {
     const ids: number[] = [];
     await dmcRef(api);
-    const body: any = agentBody(uniq('nomanager')); delete body.accountManagerUserId;
+    // its own address: since Jan 2027 an agent e-mail can be used only once (DUPLICATE_EMAIL)
+    const body: any = agentBody(await freshName(api), { email: `reservations.${Date.now().toString(36)}@example.invalid` }); delete body.accountManagerUserId;
     const res = await api.raw('POST', AG, { data: body });
     const j: any = await res.json().catch(() => null);
     if (j?.agentId) { track(j.agentId); ids.push(j.agentId); }
