@@ -9,7 +9,7 @@ skipUnlessWritesAllowed();
 /*
  * Agent API on DMC - create / edit / status flow / sub-resources / deactivate, only on agents this file creates (realistic Indian agency names).
  * Rules (product owner, agent-testing-decisions): once an agent leaves On hold it can only be Approved or Blocked (never On hold again);
- * credit limit never negative; payment terms 0-365 days; account manager required; agent currencies cannot be removed, the default can be changed;
+ * credit limit never negative; payment terms 0-365 days; account manager optional (owner, 2 Jan 2027); agent currencies cannot be removed, the default can be changed;
  * duplicate agent name allowed; phone in a standard format; client type only B2B / B2C.
  * SAFETY: one-off agents end BLOCKED and INACTIVE, also when a check fails. Sub-resource checks reuse "Konkan Coast Holidays Pvt Ltd" (stays On hold).
  * Existing DMC agents are never changed. Bug-evidence checks are OUTSIDE the serial chain.
@@ -187,14 +187,19 @@ test.describe('Agent API: input that must be refused (each check cleans up a str
     });
   }
 
-  test('create refused: account manager missing (rule: it is required)', async ({ api }) => {
+  // Owner's rule of 2 Jan 2027: the account manager is OPTIONAL (replaces the 17 Nov answer behind PAPI-77)
+  test('create without an account manager is allowed (rule: it is optional)', async ({ api }) => {
     const ids: number[] = [];
     await dmcRef(api);
     const body: any = agentBody(uniq('nomanager')); delete body.accountManagerUserId;
     const res = await api.raw('POST', AG, { data: body });
     const j: any = await res.json().catch(() => null);
     if (j?.agentId) { track(j.agentId); ids.push(j.agentId); }
-    try { expect(isRefused(res.status()), `HTTP ${res.status()}`).toBe(true); } finally { for (const i of ids) await retire(api, i); }
+    try {
+      expect(res.status(), `HTTP ${res.status()} - ${JSON.stringify(j)?.slice(0, 200)}`).toBe(201);
+      const d = await (await api.get(`${AG}/${j.agentId}`)).json();
+      expect(d.accountManagerUserId ?? null, 'no account manager is saved').toBeNull();
+    } finally { for (const i of ids) await retire(api, i); }
   });
 
   test('a body that is not an agent never gives a 500', async ({ api }) => {

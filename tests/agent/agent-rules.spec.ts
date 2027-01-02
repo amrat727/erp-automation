@@ -59,12 +59,12 @@ test.describe('Part A - agent screens (nothing is saved)', () => {
     await expect(page.getByRole('columnheader', { name: /^Code/ }).getByRole('textbox').or(page.locator('main thead input[placeholder="Search code"]')).first()).toBeVisible();
   });
 
-  test('TC-AR-05: Account manager is required when creating an agent', async ({ page }) => {
-    test.fail(true, 'BUG (product owner): the Add agent form has no (required) Account manager field - agents are created without one');
+  // Owner's rule of 2 Jan 2027: the account manager is OPTIONAL (replaces the 17 Nov answer behind KAN-92)
+  test('TC-AR-05: Account manager is optional when creating an agent', async ({ page }) => {
     await a.openAdd();
     const field = page.locator('main').getByText(/^Account manager/).first();
     await expect(field, 'no "Account manager" field on Add agent').toBeVisible({ timeout: 10_000 });
-    await expect(field, 'Account manager is not marked required').toContainText('*');
+    await expect(field, 'Account manager is still marked required (*)').not.toContainText('*');
   });
 
   test('TC-AR-06: Agent currency payment days above 365 are not accepted', async ({ page }) => {
@@ -107,7 +107,7 @@ test.describe('Part B - rules the server decides (REAL saves on a QA agent)', ()
     await page.locator('main input[placeholder="Exchange type"], main input[placeholder="Search exchange types"]').first().click(); await page.getByRole('option').first().click();
     await a.country.click(); await page.keyboard.type('United Arab', { delay: 30 }); await page.waitForTimeout(1500); await page.getByRole('option', { name: 'United Arab Emirates' }).first().click();
     await page.locator('main input[placeholder="Select currency"], main input[placeholder="Select a currency"]').first().click(); await page.getByRole('option', { name: 'UAE Dirham' }).click();
-    // stage 24 Nov 2026: Account manager is required (BUG-74 fixed) - pick the first user
+    // Account manager is optional (owner, 2 Jan 2027); picked when the field is there, so this also works on a build that still requires it
     const am = page.locator('main input[placeholder="Search users"]').first();
     if (await am.isVisible().catch(() => false)) { await am.click(); await page.getByRole('option').first().click(); }
     return saved(() => a.createButton.click(), /\/agent\/agents$/);

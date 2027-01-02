@@ -42,7 +42,7 @@ export class AgentPage {
     this.rangeText = page.getByText(/^\d+–\d+ of \d+$/).first();
 
     // stage 24 Nov 2026: new Add Agent layout - placeholders "Agent trading name", "Enter email", "Search countries", "Search states"
-    this.name = page.locator('main input[placeholder="Agent name"]:visible, main input[placeholder="Agent trading name"]:visible').first();
+    this.name = page.locator('main input[placeholder="Agent name"]:visible, main input[placeholder="Agent trading name"]:visible, main input[placeholder="Enter agent name"]:visible').first();   // "Enter agent name" since the build of Jan 2027
     this.email = page.locator('main input[placeholder="agency@example.com"]:visible, main input[placeholder="Enter email"]:visible').first();
     this.country = page.locator('main input[placeholder="Country"]:visible, main input[placeholder="Search countries"]:visible').first();
     this.state = page.locator('main input[placeholder="State"]:visible, main input[placeholder="Search states"]:visible').first();
