@@ -84,7 +84,7 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
 
   const openItinerary = async () => {
     await page.goto(`/reservations/${resId}`);
-    await page.getByRole('tab', { name: /^Itinerary/ }).click({ timeout: 90_000 });
+    await page.getByRole('tab').filter({ hasText: /^Itinerary/ }).click({ timeout: 90_000 });
     await page.waitForTimeout(2000);
   };
   const lineRows = () => page.locator('main table:visible', { hasText: 'VOUCHER' }).last().locator('tbody tr').filter({ has: page.getByRole('button', { name: 'Edit details' }) });
@@ -563,7 +563,7 @@ test.describe.serial('E2E: booking edits - add / remove services, prices, dates,
     expect(late.status, 'owner 7 Dec: the arrival may be moved after the services start').toBeLessThan(300);
     // the UI form
     await page.goto(`/reservations/${resId}`);
-    await page.getByRole('tab', { name: /^Summary/ }).click({ timeout: 90_000 });
+    await page.getByRole('tab').filter({ hasText: /^Summary/ }).click({ timeout: 90_000 });
     await page.locator('main button:visible').filter({ hasText: /^\s*Edit\s*$/ }).first().click();
     const form = page.locator('main');
     await expect(form.getByText('Travel Dates')).toBeVisible({ timeout: 30_000 });

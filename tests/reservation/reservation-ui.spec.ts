@@ -223,11 +223,12 @@ test.describe(`Reservation - ${R3.ref}`, () => {
   test.beforeEach(async ({ page }) => {
     blocked = await blockWrites(page);
     await page.goto(R3.path);
-    await expect(page.getByRole('tab', { name: /^Summary/ })).toBeVisible({ timeout: 90_000 });
+    // build of 2 Jan 2027: the accessible name of these tabs is their (i) text, so they are found by what is written on them
+    await expect(page.getByRole('tab').filter({ hasText: /^Summary/ })).toBeVisible({ timeout: 90_000 });
     await page.waitForTimeout(2500);
   });
   test.afterEach(() => expect(blocked, 'nothing may be saved').toEqual([]));
-  const tab = (page: Page, t: string | RegExp) => page.getByRole('tab', { name: typeof t === 'string' ? new RegExp('^' + t) : t });
+  const tab = (page: Page, t: string | RegExp) => page.getByRole('tab').filter({ hasText: typeof t === 'string' ? new RegExp('^' + t) : t });
   const icon = (page: Page, label: string) => page.locator(`main [aria-label="${label}"]:visible`).first();
   /** the AED amount right after a label in the visible text of <main> (labels such as TOTAL are upper-cased by CSS) */
   const after = async (page: Page, label: string) => {
@@ -332,7 +333,7 @@ test.describe(`Reservation - ${R3.ref}`, () => {
     expect(round2(billed - received)).toBe(round2(due));
     expect(billed).toBe(3456);
     await expect(main.getByText('Part paid', { exact: true }).last()).toBeVisible();
-    await expect(main.getByRole('tab', { name: /^Receivable/ })).toContainText(`AED ${due.toLocaleString('en-US', { minimumFractionDigits: 2 })} due`);
+    await expect(main.getByRole('tab', { name: /^(Receivable|Agent)/ })).toContainText(`AED ${due.toLocaleString('en-US', { minimumFractionDigits: 2 })} due`);
 
     await main.getByRole('tab', { name: /^Transactions/ }).click();
     const tx = main.locator('table:visible', { hasText: 'Mode · reference' }).last();
@@ -345,7 +346,7 @@ test.describe(`Reservation - ${R3.ref}`, () => {
     expect(round2(amounts.reduce((a, b) => a + b, 0))).toBe(round2(cash));
     expect(round2(cash)).toBe(round2(received));
 
-    await main.getByRole('tab', { name: /^Payable/ }).click();
+    await main.getByRole('tab', { name: /^(Payable|Suppliers)/ }).click();
     const pay = main.locator('table:visible', { hasText: 'Paid' }).last();
     await expect(pay.locator('tbody tr').first()).toBeVisible({ timeout: 20_000 });
     const lines = (await pay.locator('tbody tr').evaluateAll(rs => rs.map(r => Array.from(r.querySelectorAll('td')).map(td => (td as HTMLElement).innerText.trim()))));

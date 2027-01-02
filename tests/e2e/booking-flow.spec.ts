@@ -283,7 +283,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
         if (await open.count() === 0) break;
         await open.first().locator('td').first().click();
         await page.waitForURL(/\/reservations\/\d+/, { timeout: 60_000 });
-        await page.getByRole('tab', { name: /^Summary/ }).first().waitFor({ timeout: 90_000 });
+        await page.getByRole('tab').filter({ hasText: /^Summary/ }).first().waitFor({ timeout: 90_000 });
         const { reply } = await setReservationStatus('Cancelled');
         console.log('cleanup: ' + page.url() + ' -> Cancelled (' + reply?.status() + ')');
       }
@@ -553,7 +553,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
 
   const openTab = async (name: RegExp) => {
     await page.goto(reservationUrl);
-    await page.getByRole('tab', { name }).first().click({ timeout: 90_000 });
+    await page.getByRole('tab').filter({ hasText: name }).first().click({ timeout: 90_000 });
     await page.waitForTimeout(2500);
     return (await page.locator('main').innerText()).replace(/\s+/g, ' ');
   };
@@ -578,7 +578,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     expect(await amountAfter('DUE FROM AGENT'), 'agent owes the sell price').toBe(offer.price);
     expect(await amountAfter('BILLED')).toBe(offer.price);
     expect(await amountAfter('RECEIVED')).toBe(0);
-    await page.locator('main').getByRole('tab', { name: /^Payable/ }).click();
+    await page.locator('main').getByRole('tab', { name: /^(Payable|Suppliers)/ }).click();
     expect(await amountAfter('DUE TO SUPPLIERS'), 'supplier is owed the cost').toBe(offer.cost);
     expect(await amountAfter('PAID')).toBe(0);
     const trav = await openTab(/^Travellers/);
@@ -744,7 +744,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
   test('TC-E2E-06e: A part payment to the supplier (AED 500 on the hotel line) -> Paid 500, Due to suppliers = cost - 500, line Part paid', async () => {
     const ref = REF + '-PAY-' + STAMP;
     await openTab(/^Accounting/);
-    await page.locator('main').getByRole('tab', { name: /^Payable/ }).click();
+    await page.locator('main').getByRole('tab', { name: /^(Payable|Suppliers)/ }).click();
     await page.locator('main').getByRole('button', { name: 'Pay Supplier' }).first().click();
     const d = page.locator('.MuiDialog-paper:visible, [role=dialog]:visible').last();
     await expect(d).toContainText('Itinerary line', { timeout: 20_000 });
@@ -760,7 +760,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     expect(reply.ok(), 'supplier payment ' + reply.status() + ' ' + (await reply.text()).slice(0, 200)).toBe(true);
     moneyRecorded = true;
     await openTab(/^Accounting/);
-    await page.locator('main').getByRole('tab', { name: /^Payable/ }).click();
+    await page.locator('main').getByRole('tab', { name: /^(Payable|Suppliers)/ }).click();
     expect(await amountAfter('PAID')).toBe(PAY);
     expect(await amountAfter('DUE TO SUPPLIERS')).toBe(r2(offer.cost - PAY));
     const row = page.locator('main tbody tr', { hasText: HOTEL }).first();
@@ -856,7 +856,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     expect(reply, 'cancel request sent').not.toBeNull();
     expect(reply!.ok(), 'cancel failed ' + reply!.status()).toBe(true);
     await page.reload();
-    await page.getByRole('tab', { name: /^Summary/ }).first().waitFor({ timeout: 90_000 });
+    await page.getByRole('tab').filter({ hasText: /^Summary/ }).first().waitFor({ timeout: 90_000 });
     await expect(page.locator('main [aria-label="Change reservation status"] button').first()).toContainText('Cancelled', { timeout: 30_000 });
     await listByName(LEAD_FULL);
     await expect(page.locator('main tbody tr', { hasText: LEAD_FULL })).toContainText('Cancelled', { timeout: 30_000 });
@@ -871,7 +871,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     const rec = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     console.log('receivable after cancel: ' + rec.slice(rec.indexOf('Receivable'), rec.indexOf('Receivable') + 450));
     const billed = await amountAfter('BILLED'), received = await amountAfter('RECEIVED'), agentDue = await signedAfter('DUE FROM AGENT');
-    await page.locator('main').getByRole('tab', { name: /^Payable/ }).click();
+    await page.locator('main').getByRole('tab', { name: /^(Payable|Suppliers)/ }).click();
     const pay = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
     console.log('payable after cancel: ' + pay.slice(pay.indexOf('DUE TO SUPPLIERS') - 10, pay.indexOf('DUE TO SUPPLIERS') + 450));
     const cost = await amountAfter('COST'), paid = await amountAfter('PAID'), supplierDue = await signedAfter('DUE TO SUPPLIERS');
@@ -951,7 +951,7 @@ test.describe('E2E: agent -> product search -> booking -> reservation', () => {
     moneySettled = true;
     await openTab(/^Accounting/);
     expect(await signedAfter('DUE FROM AGENT'), 'agent owes / is owed nothing').toBe(0);
-    await page.locator('main').getByRole('tab', { name: /^Payable/ }).click();
+    await page.locator('main').getByRole('tab', { name: /^(Payable|Suppliers)/ }).click();
     expect(await signedAfter('DUE TO SUPPLIERS'), 'supplier owes / is owed nothing').toBe(0);
     await page.locator('main').getByRole('tab', { name: /^Transactions/ }).click();
     const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
