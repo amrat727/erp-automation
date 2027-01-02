@@ -2,7 +2,7 @@
 
 196 tickets, tested on the DMC company like a real user (ERP + agent portal): 182 fixed, 8 not fixed, 5 not checkable, 1 waits for the owner.
 
-Jira: 30 new bugs are raised. **The statuses of the 196 tickets are NOT changed yet** (waits for the user's OK).
+Jira: 30 new bugs are raised. The 196 tickets were updated on 2 Jan 2027 after the user's OK and read back (0 wrong): 182 Complete, 6 KAN Reopened (Sahil), 2 PB2B stay Ready for Testing with a comment (Sahil), 6 comment only.
 
 ## Not fixed
 
